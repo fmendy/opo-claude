@@ -152,6 +152,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/reportes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reportes recibidos por una pregunta propia */
+        get: operations["reportesRecibidos"];
+        put?: never;
+        /** Reporta una pregunta (una vez por usuario) */
+        post: operations["reportarPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}/publicar": {
         parameters: {
             query?: never;
@@ -282,6 +300,23 @@ export interface paths {
         put?: never;
         /** Crea un tema del temario base */
         post: operations["adminCrearTema"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/revision/preguntas/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resuelve los reportes pendientes: descartar, corregir o retirar */
+        post: operations["adminResolverReportes"];
         delete?: never;
         options?: never;
         head?: never;
@@ -647,6 +682,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas con reportes pendientes, las más urgentes primero */
+        get: operations["adminColaRevision"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/revision/preguntas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pregunta reportada con todos sus reportes */
+        get: operations["adminDetalleRevision"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/preguntas": {
         parameters: {
             query?: never;
@@ -965,6 +1034,19 @@ export interface components {
             /** Format: int64 */
             version?: number;
         };
+        PeticionReporte: {
+            motivo: string;
+            comentario?: string;
+            /** Format: int64 */
+            versionId?: number;
+        };
+        ReporteCreado: {
+            /** Format: int64 */
+            id?: number;
+            motivo?: string;
+            /** Format: date-time */
+            fecha?: string;
+        };
         PeticionCorreccion: {
             /** Format: int64 */
             versionId: number;
@@ -1032,6 +1114,17 @@ export interface components {
         PeticionCanje: {
             token: string;
         };
+        PeticionResolucion: {
+            resolucion: string;
+            nota?: string;
+            /** Format: int64 */
+            version: number;
+        };
+        ResultadoResolucion: {
+            estado?: string;
+            /** Format: int32 */
+            reportesResueltos?: number;
+        };
         PaginaPreguntaResumen: {
             contenido?: components["schemas"]["PreguntaResumen"][];
             /** Format: int32 */
@@ -1066,6 +1159,19 @@ export interface components {
             explicacion?: string;
             opciones?: components["schemas"]["OpcionDetalle"][];
             fundamentos?: components["schemas"]["FundamentoDto"][];
+        };
+        ReporteRecibido: {
+            /** Format: int64 */
+            id?: number;
+            motivo?: string;
+            comentario?: string;
+            /** Format: int32 */
+            numeroVersion?: number;
+            estado?: string;
+            resolucion?: string;
+            notaResolucion?: string;
+            /** Format: date-time */
+            fecha?: string;
         };
         PaginaOposicionDto: {
             contenido?: components["schemas"]["OposicionDto"][];
@@ -1151,6 +1257,57 @@ export interface components {
             descripcion?: string;
             /** Format: int32 */
             orden?: number;
+        };
+        ElementoCola: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            estado?: string;
+            /** Format: int32 */
+            numeroVersion?: number;
+            /** Format: int64 */
+            reportesSinResolver?: number;
+            /** Format: date-time */
+            primerReporte?: string;
+            motivos?: components["schemas"]["RecuentoMotivo"][];
+        };
+        PaginaElementoCola: {
+            contenido?: components["schemas"]["ElementoCola"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        RecuentoMotivo: {
+            motivo?: string;
+            /** Format: int64 */
+            total?: number;
+        };
+        DetalleRevision: {
+            pregunta?: components["schemas"]["PreguntaDetalle"];
+            reportes?: components["schemas"]["ReporteAdmin"][];
+        };
+        ReporteAdmin: {
+            /** Format: int64 */
+            id?: number;
+            motivo?: string;
+            comentario?: string;
+            /** Format: int32 */
+            numeroVersion?: number;
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            estado?: string;
+            resolucion?: string;
+            notaResolucion?: string;
+            /** Format: date-time */
+            fecha?: string;
+            /** Format: date-time */
+            fechaResolucion?: string;
         };
         PaginaNormaDto: {
             contenido?: components["schemas"]["NormaDto"][];
@@ -1662,6 +1819,54 @@ export interface operations {
             };
         };
     };
+    reportesRecibidos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReporteRecibido"][];
+                };
+            };
+        };
+    };
+    reportarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionReporte"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReporteCreado"];
+                };
+            };
+        };
+    };
     publicarPregunta: {
         parameters: {
             query?: never;
@@ -1850,6 +2055,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TemaDto"];
+                };
+            };
+        };
+    };
+    adminResolverReportes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionResolucion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResultadoResolucion"];
                 };
             };
         };
@@ -2388,6 +2619,55 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    adminColaRevision: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaElementoCola"];
+                };
+            };
+        };
+    };
+    adminDetalleRevision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DetalleRevision"];
                 };
             };
         };

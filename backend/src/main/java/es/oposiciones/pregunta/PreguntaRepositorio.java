@@ -1,14 +1,17 @@
 package es.oposiciones.pregunta;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
+import jakarta.persistence.LockModeType;
 
 /**
  * Repositorio de {@link Pregunta}. Las eliminadas nunca aparecen.
@@ -56,4 +59,15 @@ public interface PreguntaRepositorio extends JpaRepository<Pregunta, Long> {
 	 */
 	@Query("select p.id from Pregunta p join p.versionActual v where v.hashNormalizado = :hash")
 	List<Long> conHash(String hash);
+
+	/**
+	 * Lee la pregunta bloqueando su fila hasta el final de la transacción, para que dos
+	 * operaciones simultáneas (p. ej. dos reportes que alcanzan el umbral) no se pisen.
+	 *
+	 * @param id pregunta
+	 * @return pregunta bloqueada
+	 */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select p from Pregunta p where p.id = :id")
+	Optional<Pregunta> bloquear(long id);
 }

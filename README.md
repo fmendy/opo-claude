@@ -95,6 +95,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `tema.orden` | — | Columna añadida | Orden de presentación del temario base; la numeración oficial sigue en `convocatoria_tema` |
 | Mapa de fortalezas y debilidades | Radar de categorías (ECharts) | Barras horizontales de peor a mejor, con la media de usuarios marcada y las cifras en texto | Un radar no se lee bien con muchas categorías ni en el móvil, y su área depende del orden de los ejes; ECharts se usa para la evolución |
 | Media de todos los usuarios | — | Solo se muestra con al menos 5 usuarios distintos (`opo.estadisticas.minimo-usuarios-media`) | Con pocos usuarios, la media revelaría el resultado de alguien concreto |
+| `reporte_pregunta` | campos del §4 | Añadida `nota_resolucion`; `usuario_id` admite NULL | La nota explica la decisión al autor; NULL permite anonimizar sin perder el reporte (RGPD) |
+| Resolver como «corregida» | se crea versión nueva | La versión se crea editando la pregunta (PUT normal) y la resolución exige que ya exista una posterior a las reportadas | Un único camino para editar contenido; la pantalla de revisión hace las dos cosas seguidas |
+| Aviso al autor | aviso y Telegram | El autor ve sus reportes en `GET /preguntas/{id}/reportes`; se publican los eventos `PreguntaEnRevision` y `PreguntaModerada` para el aviso por Telegram | El módulo `telegram` aún no existe |
+| Reglas extra de reporte | — | El autor no puede reportar sus preguntas y el motivo «Otro» exige comentario | Evitar reportes vacíos y que el autor esquive la moderación |
 
 ## Estado
 

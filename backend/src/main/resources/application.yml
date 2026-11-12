@@ -80,3 +80,6 @@ opo:
   estadisticas:
     # Usuarios distintos necesarios para mostrar la media de todos (no revelar a nadie en concreto)
     minimo-usuarios-media: 5
+  moderacion:
+    # Reportes sin resolver que mandan una pregunta a revisión (plan §2)
+    reportes-para-revision: 3

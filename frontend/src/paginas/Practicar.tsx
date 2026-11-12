@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router'
 import { api, exigir, ErrorApi } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
+import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
@@ -144,15 +145,18 @@ export function Practicar() {
           </Boton>
         </Tarjeta>
       ) : pregunta ? (
-        <TarjetaPregunta
-          key={ronda}
-          enunciado={pregunta.enunciado!}
-          opciones={(pregunta.opciones ?? []).map((o) => ({ id: o.id!, texto: o.texto! }))}
-          tipo={pregunta.tipo === 'DESARROLLO' ? 'DESARROLLO' : 'TEST'}
-          metadatos={metadatos}
-          corregir={corregir}
-          alSiguiente={siguiente}
-        />
+        <>
+          <TarjetaPregunta
+            key={ronda}
+            enunciado={pregunta.enunciado!}
+            opciones={(pregunta.opciones ?? []).map((o) => ({ id: o.id!, texto: o.texto! }))}
+            tipo={pregunta.tipo === 'DESARROLLO' ? 'DESARROLLO' : 'TEST'}
+            metadatos={metadatos}
+            corregir={corregir}
+            alSiguiente={siguiente}
+          />
+          {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
+        </>
       ) : (
         <div aria-busy="true" aria-label={t('comun.cargando')} className="h-80 animate-pulse rounded-tarjeta bg-superficie-2" />
       )}

@@ -11,7 +11,8 @@
     "cuenta": "Mi cuenta",
     "entrar": "Entrar",
     "salir": "Salir",
-    "tema": "Cambiar tema"
+    "tema": "Cambiar tema",
+    "revision": "Revisión"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -103,5 +104,67 @@
     "nRespuestas_other": "{{count}} respuestas",
     "mediaCorta": "media {{valor}} %",
     "practicarGrupo": "Practicar {{nombre}}"
+  },
+  "reporte": {
+    "abrir": "Reportar un problema",
+    "titulo": "¿Qué le pasa a esta pregunta?",
+    "motivo": "Motivo",
+    "eligeMotivo": "Elige un motivo",
+    "comentario": "Comentario (opcional)",
+    "comentarioObligatorio": "Explica el problema",
+    "enviar": "Enviar reporte",
+    "cancelar": "Cancelar",
+    "gracias": "Gracias: un administrador revisará la pregunta.",
+    "yaReportada": "Ya habías reportado esta pregunta.",
+    "motivos": {
+      "MAL_FORMULADA": "Mal formulada",
+      "RESPUESTA_INCORRECTA": "Respuesta incorrecta",
+      "OBSOLETA": "Obsoleta",
+      "DUPLICADA": "Duplicada",
+      "CONTENIDO_INADECUADO": "Contenido inadecuado",
+      "DERECHOS_DE_AUTOR": "Derechos de autor",
+      "OTRO": "Otro"
+    }
+  },
+  "revision": {
+    "titulo": "Cola de revisión",
+    "explicacion": "Preguntas con reportes sin resolver. Las que están en revisión ya no se muestran a nadie.",
+    "vacia": "No hay reportes pendientes.",
+    "nReportes_one": "{{count}} reporte",
+    "nReportes_other": "{{count}} reportes",
+    "desde": "desde el {{fecha}}",
+    "estados": {
+      "ACTIVA": "Activa (aún visible)",
+      "EN_REVISION": "En revisión (oculta)",
+      "RETIRADA": "Retirada",
+      "BORRADOR": "Borrador"
+    },
+    "volver": "Volver a la cola",
+    "versionActual": "versión {{n}}",
+    "correcta": "Correcta",
+    "pendientes_one": "{{count}} reporte pendiente",
+    "pendientes_other": "{{count}} reportes pendientes",
+    "resueltos_one": "Ver {{count}} reporte resuelto",
+    "resueltos_other": "Ver {{count}} reportes resueltos",
+    "sinPendientes": "No hay reportes pendientes.",
+    "anonimizado": "usuario eliminado",
+    "resolver": "Resolver",
+    "nota": "Nota para el autor (opcional)",
+    "descartar": "Descartar (es correcta)",
+    "corregir": "Corregir",
+    "retirar": "Retirar",
+    "confirmarRetirar": "Sí, retirar la pregunta",
+    "ayuda": "Se resuelven todos los reportes pendientes a la vez. Corregir crea una versión nueva; las respuestas y exámenes anteriores conservan la que se contestó.",
+    "resoluciones": {
+      "DESCARTADO": "Descartado",
+      "CORREGIDA": "Corregida",
+      "RETIRADA": "Retirada"
+    },
+    "enunciado": "Enunciado",
+    "opciones": "Opciones (marca la correcta)",
+    "marcarCorrecta": "Marcar la opción {{n}} como correcta",
+    "textoOpcion": "Texto de la opción {{n}}",
+    "explicacionCampo": "Explicación",
+    "guardarYResolver": "Guardar versión nueva y resolver"
   }
 }
