@@ -25,4 +25,26 @@ public final class UsuarioActual {
 		}
 		return null;
 	}
+
+	/**
+	 * @param rol código de rol, p. ej. {@code ADMINISTRADOR}
+	 * @return si el usuario autenticado tiene ese rol
+	 */
+	public static boolean tieneRol(String rol) {
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		return auth != null && auth.getAuthorities().stream().anyMatch(a -> ("ROLE_" + rol).equals(a.getAuthority()));
+	}
+
+	/**
+	 * @return id del usuario autenticado
+	 * @throws org.springframework.security.authentication.AuthenticationCredentialsNotFoundException si no hay sesión
+	 */
+	public static long id() {
+		Long id = idOrNull();
+		if (id == null) {
+			throw new org.springframework.security.authentication.AuthenticationCredentialsNotFoundException(
+					"Se necesita una sesión");
+		}
+		return id;
+	}
 }

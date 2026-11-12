@@ -4,6 +4,25 @@
  */
 
 export interface paths {
+    "/api/v1/preguntas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una pregunta propia */
+        get: operations["obtenerPregunta"];
+        /** Modifica una pregunta; el contenido crea versión nueva */
+        put: operations["modificarPregunta"];
+        post?: never;
+        /** Borrado lógico de una pregunta */
+        delete: operations["eliminarPregunta"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/temas/{id}": {
         parameters: {
             query?: never;
@@ -110,6 +129,58 @@ export interface paths {
         post?: never;
         /** Borrado lógico de una categoría */
         delete: operations["adminEliminarCategoria"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis preguntas */
+        get: operations["listarMisPreguntas"];
+        put?: never;
+        /** Crea una pregunta (en borrador o publicada) */
+        post: operations["crearPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/publicar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publica una pregunta en borrador */
+        post: operations["publicarPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/despublicar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Devuelve una pregunta a borrador */
+        post: operations["despublicarPregunta"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -247,6 +318,23 @@ export interface paths {
         put?: never;
         /** Crea una categoría global */
         post: operations["adminCrearCategoria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/versiones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Versiones del contenido de una pregunta */
+        get: operations["listarVersionesPregunta"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -440,6 +528,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca preguntas de cualquier autor */
+        get: operations["adminBuscarPreguntas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones/{id}/temas": {
         parameters: {
             query?: never;
@@ -512,6 +617,83 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        FundamentoPeticion: {
+            /** Format: int64 */
+            normaId: number;
+            articulo?: string;
+            url?: string;
+        };
+        OpcionPeticion: {
+            texto: string;
+            correcta?: boolean;
+            posicionFija?: boolean;
+        };
+        PreguntaPeticion: {
+            tipo?: string;
+            enunciado: string;
+            explicacion?: string;
+            opciones?: components["schemas"]["OpcionPeticion"][];
+            categoriaIds?: number[];
+            temaIds?: number[];
+            origen?: string;
+            detalleOrigen?: string;
+            fundamentos?: components["schemas"]["FundamentoPeticion"][];
+            publicar?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
+        FundamentoDto: {
+            /** Format: int64 */
+            normaId?: number;
+            normaTitulo?: string;
+            articulo?: string;
+            url?: string;
+        };
+        OpcionDetalle: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            orden?: number;
+            texto?: string;
+            correcta?: boolean;
+            posicionFija?: boolean;
+        };
+        PreguntaDetalle: {
+            /** Format: int64 */
+            id?: number;
+            tipo?: string;
+            estado?: string;
+            visibilidad?: string;
+            origen?: string;
+            detalleOrigen?: string;
+            /** Format: int64 */
+            autorId?: number;
+            dificultad?: string;
+            /** Format: int32 */
+            numeroVersion?: number;
+            enunciado?: string;
+            explicacion?: string;
+            opciones?: components["schemas"]["OpcionDetalle"][];
+            fundamentos?: components["schemas"]["FundamentoDto"][];
+            categorias?: components["schemas"]["Referencia"][];
+            temas?: components["schemas"]["TemaReferencia"][];
+            /** Format: int64 */
+            version?: number;
+            avisos?: string[];
+        };
+        Referencia: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+        };
+        TemaReferencia: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            oposicionTitulo?: string;
+        };
         TemaPeticion: {
             /** Format: int64 */
             oposicionId?: number;
@@ -677,6 +859,41 @@ export interface components {
         PeticionCanje: {
             token: string;
         };
+        PaginaPreguntaResumen: {
+            contenido?: components["schemas"]["PreguntaResumen"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        PreguntaResumen: {
+            /** Format: int64 */
+            id?: number;
+            tipo?: string;
+            estado?: string;
+            enunciado?: string;
+            /** Format: int32 */
+            numeroVersion?: number;
+            dificultad?: string;
+            /** Format: date-time */
+            fechaModificacion?: string;
+        };
+        VersionDto: {
+            /** Format: int32 */
+            numeroVersion?: number;
+            /** Format: date-time */
+            fecha?: string;
+            /** Format: int64 */
+            autorCambio?: number;
+            enunciado?: string;
+            explicacion?: string;
+            opciones?: components["schemas"]["OpcionDetalle"][];
+            fundamentos?: components["schemas"]["FundamentoDto"][];
+        };
         PaginaOposicionDto: {
             contenido?: components["schemas"]["OposicionDto"][];
             /** Format: int32 */
@@ -750,6 +967,76 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    obtenerPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    modificarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreguntaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    eliminarPregunta: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     adminModificarTema: {
         parameters: {
             query?: never;
@@ -1104,6 +1391,102 @@ export interface operations {
             };
         };
     };
+    listarMisPreguntas: {
+        parameters: {
+            query?: {
+                estado?: string;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPreguntaResumen"];
+                };
+            };
+        };
+    };
+    crearPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreguntaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    publicarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    despublicarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
     salir: {
         parameters: {
             query?: never;
@@ -1353,6 +1736,28 @@ export interface operations {
             };
         };
     };
+    listarVersionesPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["VersionDto"][];
+                };
+            };
+        };
+    };
     listarOposiciones: {
         parameters: {
             query?: {
@@ -1592,6 +1997,35 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    adminBuscarPreguntas: {
+        parameters: {
+            query?: {
+                estado?: string;
+                texto?: string;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPreguntaResumen"];
                 };
             };
         };

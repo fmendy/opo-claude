@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -39,6 +40,7 @@ public class ServicioTema {
 	private final ServicioConvocatoria convocatorias;
 	private final ContenidoMapper mapper;
 	private final EntityManager em;
+	private final ApplicationEventPublisher eventos;
 	private final Clock reloj;
 
 	/**
@@ -49,11 +51,12 @@ public class ServicioTema {
 	 * @param convocatorias     servicio de convocatorias
 	 * @param mapper            conversor a DTO
 	 * @param em                gestor de entidades
+	 * @param eventos           publicador de eventos (veto de borrado por otros módulos)
 	 * @param reloj             reloj UTC
 	 */
 	public ServicioTema(TemaRepositorio temas, ConvocatoriaTemaRepositorio temasConvocatoria,
 			CategoriaRepositorio categorias, ServicioOposicion oposiciones, ServicioConvocatoria convocatorias,
-			ContenidoMapper mapper, EntityManager em, Clock reloj) {
+			ContenidoMapper mapper, EntityManager em, ApplicationEventPublisher eventos, Clock reloj) {
 		this.temas = temas;
 		this.temasConvocatoria = temasConvocatoria;
 		this.categorias = categorias;
@@ -61,6 +64,7 @@ public class ServicioTema {
 		this.convocatorias = convocatorias;
 		this.mapper = mapper;
 		this.em = em;
+		this.eventos = eventos;
 		this.reloj = reloj;
 	}
 
@@ -128,6 +132,7 @@ public class ServicioTema {
 			throw ErrorNegocio.reglaIncumplida("tema-en-convocatoria",
 					"El tema forma parte del temario de alguna convocatoria. Quítalo de ella antes de borrarlo.");
 		}
+		eventos.publishEvent(new EventosContenido.TemaAEliminar(id));
 		categorias.deTema(id).forEach(c -> c.getTemas().remove(t));
 		t.marcarEliminada(reloj.instant());
 		temas.delete(t);

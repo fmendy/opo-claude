@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.util.List;
 import java.util.Set;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,19 +24,22 @@ public class ServicioCategoria {
 	private final CategoriaRepositorio repositorio;
 	private final TemaRepositorio temas;
 	private final ContenidoMapper mapper;
+	private final ApplicationEventPublisher eventos;
 	private final Clock reloj;
 
 	/**
 	 * @param repositorio repositorio de categorías
 	 * @param temas       repositorio de temas
 	 * @param mapper      conversor a DTO
+	 * @param eventos     publicador de eventos (veto de borrado por otros módulos)
 	 * @param reloj       reloj UTC
 	 */
 	public ServicioCategoria(CategoriaRepositorio repositorio, TemaRepositorio temas, ContenidoMapper mapper,
-			Clock reloj) {
+			ApplicationEventPublisher eventos, Clock reloj) {
 		this.repositorio = repositorio;
 		this.temas = temas;
 		this.mapper = mapper;
+		this.eventos = eventos;
 		this.reloj = reloj;
 	}
 
@@ -95,7 +99,7 @@ public class ServicioCategoria {
 	}
 
 	/**
-	 * Borrado lógico. Las preguntas que la usen dejarán de mostrarla (fase 1, bloque 2).
+	 * Borrado lógico. No se permite si alguna pregunta la usa.
 	 *
 	 * @param id      categoría
 	 * @param version versión leída (opcional)
@@ -107,6 +111,7 @@ public class ServicioCategoria {
 		if (version != null) {
 			c.comprobarVersion(version);
 		}
+		eventos.publishEvent(new EventosContenido.CategoriaAEliminar(id));
 		c.marcarEliminada(reloj.instant());
 		repositorio.delete(c);
 	}

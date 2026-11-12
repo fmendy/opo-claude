@@ -1,0 +1,346 @@
+package es.oposiciones.pregunta;
+
+import java.time.Clock;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.comun.seguridad.UsuarioActual;
+import es.oposiciones.comun.web.Pagina;
+import es.oposiciones.comun.web.TextoSeguro;
+import es.oposiciones.comun.web.Textos;
+import es.oposiciones.contenido.Categoria;
+import es.oposiciones.contenido.CategoriaRepositorio;
+import es.oposiciones.contenido.Norma;
+import es.oposiciones.contenido.ServicioNorma;
+import es.oposiciones.contenido.Tema;
+import es.oposiciones.contenido.TemaRepositorio;
+import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
+import es.oposiciones.pregunta.CatalogosPregunta.OrigenPregunta;
+import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
+import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
+import es.oposiciones.pregunta.PreguntaDtos.FundamentoPeticion;
+import es.oposiciones.pregunta.PreguntaDtos.OpcionPeticion;
+import es.oposiciones.pregunta.PreguntaDtos.PreguntaDetalle;
+import es.oposiciones.pregunta.PreguntaDtos.PreguntaPeticion;
+import es.oposiciones.pregunta.PreguntaDtos.PreguntaResumen;
+import es.oposiciones.pregunta.PreguntaDtos.VersionDto;
+import jakarta.persistence.EntityManager;
+
+/**
+ * Casos de uso de preguntas para su autor (opositor) y para administración.
+ *
+ * <p>Reglas: un opositor solo ve y edita las suyas; editar el contenido crea una versión
+ * nueva e inmutable; el autor no puede sacar una pregunta de los estados de moderación
+ * (EN_REVISION, RETIRADA) ni editar una retirada; el borrado es lógico.</p>
+ */
+@Service
+public class ServicioPregunta {
+
+	private static final int MIN_OPCIONES = 2;
+	private static final int MAX_OPCIONES = 6;
+
+	private final PreguntaRepositorio preguntas;
+	private final PreguntaVersionRepositorio versiones;
+	private final CategoriaRepositorio categorias;
+	private final TemaRepositorio temas;
+	private final ServicioNorma normas;
+	private final PreguntaMapper mapper;
+	private final EntityManager em;
+	private final Clock reloj;
+
+	/**
+	 * @param preguntas  repositorio de preguntas
+	 * @param versiones  repositorio de versiones
+	 * @param categorias repositorio de categorías
+	 * @param temas      repositorio de temas
+	 * @param normas     servicio de normas
+	 * @param mapper     conversor a DTO
+	 * @param em         gestor de entidades
+	 * @param reloj      reloj UTC
+	 */
+	public ServicioPregunta(PreguntaRepositorio preguntas, PreguntaVersionRepositorio versiones,
+			CategoriaRepositorio categorias, TemaRepositorio temas, ServicioNorma normas, PreguntaMapper mapper,
+			EntityManager em, Clock reloj) {
+		this.preguntas = preguntas;
+		this.versiones = versiones;
+		this.categorias = categorias;
+		this.temas = temas;
+		this.normas = normas;
+		this.mapper = mapper;
+		this.em = em;
+		this.reloj = reloj;
+	}
+
+	/** Contenido versionado tal y como llega en la petición, ya validado y normalizado. */
+	private record Contenido(String enunciado, String explicacion, List<Opcion> opciones, List<Fundamento> fundamentos) {
+	}
+
+	private record Opcion(String texto, boolean correcta, boolean posicionFija) {
+	}
+
+	private record Fundamento(Long normaId, String articulo, String url) {
+	}
+
+	/**
+	 * @param estado   filtro opcional
+	 * @param pageable paginación
+	 * @return preguntas del usuario autenticado
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
+	public Pagina<PreguntaResumen> mias(String estado, Pageable pageable) {
+		return Pagina.de(preguntas.delAutor(UsuarioActual.id(), estadoOpcional(estado), pageable), mapper::aResumen);
+	}
+
+	/**
+	 * @param estado   filtro opcional
+	 * @param texto    texto en el enunciado actual
+	 * @param pageable paginación
+	 * @return preguntas de todos los autores
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public Pagina<PreguntaResumen> buscar(String estado, String texto, Pageable pageable) {
+		return Pagina.de(preguntas.buscar(estadoOpcional(estado), Textos.limpiar(texto), pageable), mapper::aResumen);
+	}
+
+	/**
+	 * @param id pregunta
+	 * @return detalle con la respuesta correcta (solo autor o administrador)
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle obtener(long id) {
+		return mapper.aDetalle(propia(id));
+	}
+
+	/**
+	 * @param id pregunta
+	 * @return versiones de la más reciente a la más antigua
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public List<VersionDto> versiones(long id) {
+		propia(id);
+		return versiones.findByPreguntaIdOrderByNumeroVersionDesc(id).stream().map(mapper::aVersion).toList();
+	}
+
+	/**
+	 * @param peticion datos
+	 * @return pregunta creada (versión 1)
+	 */
+	@Transactional
+	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
+	public PreguntaDetalle crear(PreguntaPeticion peticion) {
+		TipoPregunta tipo = enumerado(TipoPregunta.class, peticion.tipo(), TipoPregunta.TEST, "tipo de pregunta");
+		Contenido contenido = validarContenido(tipo, peticion);
+		EstadoPregunta estado = Boolean.TRUE.equals(peticion.publicar()) ? EstadoPregunta.ACTIVA : EstadoPregunta.BORRADOR;
+		Pregunta p = new Pregunta(tipo, estado, Visibilidad.PUBLICA,
+				enumerado(OrigenPregunta.class, peticion.origen(), OrigenPregunta.PROPIA, "origen"), UsuarioActual.id());
+		aplicarMetadatos(p, peticion);
+		preguntas.save(p);
+		nuevaVersion(p, 1, contenido);
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
+	 * Modifica metadatos y, si cambia el contenido, crea una versión nueva.
+	 *
+	 * @param id       pregunta
+	 * @param peticion datos con la versión leída de la pregunta
+	 * @return pregunta modificada
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle modificar(long id, PreguntaPeticion peticion) {
+		Pregunta p = propia(id);
+		p.comprobarVersion(peticion.version());
+		if (p.getEstado() == EstadoPregunta.RETIRADA && !esAdmin()) {
+			throw ErrorNegocio.reglaIncumplida("pregunta-retirada", "Una pregunta retirada no se puede editar.");
+		}
+		if (peticion.tipo() != null && !peticion.tipo().equals(p.getTipo().name())) {
+			throw ErrorNegocio.reglaIncumplida("tipo-inmutable", "El tipo de una pregunta no se puede cambiar.");
+		}
+		Contenido contenido = validarContenido(p.getTipo(), peticion);
+		if (!contenido.equals(contenidoDe(p.getVersionActual()))) {
+			nuevaVersion(p, p.getVersionActual().getNumeroVersion() + 1, contenido);
+		}
+		if (peticion.origen() != null) {
+			p.setOrigen(enumerado(OrigenPregunta.class, peticion.origen(), OrigenPregunta.PROPIA, "origen"));
+		}
+		aplicarMetadatos(p, peticion);
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
+	 * Pasa una pregunta en borrador a activa.
+	 *
+	 * @param id pregunta
+	 * @return pregunta publicada
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle publicar(long id) {
+		Pregunta p = propia(id);
+		comprobarNoModerada(p);
+		p.setEstado(EstadoPregunta.ACTIVA);
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
+	 * Devuelve una pregunta activa a borrador (deja de verse).
+	 *
+	 * @param id pregunta
+	 * @return pregunta en borrador
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle despublicar(long id) {
+		Pregunta p = propia(id);
+		comprobarNoModerada(p);
+		p.setEstado(EstadoPregunta.BORRADOR);
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
+	 * Borrado lógico; las respuestas ya dadas conservan su versión.
+	 *
+	 * @param id      pregunta
+	 * @param version versión leída (opcional)
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public void eliminar(long id, Long version) {
+		Pregunta p = propia(id);
+		if (version != null) {
+			p.comprobarVersion(version);
+		}
+		p.marcarEliminada(reloj.instant());
+		preguntas.delete(p);
+	}
+
+	/**
+	 * Busca una pregunta que el usuario puede gestionar. Si no es suya, responde 404 en
+	 * vez de 403 para no revelar qué ids existen.
+	 */
+	private Pregunta propia(long id) {
+		Pregunta p = preguntas.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", id));
+		if (!esAdmin() && !p.getAutorId().equals(UsuarioActual.id())) {
+			throw ErrorNegocio.noEncontrado("pregunta", id);
+		}
+		return p;
+	}
+
+	private static boolean esAdmin() {
+		return UsuarioActual.tieneRol("ADMINISTRADOR");
+	}
+
+	private static void comprobarNoModerada(Pregunta p) {
+		if (p.getEstado().esDeModeracion()) {
+			throw ErrorNegocio.reglaIncumplida("estado-de-moderacion",
+					"La pregunta está " + p.getEstado().name().toLowerCase().replace('_', ' ')
+							+ "; solo un administrador puede cambiar su estado.");
+		}
+	}
+
+	private void nuevaVersion(Pregunta p, int numero, Contenido c) {
+		PreguntaVersion v = new PreguntaVersion(p, numero, c.enunciado(), c.explicacion(),
+				NormalizadorPregunta.hash(c.enunciado(), c.opciones().stream().map(Opcion::texto).toList()));
+		for (int i = 0; i < c.opciones().size(); i++) {
+			Opcion o = c.opciones().get(i);
+			v.getOpciones().add(new OpcionRespuesta(v, i, o.texto(), o.correcta(), o.posicionFija()));
+		}
+		for (Fundamento f : c.fundamentos()) {
+			Norma norma = normas.buscarEntidad(f.normaId());
+			v.getFundamentos().add(new PreguntaFundamento(v, norma, f.articulo(), f.url()));
+		}
+		versiones.save(v);
+		em.flush();
+		p.setVersionActual(v);
+	}
+
+	private void aplicarMetadatos(Pregunta p, PreguntaPeticion peticion) {
+		p.setDetalleOrigen(TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen"));
+		Set<Long> idsCategoria = peticion.categoriaIds() == null ? Set.of() : peticion.categoriaIds();
+		List<Categoria> cats = categorias.findAllById(idsCategoria).stream()
+				.filter(c -> c.getEmpresaId() == null).toList();
+		if (cats.size() != idsCategoria.size()) {
+			throw ErrorNegocio.reglaIncumplida("categoria-inexistente", "Alguna de las categorías no existe.");
+		}
+		Set<Long> idsTema = peticion.temaIds() == null ? Set.of() : peticion.temaIds();
+		List<Tema> ts = temas.findByIdIn(idsTema);
+		if (ts.size() != idsTema.size()) {
+			throw ErrorNegocio.reglaIncumplida("tema-inexistente", "Alguno de los temas no existe.");
+		}
+		p.getCategorias().clear();
+		p.getCategorias().addAll(cats);
+		p.getTemas().clear();
+		p.getTemas().addAll(ts);
+	}
+
+	private Contenido validarContenido(TipoPregunta tipo, PreguntaPeticion peticion) {
+		String enunciado = TextoSeguro.exigir(peticion.enunciado(), "enunciado");
+		String explicacion = TextoSeguro.exigir(Textos.limpiar(peticion.explicacion()), "explicacion");
+		List<OpcionPeticion> entrada = peticion.opciones() == null ? List.of() : peticion.opciones();
+		List<Opcion> opciones = new ArrayList<>();
+		if (tipo == TipoPregunta.DESARROLLO) {
+			if (!entrada.isEmpty()) {
+				throw ErrorNegocio.reglaIncumplida("desarrollo-sin-opciones",
+						"Las preguntas de desarrollo no tienen opciones.");
+			}
+		} else {
+			if (entrada.size() < MIN_OPCIONES || entrada.size() > MAX_OPCIONES) {
+				throw ErrorNegocio.reglaIncumplida("numero-opciones",
+						"Una pregunta test debe tener entre " + MIN_OPCIONES + " y " + MAX_OPCIONES + " opciones.");
+			}
+			Set<String> vistas = new HashSet<>();
+			for (OpcionPeticion o : entrada) {
+				String texto = TextoSeguro.exigir(o.texto(), "opciones");
+				if (!vistas.add(NormalizadorPregunta.normalizar(texto))) {
+					throw ErrorNegocio.reglaIncumplida("opciones-repetidas", "Hay dos opciones con el mismo texto.");
+				}
+				opciones.add(new Opcion(texto, Boolean.TRUE.equals(o.correcta()), Boolean.TRUE.equals(o.posicionFija())));
+			}
+			if (opciones.stream().filter(Opcion::correcta).count() != 1) {
+				throw ErrorNegocio.reglaIncumplida("una-correcta", "Marca exactamente una opción como correcta.");
+			}
+		}
+		List<Fundamento> fundamentos = (peticion.fundamentos() == null ? List.<FundamentoPeticion>of()
+				: peticion.fundamentos()).stream()
+				.map(f -> new Fundamento(f.normaId(), Textos.limpiar(f.articulo()), Textos.limpiar(f.url()))).toList();
+		return new Contenido(enunciado, explicacion, List.copyOf(opciones), fundamentos);
+	}
+
+	private static Contenido contenidoDe(PreguntaVersion v) {
+		return new Contenido(v.getEnunciado(), v.getExplicacion(),
+				v.getOpciones().stream().map(o -> new Opcion(o.getTexto(), o.isCorrecta(), o.isPosicionFija())).toList(),
+				v.getFundamentos().stream()
+						.map(f -> new Fundamento(f.getNorma().getId(), f.getArticulo(), f.getUrl())).toList());
+	}
+
+	private static EstadoPregunta estadoOpcional(String estado) {
+		return estado == null || estado.isBlank() ? null
+				: enumerado(EstadoPregunta.class, estado, null, "estado de pregunta");
+	}
+
+	private static <E extends Enum<E>> E enumerado(Class<E> tipo, String codigo, E porDefecto, String nombre) {
+		if (codigo == null || codigo.isBlank()) {
+			return Objects.requireNonNull(porDefecto);
+		}
+		try {
+			return Enum.valueOf(tipo, codigo.strip());
+		} catch (IllegalArgumentException e) {
+			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido",
+					"'" + codigo + "' no es un valor válido de " + nombre + ".");
+		}
+	}
+}
