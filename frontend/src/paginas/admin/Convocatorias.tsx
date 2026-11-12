@@ -196,7 +196,7 @@ function EditorConvocatoria({
           {datos.map((d, i) => {
             const editar = (parcial: Partial<Dato>) => setDatos(datos.map((x, j) => (j === i ? { ...x, ...parcial } : x)))
             return (
-              <div key={i} className="grid gap-2 rounded-xl border border-borde p-2 sm:grid-cols-[10rem_1fr_auto]">
+              <div key={i} className="grid gap-2 rounded-xl border border-borde p-2 sm:grid-cols-[13rem_1fr_auto]">
                 <SelectorCatalogo catalogo="tipo-dato-convocatoria" aria-label={t('admin.tipo')} valor={d.tipo} cambiar={(tipo) => editar({ tipo })} />
                 <AreaTexto aria-label={t('admin.valor')} rows={2} maxLength={5000} value={d.valor} onChange={(ev) => editar({ valor: ev.target.value })} />
                 <QuitarFila alQuitar={() => setDatos(datos.filter((_, j) => j !== i))} />

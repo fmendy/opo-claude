@@ -23,6 +23,7 @@ services:
     command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
     environment:
       OPO_API_URL: http://backend:8080
+      OPO_VITE_SONDEO: "true"
     volumes:
       - ./frontend:/app
       - modulos-frontend:/app/node_modules

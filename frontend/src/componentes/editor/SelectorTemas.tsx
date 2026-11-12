@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { X } from 'lucide-react'
+import { ChevronRight, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api, exigir } from '@/api/cliente'
@@ -47,23 +47,37 @@ export function SelectorTemas({
   return (
     <div className="space-y-3">
       {seleccionados.length > 0 ? (
-        <ul className="flex flex-wrap gap-2" aria-label={t('editor.temasElegidos')}>
-          {seleccionados.map((s) => (
-            <li key={s.id} className="inline-flex max-w-full items-center gap-1 rounded-full bg-marca-suave py-0.5 pl-3 pr-1 text-xs">
-              <span className="truncate" title={`${s.oposicion}: ${s.titulo}`}>
-                <span className="text-texto-suave">{s.oposicion}:</span> {s.titulo}
-              </span>
-              <button
-                type="button"
-                onClick={() => cambiar(seleccionados.filter((x) => x.id !== s.id))}
-                aria-label={t('editor.quitar', { nombre: s.titulo })}
-                className="rounded-full p-0.5 hover:bg-superficie"
-              >
-                <X className="size-3.5" />
-              </button>
-            </li>
+        // Una línea plegable por oposición: con muchos temas no llena la pantalla
+        <div className="space-y-1" aria-label={t('editor.temasElegidos')}>
+          {[...agruparPorOposicion(seleccionados)].map(([oposicion, temas]) => (
+            <details key={oposicion} className="group rounded-xl border border-borde">
+              <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-normal">
+                <ChevronRight aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-90" />
+                <span className="min-w-0 flex-1 truncate">{oposicion || t('editor.sinOposicion')}</span>
+                <span className="shrink-0 rounded-full bg-marca-suave px-2 py-0.5 text-xs font-semibold">
+                  {t('metadatos.temas', { count: temas.length })}
+                </span>
+              </summary>
+              <ul className="flex flex-wrap gap-2 border-t border-borde p-2">
+                {temas.map((s) => (
+                  <li key={s.id} className="inline-flex max-w-full items-center gap-1 rounded-full bg-marca-suave py-0.5 pl-3 pr-1 text-xs font-normal">
+                    <span className="truncate" title={s.titulo}>
+                      {s.titulo}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => cambiar(seleccionados.filter((x) => x.id !== s.id))}
+                      aria-label={t('editor.quitar', { nombre: s.titulo })}
+                      className="rounded-full p-0.5 hover:bg-superficie"
+                    >
+                      <X className="size-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
-        </ul>
+        </div>
       ) : (
         <p className="text-xs font-normal text-texto-suave">{t('editor.sinTemas')}</p>
       )}
@@ -100,4 +114,10 @@ export function SelectorTemas({
       )}
     </div>
   )
+}
+
+function agruparPorOposicion(temas: TemaElegido[]): Map<string, TemaElegido[]> {
+  const grupos = new Map<string, TemaElegido[]>()
+  for (const tm of temas) grupos.set(tm.oposicion, [...(grupos.get(tm.oposicion) ?? []), tm])
+  return grupos
 }
