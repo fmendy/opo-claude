@@ -67,6 +67,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 - Errores en `application/problem+json` (RFC 9457) con una propiedad `codigo` estable.
 - Fechas en UTC (JVM, JDBC y MySQL); el frontend las muestra en la zona del usuario.
 - Paginación `?pagina=&tamano=&orden=campo,asc`.
+- En los DTO de entrada, los campos opcionales usan tipos envoltorio (`Boolean`, `Integer`), nunca primitivos:
+  Jackson 3 rechaza por defecto una petición a la que le falta un campo primitivo.
 
 ### Auditoría: cómo añadir una entidad nueva
 

@@ -163,7 +163,7 @@ class FaseCeroExtremoAExtremoTest extends PruebaIntegracion {
 		mvc.perform(post("/api/v1/admin/oposiciones").header(HttpHeaders.AUTHORIZATION, admin.bearer())
 				.contentType(MediaType.APPLICATION_JSON).content("{\"titulo\":\"X\",\"nivel\":\"Z9\"}"))
 				.andExpect(status().isUnprocessableContent())
-				.andExpect(jsonPath("$.codigo").value("nivel-desconocido"));
+				.andExpect(jsonPath("$.codigo").value("valor-catalogo-desconocido"));
 		mvc.perform(post("/api/v1/admin/oposiciones").header(HttpHeaders.AUTHORIZATION, admin.bearer())
 				.contentType(MediaType.APPLICATION_JSON).content("{no es json"))
 				.andExpect(status().isBadRequest())

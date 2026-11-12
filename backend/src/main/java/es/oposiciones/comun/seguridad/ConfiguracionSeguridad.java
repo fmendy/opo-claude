@@ -65,7 +65,8 @@ public class ConfiguracionSeguridad {
 						.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/v1/auth/**").permitAll()
-						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**",
+								"/api/v1/convocatorias/**", "/api/v1/categorias/**").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/error").permitAll()
 						.anyRequest().authenticated())

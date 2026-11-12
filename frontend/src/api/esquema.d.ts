@@ -4,6 +4,24 @@
  */
 
 export interface paths {
+    "/api/v1/admin/temas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica un tema */
+        put: operations["adminModificarTema"];
+        post?: never;
+        /** Borrado lógico de un tema */
+        delete: operations["adminEliminarTema"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones/{id}": {
         parameters: {
             query?: never;
@@ -18,6 +36,80 @@ export interface paths {
         post?: never;
         /** Borrado lógico de una oposición */
         delete: operations["adminEliminarOposicion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/normas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una norma */
+        get: operations["adminObtenerNorma"];
+        /** Modifica una norma */
+        put: operations["adminModificarNorma"];
+        post?: never;
+        /** Borrado lógico de una norma */
+        delete: operations["adminEliminarNorma"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/convocatorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una convocatoria */
+        get: operations["adminObtenerConvocatoria"];
+        /** Modifica una convocatoria (sustituye enlaces y datos) */
+        put: operations["adminModificarConvocatoria"];
+        post?: never;
+        /** Borrado lógico de una convocatoria */
+        delete: operations["adminEliminarConvocatoria"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/convocatorias/{id}/temas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Temario numerado de una convocatoria */
+        get: operations["adminListarTemasConvocatoria"];
+        /** Sustituye el temario numerado de una convocatoria */
+        put: operations["adminFijarTemasConvocatoria"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/categorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica una categoría */
+        put: operations["adminModificarCategoria"];
+        post?: never;
+        /** Borrado lógico de una categoría */
+        delete: operations["adminEliminarCategoria"];
         options?: never;
         head?: never;
         patch?: never;
@@ -74,6 +166,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/temas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crea un tema del temario base */
+        post: operations["adminCrearTema"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones": {
         parameters: {
             query?: never;
@@ -86,6 +195,58 @@ export interface paths {
         put?: never;
         /** Crea una oposición */
         post: operations["adminCrearOposicion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/normas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca normas */
+        get: operations["adminListarNormas"];
+        put?: never;
+        /** Crea una norma */
+        post: operations["adminCrearNorma"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/convocatorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crea una convocatoria con enlaces y datos */
+        post: operations["adminCrearConvocatoria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crea una categoría global */
+        post: operations["adminCrearCategoria"];
         delete?: never;
         options?: never;
         head?: never;
@@ -126,6 +287,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/oposiciones/{id}/temas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Temario base de una oposición */
+        get: operations["listarTemas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oposiciones/{id}/convocatorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Convocatorias de una oposición */
+        get: operations["listarConvocatorias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cuenta": {
         parameters: {
             query?: never;
@@ -135,6 +330,74 @@ export interface paths {
         };
         /** Datos de mi cuenta */
         get: operations["miCuenta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/convocatorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una convocatoria */
+        get: operations["obtenerConvocatoria"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/convocatorias/{id}/temas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Temario numerado de una convocatoria */
+        get: operations["listarTemasConvocatoria"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categorías (opcionalmente las de un tema) */
+        get: operations["listarCategorias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/categorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una categoría */
+        get: operations["obtenerCategoria"];
         put?: never;
         post?: never;
         delete?: never;
@@ -169,6 +432,40 @@ export interface paths {
         };
         /** Valores activos de un catálogo */
         get: operations["valores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/oposiciones/{id}/temas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Temario base de una oposición */
+        get: operations["adminListarTemas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/oposiciones/{id}/convocatorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Convocatorias de una oposición */
+        get: operations["adminListarConvocatorias"];
         put?: never;
         post?: never;
         delete?: never;
@@ -215,6 +512,28 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        TemaPeticion: {
+            /** Format: int64 */
+            oposicionId?: number;
+            titulo: string;
+            descripcion?: string;
+            /** Format: int32 */
+            orden?: number;
+            /** Format: int64 */
+            version?: number;
+        };
+        TemaDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            titulo?: string;
+            descripcion?: string;
+            /** Format: int32 */
+            orden?: number;
+            /** Format: int64 */
+            version?: number;
+        };
         OposicionPeticion: {
             titulo: string;
             descripcion?: string;
@@ -231,6 +550,117 @@ export interface components {
             nivel?: string;
             nivelNombre?: string;
             activa?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
+        NormaPeticion: {
+            titulo: string;
+            identificadorBoe?: string;
+            url?: string;
+            vigente?: boolean;
+            /** Format: date */
+            fechaUltimaRevision?: string;
+            /** Format: int64 */
+            version?: number;
+        };
+        NormaDto: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            identificadorBoe?: string;
+            url?: string;
+            vigente?: boolean;
+            /** Format: date */
+            fechaUltimaRevision?: string;
+            /** Format: int64 */
+            version?: number;
+        };
+        ConvocatoriaPeticion: {
+            /** Format: int64 */
+            oposicionId?: number;
+            titulo: string;
+            /** Format: date */
+            fechaConvocatoria?: string;
+            enlaceBoe?: string;
+            /** Format: int32 */
+            plazasConvocadas?: number;
+            /** Format: int32 */
+            plazasDiscapacidad?: number;
+            promocionInterna?: boolean;
+            enlaces?: components["schemas"]["EnlacePeticion"][];
+            datos?: components["schemas"]["DatoPeticion"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        DatoPeticion: {
+            tipo: string;
+            valor: string;
+        };
+        EnlacePeticion: {
+            titulo: string;
+            url: string;
+            tipo: string;
+        };
+        ConvocatoriaDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            oposicionTitulo?: string;
+            titulo?: string;
+            /** Format: date */
+            fechaConvocatoria?: string;
+            enlaceBoe?: string;
+            /** Format: int32 */
+            plazasConvocadas?: number;
+            /** Format: int32 */
+            plazasDiscapacidad?: number;
+            promocionInterna?: boolean;
+            enlaces?: components["schemas"]["EnlaceDto"][];
+            datos?: components["schemas"]["DatoDto"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        DatoDto: {
+            tipo?: string;
+            tipoNombre?: string;
+            valor?: string;
+        };
+        EnlaceDto: {
+            titulo?: string;
+            url?: string;
+            tipo?: string;
+            tipoNombre?: string;
+        };
+        TemaNumerado: {
+            /** Format: int64 */
+            temaId: number;
+            /** Format: int32 */
+            numero: number;
+        };
+        TemarioPeticion: {
+            temas: components["schemas"]["TemaNumerado"][];
+        };
+        TemaConvocatoriaDto: {
+            /** Format: int32 */
+            numero?: number;
+            /** Format: int64 */
+            temaId?: number;
+            titulo?: string;
+        };
+        CategoriaPeticion: {
+            nombre: string;
+            descripcion?: string;
+            temaIds?: number[];
+            /** Format: int64 */
+            version?: number;
+        };
+        CategoriaDto: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            descripcion?: string;
+            temaIds?: number[];
             /** Format: int64 */
             version?: number;
         };
@@ -258,6 +688,18 @@ export interface components {
             /** Format: int32 */
             totalPaginas?: number;
         };
+        ConvocatoriaResumen: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            titulo?: string;
+            /** Format: date */
+            fechaConvocatoria?: string;
+            /** Format: int32 */
+            plazasConvocadas?: number;
+            promocionInterna?: boolean;
+        };
         CuentaDto: {
             /** Format: int64 */
             id?: number;
@@ -273,6 +715,17 @@ export interface components {
             descripcion?: string;
             /** Format: int32 */
             orden?: number;
+        };
+        PaginaNormaDto: {
+            contenido?: components["schemas"]["NormaDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
         };
         EntradaHistorial: {
             /** Format: int64 */
@@ -297,6 +750,54 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    adminModificarTema: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaDto"];
+                };
+            };
+        };
+    };
+    adminEliminarTema: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     adminObtenerOposicion: {
         parameters: {
             query?: never;
@@ -346,6 +847,242 @@ export interface operations {
         };
     };
     adminEliminarOposicion: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminObtenerNorma: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaDto"];
+                };
+            };
+        };
+    };
+    adminModificarNorma: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NormaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaDto"];
+                };
+            };
+        };
+    };
+    adminEliminarNorma: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminObtenerConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvocatoriaDto"];
+                };
+            };
+        };
+    };
+    adminModificarConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConvocatoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvocatoriaDto"];
+                };
+            };
+        };
+    };
+    adminEliminarConvocatoria: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminListarTemasConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaConvocatoriaDto"][];
+                };
+            };
+        };
+    };
+    adminFijarTemasConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemarioPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaConvocatoriaDto"][];
+                };
+            };
+        };
+    };
+    adminModificarCategoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
+    adminEliminarCategoria: {
         parameters: {
             query?: {
                 version?: number;
@@ -441,6 +1178,30 @@ export interface operations {
             };
         };
     };
+    adminCrearTema: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaDto"];
+                };
+            };
+        };
+    };
     adminListarOposiciones: {
         parameters: {
             query?: {
@@ -488,6 +1249,106 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OposicionDto"];
+                };
+            };
+        };
+    };
+    adminListarNormas: {
+        parameters: {
+            query?: {
+                texto?: string;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaNormaDto"];
+                };
+            };
+        };
+    };
+    adminCrearNorma: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NormaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaDto"];
+                };
+            };
+        };
+    };
+    adminCrearConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConvocatoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvocatoriaDto"];
+                };
+            };
+        };
+    };
+    adminCrearCategoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
                 };
             };
         };
@@ -541,6 +1402,50 @@ export interface operations {
             };
         };
     };
+    listarTemas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaDto"][];
+                };
+            };
+        };
+    };
+    listarConvocatorias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvocatoriaResumen"][];
+                };
+            };
+        };
+    };
     miCuenta: {
         parameters: {
             query?: never;
@@ -557,6 +1462,94 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CuentaDto"];
+                };
+            };
+        };
+    };
+    obtenerConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvocatoriaDto"];
+                };
+            };
+        };
+    };
+    listarTemasConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaConvocatoriaDto"][];
+                };
+            };
+        };
+    };
+    listarCategorias: {
+        parameters: {
+            query?: {
+                tema?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"][];
+                };
+            };
+        };
+    };
+    obtenerCategoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
                 };
             };
         };
@@ -599,6 +1592,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    adminListarTemas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemaDto"][];
+                };
+            };
+        };
+    };
+    adminListarConvocatorias: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConvocatoriaResumen"][];
                 };
             };
         };

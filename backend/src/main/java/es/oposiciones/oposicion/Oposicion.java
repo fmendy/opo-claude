@@ -1,13 +1,11 @@
 package es.oposiciones.oposicion;
 
-import java.time.Instant;
-
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.envers.Audited;
 
 import es.oposiciones.catalogo.NivelOposicion;
-import es.oposiciones.comun.entidad.EntidadAuditable;
+import es.oposiciones.comun.entidad.EntidadBorrable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -20,9 +18,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Oposición: título y nivel. De ella cuelgan el temario y las convocatorias (fase 1).
+ * Oposición: título y nivel. De ella cuelgan el temario base y las convocatorias.
  *
- * <p>El borrado es lógico: {@code delete} se traduce en {@code eliminado = 1} y las consultas
+ * <p>Borrado lógico: {@code delete} se traduce en {@code eliminado = 1} y las consultas
  * ignoran los registros eliminados. Envers registra la baja como revisión de tipo 2.</p>
  */
 @Getter
@@ -34,7 +32,7 @@ import lombok.Setter;
 		+ " WHERE id = ? AND version = ?")
 @SQLRestriction("eliminado = 0")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Oposicion extends EntidadAuditable {
+public class Oposicion extends EntidadBorrable {
 
 	@Column(name = "titulo", nullable = false, length = 200)
 	private String titulo;
@@ -49,12 +47,6 @@ public class Oposicion extends EntidadAuditable {
 	@Column(name = "activa", nullable = false)
 	private boolean activa = true;
 
-	@Column(name = "eliminado", nullable = false)
-	private boolean eliminado;
-
-	@Column(name = "fecha_eliminacion")
-	private Instant fechaEliminacion;
-
 	/**
 	 * @param titulo      título
 	 * @param descripcion descripción opcional
@@ -64,15 +56,5 @@ public class Oposicion extends EntidadAuditable {
 		this.titulo = titulo;
 		this.descripcion = descripcion;
 		this.nivel = nivel;
-	}
-
-	/**
-	 * Refleja en memoria el borrado lógico para que Envers guarde el estado final en la baja.
-	 *
-	 * @param ahora instante del borrado
-	 */
-	void marcarEliminada(Instant ahora) {
-		this.eliminado = true;
-		this.fechaEliminacion = ahora;
 	}
 }
