@@ -34,7 +34,9 @@ class NormalizadorPreguntaTest {
 	@Test
 	void detecta_opciones_que_se_refieren_a_otras() {
 		assertThat(NormalizadorPregunta.seRefiereAOtras("Todas las anteriores son correctas")).isTrue();
-		assertThat(NormalizadorPregunta.seRefiereAOtras("Ninguna de las anteriores")).isFalse();
+		assertThat(NormalizadorPregunta.seRefiereAOtras("Ninguna de las anteriores")).isTrue();
+		assertThat(NormalizadorPregunta.seRefiereAOtras("Todas las respuestas son correctas")).isTrue();
+		assertThat(NormalizadorPregunta.seRefiereAOtras("Ninguna ley lo regula")).isFalse();
 		assertThat(NormalizadorPregunta.seRefiereAOtras("Las respuestas a) y b)")).isTrue();
 		assertThat(NormalizadorPregunta.seRefiereAOtras("La opción C")).isTrue();
 		assertThat(NormalizadorPregunta.seRefiereAOtras("El Congreso de los Diputados")).isFalse();

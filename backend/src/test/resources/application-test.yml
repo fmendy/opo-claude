@@ -4,3 +4,6 @@ opo:
     acceso-desarrollo-habilitado: false
   estadisticas:
     minimo-usuarios-media: 3
+  limites:
+    # Solo LimitesTest los activa: el resto de pruebas hacen muchas peticiones desde la misma IP
+    habilitado: false

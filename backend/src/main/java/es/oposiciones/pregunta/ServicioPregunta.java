@@ -153,6 +153,27 @@ public class ServicioPregunta {
 	}
 
 	/**
+	 * Aplica todas las validaciones del alta sin guardar nada (vista previa de una
+	 * importación).
+	 *
+	 * @param peticion datos de una pregunta nueva
+	 * @return hash normalizado que tendría su contenido, para buscar duplicados
+	 * @throws ErrorNegocio con la primera regla incumplida
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
+	public String validar(PreguntaPeticion peticion) {
+		TipoPregunta tipo = enumerado(TipoPregunta.class, peticion.tipo(), TipoPregunta.TEST, "tipo de pregunta");
+		Contenido c = validarContenido(tipo, peticion);
+		enumerado(OrigenPregunta.class, peticion.origen(), OrigenPregunta.PROPIA, "origen");
+		TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen");
+		categoriasDe(peticion);
+		temasDe(peticion);
+		c.fundamentos().forEach(f -> normas.buscarEntidad(f.normaId()));
+		return NormalizadorPregunta.hash(c.enunciado(), c.opciones().stream().map(Opcion::texto).toList());
+	}
+
+	/**
 	 * Modifica metadatos y, si cambia el contenido, crea una versión nueva.
 	 *
 	 * @param id       pregunta
@@ -270,21 +291,30 @@ public class ServicioPregunta {
 
 	private void aplicarMetadatos(Pregunta p, PreguntaPeticion peticion) {
 		p.setDetalleOrigen(TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen"));
-		Set<Long> idsCategoria = peticion.categoriaIds() == null ? Set.of() : peticion.categoriaIds();
-		List<Categoria> cats = categorias.findAllById(idsCategoria).stream()
-				.filter(c -> c.getEmpresaId() == null).toList();
-		if (cats.size() != idsCategoria.size()) {
-			throw ErrorNegocio.reglaIncumplida("categoria-inexistente", "Alguna de las categorías no existe.");
-		}
-		Set<Long> idsTema = peticion.temaIds() == null ? Set.of() : peticion.temaIds();
-		List<Tema> ts = temas.findByIdIn(idsTema);
-		if (ts.size() != idsTema.size()) {
-			throw ErrorNegocio.reglaIncumplida("tema-inexistente", "Alguno de los temas no existe.");
-		}
+		List<Categoria> cats = categoriasDe(peticion);
+		List<Tema> ts = temasDe(peticion);
 		p.getCategorias().clear();
 		p.getCategorias().addAll(cats);
 		p.getTemas().clear();
 		p.getTemas().addAll(ts);
+	}
+
+	private List<Categoria> categoriasDe(PreguntaPeticion peticion) {
+		Set<Long> ids = peticion.categoriaIds() == null ? Set.of() : peticion.categoriaIds();
+		List<Categoria> cats = categorias.findAllById(ids).stream().filter(c -> c.getEmpresaId() == null).toList();
+		if (cats.size() != ids.size()) {
+			throw ErrorNegocio.reglaIncumplida("categoria-inexistente", "Alguna de las categorías no existe.");
+		}
+		return cats;
+	}
+
+	private List<Tema> temasDe(PreguntaPeticion peticion) {
+		Set<Long> ids = peticion.temaIds() == null ? Set.of() : peticion.temaIds();
+		List<Tema> ts = temas.findByIdIn(ids);
+		if (ts.size() != ids.size()) {
+			throw ErrorNegocio.reglaIncumplida("tema-inexistente", "Alguno de los temas no existe.");
+		}
+		return ts;
 	}
 
 	private Contenido validarContenido(TipoPregunta tipo, PreguntaPeticion peticion) {

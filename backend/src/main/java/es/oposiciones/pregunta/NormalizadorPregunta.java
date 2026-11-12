@@ -26,7 +26,7 @@ public final class NormalizadorPregunta {
 
 	/** Opción que se refiere a otras por letra o posición: debería ir con posición fija. */
 	private static final Pattern REFERENCIA_A_OTRAS = Pattern.compile(
-			"\\b(todas|ninguna|ambas|las dos)\\s+(las\\s+)?(anteriores|respuestas|opciones)\\b"
+			"\\b(todas|ninguna|ambas|las dos)\\s+(de\\s+)?(las\\s+)?(anteriores|respuestas|opciones)\\b"
 					+ "|\\b(opci[oó]n|respuesta)(es)?\\s+[a-f]\\b|\\b[a-f]\\)\\s*(y|o)\\s*[a-f]\\)",
 			Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 

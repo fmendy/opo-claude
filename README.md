@@ -99,9 +99,31 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Resolver como «corregida» | se crea versión nueva | La versión se crea editando la pregunta (PUT normal) y la resolución exige que ya exista una posterior a las reportadas | Un único camino para editar contenido; la pantalla de revisión hace las dos cosas seguidas |
 | Aviso al autor | aviso y Telegram | El autor ve sus reportes en `GET /preguntas/{id}/reportes`; se publican los eventos `PreguntaEnRevision` y `PreguntaModerada` para el aviso por Telegram | El módulo `telegram` aún no existe |
 | Reglas extra de reporte | — | El autor no puede reportar sus preguntas y el motivo «Otro» exige comentario | Evitar reportes vacíos y que el autor esquive la moderación |
+| Límites de peticiones | Bucket4j | En memoria (Caffeine), por IP sin sesión y por usuario con sesión; valores en `opo.limites.*` | Una sola instancia del backend; con varias, pasar los contadores a Redis sin cambiar las reglas |
+| `X-Forwarded-For` en Nginx | — | Nginx envía `$remote_addr`, no `$proxy_add_x_forwarded_for` | Nginx es el borde: así el cliente no puede falsear su IP para saltarse los límites ni ensuciar la IP de la auditoría |
+| `importacion_lote` | fichero e informe en el lote | El fichero va en `importacion_fichero` y el informe se genera desde `importacion_error`; nuevo catálogo `cat_estado_importacion` | El fichero (hasta 5 MB) no debe cargarse con el lote ni copiarse al historial Envers |
+| `importacion_error`, `importacion_fichero` | auditoría en todas las tablas | Sin Envers | Datos derivados del fichero, de solo inserción; el lote sí está auditado |
+| Confirmar una importación | síncrono | En segundo plano: `POST /confirmar` responde 202 y el cliente consulta el lote hasta IMPORTADA | 1000 preguntas tardan ~35 s; 5000 superarían el tiempo de espera de Nginx. Si el backend se reinicia a medias, el lote queda en IMPORTANDO |
+| Duplicados al importar | se muestran en la vista previa | Los idénticos (mismo hash que una pregunta visible o que otra fila) no se importan; los parecidos (texto completo + 70 % de palabras en común) solo se avisan | Importar dos veces el mismo fichero no debe duplicar el banco |
+| Posición fija en CSV | — | Las opciones tipo «ninguna de las anteriores» se marcan solas con posición fija | La plantilla del plan no tiene esa columna y barajarlas rompería la pregunta |
 
 ## Estado
 
 **Fase 0 (Cimientos)** — criterio de terminado cumplido: la entidad `oposicion` tiene auditoría completa
 (columnas + historial Envers con usuario, IP, origen y operación) y hay endpoints protegidos, probados de extremo a
 extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `AccesoTest`).
+
+**Fase 1 (Contenido y estudio)** — en la rama `fase-1`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Contenido oficial: convocatorias (enlaces, datos, temario), temas, categorías, normas | Hecho (backend) |
+| 2 | Preguntas versionadas con estados, avisos y detección de idénticas | Hecho (backend) |
+| 3 | Pregunta aleatoria con filtros, opciones barajadas, corrección y modo anónimo; pantalla `/practicar` | Hecho |
+| 4 | Estadísticas por categoría, tema y oposición, evolución y media de usuarios; pantalla `/estadisticas` | Hecho |
+| 5 | Reportes con regla de 3 y cola de revisión; pantalla `/admin/revision` | Hecho |
+| 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
+| 7 | Acceso por Telegram | Pendiente (necesita el bot de BotFather) |
+
+Falta también la administración de contenido en el frontend (oposiciones, temas, categorías, normas, convocatorias) y el
+editor de preguntas propias: hoy se gestionan por la API (Swagger UI).

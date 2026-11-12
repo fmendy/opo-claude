@@ -238,6 +238,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/importaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis importaciones recientes */
+        get: operations["listarImportaciones"];
+        put?: never;
+        /** Sube un CSV y lo valida sin crear preguntas */
+        post: operations["subirImportacion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/{id}/confirmar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crea en segundo plano las preguntas válidas; consulta la importación hasta que esté IMPORTADA */
+        post: operations["confirmarImportacion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/salir": {
         parameters: {
             query?: never;
@@ -470,6 +505,74 @@ export interface paths {
         };
         /** Convocatorias de una oposición */
         get: operations["listarConvocatorias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Vista previa o resultado de una importación */
+        get: operations["obtenerImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/{id}/errores.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Filas rechazadas, para corregirlas y volver a subirlas */
+        get: operations["erroresImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/referencias-csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** CSV de apoyo con los ids que se pueden usar */
+        get: operations["referenciasImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/plantilla-csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plantilla CSV para importar preguntas */
+        get: operations["plantillaImportacion"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1100,6 +1203,39 @@ export interface components {
             dificultad?: string;
             origen?: string;
             detalleOrigen?: string;
+        };
+        Incidencia: {
+            /** Format: int32 */
+            fila?: number;
+            columna?: string;
+            mensaje?: string;
+            bloqueante?: boolean;
+            /** Format: int64 */
+            preguntaRelacionadaId?: number;
+        };
+        Lote: {
+            /** Format: int64 */
+            id?: number;
+            nombreFichero?: string;
+            estado?: string;
+            /** Format: int32 */
+            filasTotales?: number;
+            /** Format: int32 */
+            filasCorrectas?: number;
+            /** Format: int32 */
+            filasErroneas?: number;
+            /** Format: int32 */
+            filasImportadas?: number;
+            /** Format: date-time */
+            fecha?: string;
+            /** Format: date-time */
+            fechaConfirmacion?: string;
+        };
+        VistaPrevia: {
+            lote?: components["schemas"]["Lote"];
+            incidencias?: components["schemas"]["Incidencia"][];
+            /** Format: int32 */
+            incidenciasOmitidas?: number;
         };
         PeticionRefresco: {
             tokenRefresco: string;
@@ -1961,6 +2097,75 @@ export interface operations {
             };
         };
     };
+    listarImportaciones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Lote"][];
+                };
+            };
+        };
+    };
+    subirImportacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    fichero: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["VistaPrevia"];
+                };
+            };
+        };
+    };
+    confirmarImportacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["VistaPrevia"];
+                };
+            };
+        };
+    };
     salir: {
         parameters: {
             query?: never;
@@ -2347,6 +2552,90 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ConvocatoriaResumen"][];
+                };
+            };
+        };
+    };
+    obtenerImportacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["VistaPrevia"];
+                };
+            };
+        };
+    };
+    erroresImportacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    referenciasImportacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    plantillaImportacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
         };

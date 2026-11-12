@@ -12,7 +12,8 @@
     "entrar": "Entrar",
     "salir": "Salir",
     "tema": "Cambiar tema",
-    "revision": "Revisión"
+    "revision": "Revisión",
+    "importar": "Importar preguntas"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -166,5 +167,39 @@
     "textoOpcion": "Texto de la opción {{n}}",
     "explicacionCampo": "Explicación",
     "guardarYResolver": "Guardar versión nueva y resolver"
+  },
+  "importar": {
+    "titulo": "Importar preguntas",
+    "paso1": "Descarga la plantilla y, si vas a asignar temas, categorías o normas, el CSV de referencias con sus ids.",
+    "paso2": "Rellena una fila por pregunta y sube el fichero: se valida sin crear nada.",
+    "paso3": "Revisa los errores y avisos, y confirma para crear las preguntas válidas.",
+    "plantilla": "Plantilla CSV",
+    "referencias": "Ids de temas y categorías",
+    "elegir": "Subir fichero CSV",
+    "validando": "Validando…",
+    "limites": "CSV en UTF-8, separado por ; o por comas, con un máximo de 5000 filas y 5 MB.",
+    "historial": "Mis importaciones",
+    "estados": {
+      "VALIDADA": "Pendiente de confirmar",
+      "IMPORTANDO": "Importando",
+      "IMPORTADA": "Importada"
+    },
+    "resumenCorto": "{{importadas}} de {{totales}} importadas",
+    "filas": "filas",
+    "validas": "se importarán",
+    "importadas": "importadas",
+    "rechazadas": "rechazadas",
+    "importando": "Importando en segundo plano ({{n}} filas válidas)… puedes salir de esta página.",
+    "terminada_one": "Se ha creado {{count}} pregunta.",
+    "terminada_other": "Se han creado {{count}} preguntas.",
+    "fila": "Fila",
+    "columna": "Columna",
+    "motivo": "Motivo",
+    "error": "Error",
+    "aviso": "Aviso",
+    "omitidas": "Y {{n}} incidencias más: descarga el informe para verlas todas.",
+    "confirmar_one": "Importar {{count}} pregunta",
+    "confirmar_other": "Importar {{count}} preguntas",
+    "descargarErrores": "Descargar filas rechazadas"
   }
 }

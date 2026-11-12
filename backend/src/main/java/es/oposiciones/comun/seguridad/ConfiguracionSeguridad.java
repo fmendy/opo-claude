@@ -23,6 +23,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -46,11 +47,13 @@ public class ConfiguracionSeguridad {
 	 *
 	 * @param http      constructor de seguridad
 	 * @param problemas respuestas 401/403 en problem+json
+	 * @param limites   límites de peticiones
 	 * @return cadena configurada
 	 * @throws Exception si la configuración falla
 	 */
 	@Bean
-	SecurityFilterChain cadenaSeguridad(HttpSecurity http, ManejadorProblemasSeguridad problemas) throws Exception {
+	SecurityFilterChain cadenaSeguridad(HttpSecurity http, ManejadorProblemasSeguridad problemas,
+			PropiedadesLimites limites) throws Exception {
 		JwtGrantedAuthoritiesConverter autoridades = new JwtGrantedAuthoritiesConverter();
 		autoridades.setAuthoritiesClaimName(ServicioJwt.CLAIM_ROLES);
 		autoridades.setAuthorityPrefix("ROLE_");
@@ -78,6 +81,8 @@ public class ConfiguracionSeguridad {
 						.authenticationEntryPoint(problemas)
 						.accessDeniedHandler(problemas))
 				.exceptionHandling(e -> e.authenticationEntryPoint(problemas).accessDeniedHandler(problemas))
+				// Detrás del JWT para distinguir anónimos de usuarios; no es un bean para que no se registre dos veces
+				.addFilterAfter(new FiltroLimitePeticiones(limites), BearerTokenAuthenticationFilter.class)
 				.build();
 	}
 

@@ -36,7 +36,8 @@ public class ManejadorProblemasSeguridad implements AuthenticationEntryPoint, Ac
 				request.getRequestURI());
 	}
 
-	private static void escribir(HttpServletResponse response, HttpStatus estado, String codigo, String detalle,
+	/** También lo usa {@link FiltroLimitePeticiones}; {@code detalle} no debe contener texto del cliente. */
+	static void escribir(HttpServletResponse response, HttpStatus estado, String codigo, String detalle,
 			String ruta) throws IOException {
 		response.setStatus(estado.value());
 		response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);

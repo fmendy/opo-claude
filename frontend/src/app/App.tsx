@@ -42,6 +42,13 @@ const enrutador = createBrowserRouter([
           return { element: <RutaProtegida rol="ADMINISTRADOR"><Revision /></RutaProtegida> }
         },
       },
+      {
+        path: 'importar',
+        lazy: async () => {
+          const { Importar } = await import('@/paginas/Importar')
+          return { element: <RutaProtegida><Importar /></RutaProtegida> }
+        },
+      },
       { path: 'entrar', element: <Entrar /> },
       { path: 'acceso', element: <Acceso /> },
       { path: 'cuenta', element: <RutaProtegida><Cuenta /></RutaProtegida> },
