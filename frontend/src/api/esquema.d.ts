@@ -443,6 +443,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/estadisticas/temas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cifras del usuario por tema */
+        get: operations["estadisticasTemas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/estadisticas/resumen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cifras generales del usuario y media de todos */
+        get: operations["estadisticasResumen"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/estadisticas/oposiciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cifras del usuario por oposición */
+        get: operations["estadisticasOposiciones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/estadisticas/evolucion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Evolución del usuario en el tiempo */
+        get: operations["estadisticasEvolucion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/estadisticas/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cifras del usuario por categoría */
+        get: operations["estadisticasCategorias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cuenta": {
         parameters: {
             query?: never;
@@ -1004,6 +1089,52 @@ export interface components {
             /** Format: int32 */
             plazasConvocadas?: number;
             promocionInterna?: boolean;
+        };
+        Cifras: {
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: int64 */
+            blancos?: number;
+            /** Format: double */
+            porcentajeAcierto?: number;
+            /** Format: int64 */
+            tiempoMedioMs?: number;
+        };
+        Grupo: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            cifras?: components["schemas"]["Cifras"];
+            media?: components["schemas"]["Media"];
+        };
+        Media: {
+            /** Format: double */
+            porcentajeAcierto?: number;
+            /** Format: int64 */
+            usuarios?: number;
+        };
+        Resumen: {
+            cifras?: components["schemas"]["Cifras"];
+            /** Format: int64 */
+            preguntasDistintas?: number;
+            media?: components["schemas"]["Media"];
+        };
+        Evolucion: {
+            /** @enum {string} */
+            agrupacion?: "DIA" | "SEMANA" | "MES";
+            zona?: string;
+            puntos?: components["schemas"]["Punto"][];
+        };
+        Punto: {
+            /** Format: date */
+            inicio?: string;
+            cifras?: components["schemas"]["Cifras"];
         };
         CuentaDto: {
             /** Format: int64 */
@@ -1985,6 +2116,128 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ConvocatoriaResumen"][];
+                };
+            };
+        };
+    };
+    estadisticasTemas: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Grupo"][];
+                };
+            };
+        };
+    };
+    estadisticasResumen: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Resumen"];
+                };
+            };
+        };
+    };
+    estadisticasOposiciones: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Grupo"][];
+                };
+            };
+        };
+    };
+    estadisticasEvolucion: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+                oposicionId?: number;
+                agrupacion?: "DIA" | "SEMANA" | "MES";
+                /** @example Europe/Madrid */
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Evolucion"];
+                };
+            };
+        };
+    };
+    estadisticasCategorias: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Grupo"][];
                 };
             };
         };

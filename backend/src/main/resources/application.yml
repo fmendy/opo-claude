@@ -75,3 +75,8 @@ opo:
   registro:
     email:
       habilitado: false
+  practica:
+    recientes-a-evitar: 30
+  estadisticas:
+    # Usuarios distintos necesarios para mostrar la media de todos (no revelar a nadie en concreto)
+    minimo-usuarios-media: 5

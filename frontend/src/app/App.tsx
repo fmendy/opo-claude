@@ -27,7 +27,14 @@ const enrutador = createBrowserRouter([
       { index: true, element: <Inicio /> },
       { path: 'practicar', element: <Practicar /> },
       { path: 'examenes', element: <Proximamente titulo="Exámenes" fase={2} /> },
-      { path: 'estadisticas', element: <Proximamente titulo="Estadísticas" fase={1} /> },
+      {
+        path: 'estadisticas',
+        // Carga diferida: ECharts solo se descarga al abrir las estadísticas.
+        lazy: async () => {
+          const { Estadisticas } = await import('@/paginas/Estadisticas')
+          return { element: <RutaProtegida><Estadisticas /></RutaProtegida> }
+        },
+      },
       { path: 'entrar', element: <Entrar /> },
       { path: 'acceso', element: <Acceso /> },
       { path: 'cuenta', element: <RutaProtegida><Cuenta /></RutaProtegida> },

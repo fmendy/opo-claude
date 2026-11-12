@@ -65,5 +65,43 @@
     "volverInicio": "Volver al inicio",
     "noEncontrada": "Esta página no existe.",
     "cargando": "Cargando…"
+  },
+  "estadisticas": {
+    "periodo": "Periodo",
+    "periodos": {
+      "7": "7 días",
+      "30": "30 días",
+      "90": "90 días",
+      "todo": "Todo"
+    },
+    "todasOposiciones": "Todas las oposiciones",
+    "error": "No se han podido cargar tus estadísticas.",
+    "vacio": "Aún no has respondido preguntas en este periodo. Practica un poco y vuelve.",
+    "acierto": "Acierto",
+    "mediaUsuarios": "Media de usuarios: {{valor}} %",
+    "sinMedia": "Aún sin media de usuarios",
+    "respuestas": "Respuestas",
+    "desglose": "{{aciertos}} bien · {{fallos}} mal · {{blancos}} en blanco",
+    "tiempoMedio": "Tiempo medio",
+    "porPregunta": "por pregunta",
+    "preguntasDistintas": "Preguntas",
+    "distintas": "distintas respondidas",
+    "evolucion": "Evolución del acierto",
+    "graficoEvolucion": "Gráfico de líneas con el porcentaje de acierto en cada periodo. Los datos están en la tabla de debajo.",
+    "verTabla": "Ver como tabla",
+    "fortalezas": "Fortalezas y puntos débiles",
+    "agruparPor": "Agrupar por",
+    "dimensiones": {
+      "categorias": "Categorías",
+      "temas": "Temas",
+      "oposiciones": "Oposiciones"
+    },
+    "sinGrupos": "Las preguntas que has respondido no tienen nada asignado en este apartado.",
+    "leyendaMedia": "Media de todos los usuarios",
+    "pocasRespuestas": "Con menos de {{minimo}} respuestas (poco fiable todavía)",
+    "nRespuestas_one": "{{count}} respuesta",
+    "nRespuestas_other": "{{count}} respuestas",
+    "mediaCorta": "media {{valor}} %",
+    "practicarGrupo": "Practicar {{nombre}}"
   }
 }

@@ -93,6 +93,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Catálogos de pregunta | entidades `cat_*` | Estado, tipo, visibilidad, origen y dificultad son enums con el id de su tabla (`ValorFijo`) | El código los interpreta y no se editan; las tablas y FK se mantienen |
 | `respuesta_usuario` | auditoría en todas las tablas | Sin Envers ni columnas de auditoría; `usuario_id` admite NULL | Registro de solo inserción y gran volumen; quién y cuándo ya son `usuario_id` y `fecha`; NULL permite romper el vínculo al anonimizar (RGPD) |
 | `tema.orden` | — | Columna añadida | Orden de presentación del temario base; la numeración oficial sigue en `convocatoria_tema` |
+| Mapa de fortalezas y debilidades | Radar de categorías (ECharts) | Barras horizontales de peor a mejor, con la media de usuarios marcada y las cifras en texto | Un radar no se lee bien con muchas categorías ni en el móvil, y su área depende del orden de los ejes; ECharts se usa para la evolución |
+| Media de todos los usuarios | — | Solo se muestra con al menos 5 usuarios distintos (`opo.estadisticas.minimo-usuarios-media`) | Con pocos usuarios, la media revelaría el resultado de alguien concreto |
 
 ## Estado
 

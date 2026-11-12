@@ -2,7 +2,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Shuffle, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { api, exigir, ErrorApi } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
@@ -23,11 +23,28 @@ interface Filtros {
 /** Cuántas preguntas recientes se evitan al pedir la siguiente (los anónimos no guardan nada en el servidor). */
 const RECIENTES = 30
 
+function filtrosDeUrl(p: URLSearchParams): Filtros {
+  const id = (nombre: string) => {
+    const n = Number(p.get(nombre))
+    return Number.isInteger(n) && n > 0 ? n : null
+  }
+  const tema = id('temaId')
+  const categoria = id('categoriaId')
+  return {
+    oposicionId: id('oposicionId'),
+    temaIds: tema ? [tema] : [],
+    categoriaIds: categoria ? [categoria] : [],
+    incluirDesarrollo: false,
+  }
+}
+
 /** Práctica con preguntas aleatorias (plan §7.1). */
 export function Practicar() {
   const { t } = useTranslation()
   const usuario = useSesion((s) => s.usuario)
-  const [filtros, setFiltros] = useState<Filtros>({ oposicionId: null, temaIds: [], categoriaIds: [], incluirDesarrollo: false })
+  const [parametros] = useSearchParams()
+  // Los enlaces de las estadísticas abren la práctica ya filtrada (?oposicionId=&temaId=&categoriaId=)
+  const [filtros, setFiltros] = useState<Filtros>(() => filtrosDeUrl(parametros))
   const [verFiltros, setVerFiltros] = useState(false)
   const [pregunta, setPregunta] = useState<PreguntaPractica | null>(null)
   // Cambia en cada pregunta servida: la tarjeta se reinicia aunque se repita la misma pregunta.
