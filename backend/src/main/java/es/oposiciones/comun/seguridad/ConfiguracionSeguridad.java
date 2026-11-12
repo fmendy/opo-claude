@@ -69,7 +69,7 @@ public class ConfiguracionSeguridad {
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/v1/auth/**").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**",
-								"/api/v1/convocatorias/**", "/api/v1/categorias/**").permitAll()
+								"/api/v1/convocatorias/**", "/api/v1/categorias/**", "/api/v1/normas").permitAll()
 						// Práctica: anónimos sin guardar nada; con JWT se guardan las respuestas.
 						.requestMatchers(HttpMethod.POST, "/api/v1/preguntas/aleatoria", "/api/v1/preguntas/*/corregir")
 								.permitAll()

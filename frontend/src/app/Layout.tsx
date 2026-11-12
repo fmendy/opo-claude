@@ -29,7 +29,7 @@ export function Layout() {
     { a: '/practicar', icono: Shuffle, texto: t('nav.practicar') },
     { a: '/examenes', icono: BookOpenCheck, texto: t('nav.examenes') },
     { a: '/estadisticas', icono: BarChart3, texto: t('nav.estadisticas') },
-    ...(tieneRol(usuario, 'ADMINISTRADOR') ? [{ a: '/admin/revision', icono: ShieldCheck, texto: t('nav.revision') }] : []),
+    ...(tieneRol(usuario, 'ADMINISTRADOR') ? [{ a: '/admin', icono: ShieldCheck, texto: t('nav.admin') }] : []),
   ]
   const IconoTema = tema === 'oscuro' ? Moon : tema === 'claro' ? Sun : Monitor
 

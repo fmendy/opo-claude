@@ -42,7 +42,7 @@ public class ServicioNorma {
 	 * @return normas
 	 */
 	@Transactional(readOnly = true)
-	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	// Lectura pública: las normas son textos oficiales y los autores las citan como fundamento
 	public Pagina<NormaDto> buscar(String texto, Pageable pageable) {
 		return Pagina.de(repositorio.buscar(Textos.limpiar(texto), pageable), mapper::aDto);
 	}

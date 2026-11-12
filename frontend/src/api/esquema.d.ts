@@ -547,6 +547,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/normas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca normas (público) */
+        get: operations["listarNormas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/importaciones/{id}": {
         parameters: {
             query?: never;
@@ -1381,6 +1398,17 @@ export interface components {
             plazasConvocadas?: number;
             promocionInterna?: boolean;
         };
+        PaginaNormaDto: {
+            contenido?: components["schemas"]["NormaDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
         Cifras: {
             /** Format: int64 */
             respuestas?: number;
@@ -1493,17 +1521,6 @@ export interface components {
             fecha?: string;
             /** Format: date-time */
             fechaResolucion?: string;
-        };
-        PaginaNormaDto: {
-            contenido?: components["schemas"]["NormaDto"][];
-            /** Format: int32 */
-            pagina?: number;
-            /** Format: int32 */
-            tamano?: number;
-            /** Format: int64 */
-            totalElementos?: number;
-            /** Format: int32 */
-            totalPaginas?: number;
         };
         EntradaHistorial: {
             /** Format: int64 */
@@ -2647,6 +2664,34 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ConvocatoriaResumen"][];
+                };
+            };
+        };
+    };
+    listarNormas: {
+        parameters: {
+            query?: {
+                texto?: string;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaNormaDto"];
                 };
             };
         };

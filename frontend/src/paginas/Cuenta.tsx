@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { FileUp } from 'lucide-react'
+import { BookMarked, FileUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { api, exigir } from '@/api/cliente'
@@ -36,6 +36,12 @@ export function Cuenta() {
           </dl>
         )}
       </Tarjeta>
+      <Link
+        to="/mis-preguntas"
+        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
+      >
+        <BookMarked aria-hidden className="size-5 text-marca" /> {t('nav.misPreguntas')}
+      </Link>
       <Link
         to="/importar"
         className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"

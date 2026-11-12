@@ -49,14 +49,30 @@ public final class ControladoresContenido {
 
 		private final ServicioTema temas;
 		private final ServicioCategoria categorias;
+		private final ServicioNorma normas;
 
 		/**
 		 * @param temas      servicio de temas
 		 * @param categorias servicio de categorías
+		 * @param normas     servicio de normas
 		 */
-		public Publico(ServicioTema temas, ServicioCategoria categorias) {
+		public Publico(ServicioTema temas, ServicioCategoria categorias, ServicioNorma normas) {
 			this.temas = temas;
 			this.categorias = categorias;
+			this.normas = normas;
+		}
+
+		/**
+		 * @param texto    filtro por título o identificador del BOE
+		 * @param pageable paginación
+		 * @return normas, para citarlas como fundamento de una pregunta
+		 */
+		@GetMapping("/normas")
+		@Operation(operationId = "listarNormas", summary = "Busca normas (público)")
+		public Pagina<NormaDto> normas(@RequestParam(required = false) String texto,
+				@ParameterObject @PageableDefault(size = 20, sort = "titulo", direction = Sort.Direction.ASC)
+				Pageable pageable) {
+			return normas.buscar(texto, pageable);
 		}
 
 		/**

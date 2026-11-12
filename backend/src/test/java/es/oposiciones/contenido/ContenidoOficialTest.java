@@ -166,6 +166,12 @@ class ContenidoOficialTest extends PruebaIntegracion {
 				.andExpect(status().isBadRequest());
 		mvc.perform(get("/api/v1/admin/normas").param("texto", "constitu").header(HttpHeaders.AUTHORIZATION, admin.bearer()))
 				.andExpect(jsonPath("$.contenido[0].id").value(norma));
+		// La búsqueda es pública (los autores citan normas en sus preguntas); crear sigue siendo de administración
+		mvc.perform(get("/api/v1/normas").param("texto", "constitu"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.contenido[0].id").value(norma));
+		mvc.perform(post("/api/v1/admin/normas").contentType(MediaType.APPLICATION_JSON).content("{\"titulo\":\"X\"}"))
+				.andExpect(status().isUnauthorized());
 
 		// Modificar y borrar normas
 		admin(put("/api/v1/admin/normas/{id}", norma), """

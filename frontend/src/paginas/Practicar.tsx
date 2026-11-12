@@ -103,13 +103,11 @@ export function Practicar() {
   }
 
   const sinPreguntas = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'sin-preguntas'
-  const metadatos = pregunta
-    ? [
-        ...(pregunta.oposiciones ?? []).map((o) => o.nombre!),
-        ...(pregunta.temas ?? []).map((tm) => tm.titulo!),
-        ...(pregunta.categorias ?? []).map((c) => c.nombre!),
-      ]
-    : []
+  const metadatos = {
+    oposiciones: (pregunta?.oposiciones ?? []).map((o) => o.nombre!),
+    temas: (pregunta?.temas ?? []).map((tm) => tm.titulo!),
+    categorias: (pregunta?.categorias ?? []).map((c) => c.nombre!),
+  }
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
