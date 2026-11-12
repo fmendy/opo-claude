@@ -122,6 +122,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Nick de los usuarios de Telegram | — | Se deriva del alias (minúsculas, sin símbolos), con sufijo si ya existe | El nick es obligatorio y único; el alias solo se guarda como dato informativo |
 | Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente (crea solo lo que falta, también sobre una base con datos) | Poder enseñar y probar con volumen real sin borrar la base local |
 | Enlace del fundamento | — | Si la pregunta no trae enlace al artículo, la corrección enlaza a la norma completa | Que el usuario siempre pueda comprobar la respuesta en la fuente |
+| Búsqueda de normas | solo administración | `GET /api/v1/normas` es público (crear y modificar siguen siendo de administración) | Los opositores citan normas como fundamento en el editor de preguntas |
 
 ## Estado
 
@@ -141,5 +142,6 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
 | 7 | Acceso por Telegram (bot `@oposiciones_web_bot`) y avisos al autor de una pregunta reportada | Hecho |
 
-Falta también la administración de contenido en el frontend (oposiciones, temas, categorías, normas, convocatorias) y el
-editor de preguntas propias: hoy se gestionan por la API (Swagger UI).
+Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
+**Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,
+categorías y normas).

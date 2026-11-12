@@ -39,6 +39,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // En Docker sobre Windows o macOS no llegan los avisos de cambio de fichero: se sondea
+    watch: process.env.OPO_VITE_SONDEO === 'true' ? { usePolling: true, interval: 300 } : undefined,
     proxy: {
       '/api': { target: process.env.OPO_API_URL ?? 'http://localhost:8080', changeOrigin: false },
     },

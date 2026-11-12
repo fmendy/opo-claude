@@ -9,8 +9,8 @@ import { useSesion } from '@/auth/sesion'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
+import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
-import { cn } from '@/lib/utils'
 
 type PreguntaPractica = components['schemas']['PreguntaPractica']
 
@@ -103,13 +103,11 @@ export function Practicar() {
   }
 
   const sinPreguntas = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'sin-preguntas'
-  const metadatos = pregunta
-    ? [
-        ...(pregunta.oposiciones ?? []).map((o) => o.nombre!),
-        ...(pregunta.temas ?? []).map((tm) => tm.titulo!),
-        ...(pregunta.categorias ?? []).map((c) => c.nombre!),
-      ]
-    : []
+  const metadatos = {
+    oposiciones: (pregunta?.oposiciones ?? []).map((o) => o.nombre!),
+    temas: (pregunta?.temas ?? []).map((tm) => tm.titulo!),
+    categorias: (pregunta?.categorias ?? []).map((c) => c.nombre!),
+  }
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
@@ -120,7 +118,18 @@ export function Practicar() {
         </Boton>
       </div>
 
-      {verFiltros && <PanelFiltros filtros={filtros} cambiar={setFiltros} />}
+      {verFiltros ? (
+        <PanelFiltros
+          filtros={filtros}
+          aplicar={(f) => {
+            setFiltros(f)
+            setVerFiltros(false)
+          }}
+          cerrar={() => setVerFiltros(false)}
+        />
+      ) : (
+        <ResumenFiltros filtros={filtros} abrir={() => setVerFiltros(true)} />
+      )}
 
       {!usuario && (
         <p className="text-sm text-texto-suave">
@@ -165,107 +174,118 @@ export function Practicar() {
   )
 }
 
-function PanelFiltros({ filtros, cambiar }: { filtros: Filtros; cambiar: (f: Filtros) => void }) {
-  const { t } = useTranslation()
+const SIN_FILTROS: Filtros = { oposicionId: null, temaIds: [], categoriaIds: [], incluirDesarrollo: false }
+
+/** Bloque del temario a partir de la descripción («I. Organización pública. Tema 3. …»). */
+function elementoTema(tm: { id?: number; titulo?: string; orden?: number; descripcion?: string }) {
+  const m = /^(.+?)\. Tema (\d+)\./.exec(tm.descripcion ?? '')
+  return m
+    ? { id: tm.id!, nombre: `${m[2]}. ${tm.titulo}`, grupo: m[1] }
+    : { id: tm.id!, nombre: `${tm.orden}. ${tm.titulo}` }
+}
+
+function useDatosFiltros(oposicionId: number | null) {
   const oposiciones = useQuery({
     queryKey: ['oposiciones', 'todas'],
     queryFn: async () => exigir(await api.GET('/api/v1/oposiciones', { params: { query: { tamano: 100 } } })),
   })
   const temas = useQuery({
-    queryKey: ['temas', filtros.oposicionId],
-    enabled: filtros.oposicionId !== null,
-    queryFn: async () =>
-      exigir(await api.GET('/api/v1/oposiciones/{id}/temas', { params: { path: { id: filtros.oposicionId! } } })),
+    queryKey: ['temas', oposicionId],
+    enabled: oposicionId !== null,
+    queryFn: async () => exigir(await api.GET('/api/v1/oposiciones/{id}/temas', { params: { path: { id: oposicionId! } } })),
   })
-  const categorias = useQuery({
-    queryKey: ['categorias'],
-    queryFn: async () => exigir(await api.GET('/api/v1/categorias')),
-  })
+  const categorias = useQuery({ queryKey: ['categorias'], queryFn: async () => exigir(await api.GET('/api/v1/categorias')) })
+  return { oposiciones, temas, categorias }
+}
 
-  const alternar = (lista: number[], id: number) => (lista.includes(id) ? lista.filter((x) => x !== id) : [...lista, id])
+/**
+ * Filtros de la práctica. Se editan sobre un borrador y solo se aplican al pulsar
+ * «Aplicar»: así marcar varios temas no pide una pregunta nueva en cada clic.
+ */
+function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar: (f: Filtros) => void; cerrar: () => void }) {
+  const { t } = useTranslation()
+  const [borrador, setBorrador] = useState(filtros)
+  const { oposiciones, temas, categorias } = useDatosFiltros(borrador.oposicionId)
 
   return (
-    <Tarjeta className="space-y-5">
-      <label className="block text-sm font-semibold">
-        {t('practicar.oposicion')}
-        <select
-          value={filtros.oposicionId ?? ''}
-          onChange={(e) => cambiar({ ...filtros, oposicionId: e.target.value ? Number(e.target.value) : null, temaIds: [] })}
-          className="mt-1 block h-11 w-full rounded-xl border border-borde bg-superficie px-3 font-normal"
-        >
-          <option value="">{t('practicar.todas')}</option>
-          {oposiciones.data?.contenido?.map((o) => (
-            <option key={o.id} value={o.id}>
-              {o.titulo}
-            </option>
-          ))}
-        </select>
-      </label>
+    <Tarjeta className="space-y-3 p-4 sm:p-4">
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">
+          {t('practicar.oposicion')}
+          <select
+            value={borrador.oposicionId ?? ''}
+            onChange={(e) => setBorrador({ ...borrador, oposicionId: e.target.value ? Number(e.target.value) : null, temaIds: [] })}
+            className="mt-1 block h-10 w-full rounded-xl border border-borde bg-superficie px-3 font-normal"
+          >
+            <option value="">{t('practicar.todas')}</option>
+            {oposiciones.data?.contenido?.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.titulo}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex h-10 items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={borrador.incluirDesarrollo}
+            onChange={(e) => setBorrador({ ...borrador, incluirDesarrollo: e.target.checked })}
+            className="size-4 accent-[var(--marca)]"
+          />
+          {t('practicar.incluirDesarrollo')}
+        </label>
+      </div>
 
-      {filtros.oposicionId !== null && (temas.data?.length ?? 0) > 0 && (
-        <GrupoChips
+      {borrador.oposicionId !== null && (temas.data?.length ?? 0) > 0 && (
+        <ListaSeleccion
           titulo={t('practicar.temas')}
-          elementos={(temas.data ?? []).map((tm) => ({ id: tm.id!, nombre: tm.titulo! }))}
-          elegidos={filtros.temaIds}
-          alternar={(id) => cambiar({ ...filtros, temaIds: alternar(filtros.temaIds, id) })}
+          elementos={(temas.data ?? []).map(elementoTema)}
+          elegidos={borrador.temaIds}
+          cambiar={(temaIds) => setBorrador({ ...borrador, temaIds })}
         />
       )}
-
       {(categorias.data?.length ?? 0) > 0 && (
-        <GrupoChips
+        <ListaSeleccion
           titulo={t('practicar.categorias')}
           elementos={(categorias.data ?? []).map((c) => ({ id: c.id!, nombre: c.nombre! }))}
-          elegidos={filtros.categoriaIds}
-          alternar={(id) => cambiar({ ...filtros, categoriaIds: alternar(filtros.categoriaIds, id) })}
+          elegidos={borrador.categoriaIds}
+          cambiar={(categoriaIds) => setBorrador({ ...borrador, categoriaIds })}
         />
       )}
 
-      <label className="flex items-center gap-3 text-sm font-semibold">
-        <input
-          type="checkbox"
-          checked={filtros.incluirDesarrollo}
-          onChange={(e) => cambiar({ ...filtros, incluirDesarrollo: e.target.checked })}
-          className="size-5 accent-[var(--marca)]"
-        />
-        {t('practicar.incluirDesarrollo')}
-      </label>
+      <div className="flex flex-wrap gap-2 pt-1">
+        <Boton tamano="sm" onClick={() => aplicar(borrador)}>
+          {t('practicar.aplicar')}
+        </Boton>
+        <Boton tamano="sm" variante="secundario" onClick={() => setBorrador(SIN_FILTROS)}>
+          {t('practicar.limpiar')}
+        </Boton>
+        <Boton tamano="sm" variante="fantasma" onClick={cerrar}>
+          {t('formulario.cancelar')}
+        </Boton>
+      </div>
     </Tarjeta>
   )
 }
 
-function GrupoChips({
-  titulo,
-  elementos,
-  elegidos,
-  alternar,
-}: {
-  titulo: string
-  elementos: { id: number; nombre: string }[]
-  elegidos: number[]
-  alternar: (id: number) => void
-}) {
+/** Con el panel cerrado: una línea con los filtros activos (pulsar abre el panel). */
+function ResumenFiltros({ filtros, abrir }: { filtros: Filtros; abrir: () => void }) {
+  const { t } = useTranslation()
+  const { oposiciones } = useDatosFiltros(null)
+  const partes = [
+    filtros.oposicionId !== null && oposiciones.data?.contenido?.find((o) => o.id === filtros.oposicionId)?.titulo,
+    filtros.temaIds.length > 0 && t('metadatos.temas', { count: filtros.temaIds.length }),
+    filtros.categoriaIds.length > 0 && t('metadatos.categorias', { count: filtros.categoriaIds.length }),
+    filtros.incluirDesarrollo && t('practicar.conDesarrollo'),
+  ].filter(Boolean) as string[]
+  if (partes.length === 0) return null
   return (
-    <fieldset>
-      <legend className="mb-2 text-sm font-semibold">{titulo}</legend>
-      <div className="flex flex-wrap gap-2">
-        {elementos.map((e) => {
-          const activo = elegidos.includes(e.id)
-          return (
-            <button
-              key={e.id}
-              type="button"
-              aria-pressed={activo}
-              onClick={() => alternar(e.id)}
-              className={cn(
-                'rounded-full border px-3 py-1.5 text-sm transition-colors',
-                activo ? 'border-marca bg-marca text-marca-contraste' : 'border-borde bg-superficie hover:bg-superficie-2',
-              )}
-            >
-              {e.nombre}
-            </button>
-          )
-        })}
-      </div>
-    </fieldset>
+    <button type="button" onClick={abrir} className="flex w-full flex-wrap gap-2 text-left" aria-label={t('practicar.cambiarFiltros')}>
+      {partes.map((p) => (
+        <span key={p} className="max-w-full truncate rounded-full bg-marca-suave px-3 py-1 text-xs font-semibold">
+          {p}
+        </span>
+      ))}
+    </button>
   )
 }

@@ -2,8 +2,9 @@ import { Check, ExternalLink, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { MetadatosPregunta, type Metadatos } from '@/componentes/MetadatosPregunta'
 import { Boton } from '@/componentes/ui/boton'
-import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
+import { Tarjeta } from '@/componentes/ui/tarjeta'
 import { cn } from '@/lib/utils'
 
 export interface OpcionPregunta {
@@ -35,7 +36,8 @@ export interface PropsTarjetaPregunta {
   /** Opciones ya barajadas por el servidor; se muestran en este orden. Vacío en desarrollo. */
   opciones: OpcionPregunta[]
   tipo?: 'TEST' | 'DESARROLLO'
-  metadatos?: string[]
+  /** Oposiciones, temas y categorías: se muestran compactos bajo las respuestas. */
+  metadatos?: Metadatos
   /** opcionId null = en blanco (o desarrollo). */
   corregir: (opcionId: number | null) => Promise<Correccion>
   alSiguiente?: () => void
@@ -52,7 +54,7 @@ export function TarjetaPregunta({
   enunciado,
   opciones,
   tipo = 'TEST',
-  metadatos = [],
+  metadatos = {},
   corregir,
   alSiguiente,
 }: PropsTarjetaPregunta) {
@@ -102,13 +104,6 @@ export function TarjetaPregunta({
 
   return (
     <Tarjeta className="relative overflow-hidden">
-      {metadatos.length > 0 && (
-        <div className="mb-4 flex flex-wrap gap-2">
-          {metadatos.map((m) => (
-            <Etiqueta key={m}>{m}</Etiqueta>
-          ))}
-        </div>
-      )}
 
       <h2 id={`${id}-enunciado`} className="whitespace-pre-line text-xl font-semibold leading-snug sm:text-2xl">
         {enunciado}
@@ -258,6 +253,12 @@ export function TarjetaPregunta({
           )}
         </AnimatePresence>
       </div>
+
+      {[metadatos.oposiciones, metadatos.temas, metadatos.categorias].some((l) => (l?.length ?? 0) > 0) && (
+        <div className="mt-5 border-t border-borde pt-3">
+          <MetadatosPregunta metadatos={metadatos} />
+        </div>
+      )}
 
       <AnimatePresence>{acertada && !reducido && <Celebracion />}</AnimatePresence>
     </Tarjeta>
