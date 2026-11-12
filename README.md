@@ -34,6 +34,13 @@ docker compose up --build
 `dev`; en producción la ruta no existe (404). En producción el bot usa webhook: define `OPO_TELEGRAM_MODO=WEBHOOK`,
 `OPO_TELEGRAM_URL_WEBHOOK` (HTTPS público) y `OPO_TELEGRAM_SECRETO_WEBHOOK`.
 
+**Datos de demostración (perfil `dev`):** al arrancar se cargan, si faltan, cinco oposiciones de la Administración
+General del Estado (Auxiliar C2, Administrativo C1, Gestión A2, Técnicos Auxiliares de Informática C1 y Gestión de
+Sistemas e Informática A2) con su temario oficial completo (221 temas) y la convocatoria de ingreso libre de 2025
+(BOE-A-2025-26262: plazas, plazos, fases y enlaces), 11 normas, 8 categorías y 176 preguntas. Las 162 preguntas con
+fundamento legal se han comprobado contra el texto consolidado del BOE y enlazan al artículo exacto. Fuente:
+`backend/src/main/resources/demo/datos-demostracion.json`.
+
 **Administrador:** los administradores solo se crean desde el backend. Con `OPO_ADMIN_NICK=admin` en `.env`,
 al arrancar se crea (si no existe) y el registro del backend muestra un enlace de acceso de un solo uso
 que caduca en 10 minutos: `docker compose logs backend | grep "Enlace de acceso"`.
@@ -113,6 +120,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `GET /auth/telegram/estado` | GET | `POST` con el token en el cuerpo | Que el token no quede en los registros de acceso de Nginx |
 | `token_acceso` | — | Columna `fecha_confirmacion` (V10) | Guarda cuándo confirmó el usuario en el bot |
 | Nick de los usuarios de Telegram | — | Se deriva del alias (minúsculas, sin símbolos), con sufijo si ya existe | El nick es obligatorio y único; el alias solo se guarda como dato informativo |
+| Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente (crea solo lo que falta, también sobre una base con datos) | Poder enseñar y probar con volumen real sin borrar la base local |
+| Enlace del fundamento | — | Si la pregunta no trae enlace al artículo, la corrección enlaza a la norma completa | Que el usuario siempre pueda comprobar la respuesta en la fuente |
 
 ## Estado
 

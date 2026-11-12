@@ -58,7 +58,8 @@
     "enBlanco": "En blanco",
     "dejarEnBlanco": "Dejar en blanco",
     "orientacion": "Orientación para tu respuesta",
-    "verOrientacion": "Ver orientación"
+    "verOrientacion": "Ver orientación",
+    "abreNuevaVentana": "(se abre en una ventana nueva)"
   },
   "practicar": {
     "filtros": "Filtros",

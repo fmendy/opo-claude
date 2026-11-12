@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react'
+import { Check, ExternalLink, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -16,10 +16,19 @@ export interface Correccion {
   /** null en preguntas de desarrollo, que no se corrigen. */
   opcionCorrectaId: number | null
   explicacion?: string | null
-  fundamento?: string | null
+  /** Norma y artículo de los que sale la respuesta, con enlace para comprobarlo. */
+  fundamentos?: Fundamento[]
   /** Aviso opcional bajo el resultado (p. ej. "entra para guardar tus respuestas"). */
   nota?: string | null
 }
+
+export interface Fundamento {
+  texto: string
+  url?: string | null
+}
+
+/** Solo se enlazan direcciones web: nunca javascript: u otros esquemas. */
+const esWeb = (url?: string | null): url is string => !!url && /^https?:\/\//i.test(url)
 
 export interface PropsTarjetaPregunta {
   enunciado: string
@@ -181,9 +190,28 @@ export function TarjetaPregunta({
                 <div className="rounded-2xl bg-superficie-2 p-4 text-sm leading-relaxed">
                   {!desarrollo && <p className="mb-1 font-semibold">{t('pregunta.explicacion')}</p>}
                   <p className="whitespace-pre-line">{correccion.explicacion}</p>
-                  {correccion.fundamento && (
+                  {(correccion.fundamentos?.length ?? 0) > 0 && (
                     <p className="mt-2 text-texto-suave">
-                      {t('pregunta.fundamento')}: {correccion.fundamento}
+                      {t('pregunta.fundamento')}:{' '}
+                      {correccion.fundamentos!.map((f, i) => (
+                        <span key={i}>
+                          {i > 0 && ' · '}
+                          {esWeb(f.url) ? (
+                            <a
+                              href={f.url}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="inline-flex items-center gap-1 font-semibold text-marca underline"
+                            >
+                              {f.texto}
+                              <ExternalLink aria-hidden className="size-3.5" />
+                              <span className="sr-only">{t('pregunta.abreNuevaVentana')}</span>
+                            </a>
+                          ) : (
+                            f.texto
+                          )}
+                        </span>
+                      ))}
                     </p>
                   )}
                 </div>

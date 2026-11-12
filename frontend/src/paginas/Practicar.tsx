@@ -90,13 +90,14 @@ export function Practicar() {
         body: { versionId: pregunta!.versionId!, opcionId: opcionId ?? undefined, tiempoMs },
       }),
     )
-    const fundamento = (c.fundamentos ?? [])
-      .map((f) => [f.normaTitulo, f.articulo].filter(Boolean).join(', '))
-      .join(' · ')
+    const fundamentos = (c.fundamentos ?? []).map((f) => ({
+      texto: [f.normaTitulo, f.articulo].filter(Boolean).join(', '),
+      url: f.url,
+    }))
     return {
       opcionCorrectaId: c.opcionCorrectaId ?? null,
       explicacion: c.explicacion,
-      fundamento: fundamento || null,
+      fundamentos,
       nota: c.guardada ? null : t('practicar.sinGuardar'),
     }
   }
