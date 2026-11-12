@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
+import { FileUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 
@@ -34,6 +36,12 @@ export function Cuenta() {
           </dl>
         )}
       </Tarjeta>
+      <Link
+        to="/importar"
+        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
+      >
+        <FileUp aria-hidden className="size-5 text-marca" /> {t('nav.importar')}
+      </Link>
     </div>
   )
 }

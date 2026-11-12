@@ -1,0 +1,105 @@
+package es.oposiciones.estudio;
+
+import java.time.Instant;
+
+import es.oposiciones.catalogo.ValorFijo;
+import jakarta.persistence.Column;
+import jakarta.persistence.Converter;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+/**
+ * Respuesta de un usuario registrado a una versión concreta de una pregunta. Registro de
+ * solo inserción: fuente de todas las estadísticas y de la repetición espaciada. Sin
+ * historial Envers (ver migración V7).
+ */
+@Getter
+@Entity
+@Table(name = "respuesta_usuario")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class RespuestaUsuario {
+
+	/** {@code cat_origen_respuesta}. */
+	public enum OrigenRespuesta implements ValorFijo {
+		/** Pregunta aleatoria. */
+		ALEATORIA(1),
+		/** Dentro de un examen (fase 2). */
+		EXAMEN(2),
+		/** Repaso espaciado (fase 3). */
+		REPASO(3);
+
+		private final long id;
+
+		OrigenRespuesta(long id) {
+			this.id = id;
+		}
+
+		@Override
+		public long id() {
+			return id;
+		}
+	}
+
+	/** Conversor de {@link OrigenRespuesta}. */
+	@Converter(autoApply = true)
+	public static class ConversorOrigen extends ValorFijo.Conversor<OrigenRespuesta> {
+		/** Constructor. */
+		public ConversorOrigen() {
+			super(OrigenRespuesta.class);
+		}
+	}
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	@Column(name = "usuario_id")
+	private Long usuarioId;
+
+	@Column(name = "pregunta_version_id", nullable = false, updatable = false)
+	private Long preguntaVersionId;
+
+	@Column(name = "opcion_id", updatable = false)
+	private Long opcionId;
+
+	@Column(name = "acierto", nullable = false, updatable = false)
+	private boolean acierto;
+
+	@Column(name = "origen_id", nullable = false, updatable = false)
+	private OrigenRespuesta origen;
+
+	@Column(name = "intento_id", updatable = false)
+	private Long intentoId;
+
+	@Column(name = "tiempo_ms", updatable = false)
+	private Integer tiempoMs;
+
+	@Column(name = "fecha", nullable = false, updatable = false)
+	private Instant fecha;
+
+	/**
+	 * @param usuarioId         usuario
+	 * @param preguntaVersionId versión contestada
+	 * @param opcionId          opción elegida ({@code null} = en blanco)
+	 * @param acierto           si acertó
+	 * @param origen            contexto de la respuesta
+	 * @param tiempoMs          tiempo empleado
+	 * @param fecha             instante
+	 */
+	public RespuestaUsuario(Long usuarioId, Long preguntaVersionId, Long opcionId, boolean acierto,
+			OrigenRespuesta origen, Integer tiempoMs, Instant fecha) {
+		this.usuarioId = usuarioId;
+		this.preguntaVersionId = preguntaVersionId;
+		this.opcionId = opcionId;
+		this.acierto = acierto;
+		this.origen = origen;
+		this.tiempoMs = tiempoMs;
+		this.fecha = fecha;
+	}
+}

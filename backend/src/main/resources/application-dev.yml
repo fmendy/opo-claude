@@ -3,6 +3,9 @@ opo:
   seguridad:
     jwt-secreto: ${OPO_JWT_SECRETO:solo-desarrollo-clave-jwt-de-al-menos-32-bytes}
     acceso-desarrollo-habilitado: true
+  # Si la BD no tiene oposiciones, carga una de ejemplo con preguntas sobre la Constitución.
+  datos-demo:
+    habilitado: true
 
 logging:
   level:

@@ -2,3 +2,15 @@ opo:
   seguridad:
     jwt-secreto: clave-de-pruebas-con-mas-de-32-bytes-de-longitud
     acceso-desarrollo-habilitado: false
+  estadisticas:
+    minimo-usuarios-media: 3
+  limites:
+    # Solo LimitesTest los activa: el resto de pruebas hacen muchas peticiones desde la misma IP
+    habilitado: false
+  telegram:
+    # Las pruebas usan un cliente falso (TestcontainersConfiguration): nunca se llama a Telegram
+    token: token-de-pruebas
+    bot: bot_de_pruebas
+    modo: WEBHOOK
+    url-webhook: https://ejemplo.test/api/v1/telegram/webhook
+    secreto-webhook: secreto-de-pruebas-123456

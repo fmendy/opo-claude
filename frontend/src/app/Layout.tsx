@@ -1,9 +1,9 @@
-import { BarChart3, BookOpenCheck, Home, LogIn, LogOut, Monitor, Moon, Shuffle, Sun, UserRound } from 'lucide-react'
+import { BarChart3, BookOpenCheck, Home, LogIn, LogOut, Monitor, Moon, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
 import { api } from '@/api/cliente'
-import { useSesion } from '@/auth/sesion'
+import { tieneRol, useSesion } from '@/auth/sesion'
 import { Boton } from '@/componentes/ui/boton'
 import { aplicarTema, useTema, type Tema } from '@/lib/tema'
 import { cn } from '@/lib/utils'
@@ -29,6 +29,7 @@ export function Layout() {
     { a: '/practicar', icono: Shuffle, texto: t('nav.practicar') },
     { a: '/examenes', icono: BookOpenCheck, texto: t('nav.examenes') },
     { a: '/estadisticas', icono: BarChart3, texto: t('nav.estadisticas') },
+    ...(tieneRol(usuario, 'ADMINISTRADOR') ? [{ a: '/admin/revision', icono: ShieldCheck, texto: t('nav.revision') }] : []),
   ]
   const IconoTema = tema === 'oscuro' ? Moon : tema === 'claro' ? Sun : Monitor
 

@@ -1,0 +1,125 @@
+package es.oposiciones.pregunta;
+
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
+import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
+import es.oposiciones.pregunta.PracticaDtos.OpcionPractica;
+import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
+import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
+import es.oposiciones.pregunta.PreguntaDtos.Referencia;
+import es.oposiciones.pregunta.PreguntaDtos.TemaReferencia;
+
+/**
+ * Sorteo de preguntas para practicar (plan §7.1) y acceso a la versión que se corrige.
+ *
+ * <p>El sorteo cuenta las candidatas con la regla de {@link VisibilidadPreguntas} y elige
+ * un desplazamiento con {@code SecureRandom}: es uniforme y no depende de {@code ORDER BY
+ * RAND()}, que recorre toda la tabla. Si al excluir las vistas recientemente no queda
+ * ninguna, se repite antes que dejar al usuario sin preguntas.</p>
+ */
+@Service
+public class ServicioPreguntaAleatoria {
+
+	private final JdbcClient jdbc;
+	private final PreguntaRepositorio preguntas;
+	private final PreguntaVersionRepositorio versiones;
+
+	/**
+	 * @param jdbc      cliente JDBC para el sorteo
+	 * @param preguntas repositorio de preguntas
+	 * @param versiones repositorio de versiones
+	 */
+	public ServicioPreguntaAleatoria(JdbcClient jdbc, PreguntaRepositorio preguntas,
+			PreguntaVersionRepositorio versiones) {
+		this.jdbc = jdbc;
+		this.preguntas = preguntas;
+		this.versiones = versiones;
+	}
+
+	/**
+	 * @param peticion   alcance del sorteo
+	 * @param recientes  preguntas a evitar (vistas hace poco)
+	 * @return pregunta lista para responder, sin la respuesta correcta
+	 */
+	@Transactional(readOnly = true)
+	public PreguntaPractica sortear(PeticionAleatoria peticion, Collection<Long> recientes) {
+		Long id = elegir(peticion, recientes).or(() -> elegir(peticion, Set.of()))
+				.orElseThrow(() -> new ErrorNegocio(HttpStatus.NOT_FOUND, "sin-preguntas",
+						"No hay preguntas disponibles con esos filtros."));
+		Pregunta p = preguntas.findById(id).orElseThrow();
+		return aPractica(p);
+	}
+
+	/**
+	 * Versión que se va a corregir. Se puede corregir cualquier versión de una pregunta
+	 * pública que no esté retirada ni eliminada (también si pasó a revisión después de
+	 * mostrarse: el usuario ya la vio).
+	 *
+	 * @param preguntaId pregunta
+	 * @param versionId  versión mostrada
+	 * @return versión con sus opciones y fundamentos
+	 */
+	@Transactional(readOnly = true)
+	public PreguntaVersion versionParaCorregir(long preguntaId, long versionId) {
+		Pregunta p = preguntas.findById(preguntaId)
+				.filter(x -> x.getVisibilidad() == Visibilidad.PUBLICA)
+				.filter(x -> x.getEstado() == EstadoPregunta.ACTIVA || x.getEstado() == EstadoPregunta.EN_REVISION)
+				.orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", preguntaId));
+		PreguntaVersion v = versiones.findById(versionId)
+				.filter(x -> x.getPregunta().getId().equals(p.getId()))
+				.orElseThrow(() -> ErrorNegocio.noEncontrado("versión de la pregunta", versionId));
+		v.getOpciones().size();
+		v.getFundamentos().forEach(f -> f.getNorma().getTitulo());
+		return v;
+	}
+
+	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas()
+				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
+				.enCategorias(peticion.categoriaIds())
+				.enTemas(peticion.temaIds())
+				.deOposicion(peticion.oposicionId())
+				.excluyendo(excluir);
+		Map<String, Object> parametros = filtro.parametros();
+		long total = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + filtro.where()).params(parametros)
+				.query(Long.class).single();
+		if (total == 0) {
+			return Optional.empty();
+		}
+		long desplazamiento = BarajadorOpciones.indiceAleatorio(total);
+		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where()
+				+ " ORDER BY p.id LIMIT 1 OFFSET " + desplazamiento)
+				.params(parametros).query(Long.class).optional();
+	}
+
+	private static PreguntaPractica aPractica(Pregunta p) {
+		PreguntaVersion v = p.getVersionActual();
+		List<OpcionPractica> opciones = BarajadorOpciones.barajar(v.getOpciones()).stream()
+				.map(o -> new OpcionPractica(o.getId(), o.getTexto())).toList();
+		List<TemaReferencia> temas = p.getTemas().stream().sorted(Comparator.comparing(t -> t.getId()))
+				.map(t -> new TemaReferencia(t.getId(), t.getTitulo(), t.getOposicion().getId(),
+						t.getOposicion().getTitulo()))
+				.toList();
+		List<Referencia> oposiciones = temas.stream()
+				.collect(Collectors.toMap(TemaReferencia::oposicionId, TemaReferencia::oposicionTitulo, (a, b) -> a,
+						java.util.TreeMap::new))
+				.entrySet().stream().map(e -> new Referencia(e.getKey(), e.getValue())).toList();
+		return new PreguntaPractica(p.getId(), v.getId(), p.getTipo().name(), v.getEnunciado(), opciones,
+				p.getCategorias().stream().sorted(Comparator.comparing(c -> c.getNombre()))
+						.map(c -> new Referencia(c.getId(), c.getNombre())).toList(),
+				temas, oposiciones, List.of(), p.getDificultad().name(), p.getOrigen().name(), p.getDetalleOrigen());
+	}
+}

@@ -47,7 +47,10 @@ public abstract class PruebaIntegracion {
 	 * @param tokenRefresco token de refresco
 	 */
 	protected record Sesion(long usuarioId, String tokenAcceso, String tokenRefresco) {
-		String bearer() {
+		/**
+		 * @return valor de la cabecera Authorization
+		 */
+		public String bearer() {
 			return "Bearer " + tokenAcceso;
 		}
 	}

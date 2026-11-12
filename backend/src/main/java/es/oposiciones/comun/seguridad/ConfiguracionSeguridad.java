@@ -23,6 +23,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -46,11 +47,13 @@ public class ConfiguracionSeguridad {
 	 *
 	 * @param http      constructor de seguridad
 	 * @param problemas respuestas 401/403 en problem+json
+	 * @param limites   límites de peticiones
 	 * @return cadena configurada
 	 * @throws Exception si la configuración falla
 	 */
 	@Bean
-	SecurityFilterChain cadenaSeguridad(HttpSecurity http, ManejadorProblemasSeguridad problemas) throws Exception {
+	SecurityFilterChain cadenaSeguridad(HttpSecurity http, ManejadorProblemasSeguridad problemas,
+			PropiedadesLimites limites) throws Exception {
 		JwtGrantedAuthoritiesConverter autoridades = new JwtGrantedAuthoritiesConverter();
 		autoridades.setAuthoritiesClaimName(ServicioJwt.CLAIM_ROLES);
 		autoridades.setAuthorityPrefix("ROLE_");
@@ -65,7 +68,13 @@ public class ConfiguracionSeguridad {
 						.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/v1/auth/**").permitAll()
-						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**",
+								"/api/v1/convocatorias/**", "/api/v1/categorias/**").permitAll()
+						// Práctica: anónimos sin guardar nada; con JWT se guardan las respuestas.
+						.requestMatchers(HttpMethod.POST, "/api/v1/preguntas/aleatoria", "/api/v1/preguntas/*/corregir")
+								.permitAll()
+						// Telegram llama al webhook sin JWT; el controlador exige el secreto acordado
+						.requestMatchers(HttpMethod.POST, "/api/v1/telegram/webhook").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/error").permitAll()
 						.anyRequest().authenticated())
@@ -74,6 +83,8 @@ public class ConfiguracionSeguridad {
 						.authenticationEntryPoint(problemas)
 						.accessDeniedHandler(problemas))
 				.exceptionHandling(e -> e.authenticationEntryPoint(problemas).accessDeniedHandler(problemas))
+				// Detrás del JWT para distinguir anónimos de usuarios; no es un bean para que no se registre dos veces
+				.addFilterAfter(new FiltroLimitePeticiones(limites), BearerTokenAuthenticationFilter.class)
 				.build();
 	}
 

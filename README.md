@@ -29,8 +29,17 @@ docker compose up --build
 | MySQL desde el host (IDE) | `localhost:3307` (cambia con `OPO_PUERTO_BD`) |
 | Mailpit (correo de pruebas) | http://localhost:8025 |
 
-**Entrar en local:** en `/entrar` hay un *acceso de desarrollo* que crea el usuario con el rol que elijas.
-Solo existe con el perfil `dev`; en producción la ruta no existe (404). El acceso real por Telegram llega en la fase 1.
+**Entrar en local:** en `/entrar`, con Telegram (necesita `OPO_TELEGRAM_TOKEN` y `OPO_TELEGRAM_MODO=POLLING` en
+`.env`) o con el *acceso de desarrollo*, que crea el usuario con el rol que elijas. Este último solo existe con el perfil
+`dev`; en producción la ruta no existe (404). En producción el bot usa webhook: define `OPO_TELEGRAM_MODO=WEBHOOK`,
+`OPO_TELEGRAM_URL_WEBHOOK` (HTTPS público) y `OPO_TELEGRAM_SECRETO_WEBHOOK`.
+
+**Datos de demostración (perfil `dev`):** al arrancar se cargan, si faltan, cinco oposiciones de la Administración
+General del Estado (Auxiliar C2, Administrativo C1, Gestión A2, Técnicos Auxiliares de Informática C1 y Gestión de
+Sistemas e Informática A2) con su temario oficial completo (221 temas) y la convocatoria de ingreso libre de 2025
+(BOE-A-2025-26262: plazas, plazos, fases y enlaces), 11 normas, 8 categorías y 176 preguntas. Las 162 preguntas con
+fundamento legal se han comprobado contra el texto consolidado del BOE y enlazan al artículo exacto. Fuente:
+`backend/src/main/resources/demo/datos-demostracion.json`.
 
 **Administrador:** los administradores solo se crean desde el backend. Con `OPO_ADMIN_NICK=admin` en `.env`,
 al arrancar se crea (si no existe) y el registro del backend muestra un enlace de acceso de un solo uso
@@ -67,6 +76,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 - Errores en `application/problem+json` (RFC 9457) con una propiedad `codigo` estable.
 - Fechas en UTC (JVM, JDBC y MySQL); el frontend las muestra en la zona del usuario.
 - Paginación `?pagina=&tamano=&orden=campo,asc`.
+- En los DTO de entrada, los campos opcionales usan tipos envoltorio (`Boolean`, `Integer`), nunca primitivos:
+  Jackson 3 rechaza por defecto una petición a la que le falta un campo primitivo.
 
 ### Auditoría: cómo añadir una entidad nueva
 
@@ -87,9 +98,48 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `usuario` | auditado | `hash_password` y `ultimo_acceso` sin historial | No guardar historial de credenciales ni una revisión por acceso |
 | Tipografías | — | Autoalojadas (`@fontsource`) | Cargar Google Fonts envía la IP del usuario a un tercero (RGPD) |
 | openapi-typescript | — | Se ejecuta con `npx` en versión fijada | Necesita TypeScript 5 y el proyecto usa TypeScript 7 |
+| Contenido de usuario | Markdown saneado con OWASP Sanitizer | Se rechaza cualquier etiqueta HTML (`TextoSeguro`) y el frontend pinta Markdown sin HTML | Sanear escaparía `<` y `&` y estropearía textos como "a < b"; la protección XSS es la misma |
+| Catálogos de pregunta | entidades `cat_*` | Estado, tipo, visibilidad, origen y dificultad son enums con el id de su tabla (`ValorFijo`) | El código los interpreta y no se editan; las tablas y FK se mantienen |
+| `respuesta_usuario` | auditoría en todas las tablas | Sin Envers ni columnas de auditoría; `usuario_id` admite NULL | Registro de solo inserción y gran volumen; quién y cuándo ya son `usuario_id` y `fecha`; NULL permite romper el vínculo al anonimizar (RGPD) |
+| `tema.orden` | — | Columna añadida | Orden de presentación del temario base; la numeración oficial sigue en `convocatoria_tema` |
+| Mapa de fortalezas y debilidades | Radar de categorías (ECharts) | Barras horizontales de peor a mejor, con la media de usuarios marcada y las cifras en texto | Un radar no se lee bien con muchas categorías ni en el móvil, y su área depende del orden de los ejes; ECharts se usa para la evolución |
+| Media de todos los usuarios | — | Solo se muestra con al menos 5 usuarios distintos (`opo.estadisticas.minimo-usuarios-media`) | Con pocos usuarios, la media revelaría el resultado de alguien concreto |
+| `reporte_pregunta` | campos del §4 | Añadida `nota_resolucion`; `usuario_id` admite NULL | La nota explica la decisión al autor; NULL permite anonimizar sin perder el reporte (RGPD) |
+| Resolver como «corregida» | se crea versión nueva | La versión se crea editando la pregunta (PUT normal) y la resolución exige que ya exista una posterior a las reportadas | Un único camino para editar contenido; la pantalla de revisión hace las dos cosas seguidas |
+| Aviso al autor | aviso y Telegram | El autor ve sus reportes en `GET /preguntas/{id}/reportes`; se publican los eventos `PreguntaEnRevision` y `PreguntaModerada` para el aviso por Telegram | El módulo `telegram` aún no existe |
+| Reglas extra de reporte | — | El autor no puede reportar sus preguntas y el motivo «Otro» exige comentario | Evitar reportes vacíos y que el autor esquive la moderación |
+| Límites de peticiones | Bucket4j | En memoria (Caffeine), por IP sin sesión y por usuario con sesión; valores en `opo.limites.*` | Una sola instancia del backend; con varias, pasar los contadores a Redis sin cambiar las reglas |
+| `X-Forwarded-For` en Nginx | — | Nginx envía `$remote_addr`, no `$proxy_add_x_forwarded_for` | Nginx es el borde: así el cliente no puede falsear su IP para saltarse los límites ni ensuciar la IP de la auditoría |
+| `importacion_lote` | fichero e informe en el lote | El fichero va en `importacion_fichero` y el informe se genera desde `importacion_error`; nuevo catálogo `cat_estado_importacion` | El fichero (hasta 5 MB) no debe cargarse con el lote ni copiarse al historial Envers |
+| `importacion_error`, `importacion_fichero` | auditoría en todas las tablas | Sin Envers | Datos derivados del fichero, de solo inserción; el lote sí está auditado |
+| Confirmar una importación | síncrono | En segundo plano: `POST /confirmar` responde 202 y el cliente consulta el lote hasta IMPORTADA | 1000 preguntas tardan ~35 s; 5000 superarían el tiempo de espera de Nginx. Si el backend se reinicia a medias, el lote queda en IMPORTANDO |
+| Duplicados al importar | se muestran en la vista previa | Los idénticos (mismo hash que una pregunta visible o que otra fila) no se importan; los parecidos (texto completo + 70 % de palabras en común) solo se avisan | Importar dos veces el mismo fichero no debe duplicar el banco |
+| Posición fija en CSV | — | Las opciones tipo «ninguna de las anteriores» se marcan solas con posición fija | La plantilla del plan no tiene esa columna y barajarlas rompería la pregunta |
+| Bot de Telegram | telegrambots (webhook) | Cliente propio de la Bot API con `RestClient`; webhook en producción y sondeo (`getUpdates`) en local | La API es JSON sencillo; en local no hay URL pública para el webhook |
+| Acceso por Telegram: sondeo de la web | la web continúa sola si el usuario aceptó | La web solo recibe la sesión si el usuario pulsa «Sí, soy yo» en el bot | Sin confirmación, quien enviara a otro un enlace al bot creado por él se quedaría con su sesión |
+| `GET /auth/telegram/estado` | GET | `POST` con el token en el cuerpo | Que el token no quede en los registros de acceso de Nginx |
+| `token_acceso` | — | Columna `fecha_confirmacion` (V10) | Guarda cuándo confirmó el usuario en el bot |
+| Nick de los usuarios de Telegram | — | Se deriva del alias (minúsculas, sin símbolos), con sufijo si ya existe | El nick es obligatorio y único; el alias solo se guarda como dato informativo |
+| Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente (crea solo lo que falta, también sobre una base con datos) | Poder enseñar y probar con volumen real sin borrar la base local |
+| Enlace del fundamento | — | Si la pregunta no trae enlace al artículo, la corrección enlaza a la norma completa | Que el usuario siempre pueda comprobar la respuesta en la fuente |
 
 ## Estado
 
 **Fase 0 (Cimientos)** — criterio de terminado cumplido: la entidad `oposicion` tiene auditoría completa
 (columnas + historial Envers con usuario, IP, origen y operación) y hay endpoints protegidos, probados de extremo a
 extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `AccesoTest`).
+
+**Fase 1 (Contenido y estudio)** — en la rama `fase-1`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Contenido oficial: convocatorias (enlaces, datos, temario), temas, categorías, normas | Hecho (backend) |
+| 2 | Preguntas versionadas con estados, avisos y detección de idénticas | Hecho (backend) |
+| 3 | Pregunta aleatoria con filtros, opciones barajadas, corrección y modo anónimo; pantalla `/practicar` | Hecho |
+| 4 | Estadísticas por categoría, tema y oposición, evolución y media de usuarios; pantalla `/estadisticas` | Hecho |
+| 5 | Reportes con regla de 3 y cola de revisión; pantalla `/admin/revision` | Hecho |
+| 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
+| 7 | Acceso por Telegram (bot `@oposiciones_web_bot`) y avisos al autor de una pregunta reportada | Hecho |
+
+Falta también la administración de contenido en el frontend (oposiciones, temas, categorías, normas, convocatorias) y el
+editor de preguntas propias: hoy se gestionan por la API (Swagger UI).

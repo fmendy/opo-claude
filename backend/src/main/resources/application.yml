@@ -7,6 +7,11 @@ spring:
   threads:
     virtual:
       enabled: true
+  servlet:
+    multipart:
+      # Importación de preguntas por CSV: máximo 5 MB (plan §7.7)
+      max-file-size: 5MB
+      max-request-size: 6MB
   datasource:
     url: ${OPO_BD_URL:jdbc:mysql://localhost:3307/oposiciones?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8}
     username: ${OPO_BD_USUARIO:opo}
@@ -69,9 +74,24 @@ opo:
     jwt-secreto: ${OPO_JWT_SECRETO:}
     url-frontend: ${OPO_URL_FRONTEND:http://localhost:5173}
     cors-origenes: ${OPO_CORS_ORIGENES:http://localhost:5173}
+  telegram:
+    # Sin token, «Entrar con Telegram» responde 503. POLLING en local; WEBHOOK en producción
+    token: ${OPO_TELEGRAM_TOKEN:}
+    bot: ${OPO_TELEGRAM_BOT:oposiciones_web_bot}
+    modo: ${OPO_TELEGRAM_MODO:DESACTIVADO}
+    url-webhook: ${OPO_TELEGRAM_URL_WEBHOOK:}
+    secreto-webhook: ${OPO_TELEGRAM_SECRETO_WEBHOOK:}
   admin:
     inicial:
       nick: ${OPO_ADMIN_NICK:}
   registro:
     email:
       habilitado: false
+  practica:
+    recientes-a-evitar: 30
+  estadisticas:
+    # Usuarios distintos necesarios para mostrar la media de todos (no revelar a nadie en concreto)
+    minimo-usuarios-media: 5
+  moderacion:
+    # Reportes sin resolver que mandan una pregunta a revisión (plan §2)
+    reportes-para-revision: 3

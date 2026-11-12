@@ -26,7 +26,8 @@ public class ServicioCatalogo {
 			"nivel-oposicion", "rol", "estado-usuario", "estado-empresa", "estado-pregunta", "tipo-pregunta",
 			"visibilidad", "origen-pregunta", "dificultad", "motivo-reporte", "estado-reporte",
 			"resolucion-reporte", "tipo-enlace", "tipo-dato-convocatoria", "tipo-examen", "modo-examen",
-			"estado-intento", "origen-respuesta", "tipo-token", "origen-cambio", "formato-importacion"));
+			"estado-intento", "origen-respuesta", "tipo-token", "origen-cambio", "formato-importacion",
+			"estado-importacion"));
 
 	private final JdbcClient jdbc;
 

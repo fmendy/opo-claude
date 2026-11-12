@@ -89,3 +89,35 @@ export async function restaurarSesion() {
   const { tokenAcceso, tokenRefresco } = useSesion.getState()
   if (!tokenAcceso && tokenRefresco) await refrescarSesion()
 }
+
+async function problemaDe(r: Response): Promise<Problema> {
+  try {
+    return (await r.json()) as Problema
+  } catch {
+    return { detail: `Error ${r.status}` }
+  }
+}
+
+/**
+ * Sube un fichero (multipart) con la sesión. Va aparte del cliente tipado para que el
+ * navegador ponga la cabecera multipart con su separador.
+ */
+export async function subirFichero<T>(ruta: string, campo: string, fichero: File): Promise<T> {
+  const datos = new FormData()
+  datos.append(campo, fichero)
+  const r = await fetchConSesion(new Request(new URL(ruta, window.location.origin), { method: 'POST', body: datos }))
+  if (!r.ok) throw new ErrorApi(r.status, await problemaDe(r))
+  return (await r.json()) as T
+}
+
+/** Descarga un fichero protegido (con la sesión) y lo guarda con el nombre indicado. */
+export async function descargarFichero(ruta: string, nombre: string): Promise<void> {
+  const r = await fetchConSesion(new Request(new URL(ruta, window.location.origin)))
+  if (!r.ok) throw new ErrorApi(r.status, await problemaDe(r))
+  const url = URL.createObjectURL(await r.blob())
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = nombre
+  enlace.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

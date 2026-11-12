@@ -1,0 +1,66 @@
+package es.oposiciones.estudio;
+
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import es.oposiciones.estudio.ServicioPractica.Correccion;
+import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
+import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+/**
+ * Práctica con preguntas aleatorias. Público: los anónimos practican sin guardar nada; si
+ * llega un JWT válido, las respuestas se guardan para sus estadísticas.
+ */
+@RestController
+@RequestMapping("/api/v1/preguntas")
+@Tag(name = "Práctica")
+public class ControladorPractica {
+
+	private final ServicioPractica servicio;
+
+	/**
+	 * @param servicio servicio de práctica
+	 */
+	public ControladorPractica(ServicioPractica servicio) {
+		this.servicio = servicio;
+	}
+
+	/**
+	 * @param versionId versión que se mostró
+	 * @param opcionId  opción elegida ({@code null} = en blanco)
+	 * @param tiempoMs  milisegundos empleados
+	 */
+	public record PeticionCorreccion(@NotNull Long versionId, Long opcionId,
+			@Min(0) @Max(86_400_000) Integer tiempoMs) {
+	}
+
+	/**
+	 * @param peticion alcance del sorteo
+	 * @return pregunta con opciones barajadas y sin la respuesta correcta
+	 */
+	@PostMapping("/aleatoria")
+	@Operation(operationId = "preguntaAleatoria", summary = "Sortea una pregunta visible dentro del alcance indicado")
+	public PreguntaPractica aleatoria(@Valid @RequestBody PeticionAleatoria peticion) {
+		return servicio.aleatoria(peticion);
+	}
+
+	/**
+	 * @param id       pregunta
+	 * @param peticion versión y opción elegida
+	 * @return corrección con explicación y fundamento
+	 */
+	@PostMapping("/{id}/corregir")
+	@Operation(operationId = "corregirPregunta", summary = "Corrige una respuesta y la guarda si hay sesión")
+	public Correccion corregir(@PathVariable long id, @Valid @RequestBody PeticionCorreccion peticion) {
+		return servicio.corregir(id, peticion.versionId(), peticion.opcionId(), peticion.tiempoMs());
+	}
+}

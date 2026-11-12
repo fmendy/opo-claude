@@ -151,6 +151,20 @@ public class ServicioAcceso {
 				.ifPresent(t -> tokensRefresco.revocarDispositivo(t.getDispositivo()));
 	}
 
+	/**
+	 * Abre una sesión nueva (dispositivo nuevo) para un usuario ya verificado por otra vía,
+	 * como la confirmación en el bot de Telegram.
+	 *
+	 * @param usuario       usuario activo
+	 * @param agenteUsuario User-Agent del cliente
+	 * @return par de tokens
+	 */
+	@Transactional
+	public ParTokens abrirSesion(Usuario usuario, String agenteUsuario) {
+		usuarios.registrarAcceso(usuario);
+		return emitirPar(usuario, UUID.randomUUID().toString(), agenteUsuario);
+	}
+
 	private ParTokens emitirPar(Usuario usuario, String dispositivo, String agenteUsuario) {
 		String refresco = Tokens.generar();
 		String agente = agenteUsuario == null ? null

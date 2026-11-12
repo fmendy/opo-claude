@@ -1,8 +1,8 @@
 package es.oposiciones.oposicion;
 
 import java.time.Clock;
-import java.util.Objects;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import es.oposiciones.catalogo.NivelOposicion;
 import es.oposiciones.catalogo.NivelOposicionRepositorio;
 import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.comun.web.Textos;
 import es.oposiciones.comun.web.Pagina;
 
 /**
@@ -21,20 +22,27 @@ public class ServicioOposicion {
 
 	private final OposicionRepositorio repositorio;
 	private final NivelOposicionRepositorio niveles;
+	private final ConvocatoriaRepositorio convocatorias;
 	private final OposicionMapper mapper;
+	private final ApplicationEventPublisher eventos;
 	private final Clock reloj;
 
 	/**
-	 * @param repositorio repositorio de oposiciones
-	 * @param niveles     repositorio de niveles
-	 * @param mapper      conversor a DTO
-	 * @param reloj       reloj UTC
+	 * @param repositorio   repositorio de oposiciones
+	 * @param niveles       repositorio de niveles
+	 * @param convocatorias repositorio de convocatorias
+	 * @param mapper        conversor a DTO
+	 * @param eventos       publicador de eventos (veto de borrado por otros módulos)
+	 * @param reloj         reloj UTC
 	 */
 	public ServicioOposicion(OposicionRepositorio repositorio, NivelOposicionRepositorio niveles,
-			OposicionMapper mapper, Clock reloj) {
+			ConvocatoriaRepositorio convocatorias, OposicionMapper mapper, ApplicationEventPublisher eventos,
+			Clock reloj) {
 		this.repositorio = repositorio;
 		this.niveles = niveles;
+		this.convocatorias = convocatorias;
 		this.mapper = mapper;
+		this.eventos = eventos;
 		this.reloj = reloj;
 	}
 
@@ -78,7 +86,7 @@ public class ServicioOposicion {
 	@Transactional
 	@PreAuthorize("hasRole('ADMINISTRADOR')")
 	public OposicionDto crear(OposicionPeticion peticion) {
-		Oposicion o = new Oposicion(peticion.titulo().strip(), limpiar(peticion.descripcion()),
+		Oposicion o = new Oposicion(peticion.titulo().strip(), Textos.limpiar(peticion.descripcion()),
 				nivel(peticion.nivel()));
 		if (peticion.activa() != null) {
 			o.setActiva(peticion.activa());
@@ -95,9 +103,9 @@ public class ServicioOposicion {
 	@PreAuthorize("hasRole('ADMINISTRADOR')")
 	public OposicionDto modificar(long id, OposicionPeticion peticion) {
 		Oposicion o = buscar(id);
-		comprobarVersion(o, peticion.version());
+		o.comprobarVersion(peticion.version());
 		o.setTitulo(peticion.titulo().strip());
-		o.setDescripcion(limpiar(peticion.descripcion()));
+		o.setDescripcion(Textos.limpiar(peticion.descripcion()));
 		o.setNivel(nivel(peticion.nivel()));
 		if (peticion.activa() != null) {
 			o.setActiva(peticion.activa());
@@ -116,32 +124,31 @@ public class ServicioOposicion {
 	public void eliminar(long id, Long version) {
 		Oposicion o = buscar(id);
 		if (version != null) {
-			comprobarVersion(o, version);
+			o.comprobarVersion(version);
 		}
+		if (convocatorias.existsByOposicionId(id)) {
+			throw ErrorNegocio.reglaIncumplida("oposicion-con-convocatorias",
+					"No se puede borrar una oposición con convocatorias. Bórralas antes o desactívala.");
+		}
+		eventos.publishEvent(new OposicionAEliminar(id));
 		o.marcarEliminada(reloj.instant());
 		repositorio.delete(o);
 	}
 
-	private Oposicion buscar(long id) {
+	/**
+	 * Entidad para que otros módulos (temario, convocatorias) se relacionen con ella.
+	 *
+	 * @param id id de la oposición
+	 * @return oposición no eliminada
+	 */
+	@Transactional(readOnly = true)
+	public Oposicion buscar(long id) {
 		return repositorio.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("oposición", id));
 	}
 
 	private NivelOposicion nivel(String codigo) {
-		return niveles.findByCodigo(codigo)
-				.orElseThrow(() -> ErrorNegocio.reglaIncumplida("nivel-desconocido", "No existe el nivel " + codigo));
+		return niveles.exigir(codigo, "nivel de oposición");
 	}
 
-	private static void comprobarVersion(Oposicion o, Long version) {
-		if (version == null) {
-			throw ErrorNegocio.reglaIncumplida("version-obligatoria",
-					"Indica la versión que has leído para modificar el registro.");
-		}
-		if (!Objects.equals(o.getVersion(), version)) {
-			throw ErrorNegocio.versionObsoleta();
-		}
-	}
 
-	private static String limpiar(String texto) {
-		return texto == null || texto.isBlank() ? null : texto.strip();
-	}
 }

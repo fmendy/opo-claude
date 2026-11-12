@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -52,6 +53,19 @@ public class ManejadorErrores extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(ObjectOptimisticLockingFailureException.class)
 	public ProblemDetail concurrencia(ObjectOptimisticLockingFailureException ex) {
 		return errorNegocio(ErrorNegocio.versionObsoleta());
+	}
+
+	/**
+	 * Restricción de la base de datos (normalmente un valor único repetido).
+	 *
+	 * @param ex error
+	 * @return problema 409
+	 */
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	public ProblemDetail integridad(DataIntegrityViolationException ex) {
+		LOG.info("Violación de integridad: {}", ex.getMostSpecificCause().getMessage());
+		return Problemas.crear(HttpStatus.CONFLICT, "conflicto-datos", "Conflict",
+				"Los datos chocan con otro registro existente (por ejemplo, un valor que debe ser único).");
 	}
 
 	/**
