@@ -1,0 +1,59 @@
+# Despliegue base (tipo producción). En local, `docker compose up` añade además
+# docker-compose.override.yml (perfil dev, puertos abiertos, Mailpit y Adminer).
+# Variables: copia .env.example a .env y ajústalas.
+name: opo
+
+services:
+  bd:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+    environment:
+      MYSQL_DATABASE: oposiciones
+      MYSQL_USER: ${OPO_BD_USUARIO:-opo}
+      MYSQL_PASSWORD: ${OPO_BD_PASSWORD:?Define OPO_BD_PASSWORD en .env}
+      MYSQL_ROOT_PASSWORD: ${OPO_BD_ROOT_PASSWORD:?Define OPO_BD_ROOT_PASSWORD en .env}
+    volumes:
+      - datos-bd:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      bd:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${OPO_PERFIL:-prod}
+      OPO_BD_URL: jdbc:mysql://bd:3306/oposiciones?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8
+      OPO_BD_USUARIO: ${OPO_BD_USUARIO:-opo}
+      OPO_BD_PASSWORD: ${OPO_BD_PASSWORD}
+      OPO_JWT_SECRETO: ${OPO_JWT_SECRETO:?Define OPO_JWT_SECRETO en .env (32+ caracteres aleatorios)}
+      OPO_URL_FRONTEND: ${OPO_URL_FRONTEND:-http://localhost:8000}
+      OPO_CORS_ORIGENES: ${OPO_URL_FRONTEND:-http://localhost:8000}
+      OPO_ADMIN_NICK: ${OPO_ADMIN_NICK:-}
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${OPO_PUERTO_WEB:-8000}:8080"
+
+volumes:
+  datos-bd:

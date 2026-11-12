@@ -1,0 +1,50 @@
+# Desarrollo local (se aplica solo con `docker compose up`).
+# - Backend con perfil dev (acceso de desarrollo habilitado) y puerto 8080 abierto.
+# - Frontend con Vite y recarga en caliente en http://localhost:5173
+#   (la versión Nginx de producción sigue en http://localhost:8000).
+# - Mailpit (correo de pruebas) y Adminer (consulta de la BD).
+# Para la recarga en caliente del backend, ejecútalo desde el IDE contra `docker compose up bd`.
+services:
+  bd:
+    ports:
+      - "${OPO_PUERTO_BD:-3307}:3306"
+
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      OPO_URL_FRONTEND: http://localhost:5173
+      OPO_CORS_ORIGENES: http://localhost:5173,http://localhost:8000
+    ports:
+      - "8080:8080"
+
+  frontend-dev:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    environment:
+      OPO_API_URL: http://backend:8080
+    volumes:
+      - ./frontend:/app
+      - modulos-frontend:/app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  correo-dev:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  adminer:
+    image: adminer:5
+    environment:
+      ADMINER_DEFAULT_SERVER: bd
+    ports:
+      - "8081:8080"
+    depends_on:
+      - bd
+
+volumes:
+  modulos-frontend:

@@ -1,0 +1,14 @@
+# Producción: todos los secretos por variables de entorno (o Docker secrets).
+# Si falta OPO_JWT_SECRETO la aplicación no arranca (validación de PropiedadesSeguridad).
+opo:
+  seguridad:
+    acceso-desarrollo-habilitado: false
+
+springdoc:
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs

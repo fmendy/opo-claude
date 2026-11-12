@@ -1,0 +1,147 @@
+package es.oposiciones.oposicion;
+
+import java.time.Clock;
+import java.util.Objects;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import es.oposiciones.catalogo.NivelOposicion;
+import es.oposiciones.catalogo.NivelOposicionRepositorio;
+import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.comun.web.Pagina;
+
+/**
+ * Casos de uso de oposiciones. La lectura es pública; el mantenimiento es de administración.
+ */
+@Service
+public class ServicioOposicion {
+
+	private final OposicionRepositorio repositorio;
+	private final NivelOposicionRepositorio niveles;
+	private final OposicionMapper mapper;
+	private final Clock reloj;
+
+	/**
+	 * @param repositorio repositorio de oposiciones
+	 * @param niveles     repositorio de niveles
+	 * @param mapper      conversor a DTO
+	 * @param reloj       reloj UTC
+	 */
+	public ServicioOposicion(OposicionRepositorio repositorio, NivelOposicionRepositorio niveles,
+			OposicionMapper mapper, Clock reloj) {
+		this.repositorio = repositorio;
+		this.niveles = niveles;
+		this.mapper = mapper;
+		this.reloj = reloj;
+	}
+
+	/**
+	 * @param pageable paginación
+	 * @return oposiciones activas
+	 */
+	@Transactional(readOnly = true)
+	public Pagina<OposicionDto> listarActivas(Pageable pageable) {
+		return Pagina.de(repositorio.findByActivaTrue(pageable), mapper::aDto);
+	}
+
+	/**
+	 * @param pageable paginación
+	 * @return todas las oposiciones no eliminadas
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public Pagina<OposicionDto> listarTodas(Pageable pageable) {
+		return Pagina.de(repositorio.findAllBy(pageable), mapper::aDto);
+	}
+
+	/**
+	 * @param id         id
+	 * @param soloActiva si se debe ocultar cuando está inactiva (vista pública)
+	 * @return oposición
+	 */
+	@Transactional(readOnly = true)
+	public OposicionDto obtener(long id, boolean soloActiva) {
+		Oposicion o = buscar(id);
+		if (soloActiva && !o.isActiva()) {
+			throw ErrorNegocio.noEncontrado("oposición", id);
+		}
+		return mapper.aDto(o);
+	}
+
+	/**
+	 * @param peticion datos
+	 * @return oposición creada
+	 */
+	@Transactional
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public OposicionDto crear(OposicionPeticion peticion) {
+		Oposicion o = new Oposicion(peticion.titulo().strip(), limpiar(peticion.descripcion()),
+				nivel(peticion.nivel()));
+		if (peticion.activa() != null) {
+			o.setActiva(peticion.activa());
+		}
+		return mapper.aDto(repositorio.saveAndFlush(o));
+	}
+
+	/**
+	 * @param id       id
+	 * @param peticion datos con la versión leída
+	 * @return oposición modificada
+	 */
+	@Transactional
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public OposicionDto modificar(long id, OposicionPeticion peticion) {
+		Oposicion o = buscar(id);
+		comprobarVersion(o, peticion.version());
+		o.setTitulo(peticion.titulo().strip());
+		o.setDescripcion(limpiar(peticion.descripcion()));
+		o.setNivel(nivel(peticion.nivel()));
+		if (peticion.activa() != null) {
+			o.setActiva(peticion.activa());
+		}
+		return mapper.aDto(repositorio.saveAndFlush(o));
+	}
+
+	/**
+	 * Borrado lógico.
+	 *
+	 * @param id      id
+	 * @param version versión leída (opcional; si se envía debe coincidir)
+	 */
+	@Transactional
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public void eliminar(long id, Long version) {
+		Oposicion o = buscar(id);
+		if (version != null) {
+			comprobarVersion(o, version);
+		}
+		o.marcarEliminada(reloj.instant());
+		repositorio.delete(o);
+	}
+
+	private Oposicion buscar(long id) {
+		return repositorio.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("oposición", id));
+	}
+
+	private NivelOposicion nivel(String codigo) {
+		return niveles.findByCodigo(codigo)
+				.orElseThrow(() -> ErrorNegocio.reglaIncumplida("nivel-desconocido", "No existe el nivel " + codigo));
+	}
+
+	private static void comprobarVersion(Oposicion o, Long version) {
+		if (version == null) {
+			throw ErrorNegocio.reglaIncumplida("version-obligatoria",
+					"Indica la versión que has leído para modificar el registro.");
+		}
+		if (!Objects.equals(o.getVersion(), version)) {
+			throw ErrorNegocio.versionObsoleta();
+		}
+	}
+
+	private static String limpiar(String texto) {
+		return texto == null || texto.isBlank() ? null : texto.strip();
+	}
+}

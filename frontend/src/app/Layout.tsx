@@ -1,0 +1,122 @@
+import { BarChart3, BookOpenCheck, Home, LogIn, LogOut, Monitor, Moon, Shuffle, Sun, UserRound } from 'lucide-react'
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link, NavLink, Outlet } from 'react-router'
+import { api } from '@/api/cliente'
+import { useSesion } from '@/auth/sesion'
+import { Boton } from '@/componentes/ui/boton'
+import { aplicarTema, useTema, type Tema } from '@/lib/tema'
+import { cn } from '@/lib/utils'
+
+const SIGUIENTE_TEMA: Record<Tema, Tema> = { sistema: 'claro', claro: 'oscuro', oscuro: 'sistema' }
+
+/** Estructura común: cabecera, navegación (inferior en móvil) y contenido. */
+export function Layout() {
+  const { t } = useTranslation()
+  const usuario = useSesion((s) => s.usuario)
+  const { tema, cambiar } = useTema()
+
+  useEffect(() => {
+    aplicarTema(tema)
+    const consulta = window.matchMedia('(prefers-color-scheme: dark)')
+    const alCambiar = () => aplicarTema(useTema.getState().tema)
+    consulta.addEventListener('change', alCambiar)
+    return () => consulta.removeEventListener('change', alCambiar)
+  }, [tema])
+
+  const enlaces = [
+    { a: '/', icono: Home, texto: t('nav.inicio') },
+    { a: '/practicar', icono: Shuffle, texto: t('nav.practicar') },
+    { a: '/examenes', icono: BookOpenCheck, texto: t('nav.examenes') },
+    { a: '/estadisticas', icono: BarChart3, texto: t('nav.estadisticas') },
+  ]
+  const IconoTema = tema === 'oscuro' ? Moon : tema === 'claro' ? Sun : Monitor
+
+  async function salir() {
+    const { tokenRefresco, cerrar } = useSesion.getState()
+    if (tokenRefresco) await api.POST('/api/v1/auth/salir', { body: { tokenRefresco } }).catch(() => undefined)
+    cerrar()
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-marca focus:px-4 focus:py-2 focus:text-marca-contraste">
+        {t('app.saltarContenido')}
+      </a>
+
+      <header className="sticky top-0 z-30 border-b border-borde/70 bg-fondo/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4">
+          <Link to="/" className="flex items-center gap-2 font-titulo text-xl font-extrabold">
+            <span aria-hidden className="grid size-8 place-items-center rounded-xl bg-marca text-marca-contraste">
+              O
+            </span>
+            {t('app.nombre')}
+          </Link>
+
+          <nav aria-label="Principal" className="ml-6 hidden gap-1 md:flex">
+            {enlaces.map(({ a, texto }) => (
+              <NavLink
+                key={a}
+                to={a}
+                end={a === '/'}
+                className={({ isActive }) =>
+                  cn('rounded-full px-4 py-2 text-sm font-semibold transition-colors', isActive ? 'bg-marca-suave text-texto' : 'text-texto-suave hover:text-texto')
+                }
+              >
+                {texto}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-1">
+            <Boton variante="fantasma" tamano="icono" onClick={() => cambiar(SIGUIENTE_TEMA[tema])} aria-label={`${t('nav.tema')} (${tema})`}>
+              <IconoTema />
+            </Boton>
+            {usuario ? (
+              <>
+                <Boton variante="fantasma" tamano="sm" comoHijo>
+                  <Link to="/cuenta">
+                    <UserRound /> <span className="hidden sm:inline">{usuario.nick}</span>
+                  </Link>
+                </Boton>
+                <Boton variante="fantasma" tamano="icono" onClick={() => void salir()} aria-label={t('nav.salir')}>
+                  <LogOut />
+                </Boton>
+              </>
+            ) : (
+              <Boton tamano="sm" comoHijo>
+                <Link to="/entrar">
+                  <LogIn /> {t('nav.entrar')}
+                </Link>
+              </Boton>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-6 md:pb-12">
+        <Outlet />
+      </main>
+
+      {/* Navegación inferior en móvil: pulgar primero. */}
+      <nav aria-label="Principal móvil" className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+        <ul className="grid grid-cols-4">
+          {enlaces.map(({ a, icono: Icono, texto }) => (
+            <li key={a}>
+              <NavLink
+                to={a}
+                end={a === '/'}
+                className={({ isActive }) =>
+                  cn('flex flex-col items-center gap-1 py-2.5 text-xs font-semibold', isActive ? 'text-marca' : 'text-texto-suave')
+                }
+              >
+                <Icono className="size-6" aria-hidden />
+                {texto}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  )
+}

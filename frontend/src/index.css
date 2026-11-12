@@ -1,0 +1,112 @@
+/*
+ * Sistema de diseño.
+ * - Tokens semánticos como variables CSS (claro por defecto, oscuro con .dark).
+ * - Tailwind v4 los expone como utilidades: bg-fondo, text-texto, bg-marca, etc.
+ * - Tipografías autoalojadas (@fontsource): no se envía la IP del usuario a terceros.
+ * Contrastes de texto comprobados para WCAG 2.1 AA (≥ 4.5:1 en texto normal).
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --fondo: oklch(0.975 0.006 95);
+  --superficie: oklch(1 0 0);
+  --superficie-2: oklch(0.955 0.008 95);
+  --texto: oklch(0.22 0.02 270);
+  --texto-suave: oklch(0.45 0.02 270);
+  --borde: oklch(0.89 0.01 95);
+
+  --marca: oklch(0.45 0.19 268);
+  --marca-hover: oklch(0.39 0.19 268);
+  --marca-suave: oklch(0.94 0.035 268);
+  --marca-contraste: oklch(0.99 0 0);
+
+  --acento: oklch(0.78 0.16 70);
+  --acento-contraste: oklch(0.25 0.05 60);
+
+  --acierto: oklch(0.52 0.14 155);
+  --acierto-suave: oklch(0.95 0.05 155);
+  --fallo: oklch(0.53 0.2 25);
+  --fallo-suave: oklch(0.95 0.035 25);
+
+  --foco: oklch(0.6 0.2 268);
+  color-scheme: light;
+}
+
+.dark {
+  --fondo: oklch(0.17 0.015 270);
+  --superficie: oklch(0.215 0.018 270);
+  --superficie-2: oklch(0.26 0.02 270);
+  --texto: oklch(0.95 0.01 95);
+  --texto-suave: oklch(0.75 0.015 270);
+  --borde: oklch(0.33 0.02 270);
+
+  --marca: oklch(0.72 0.14 268);
+  --marca-hover: oklch(0.78 0.12 268);
+  --marca-suave: oklch(0.3 0.06 268);
+  --marca-contraste: oklch(0.18 0.03 268);
+
+  --acento: oklch(0.8 0.15 75);
+  --acento-contraste: oklch(0.22 0.05 60);
+
+  --acierto: oklch(0.74 0.15 155);
+  --acierto-suave: oklch(0.3 0.06 155);
+  --fallo: oklch(0.72 0.17 25);
+  --fallo-suave: oklch(0.31 0.07 25);
+
+  --foco: oklch(0.75 0.15 268);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+  --color-marca: var(--marca);
+  --color-marca-hover: var(--marca-hover);
+  --color-marca-suave: var(--marca-suave);
+  --color-marca-contraste: var(--marca-contraste);
+  --color-acento: var(--acento);
+  --color-acento-contraste: var(--acento-contraste);
+  --color-acierto: var(--acierto);
+  --color-acierto-suave: var(--acierto-suave);
+  --color-fallo: var(--fallo);
+  --color-fallo-suave: var(--fallo-suave);
+  --color-foco: var(--foco);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-tarjeta: 1.25rem;
+  --shadow-tarjeta: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -12px oklch(0.3 0.05 268 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-fondo text-texto font-sans antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    @apply font-titulo tracking-tight;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

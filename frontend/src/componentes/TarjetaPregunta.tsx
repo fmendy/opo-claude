@@ -1,0 +1,201 @@
+import { Check, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useId, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Boton } from '@/componentes/ui/boton'
+import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
+import { cn } from '@/lib/utils'
+
+export interface OpcionPregunta {
+  id: number
+  texto: string
+}
+
+/** Resultado de corregir: lo devuelve el servidor, nunca viaja antes de responder. */
+export interface Correccion {
+  opcionCorrectaId: number
+  explicacion?: string
+  fundamento?: string
+}
+
+export interface PropsTarjetaPregunta {
+  enunciado: string
+  /** Opciones ya barajadas por el servidor; se muestran en este orden. */
+  opciones: OpcionPregunta[]
+  metadatos?: string[]
+  corregir: (opcionId: number) => Promise<Correccion>
+  alSiguiente?: () => void
+}
+
+const LETRAS = 'ABCDEF'
+
+/**
+ * Tarjeta de pregunta tipo test: elegir, corregir y ver la explicación.
+ * Accesible con teclado (1–6 o A–F para elegir, Intro para corregir) y lector de pantalla.
+ */
+export function TarjetaPregunta({ enunciado, opciones, metadatos = [], corregir, alSiguiente }: PropsTarjetaPregunta) {
+  const { t } = useTranslation()
+  const id = useId()
+  const reducido = useReducedMotion()
+  const [elegida, setElegida] = useState<number | null>(null)
+  const [correccion, setCorreccion] = useState<Correccion | null>(null)
+  const [enviando, setEnviando] = useState(false)
+
+  const corregida = correccion !== null
+  const acertada = corregida && elegida === correccion.opcionCorrectaId
+
+  const enviar = useCallback(async () => {
+    if (elegida === null || corregida || enviando) return
+    setEnviando(true)
+    try {
+      setCorreccion(await corregir(elegida))
+    } finally {
+      setEnviando(false)
+    }
+  }, [elegida, corregida, enviando, corregir])
+
+  useEffect(() => {
+    const alPulsar = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      const tecla = e.key.toUpperCase()
+      const indice = /^[1-6]$/.test(tecla) ? Number(tecla) - 1 : LETRAS.indexOf(tecla)
+      if (!corregida && indice >= 0 && indice < opciones.length) {
+        setElegida(opciones[indice]!.id)
+      } else if (e.key === 'Enter') {
+        if (corregida) alSiguiente?.()
+        else void enviar()
+      }
+    }
+    window.addEventListener('keydown', alPulsar)
+    return () => window.removeEventListener('keydown', alPulsar)
+  }, [opciones, corregida, enviar, alSiguiente])
+
+  return (
+    <Tarjeta className="relative overflow-hidden">
+      {metadatos.length > 0 && (
+        <div className="mb-4 flex flex-wrap gap-2">
+          {metadatos.map((m) => (
+            <Etiqueta key={m}>{m}</Etiqueta>
+          ))}
+        </div>
+      )}
+
+      <h2 id={`${id}-enunciado`} className="text-xl font-semibold leading-snug sm:text-2xl">
+        {enunciado}
+      </h2>
+
+      <div role="radiogroup" aria-labelledby={`${id}-enunciado`} className="mt-5 grid gap-3">
+        {opciones.map((o, i) => {
+          const esElegida = elegida === o.id
+          const esCorrecta = corregida && o.id === correccion.opcionCorrectaId
+          const esFallo = corregida && esElegida && !esCorrecta
+          return (
+            <motion.button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={esElegida}
+              disabled={corregida}
+              onClick={() => setElegida(o.id)}
+              animate={esFallo && !reducido ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
+              transition={{ duration: 0.4 }}
+              whileTap={corregida || reducido ? undefined : { scale: 0.98 }}
+              className={cn(
+                'flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base transition-colors',
+                'disabled:cursor-default',
+                !corregida && !esElegida && 'border-borde bg-superficie hover:border-marca/50 hover:bg-marca-suave/40',
+                !corregida && esElegida && 'border-marca bg-marca-suave',
+                esCorrecta && 'border-acierto bg-acierto-suave',
+                esFallo && 'border-fallo bg-fallo-suave',
+                corregida && !esCorrecta && !esFallo && 'border-borde opacity-60',
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  'grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold',
+                  esCorrecta ? 'bg-acierto text-white' : esFallo ? 'bg-fallo text-white' : esElegida ? 'bg-marca text-marca-contraste' : 'bg-superficie-2 text-texto-suave',
+                )}
+              >
+                {esCorrecta ? <Check className="size-4" /> : esFallo ? <X className="size-4" /> : LETRAS[i]}
+              </span>
+              <span className="flex-1">{o.texto}</span>
+            </motion.button>
+          )
+        })}
+      </div>
+
+      <div aria-live="polite" className="mt-5">
+        <AnimatePresence mode="wait">
+          {corregida ? (
+            <motion.div
+              key="resultado"
+              initial={reducido ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-3"
+            >
+              <p className={cn('font-titulo text-lg font-bold', acertada ? 'text-acierto' : 'text-fallo')}>
+                {acertada ? t('pregunta.correcta') : t('pregunta.incorrecta')}
+              </p>
+              {correccion.explicacion && (
+                <div className="rounded-2xl bg-superficie-2 p-4 text-sm leading-relaxed">
+                  <p className="mb-1 font-semibold">{t('pregunta.explicacion')}</p>
+                  <p>{correccion.explicacion}</p>
+                  {correccion.fundamento && (
+                    <p className="mt-2 text-texto-suave">
+                      {t('pregunta.fundamento')}: {correccion.fundamento}
+                    </p>
+                  )}
+                </div>
+              )}
+              {alSiguiente && (
+                <Boton onClick={alSiguiente} className="w-full sm:w-auto">
+                  {t('pregunta.siguiente')}
+                </Boton>
+              )}
+            </motion.div>
+          ) : (
+            <motion.div key="corregir" exit={reducido ? undefined : { opacity: 0 }}>
+              <Boton
+                onClick={() => void enviar()}
+                disabled={elegida === null || enviando}
+                tamano="lg"
+                className="w-full sm:w-auto"
+              >
+                {elegida === null ? t('pregunta.elige') : t('pregunta.corregir')}
+              </Boton>
+              <p className="mt-3 hidden text-xs text-texto-suave sm:block">
+                {t('pregunta.atajos', { n: opciones.length, letra: LETRAS[opciones.length - 1] })}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <AnimatePresence>{acertada && !reducido && <Celebracion />}</AnimatePresence>
+    </Tarjeta>
+  )
+}
+
+/** Pequeña explosión de confeti al acertar (se omite con movimiento reducido). */
+function Celebracion() {
+  const piezas = Array.from({ length: 18 }, (_, i) => i)
+  const colores = ['var(--acento)', 'var(--marca)', 'var(--acierto)']
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {piezas.map((i) => {
+        const angulo = (i / piezas.length) * Math.PI * 2
+        return (
+          <motion.span
+            key={i}
+            className="absolute left-1/2 top-1/2 size-2 rounded-sm"
+            style={{ background: colores[i % colores.length] }}
+            initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
+            animate={{ x: Math.cos(angulo) * 160, y: Math.sin(angulo) * 110 - 40, opacity: 0, rotate: 200 }}
+            transition={{ duration: 0.9, ease: 'easeOut' }}
+          />
+        )
+      })}
+    </div>
+  )
+}

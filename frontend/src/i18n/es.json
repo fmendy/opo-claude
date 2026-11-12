@@ -1,0 +1,52 @@
+{
+  "app": {
+    "nombre": "Oposiciones",
+    "saltarContenido": "Saltar al contenido"
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "practicar": "Practicar",
+    "examenes": "Exámenes",
+    "estadisticas": "Estadísticas",
+    "cuenta": "Mi cuenta",
+    "entrar": "Entrar",
+    "salir": "Salir",
+    "tema": "Cambiar tema"
+  },
+  "inicio": {
+    "titulo": "¿Qué toca estudiar hoy?",
+    "subtitulo": "Preguntas aleatorias, exámenes oficiales y estadísticas para saber dónde fallas.",
+    "preguntaAleatoria": "Pregunta aleatoria",
+    "hacerExamen": "Hacer un examen",
+    "oposiciones": "Oposiciones",
+    "sinOposiciones": "Todavía no hay oposiciones publicadas.",
+    "errorCarga": "No se han podido cargar las oposiciones."
+  },
+  "acceso": {
+    "titulo": "Entrar",
+    "telegram": "Entrar con Telegram",
+    "telegramPronto": "El acceso con Telegram llega en la fase 1.",
+    "canjeando": "Comprobando tu enlace de acceso…",
+    "enlaceInvalido": "El enlace no es válido o ha caducado. Pide uno nuevo.",
+    "desarrollo": "Acceso de desarrollo",
+    "desarrolloAyuda": "Solo existe en local. Crea el usuario si no existe y entra con él.",
+    "nick": "Nick",
+    "rol": "Rol"
+  },
+  "pregunta": {
+    "corregir": "Corregir",
+    "siguiente": "Siguiente",
+    "correcta": "¡Correcta!",
+    "incorrecta": "No es correcta",
+    "explicacion": "Explicación",
+    "fundamento": "Fundamento legal",
+    "elige": "Elige una respuesta",
+    "atajos": "Atajos: teclas 1–{{n}} o A–{{letra}} para elegir, Intro para corregir."
+  },
+  "comun": {
+    "proximamente": "Próximamente",
+    "volverInicio": "Volver al inicio",
+    "noEncontrada": "Esta página no existe.",
+    "cargando": "Cargando…"
+  }
+}

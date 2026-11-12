@@ -1,0 +1,77 @@
+# Configuración común. Los valores sensibles llegan por variables de entorno OPO_*.
+spring:
+  application:
+    name: oposiciones-backend
+  profiles:
+    default: dev
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${OPO_BD_URL:jdbc:mysql://localhost:3307/oposiciones?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8}
+    username: ${OPO_BD_USUARIO:opo}
+    password: ${OPO_BD_PASSWORD:opo}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        type:
+          preferred_instant_jdbc_type: TIMESTAMP
+      org:
+        hibernate:
+          envers:
+            audit_table_suffix: _aud
+            revision_field_name: revision_id
+            revision_type_field_name: tipo_revision
+            store_data_at_delete: true
+  flyway:
+    locations: classpath:db/migration
+  cache:
+    type: caffeine
+    cache-names: catalogos
+    caffeine:
+      spec: maximumSize=200,expireAfterWrite=1h,recordStats
+  data:
+    web:
+      pageable:
+        page-parameter: pagina
+        size-parameter: tamano
+        max-page-size: 100
+      sort:
+        sort-parameter: orden
+
+server:
+  # Detrás de Nginx: se usan X-Forwarded-* para conocer la IP real del cliente.
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  pattern:
+    correlation: "[%X{idPeticion:-}] "
+
+opo:
+  seguridad:
+    jwt-secreto: ${OPO_JWT_SECRETO:}
+    url-frontend: ${OPO_URL_FRONTEND:http://localhost:5173}
+    cors-origenes: ${OPO_CORS_ORIGENES:http://localhost:5173}
+  admin:
+    inicial:
+      nick: ${OPO_ADMIN_NICK:}
+  registro:
+    email:
+      habilitado: false

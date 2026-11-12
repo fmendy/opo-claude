@@ -1,0 +1,4 @@
+opo:
+  seguridad:
+    jwt-secreto: clave-de-pruebas-con-mas-de-32-bytes-de-longitud
+    acceso-desarrollo-habilitado: false

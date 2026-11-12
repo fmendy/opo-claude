@@ -1,0 +1,9 @@
+# Perfil de desarrollo local. NUNCA usar estos valores en producción.
+opo:
+  seguridad:
+    jwt-secreto: ${OPO_JWT_SECRETO:solo-desarrollo-clave-jwt-de-al-menos-32-bytes}
+    acceso-desarrollo-habilitado: true
+
+logging:
+  level:
+    es.oposiciones: DEBUG

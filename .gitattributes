@@ -1,0 +1,7 @@
+# Finales de línea LF en el repositorio (el CI y las imágenes Docker corren en Linux).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.pdf binary
+*.png binary
+*.jpg binary
