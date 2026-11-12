@@ -273,6 +273,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/telegram/iniciar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Empieza el acceso por Telegram: devuelve el enlace al bot */
+        post: operations["iniciarTelegram"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/telegram/estado": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Estado del acceso por Telegram; entrega la sesión al confirmarse */
+        post: operations["estadoTelegram"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/salir": {
         parameters: {
             query?: never;
@@ -1237,8 +1271,20 @@ export interface components {
             /** Format: int32 */
             incidenciasOmitidas?: number;
         };
-        PeticionRefresco: {
-            tokenRefresco: string;
+        InicioTelegram: {
+            token?: string;
+            enlace?: string;
+            bot?: string;
+            /** Format: date-time */
+            caduca?: string;
+        };
+        PeticionEstado: {
+            token: string;
+        };
+        Estado: {
+            /** @enum {string} */
+            estado?: "PENDIENTE" | "ESPERANDO_CONFIRMACION" | "CONFIRMADA" | "CADUCADA";
+            sesion?: components["schemas"]["ParTokens"];
         };
         ParTokens: {
             tokenAcceso?: string;
@@ -1246,6 +1292,9 @@ export interface components {
             /** Format: int64 */
             expiraEn?: number;
             tipo?: string;
+        };
+        PeticionRefresco: {
+            tokenRefresco: string;
         };
         PeticionCanje: {
             token: string;
@@ -2162,6 +2211,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["VistaPrevia"];
+                };
+            };
+        };
+    };
+    iniciarTelegram: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InicioTelegram"];
+                };
+            };
+        };
+    };
+    estadoTelegram: {
+        parameters: {
+            query?: never;
+            header?: {
+                "User-Agent"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEstado"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Estado"];
                 };
             };
         };

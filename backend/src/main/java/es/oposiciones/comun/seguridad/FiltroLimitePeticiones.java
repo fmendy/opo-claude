@@ -69,8 +69,11 @@ public class FiltroLimitePeticiones extends OncePerRequestFilter {
 				new Regla("corregir", HttpMethod.POST, List.of("/api/v1/preguntas/*/corregir"),
 						p.corregirAnonimo(), p.corregirUsuario(), false, MINUTO),
 				new Regla("acceso", HttpMethod.POST,
-						List.of("/api/v1/auth/enlace/**", "/api/v1/auth/desarrollo/**", "/api/v1/auth/telegram/**"),
+						List.of("/api/v1/auth/enlace/**", "/api/v1/auth/desarrollo/**", "/api/v1/auth/telegram/iniciar"),
 						p.acceso(), p.acceso(), true, MINUTO),
+				// La web consulta el estado cada 2 s mientras el usuario abre el bot
+				new Regla("estado-telegram", HttpMethod.POST, List.of("/api/v1/auth/telegram/estado"),
+						p.estadoTelegram(), p.estadoTelegram(), true, MINUTO),
 				new Regla("reportes", HttpMethod.POST, List.of("/api/v1/preguntas/*/reportes"),
 						0, p.reportes(), false, HORA),
 				new Regla("importaciones", HttpMethod.POST, List.of("/api/v1/importaciones"),

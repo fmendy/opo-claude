@@ -29,8 +29,10 @@ docker compose up --build
 | MySQL desde el host (IDE) | `localhost:3307` (cambia con `OPO_PUERTO_BD`) |
 | Mailpit (correo de pruebas) | http://localhost:8025 |
 
-**Entrar en local:** en `/entrar` hay un *acceso de desarrollo* que crea el usuario con el rol que elijas.
-Solo existe con el perfil `dev`; en producción la ruta no existe (404). El acceso real por Telegram llega en la fase 1.
+**Entrar en local:** en `/entrar`, con Telegram (necesita `OPO_TELEGRAM_TOKEN` y `OPO_TELEGRAM_MODO=POLLING` en
+`.env`) o con el *acceso de desarrollo*, que crea el usuario con el rol que elijas. Este último solo existe con el perfil
+`dev`; en producción la ruta no existe (404). En producción el bot usa webhook: define `OPO_TELEGRAM_MODO=WEBHOOK`,
+`OPO_TELEGRAM_URL_WEBHOOK` (HTTPS público) y `OPO_TELEGRAM_SECRETO_WEBHOOK`.
 
 **Administrador:** los administradores solo se crean desde el backend. Con `OPO_ADMIN_NICK=admin` en `.env`,
 al arrancar se crea (si no existe) y el registro del backend muestra un enlace de acceso de un solo uso
@@ -106,6 +108,11 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Confirmar una importación | síncrono | En segundo plano: `POST /confirmar` responde 202 y el cliente consulta el lote hasta IMPORTADA | 1000 preguntas tardan ~35 s; 5000 superarían el tiempo de espera de Nginx. Si el backend se reinicia a medias, el lote queda en IMPORTANDO |
 | Duplicados al importar | se muestran en la vista previa | Los idénticos (mismo hash que una pregunta visible o que otra fila) no se importan; los parecidos (texto completo + 70 % de palabras en común) solo se avisan | Importar dos veces el mismo fichero no debe duplicar el banco |
 | Posición fija en CSV | — | Las opciones tipo «ninguna de las anteriores» se marcan solas con posición fija | La plantilla del plan no tiene esa columna y barajarlas rompería la pregunta |
+| Bot de Telegram | telegrambots (webhook) | Cliente propio de la Bot API con `RestClient`; webhook en producción y sondeo (`getUpdates`) en local | La API es JSON sencillo; en local no hay URL pública para el webhook |
+| Acceso por Telegram: sondeo de la web | la web continúa sola si el usuario aceptó | La web solo recibe la sesión si el usuario pulsa «Sí, soy yo» en el bot | Sin confirmación, quien enviara a otro un enlace al bot creado por él se quedaría con su sesión |
+| `GET /auth/telegram/estado` | GET | `POST` con el token en el cuerpo | Que el token no quede en los registros de acceso de Nginx |
+| `token_acceso` | — | Columna `fecha_confirmacion` (V10) | Guarda cuándo confirmó el usuario en el bot |
+| Nick de los usuarios de Telegram | — | Se deriva del alias (minúsculas, sin símbolos), con sufijo si ya existe | El nick es obligatorio y único; el alias solo se guarda como dato informativo |
 
 ## Estado
 
@@ -123,7 +130,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 4 | Estadísticas por categoría, tema y oposición, evolución y media de usuarios; pantalla `/estadisticas` | Hecho |
 | 5 | Reportes con regla de 3 y cola de revisión; pantalla `/admin/revision` | Hecho |
 | 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
-| 7 | Acceso por Telegram | Pendiente (necesita el bot de BotFather) |
+| 7 | Acceso por Telegram (bot `@oposiciones_web_bot`) y avisos al autor de una pregunta reportada | Hecho |
 
 Falta también la administración de contenido en el frontend (oposiciones, temas, categorías, normas, convocatorias) y el
 editor de preguntas propias: hoy se gestionan por la API (Swagger UI).

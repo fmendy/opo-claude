@@ -27,13 +27,24 @@
   "acceso": {
     "titulo": "Entrar",
     "telegram": "Entrar con Telegram",
-    "telegramPronto": "El acceso con Telegram llega en la fase 1.",
     "canjeando": "Comprobando tu enlace de acceso…",
     "enlaceInvalido": "El enlace no es válido o ha caducado. Pide uno nuevo.",
     "desarrollo": "Acceso de desarrollo",
     "desarrolloAyuda": "Solo existe en local. Crea el usuario si no existe y entra con él.",
     "nick": "Nick",
-    "rol": "Rol"
+    "rol": "Rol",
+    "telegramAyuda": "Sin contraseñas: tu cuenta es tu chat de Telegram. Si es la primera vez, se crea sola.",
+    "telegramNoDisponible": "El acceso con Telegram no está disponible ahora mismo. Inténtalo más tarde.",
+    "telegramCaducado": "El enlace ha caducado (dura 5 minutos). Pide otro.",
+    "telegramOtraVez": "Pedir otro enlace",
+    "abrirTelegram": "Abrir @{{bot}} en Telegram",
+    "qr": "Código QR para abrir el bot desde el móvil",
+    "pasoAbrir": "Abre el bot (o escanea el código con el móvil).",
+    "pasoIniciar": "Pulsa «Iniciar» en Telegram.",
+    "pasoConfirmar": "Pulsa «Sí, soy yo»: esta página seguirá sola.",
+    "esperandoBot": "Esperando a que abras el bot…",
+    "esperandoConfirmacion": "Ya te hemos reconocido: pulsa «Sí, soy yo» en Telegram.",
+    "entrando": "¡Hecho! Entrando…"
   },
   "pregunta": {
     "corregir": "Corregir",

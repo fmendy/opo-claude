@@ -39,6 +39,11 @@ services:
       OPO_URL_FRONTEND: ${OPO_URL_FRONTEND:-http://localhost:8000}
       OPO_CORS_ORIGENES: ${OPO_URL_FRONTEND:-http://localhost:8000}
       OPO_ADMIN_NICK: ${OPO_ADMIN_NICK:-}
+      OPO_TELEGRAM_TOKEN: ${OPO_TELEGRAM_TOKEN:-}
+      OPO_TELEGRAM_BOT: ${OPO_TELEGRAM_BOT:-oposiciones_web_bot}
+      OPO_TELEGRAM_MODO: ${OPO_TELEGRAM_MODO:-DESACTIVADO}
+      OPO_TELEGRAM_URL_WEBHOOK: ${OPO_TELEGRAM_URL_WEBHOOK:-}
+      OPO_TELEGRAM_SECRETO_WEBHOOK: ${OPO_TELEGRAM_SECRETO_WEBHOOK:-}
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
       interval: 10s

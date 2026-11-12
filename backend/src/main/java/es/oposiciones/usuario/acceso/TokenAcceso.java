@@ -45,6 +45,9 @@ public class TokenAcceso {
 	@Column(name = "fecha_uso")
 	private Instant fechaUso;
 
+	@Column(name = "fecha_confirmacion")
+	private Instant fechaConfirmacion;
+
 	@Column(name = "ip_origen", length = 45)
 	private String ipOrigen;
 
@@ -64,6 +67,24 @@ public class TokenAcceso {
 		this.hashToken = hashToken;
 		this.fechaExpiracion = fechaExpiracion;
 		this.ipOrigen = ipOrigen;
+	}
+
+	/**
+	 * Vinculación de Telegram: el usuario ha abierto el bot con este token.
+	 *
+	 * @param usuario usuario del chat
+	 */
+	void vincular(Long usuario) {
+		this.usuarioId = usuario;
+	}
+
+	/**
+	 * Vinculación de Telegram: el usuario ha confirmado en el bot que es él quien entra.
+	 *
+	 * @param ahora instante
+	 */
+	void confirmar(Instant ahora) {
+		this.fechaConfirmacion = ahora;
 	}
 
 	@PrePersist

@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Send } from 'lucide-react'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { z } from 'zod'
 import { api, exigir, ErrorApi } from '@/api/cliente'
 import { useSesion } from '@/auth/sesion'
+import { EntrarConTelegram } from '@/componentes/EntrarConTelegram'
 import { Boton } from '@/componentes/ui/boton'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
 
@@ -16,17 +16,25 @@ const esquemaDesarrollo = z.object({
 })
 type DatosDesarrollo = z.infer<typeof esquemaDesarrollo>
 
-/** Pantalla de acceso. Telegram llega en la fase 1; en local hay un acceso de desarrollo. */
+/** Pantalla de acceso: con Telegram y, solo en local, un acceso de desarrollo. */
 export function Entrar() {
   const { t } = useTranslation()
+  const navegar = useNavigate()
+  const ubicacion = useLocation()
+  const iniciar = useSesion((s) => s.iniciar)
+  const desde = (ubicacion.state as { desde?: string } | null)?.desde ?? '/'
+  const alEntrar = useCallback(
+    (acceso: string, refresco: string) => {
+      iniciar(acceso, refresco)
+      void navegar(desde, { replace: true })
+    },
+    [iniciar, navegar, desde],
+  )
   return (
     <div className="mx-auto max-w-md space-y-6">
       <h1 className="text-3xl font-extrabold">{t('acceso.titulo')}</h1>
-      <Tarjeta className="space-y-3">
-        <Boton tamano="lg" className="w-full" disabled>
-          <Send /> {t('acceso.telegram')}
-        </Boton>
-        <p className="text-sm text-texto-suave">{t('acceso.telegramPronto')}</p>
+      <Tarjeta>
+        <EntrarConTelegram alEntrar={alEntrar} />
       </Tarjeta>
       {import.meta.env.DEV && <AccesoDesarrollo />}
     </div>

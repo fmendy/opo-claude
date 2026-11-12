@@ -7,3 +7,10 @@ opo:
   limites:
     # Solo LimitesTest los activa: el resto de pruebas hacen muchas peticiones desde la misma IP
     habilitado: false
+  telegram:
+    # Las pruebas usan un cliente falso (TestcontainersConfiguration): nunca se llama a Telegram
+    token: token-de-pruebas
+    bot: bot_de_pruebas
+    modo: WEBHOOK
+    url-webhook: https://ejemplo.test/api/v1/telegram/webhook
+    secreto-webhook: secreto-de-pruebas-123456
