@@ -37,4 +37,37 @@ describe('TarjetaPregunta', () => {
     expect(corregir).toHaveBeenCalledWith(10)
     expect(await screen.findByText('No es correcta')).toBeInTheDocument()
   })
+
+  it('permite dejarla en blanco', async () => {
+    const corregir = vi.fn().mockResolvedValue({ opcionCorrectaId: 30 })
+    render(<TarjetaPregunta enunciado="¿Cuál?" opciones={opciones} corregir={corregir} />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Dejar en blanco' }))
+
+    expect(corregir).toHaveBeenCalledWith(null)
+    expect(await screen.findByText('En blanco')).toBeInTheDocument()
+  })
+
+  it('en desarrollo no hay opciones y muestra la orientación', async () => {
+    const corregir = vi.fn().mockResolvedValue({ opcionCorrectaId: null, explicacion: 'Guion' })
+    render(<TarjetaPregunta enunciado="Desarrolla" opciones={[]} tipo="DESARROLLO" corregir={corregir} />)
+
+    expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Ver orientación' }))
+
+    expect(corregir).toHaveBeenCalledWith(null)
+    expect(await screen.findByText('Guion')).toBeInTheDocument()
+  })
+
+  it('muestra el error si la corrección falla y deja reintentar', async () => {
+    const corregir = vi.fn().mockRejectedValueOnce(new Error('Sin conexión')).mockResolvedValue({ opcionCorrectaId: 20 })
+    render(<TarjetaPregunta enunciado="¿Cuál?" opciones={opciones} corregir={corregir} />)
+
+    await userEvent.click(screen.getByRole('radio', { name: /Segunda/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Corregir' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Sin conexión')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Corregir' }))
+    expect(await screen.findByText('¡Correcta!')).toBeInTheDocument()
+  })
 })

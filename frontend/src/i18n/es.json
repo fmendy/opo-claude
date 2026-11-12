@@ -41,7 +41,24 @@
     "explicacion": "Explicación",
     "fundamento": "Fundamento legal",
     "elige": "Elige una respuesta",
-    "atajos": "Atajos: teclas 1–{{n}} o A–{{letra}} para elegir, Intro para corregir."
+    "atajos": "Atajos: teclas 1–{{n}} o A–{{letra}} para elegir, Intro para corregir.",
+    "enBlanco": "En blanco",
+    "dejarEnBlanco": "Dejar en blanco",
+    "orientacion": "Orientación para tu respuesta",
+    "verOrientacion": "Ver orientación"
+  },
+  "practicar": {
+    "filtros": "Filtros",
+    "oposicion": "Oposición",
+    "todas": "Todas",
+    "temas": "Temas",
+    "categorias": "Categorías",
+    "incluirDesarrollo": "Incluir preguntas de desarrollo",
+    "anonimo": "Estás practicando sin cuenta: tus respuestas no se guardan.",
+    "sinGuardar": "Esta respuesta no se ha guardado porque no has iniciado sesión.",
+    "sinPreguntas": "No hay preguntas con estos filtros.",
+    "cambiarFiltros": "Cambiar filtros",
+    "reintentar": "Reintentar"
   },
   "comun": {
     "proximamente": "Próximamente",

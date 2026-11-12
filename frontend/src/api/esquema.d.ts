@@ -186,6 +186,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/corregir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Corrige una respuesta y la guarda si hay sesión */
+        post: operations["corregirPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/aleatoria": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sortea una pregunta visible dentro del alcance indicado */
+        post: operations["preguntaAleatoria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/salir": {
         parameters: {
             query?: never;
@@ -846,6 +880,60 @@ export interface components {
             /** Format: int64 */
             version?: number;
         };
+        PeticionCorreccion: {
+            /** Format: int64 */
+            versionId: number;
+            /** Format: int64 */
+            opcionId?: number;
+            /** Format: int32 */
+            tiempoMs?: number;
+        };
+        Correccion: {
+            correcta?: boolean;
+            /** Format: int64 */
+            opcionCorrectaId?: number;
+            /** Format: int64 */
+            opcionElegidaId?: number;
+            explicacion?: string;
+            fundamentos?: components["schemas"]["FundamentoDto"][];
+            guardada?: boolean;
+        };
+        PeticionAleatoria: {
+            categoriaIds?: number[];
+            temaIds?: number[];
+            /** Format: int64 */
+            oposicionId?: number;
+            incluirDesarrollo?: boolean;
+            excluirIds?: number[];
+        };
+        AparicionExamen: {
+            /** Format: int64 */
+            examenId?: number;
+            convocatoria?: string;
+            /** Format: int32 */
+            anio?: number;
+        };
+        OpcionPractica: {
+            /** Format: int64 */
+            id?: number;
+            texto?: string;
+        };
+        PreguntaPractica: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            versionId?: number;
+            tipo?: string;
+            enunciado?: string;
+            opciones?: components["schemas"]["OpcionPractica"][];
+            categorias?: components["schemas"]["Referencia"][];
+            temas?: components["schemas"]["TemaReferencia"][];
+            oposiciones?: components["schemas"]["Referencia"][];
+            examenesOficiales?: components["schemas"]["AparicionExamen"][];
+            dificultad?: string;
+            origen?: string;
+            detalleOrigen?: string;
+        };
         PeticionRefresco: {
             tokenRefresco: string;
         };
@@ -1483,6 +1571,56 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    corregirPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionCorreccion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Correccion"];
+                };
+            };
+        };
+    };
+    preguntaAleatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAleatoria"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaPractica"];
                 };
             };
         };

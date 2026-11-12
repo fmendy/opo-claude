@@ -1,0 +1,121 @@
+package es.oposiciones.pregunta;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
+import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
+import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
+
+/**
+ * Regla única de visibilidad de preguntas (plan §4.7): un usuario ve una pregunta si está
+ * activa y es pública (en la fase 4 se añadirán las de las empresas de sus grupos).
+ *
+ * <p>Genera el {@code WHERE} SQL sobre el alias {@code p} de la tabla {@code pregunta}
+ * para que lo reutilicen el sorteo de preguntas aleatorias, los exámenes y las
+ * estadísticas. Los filtros de alcance (categorías, temas, oposición) se combinan con AND.
+ * Todos los valores van como parámetros con nombre: nunca se concatena entrada del cliente.</p>
+ */
+public final class VisibilidadPreguntas {
+
+	private final List<String> condiciones = new ArrayList<>();
+	private final Map<String, Object> parametros = new LinkedHashMap<>();
+
+	private VisibilidadPreguntas() {
+		condiciones.add("p.eliminado = 0");
+		condiciones.add("p.version_actual_id IS NOT NULL");
+		condiciones.add("p.estado_id = :estadoActiva");
+		condiciones.add("p.visibilidad_id = :visibilidadPublica");
+		parametros.put("estadoActiva", EstadoPregunta.ACTIVA.id());
+		parametros.put("visibilidadPublica", Visibilidad.PUBLICA.id());
+	}
+
+	/**
+	 * @return preguntas que puede ver cualquier usuario, incluidos los anónimos
+	 */
+	public static VisibilidadPreguntas publicas() {
+		return new VisibilidadPreguntas();
+	}
+
+	/**
+	 * @param incluirDesarrollo si se incluyen las preguntas de desarrollo
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas soloTest(boolean incluirDesarrollo) {
+		if (!incluirDesarrollo) {
+			condiciones.add("p.tipo_id = :tipoTest");
+			parametros.put("tipoTest", TipoPregunta.TEST.id());
+		}
+		return this;
+	}
+
+	/**
+	 * @param categoriaIds categorías (vacío = sin filtro)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas enCategorias(Collection<Long> categoriaIds) {
+		if (categoriaIds != null && !categoriaIds.isEmpty()) {
+			condiciones.add("EXISTS (SELECT 1 FROM pregunta_categoria pc WHERE pc.pregunta_id = p.id"
+					+ " AND pc.categoria_id IN (:categorias))");
+			parametros.put("categorias", categoriaIds);
+		}
+		return this;
+	}
+
+	/**
+	 * @param temaIds temas (vacío = sin filtro)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas enTemas(Collection<Long> temaIds) {
+		if (temaIds != null && !temaIds.isEmpty()) {
+			condiciones.add("EXISTS (SELECT 1 FROM pregunta_tema pt WHERE pt.pregunta_id = p.id"
+					+ " AND pt.tema_id IN (:temas))");
+			parametros.put("temas", temaIds);
+		}
+		return this;
+	}
+
+	/**
+	 * La oposición de una pregunta se deduce de sus temas.
+	 *
+	 * @param oposicionId oposición ({@code null} = sin filtro)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas deOposicion(Long oposicionId) {
+		if (oposicionId != null) {
+			condiciones.add("EXISTS (SELECT 1 FROM pregunta_tema pto JOIN tema t ON t.id = pto.tema_id"
+					+ " WHERE pto.pregunta_id = p.id AND t.eliminado = 0 AND t.oposicion_id = :oposicion)");
+			parametros.put("oposicion", oposicionId);
+		}
+		return this;
+	}
+
+	/**
+	 * @param preguntaIds preguntas que no deben salir (vacío = sin filtro)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas excluyendo(Collection<Long> preguntaIds) {
+		if (preguntaIds != null && !preguntaIds.isEmpty()) {
+			condiciones.add("p.id NOT IN (:excluidas)");
+			parametros.put("excluidas", preguntaIds);
+		}
+		return this;
+	}
+
+	/**
+	 * @return condición SQL sobre el alias {@code p}
+	 */
+	public String where() {
+		return String.join(" AND ", condiciones);
+	}
+
+	/**
+	 * @return parámetros con nombre de la condición
+	 */
+	public Map<String, Object> parametros() {
+		return parametros;
+	}
+}

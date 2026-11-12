@@ -91,6 +91,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | openapi-typescript | — | Se ejecuta con `npx` en versión fijada | Necesita TypeScript 5 y el proyecto usa TypeScript 7 |
 | Contenido de usuario | Markdown saneado con OWASP Sanitizer | Se rechaza cualquier etiqueta HTML (`TextoSeguro`) y el frontend pinta Markdown sin HTML | Sanear escaparía `<` y `&` y estropearía textos como "a < b"; la protección XSS es la misma |
 | Catálogos de pregunta | entidades `cat_*` | Estado, tipo, visibilidad, origen y dificultad son enums con el id de su tabla (`ValorFijo`) | El código los interpreta y no se editan; las tablas y FK se mantienen |
+| `respuesta_usuario` | auditoría en todas las tablas | Sin Envers ni columnas de auditoría; `usuario_id` admite NULL | Registro de solo inserción y gran volumen; quién y cuándo ya son `usuario_id` y `fecha`; NULL permite romper el vínculo al anonimizar (RGPD) |
 | `tema.orden` | — | Columna añadida | Orden de presentación del temario base; la numeración oficial sigue en `convocatoria_tema` |
 
 ## Estado
