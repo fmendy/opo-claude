@@ -6,18 +6,19 @@ import java.io.StringWriter;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.dhatim.fastexcel.reader.Cell;
 import org.dhatim.fastexcel.reader.ReadableWorkbook;
 import org.dhatim.fastexcel.reader.Row;
-import org.dhatim.fastexcel.reader.Sheet;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.importacion.ImportacionLote.FormatoImportacion;
@@ -149,19 +150,34 @@ final class FormatosImportacion {
 
 	// --- Excel ---
 
+	/** Columnas leídas por fila: las canónicas y holgura para columnas extra, que se ignoran después. */
+	static final int MAXIMO_COLUMNAS_EXCEL = 100;
+
+	/**
+	 * Lee la primera hoja fila a fila y se detiene en cuanto pasa de {@link LectorCsv#MAXIMO_FILAS} filas
+	 * con datos (más la cabecera), para que un .xlsx muy comprimido no agote la memoria.
+	 */
 	private static List<List<String>> leerExcel(byte[] contenido) {
 		List<List<String>> resultado = new ArrayList<>();
-		try (ReadableWorkbook libro = new ReadableWorkbook(new ByteArrayInputStream(contenido))) {
-			Sheet hoja = libro.getFirstSheet();
-			for (Row fila : hoja.read()) {
-				List<String> valores = new ArrayList<>();
-				for (int i = 0; i < fila.getCellCount(); i++) {
+		try (ReadableWorkbook libro = new ReadableWorkbook(new ByteArrayInputStream(contenido));
+				Stream<Row> filas = libro.getFirstSheet().openStream()) {
+			Iterator<Row> it = filas.iterator();
+			while (it.hasNext()) {
+				Row fila = it.next();
+				int columnas = Math.min(fila.getCellCount(), MAXIMO_COLUMNAS_EXCEL);
+				List<String> valores = new ArrayList<>(columnas);
+				for (int i = 0; i < columnas; i++) {
 					valores.add(texto(fila.getCell(i)));
 				}
 				if (valores.stream().anyMatch(v -> !v.isBlank())) {
+					if (resultado.size() > LectorCsv.MAXIMO_FILAS) {
+						throw LectorCsv.demasiadasFilas();
+					}
 					resultado.add(valores);
 				}
 			}
+		} catch (ErrorNegocio e) {
+			throw e;
 		} catch (IOException | RuntimeException e) {
 			throw ErrorNegocio.reglaIncumplida("excel-ilegible", "No se puede leer el Excel. Guárdalo como .xlsx y vuelve a subirlo.");
 		}

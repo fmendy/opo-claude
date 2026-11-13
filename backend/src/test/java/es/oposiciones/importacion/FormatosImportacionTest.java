@@ -3,10 +3,14 @@ package es.oposiciones.importacion;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
+import org.dhatim.fastexcel.Workbook;
+import org.dhatim.fastexcel.Worksheet;
 import org.junit.jupiter.api.Test;
 
 import es.oposiciones.comun.error.ErrorNegocio;
@@ -117,5 +121,42 @@ class FormatosImportacionTest {
 		assertThat(fila.valor("temas")).isEqualTo("3|7");
 		assertThat(fila.valor("categorias")).isEqualTo("5");
 		assertThat(fila.valor("correcta")).isEqualTo("2");
+	}
+
+	@Test
+	void excel_con_demasiadas_filas_se_corta_sin_leerlo_entero() throws IOException {
+		byte[] excel = excel(LectorCsv.MAXIMO_FILAS + 2, 0);
+		assertThatThrownBy(() -> FormatosImportacion.aCsv(FormatoImportacion.EXCEL, excel, FormatosImportacion.Comunes.NINGUNO))
+				.isInstanceOf(ErrorNegocio.class).hasFieldOrPropertyWithValue("codigo", "demasiadas-filas");
+	}
+
+	@Test
+	void excel_ignora_columnas_lejanas() throws IOException {
+		// Una celda en la última columna de la hoja no debe crear miles de columnas
+		String csv = FormatosImportacion.aCsv(FormatoImportacion.EXCEL, excel(3, 16_000), FormatosImportacion.Comunes.NINGUNO);
+		assertThat(csv.lines().count()).isEqualTo(4);
+		assertThat(csv.lines().findFirst().orElseThrow().split("[;,]").length).isLessThan(FormatosImportacion.MAXIMO_COLUMNAS_EXCEL);
+	}
+
+	/** Excel con cabecera canónica y {@code filas} preguntas; si {@code columnaLejana > 0}, escribe una celda en ella. */
+	private static byte[] excel(int filas, int columnaLejana) throws IOException {
+		ByteArrayOutputStream salida = new ByteArrayOutputStream();
+		Workbook libro = new Workbook(salida, "Prueba", "1.0");
+		Worksheet hoja = libro.newWorksheet("Hoja1");
+		List<String> cabecera = List.of("enunciado", "opcion_1", "opcion_2", "correcta");
+		for (int c = 0; c < cabecera.size(); c++) {
+			hoja.value(0, c, cabecera.get(c));
+		}
+		for (int f = 1; f <= filas; f++) {
+			hoja.value(f, 0, "Pregunta " + f);
+			hoja.value(f, 1, "Sí");
+			hoja.value(f, 2, "No");
+			hoja.value(f, 3, 1);
+			if (columnaLejana > 0) {
+				hoja.value(f, columnaLejana, "x");
+			}
+		}
+		libro.finish();
+		return salida.toByteArray();
 	}
 }

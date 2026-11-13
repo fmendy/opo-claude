@@ -197,7 +197,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 4 | PDF: examen, hoja de respuestas y soluciones | Hecho (backend) |
 | 5 | Pantallas: catálogo (`/examenes`), ficha y PDF, examen con cronómetro y autoguardado, revisión, sin sesión, generador aleatorio, editor de plantillas, administración de exámenes (`/admin/examenes`) y panel de inicio | Hecho |
 
-**Fase 3 (Estudio avanzado)** — en la rama `fase-3`, en bloques:
+**Fase 3 (Estudio avanzado)** — terminada y fusionada en `main`, en bloques:
 
 | Bloque | Contenido | Estado |
 |---|---|---|

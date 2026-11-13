@@ -104,8 +104,7 @@ final class LectorCsv {
 			List<Fila> filas = new ArrayList<>();
 			for (CSVRecord r : parser) {
 				if (filas.size() == MAXIMO_FILAS) {
-					throw ErrorNegocio.reglaIncumplida("demasiadas-filas",
-							"El fichero tiene más de " + MAXIMO_FILAS + " filas. Divídelo en varios.");
+					throw demasiadasFilas();
 				}
 				Map<String, String> valores = new LinkedHashMap<>();
 				List<String> originales = new ArrayList<>();
@@ -151,5 +150,10 @@ final class LectorCsv {
 		if (!vistas.contains("enunciado")) {
 			throw ErrorNegocio.reglaIncumplida("falta-enunciado", "Falta la columna obligatoria «enunciado».");
 		}
+	}
+
+	static ErrorNegocio demasiadasFilas() {
+		return ErrorNegocio.reglaIncumplida("demasiadas-filas",
+				"El fichero tiene más de " + MAXIMO_FILAS + " filas. Divídelo en varios.");
 	}
 }
