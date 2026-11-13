@@ -149,6 +149,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/empresas/{empresaId}/categorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica una categoría de la empresa */
+        put: operations["modificarCategoriaDeEmpresa"];
+        post?: never;
+        /** Borra una categoría de la empresa (si ninguna pregunta la usa) */
+        delete: operations["eliminarCategoriaDeEmpresa"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/temas/{id}": {
         parameters: {
             query?: never;
@@ -344,6 +362,23 @@ export interface paths {
         put?: never;
         /** Crea una pregunta (en borrador o publicada) */
         post: operations["crearPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/visibilidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Una pregunta de empresa pasa a pública o solo para la empresa y sus alumnos */
+        post: operations["cambiarVisibilidadPregunta"];
         delete?: never;
         options?: never;
         head?: never;
@@ -764,6 +799,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/empresas/{empresaId}/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categorías propias de una empresa de cuyo equipo formo parte */
+        get: operations["categoriasDeEmpresa"];
+        put?: never;
+        /** Crea una categoría solo visible para la empresa y sus alumnos */
+        post: operations["crearCategoriaDeEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/telegram/iniciar": {
         parameters: {
             query?: never;
@@ -1116,6 +1169,23 @@ export interface paths {
         };
         /** Marcador y nota del usuario sobre una pregunta */
         get: operations["estadoPersonalPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/empresa/{empresaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de una empresa de cuyo equipo formo parte */
+        get: operations["preguntasDeEmpresa"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1979,6 +2049,9 @@ export interface components {
             /** Format: int64 */
             version?: number;
             soloEnExamen?: boolean;
+            /** Format: int64 */
+            empresaId?: number;
+            visibilidad?: string;
         };
         FundamentoDto: {
             /** Format: int64 */
@@ -2020,6 +2093,8 @@ export interface components {
             avisos?: string[];
             soloEnExamen?: boolean;
             revisionVigencia?: boolean;
+            /** Format: int64 */
+            empresaId?: number;
         };
         Referencia: {
             /** Format: int64 */
@@ -2189,6 +2264,24 @@ export interface components {
             rol?: string;
             /** Format: date-time */
             desde?: string;
+        };
+        CategoriaPeticion: {
+            nombre: string;
+            descripcion?: string;
+            temaIds?: number[];
+            /** Format: int64 */
+            version?: number;
+        };
+        CategoriaDto: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            descripcion?: string;
+            temaIds?: number[];
+            /** Format: int64 */
+            version?: number;
+            /** Format: int64 */
+            empresaId?: number;
         };
         TemaPeticion: {
             /** Format: int64 */
@@ -2435,22 +2528,6 @@ export interface components {
             temaId?: number;
             titulo?: string;
         };
-        CategoriaPeticion: {
-            nombre: string;
-            descripcion?: string;
-            temaIds?: number[];
-            /** Format: int64 */
-            version?: number;
-        };
-        CategoriaDto: {
-            /** Format: int64 */
-            id?: number;
-            nombre?: string;
-            descripcion?: string;
-            temaIds?: number[];
-            /** Format: int64 */
-            version?: number;
-        };
         PeticionRepaso: {
             modo?: string;
             /** Format: int64 */
@@ -2493,6 +2570,9 @@ export interface components {
             caja?: number;
             /** Format: int64 */
             pendientes?: number;
+        };
+        PeticionVisibilidad: {
+            visibilidad: string;
         };
         PeticionReporte: {
             motivo: string;
@@ -2903,6 +2983,7 @@ export interface components {
             /** Format: date-time */
             fechaModificacion?: string;
             revisionVigencia?: boolean;
+            visibilidad?: string;
         };
         VersionDto: {
             /** Format: int32 */
@@ -3620,6 +3701,56 @@ export interface operations {
             };
         };
     };
+    modificarCategoriaDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
+    eliminarCategoriaDeEmpresa: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                empresaId: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     adminModificarTema: {
         parameters: {
             query?: never;
@@ -4199,6 +4330,32 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["PreguntaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    cambiarVisibilidadPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionVisibilidad"];
             };
         };
         responses: {
@@ -4944,6 +5101,54 @@ export interface operations {
             };
         };
     };
+    categoriasDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"][];
+                };
+            };
+        };
+    };
+    crearCategoriaDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
     iniciarTelegram: {
         parameters: {
             query?: never;
@@ -5513,6 +5718,37 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    preguntasDeEmpresa: {
+        parameters: {
+            query?: {
+                estado?: string;
+                vigencia?: boolean;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPreguntaResumen"];
                 };
             };
         };

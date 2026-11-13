@@ -270,7 +270,7 @@ public class DatosDemostracion implements ApplicationRunner {
 		p.categorias().forEach(n -> cats.add(refs.categorias().get(n)));
 		long id = preguntas.crear(new PreguntaPeticion(p.tipo(), p.enunciado(), p.explicacion(), opciones, cats,
 				temasDe(p.temas(), refs.temas(), MAXIMO_TEMAS_POR_PREGUNTA), p.origen(), p.detalleOrigen(), fundamentos,
-				true, null, p.soloEnExamen())).id();
+				true, null, p.soloEnExamen(), null, null)).id();
 		return new Creada(id, true);
 	}
 

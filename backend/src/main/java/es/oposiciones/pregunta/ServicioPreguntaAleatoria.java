@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.comun.seguridad.UsuarioActual;
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
 import es.oposiciones.pregunta.PracticaDtos.OpcionPractica;
@@ -39,17 +41,20 @@ public class ServicioPreguntaAleatoria {
 	private final JdbcClient jdbc;
 	private final PreguntaRepositorio preguntas;
 	private final PreguntaVersionRepositorio versiones;
+	private final AccesoEmpresas accesoEmpresas;
 
 	/**
-	 * @param jdbc      cliente JDBC para el sorteo
-	 * @param preguntas repositorio de preguntas
-	 * @param versiones repositorio de versiones
+	 * @param jdbc           cliente JDBC para el sorteo
+	 * @param preguntas      repositorio de preguntas
+	 * @param versiones      repositorio de versiones
+	 * @param accesoEmpresas acceso a las preguntas de empresa
 	 */
 	public ServicioPreguntaAleatoria(JdbcClient jdbc, PreguntaRepositorio preguntas,
-			PreguntaVersionRepositorio versiones) {
+			PreguntaVersionRepositorio versiones, AccesoEmpresas accesoEmpresas) {
 		this.jdbc = jdbc;
 		this.preguntas = preguntas;
 		this.versiones = versiones;
+		this.accesoEmpresas = accesoEmpresas;
 	}
 
 	/**
@@ -89,7 +94,7 @@ public class ServicioPreguntaAleatoria {
 	@Transactional(readOnly = true)
 	public PreguntaVersion versionParaCorregir(long preguntaId, long versionId) {
 		Pregunta p = preguntas.findById(preguntaId)
-				.filter(x -> x.getVisibilidad() == Visibilidad.PUBLICA)
+				.filter(this::visibleParaUsuario)
 				.filter(x -> x.getEstado() == EstadoPregunta.ACTIVA || x.getEstado() == EstadoPregunta.EN_REVISION)
 				.orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", preguntaId));
 		PreguntaVersion v = versiones.findById(versionId)
@@ -111,7 +116,7 @@ public class ServicioPreguntaAleatoria {
 	 */
 	@Transactional(readOnly = true)
 	public List<Long> candidatas(Long categoriaId, Long temaId, Long oposicionId, Collection<Long> excluir) {
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas().sueltas().soloTest(false)
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull()).sueltas().soloTest(false)
 				.enCategorias(categoriaId == null ? null : Set.of(categoriaId))
 				.enTemas(temaId == null ? null : Set.of(temaId))
 				.deOposicion(oposicionId)
@@ -122,16 +127,17 @@ public class ServicioPreguntaAleatoria {
 
 	/**
 	 * @param ids     preguntas
-	 * @param autorId autor cuyas preguntas propias (no retiradas) también valen ({@code null} = ninguno)
-	 * @return los ids que se pueden usar en un examen de usuario: visibles para todos o propias del
-	 *         autor, y nunca las que solo tienen sentido dentro de su examen oficial
+	 * @param autorId autor cuyas preguntas propias (no retiradas) y de sus empresas también valen
+	 *                ({@code null} = solo las públicas)
+	 * @return los ids que se pueden usar en un examen de usuario: visibles para el autor (públicas o
+	 *         de sus empresas) o propias, y nunca las que solo tienen sentido dentro de su examen oficial
 	 */
 	@Transactional(readOnly = true)
 	public Set<Long> utilizables(Collection<Long> ids, Long autorId) {
 		if (ids.isEmpty()) {
 			return Set.of();
 		}
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas();
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(autorId);
 		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
 		parametros.put("ids", ids);
 		parametros.put("autor", autorId == null ? -1L : autorId);
@@ -143,7 +149,7 @@ public class ServicioPreguntaAleatoria {
 	}
 
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas()
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull())
 				.sueltas()
 				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
 				.enCategorias(peticion.categoriaIds())
@@ -160,6 +166,12 @@ public class ServicioPreguntaAleatoria {
 		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where()
 				+ " ORDER BY p.id LIMIT 1 OFFSET " + desplazamiento)
 				.params(parametros).query(Long.class).optional();
+	}
+
+	/** Pública, o de una empresa a la que el usuario actual tiene acceso. */
+	private boolean visibleParaUsuario(Pregunta p) {
+		return p.getVisibilidad() == Visibilidad.PUBLICA || (p.getVisibilidad() == Visibilidad.EMPRESA
+				&& p.getEmpresaId() != null && accesoEmpresas.puedeVer(UsuarioActual.idOrNull(), p.getEmpresaId()));
 	}
 
 	private static PreguntaPractica aPractica(Pregunta p) {

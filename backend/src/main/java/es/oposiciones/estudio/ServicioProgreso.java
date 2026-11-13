@@ -246,7 +246,7 @@ public class ServicioProgreso {
 
 	/** Preguntas visibles sueltas de test acertadas al menos una vez, por oposición. */
 	private List<ProgresoOposicion> oposiciones(long usuario) {
-		VisibilidadPreguntas v = VisibilidadPreguntas.publicas().sueltas().soloTest(false);
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(usuario).sueltas().soloTest(false);
 		return jdbc.sql("""
 				SELECT o.id, o.titulo, COUNT(DISTINCT p.id) AS total,
 				       COUNT(DISTINCT a.pregunta_id) AS acertadas

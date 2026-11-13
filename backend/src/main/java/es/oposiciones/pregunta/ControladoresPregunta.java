@@ -70,6 +70,22 @@ public final class ControladoresPregunta {
 		}
 
 		/**
+		 * @param empresaId empresa de cuyo equipo formo parte
+		 * @param estado    filtro opcional (BORRADOR, ACTIVA...)
+		 * @param vigencia  solo las pendientes de revisar su vigencia
+		 * @param pageable  paginación
+		 * @return preguntas de la empresa
+		 */
+		@GetMapping("/empresa/{empresaId}")
+		@Operation(operationId = "preguntasDeEmpresa", summary = "Preguntas de una empresa de cuyo equipo formo parte")
+		public Pagina<PreguntaResumen> deEmpresa(@PathVariable long empresaId, @RequestParam(required = false) String estado,
+				@RequestParam(defaultValue = "false") boolean vigencia,
+				@ParameterObject @PageableDefault(size = 20, sort = "fechaCreacion", direction = Sort.Direction.DESC)
+				Pageable pageable) {
+			return servicio.deEmpresa(empresaId, estado, vigencia, pageable);
+		}
+
+		/**
 		 * @param peticion datos
 		 * @return 201 con la pregunta
 		 */
@@ -151,6 +167,19 @@ public final class ControladoresPregunta {
 		@Operation(operationId = "despublicarPregunta", summary = "Devuelve una pregunta a borrador")
 		public PreguntaDetalle despublicar(@PathVariable long id) {
 			return servicio.despublicar(id);
+		}
+
+		/**
+		 * @param id       pregunta de empresa
+		 * @param peticion PUBLICA o EMPRESA
+		 * @return pregunta modificada
+		 */
+		@PostMapping("/{id}/visibilidad")
+		@Operation(operationId = "cambiarVisibilidadPregunta",
+				summary = "Una pregunta de empresa pasa a pública o solo para la empresa y sus alumnos")
+		public PreguntaDetalle cambiarVisibilidad(@PathVariable long id,
+				@Valid @RequestBody PreguntaDtos.PeticionVisibilidad peticion) {
+			return servicio.cambiarVisibilidad(id, peticion.visibilidad());
 		}
 
 		/**

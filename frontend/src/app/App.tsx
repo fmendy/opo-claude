@@ -214,6 +214,13 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'empresa/:empresaId/preguntas',
+        lazy: async () => {
+          const { PreguntasEmpresa } = await import('@/paginas/PreguntasEmpresa')
+          return { element: <RutaProtegida><PreguntasEmpresa /></RutaProtegida> }
+        },
+      },
+      {
         path: 'grupos/:id',
         lazy: async () => {
           const { FichaGrupo } = await import('@/paginas/Grupo')

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Building2, ChevronRight, LogOut, Pencil, Plus, UserPlus } from 'lucide-react'
+import { Building2, ChevronRight, FileQuestion, LogOut, Pencil, Plus, UserPlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -92,6 +92,17 @@ function TarjetaEmpresa({ empresa, usuarioId }: { empresa: Empresa; usuarioId: n
         )
       )}
 
+      {estado === 'VERIFICADA' && (
+        <Link
+          to={`/empresa/${empresa.id}/preguntas`}
+          className="flex items-center justify-between gap-2 rounded-xl border border-borde px-3 py-2 font-semibold hover:border-marca/50"
+        >
+          <span className="flex items-center gap-2">
+            <FileQuestion aria-hidden className="size-5 text-marca" /> {t('empresa.preguntasYCategorias')}
+          </span>
+          <ChevronRight aria-hidden className="size-4 text-texto-suave" />
+        </Link>
+      )}
       {estado === 'VERIFICADA' && <GruposEmpresa empresaId={empresa.id!} />}
       <Miembros empresa={empresa} usuarioId={usuarioId} />
     </Tarjeta>

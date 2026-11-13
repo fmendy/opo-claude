@@ -27,6 +27,7 @@ import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.comun.web.Pagina;
 import es.oposiciones.comun.web.TextoSeguro;
 import es.oposiciones.comun.web.Textos;
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.moderacion.CatalogosModeracion.EstadoReporte;
 import es.oposiciones.moderacion.CatalogosModeracion.MotivoReporte;
 import es.oposiciones.moderacion.CatalogosModeracion.ResolucionReporte;
@@ -76,6 +77,7 @@ public class ServicioModeracion {
 	private final ApplicationEventPublisher eventos;
 	private final Clock reloj;
 	private final int umbral;
+	private final AccesoEmpresas accesoEmpresas;
 
 	/**
 	 * @param reportes  repositorio de reportes
@@ -86,11 +88,12 @@ public class ServicioModeracion {
 	 * @param eventos   publicador de eventos
 	 * @param reloj     reloj UTC
 	 * @param umbral    reportes sin resolver que mandan una pregunta a revisión
+	 * @param accesoEmpresas acceso a las preguntas de empresa
 	 */
 	public ServicioModeracion(ReportePreguntaRepositorio reportes, PreguntaRepositorio preguntas,
 			PreguntaVersionRepositorio versiones, PreguntaMapper mapper, JdbcClient jdbc,
 			ApplicationEventPublisher eventos, Clock reloj,
-			@Value("${opo.moderacion.reportes-para-revision:3}") int umbral) {
+			@Value("${opo.moderacion.reportes-para-revision:3}") int umbral, AccesoEmpresas accesoEmpresas) {
 		this.reportes = reportes;
 		this.preguntas = preguntas;
 		this.versiones = versiones;
@@ -99,6 +102,7 @@ public class ServicioModeracion {
 		this.eventos = eventos;
 		this.reloj = reloj;
 		this.umbral = umbral;
+		this.accesoEmpresas = accesoEmpresas;
 	}
 
 	/**
@@ -111,8 +115,9 @@ public class ServicioModeracion {
 	public ReporteCreado reportar(long preguntaId, PeticionReporte peticion) {
 		long usuario = UsuarioActual.id();
 		Pregunta p = preguntas.bloquear(preguntaId).orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", preguntaId));
-		// Solo lo que el usuario puede haber visto: pública y activa (o ya en revisión)
-		boolean visible = p.getVisibilidad() == Visibilidad.PUBLICA
+		// Solo lo que el usuario puede haber visto: pública o de una empresa suya, y activa (o ya en revisión)
+		boolean visible = (p.getVisibilidad() == Visibilidad.PUBLICA || (p.getVisibilidad() == Visibilidad.EMPRESA
+				&& p.getEmpresaId() != null && accesoEmpresas.puedeVer(usuario, p.getEmpresaId())))
 				&& (p.getEstado() == EstadoPregunta.ACTIVA || p.getEstado() == EstadoPregunta.EN_REVISION);
 		if (!visible) {
 			throw ErrorNegocio.noEncontrado("pregunta", preguntaId);

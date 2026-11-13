@@ -61,7 +61,7 @@ public class ServicioRepaso {
 	public ResumenRepaso hoy(String zona) {
 		ZoneId z = zona(zona);
 		Instant finHoy = finDelDia(z, 0);
-		Filtro f = filtro(null, null);
+		Filtro f = filtro(UsuarioActual.id(), null, null);
 		Map<String, Object> p = new HashMap<>(f.parametros());
 		p.put("usuario", UsuarioActual.id());
 		p.put("finHoy", Timestamp.from(finHoy));
@@ -106,7 +106,7 @@ public class ServicioRepaso {
 			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido", "El modo de repaso es HOY, FALLADAS o MARCADAS.");
 		}
 		boolean falladas = modo.equals("FALLADAS");
-		Filtro f = filtro(peticion.oposicionId(), peticion.excluirIds());
+		Filtro f = filtro(UsuarioActual.id(), peticion.oposicionId(), peticion.excluirIds());
 		Map<String, Object> p = new HashMap<>(f.parametros());
 		p.put("usuario", UsuarioActual.id());
 		String condicion;
@@ -152,8 +152,8 @@ public class ServicioRepaso {
 	private record Filtro(String where, Map<String, Object> parametros) {
 	}
 
-	private static Filtro filtro(Long oposicionId, java.util.Collection<Long> excluir) {
-		VisibilidadPreguntas v = VisibilidadPreguntas.publicas().sueltas().soloTest(false).deOposicion(oposicionId)
+	private static Filtro filtro(long usuario, Long oposicionId, java.util.Collection<Long> excluir) {
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(usuario).sueltas().soloTest(false).deOposicion(oposicionId)
 				.excluyendo(excluir);
 		return new Filtro(v.where(), v.parametros());
 	}

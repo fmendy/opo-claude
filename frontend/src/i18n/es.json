@@ -386,7 +386,16 @@
     "similaresTitulo_one": "Ya existe una pregunta igual o parecida:",
     "similaresTitulo_other": "Ya existen {{count}} preguntas iguales o parecidas:",
     "identica": "Idéntica:",
-    "parecida": "Parecida ({{parecido}} %):"
+    "parecida": "Parecida ({{parecido}} %):",
+    "destino": "¿Quién verá esta pregunta?",
+    "ayudaDestino": "Si es de tu empresa, la gestiona todo su equipo. Puedes cambiar después entre pública y solo para tus alumnos.",
+    "destinoPublico": "Pregunta personal: la ve todo el mundo",
+    "destinoEmpresa": "De {{empresa}}: solo su equipo y sus alumnos",
+    "deEmpresa": "Pregunta de {{empresa}}: solo la ven su equipo y los alumnos de sus grupos. Publícala para que sus alumnos puedan practicarla.",
+    "destinoEmpresaPublica": "De {{empresa}}: pública, la ve todo el mundo",
+    "deEmpresaPublica": "Pregunta pública de {{empresa}}: la ve todo el mundo y la gestiona el equipo de la empresa.",
+    "hacerPublica": "Hacerla pública",
+    "limitarAEmpresa": "Solo para la empresa y sus alumnos"
   },
   "admin": {
     "panel": "Administración",
@@ -893,7 +902,8 @@
     "invitacionesPendientes_other": "{{count}} invitaciones pendientes",
     "grupoInactivo": "inactivo",
     "nuevoGrupo": "Nombre del nuevo grupo",
-    "crearGrupo": "Crear grupo"
+    "crearGrupo": "Crear grupo",
+    "preguntasYCategorias": "Preguntas y categorías de la empresa"
   },
   "adminEmpresas": {
     "titulo": "Empresas",
@@ -950,5 +960,23 @@
     "avisoInicio_one": "Tienes {{count}} invitación a un grupo",
     "avisoInicio_other": "Tienes {{count}} invitaciones a grupos",
     "verInvitaciones": "Ver invitaciones"
+  },
+  "preguntasEmpresa": {
+    "titulo": "Preguntas de {{empresa}}",
+    "explicacion": "Las gestiona todo el equipo de la empresa. Cada una puede ser pública (la ve todo el mundo) o solo para la empresa y los alumnos de sus grupos. Las publicadas salen en la práctica, el repaso y los exámenes; los borradores, solo aquí.",
+    "preguntas": "Preguntas",
+    "nueva": "Nueva pregunta",
+    "filtroEstado": "Estado",
+    "todas": "Todas",
+    "publicadas": "Publicadas",
+    "borradores": "Borradores",
+    "publicada": "Publicada",
+    "sinPreguntas": "La empresa aún no tiene preguntas.",
+    "categorias": "Categorías propias",
+    "explicacionCategorias": "Sirven para clasificar las preguntas de la empresa y para que tus alumnos practiquen por ellas. No se pueden usar en preguntas públicas.",
+    "nuevaCategoria": "Nombre de la nueva categoría",
+    "crearCategoria": "Crear categoría",
+    "publica": "Pública",
+    "soloEmpresa": "Solo alumnos"
   }
 }

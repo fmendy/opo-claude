@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { api } from '@/api/cliente'
+import { useSesion } from '@/auth/sesion'
 import i18n from '@/i18n'
 import { EditorPregunta } from './EditorPregunta'
 import { aPeticion, desdeDetalle, formularioVacio, problemas } from './formularioPregunta'
@@ -104,6 +105,50 @@ describe('EditorPregunta', () => {
       }),
     })
     await vi.waitFor(() => expect(router.state.location.pathname).toBe('/mis-preguntas/77'))
+  })
+
+  it('crea una pregunta de empresa con sus categorías propias', async () => {
+    useSesion.setState({ usuario: { id: 1, nick: 'ana', roles: ['OPOSITOR', 'EMPRESA'] } })
+    vi.spyOn(api, 'GET').mockImplementation((async (ruta: string) => {
+      if (ruta === '/api/v1/categorias')
+        return ok([
+          { id: 3, nombre: 'Constitucional' },
+          { id: 8, nombre: 'Simulacros Sol', empresaId: 2 },
+          { id: 9, nombre: 'De otra academia', empresaId: 5 },
+        ])
+      if (ruta === '/api/v1/empresas/mias') return ok([{ id: 2, nombre: 'Academia Sol', estado: 'VERIFICADA', miRol: 'GESTOR' }])
+      if (ruta === '/api/v1/oposiciones') return ok({ contenido: [] })
+      return ok([])
+    }) as never)
+    const post = vi.spyOn(api, 'POST').mockResolvedValue(ok({ id: 78, estado: 'BORRADOR', version: 1 }))
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const router = createMemoryRouter([{ path: '/mis-preguntas/:id', element: <EditorPregunta /> }], {
+      initialEntries: ['/mis-preguntas/nueva?empresa=2'],
+    })
+    render(
+      <QueryClientProvider client={qc}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    )
+
+    const destino = await screen.findByRole('combobox', { name: '¿Quién verá esta pregunta?' })
+    expect(destino).toHaveValue('2:EMPRESA')
+    await userEvent.click(await screen.findByRole('button', { name: 'Simulacros Sol' }))
+    // Al pasar a pública se quitan las categorías de la empresa
+    await userEvent.selectOptions(destino, '')
+    expect(screen.queryByRole('button', { name: 'Simulacros Sol' })).not.toBeInTheDocument()
+    await userEvent.selectOptions(destino, '2:EMPRESA')
+    expect(screen.getByRole('button', { name: 'Simulacros Sol' })).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(screen.getByRole('button', { name: 'Simulacros Sol' }))
+    // Las categorías de otra empresa no se ofrecen
+    expect(screen.queryByRole('button', { name: 'De otra academia' })).not.toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Enunciado'), '¿Cuántos artículos tiene la Constitución?')
+    await userEvent.type(screen.getByLabelText('Texto de la opción 1'), '169')
+    await userEvent.type(screen.getByLabelText('Texto de la opción 2'), '170')
+    await userEvent.click(screen.getByLabelText('Quitar la opción 4'))
+    await userEvent.click(screen.getByLabelText('Quitar la opción 3'))
+    await userEvent.click(screen.getByRole('button', { name: /Crear pregunta/ }))
+    expect(post).toHaveBeenCalledWith('/api/v1/preguntas', { body: expect.objectContaining({ empresaId: 2, visibilidad: 'EMPRESA', categoriaIds: [8] }) })
   })
 
   it('no envía nada si faltan datos y explica qué falta', async () => {

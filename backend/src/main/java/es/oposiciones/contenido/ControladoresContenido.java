@@ -102,7 +102,7 @@ public final class ControladoresContenido {
 		@GetMapping("/categorias")
 		@Operation(operationId = "listarCategorias", summary = "Categorías (opcionalmente las de un tema)")
 		public List<CategoriaDto> categorias(@RequestParam(required = false) Long tema) {
-			return categorias.listarGlobales(tema);
+			return categorias.listarVisibles(tema);
 		}
 
 		/**
@@ -243,6 +243,68 @@ public final class ControladoresContenido {
 		@Operation(operationId = "adminEliminarCategoria", summary = "Borrado lógico de una categoría")
 		public void eliminar(@PathVariable long id, @RequestParam(required = false) Long version) {
 			servicio.eliminar(id, version);
+		}
+	}
+
+	/** Categorías privadas de una empresa: las mantiene su equipo. */
+	@RestController
+	@RequestMapping("/api/v1/empresas/{empresaId}/categorias")
+	@Tag(name = "Empresas")
+	public static class CategoriasEmpresa {
+
+		private final ServicioCategoria servicio;
+
+		/**
+		 * @param servicio servicio de categorías
+		 */
+		public CategoriasEmpresa(ServicioCategoria servicio) {
+			this.servicio = servicio;
+		}
+
+		/**
+		 * @param empresaId empresa
+		 * @return sus categorías
+		 */
+		@GetMapping
+		@Operation(operationId = "categoriasDeEmpresa", summary = "Categorías propias de una empresa de cuyo equipo formo parte")
+		public List<CategoriaDto> listar(@PathVariable long empresaId) {
+			return servicio.listarDeEmpresa(empresaId);
+		}
+
+		/**
+		 * @param empresaId empresa
+		 * @param peticion  datos
+		 * @return 201 con la categoría
+		 */
+		@PostMapping
+		@Operation(operationId = "crearCategoriaDeEmpresa", summary = "Crea una categoría solo visible para la empresa y sus alumnos")
+		public ResponseEntity<CategoriaDto> crear(@PathVariable long empresaId, @Valid @RequestBody CategoriaPeticion peticion) {
+			return ResponseEntity.status(HttpStatus.CREATED).body(servicio.crearDeEmpresa(empresaId, peticion));
+		}
+
+		/**
+		 * @param empresaId empresa
+		 * @param id        categoría
+		 * @param peticion  datos con la versión leída
+		 * @return categoría modificada
+		 */
+		@PutMapping("/{id}")
+		@Operation(operationId = "modificarCategoriaDeEmpresa", summary = "Modifica una categoría de la empresa")
+		public CategoriaDto modificar(@PathVariable long empresaId, @PathVariable long id,
+				@Valid @RequestBody CategoriaPeticion peticion) {
+			return servicio.modificarDeEmpresa(empresaId, id, peticion);
+		}
+
+		/**
+		 * @param empresaId empresa
+		 * @param id        categoría
+		 * @param version   versión leída (opcional)
+		 */
+		@DeleteMapping("/{id}")
+		@ResponseStatus(HttpStatus.NO_CONTENT)
+		@Operation(operationId = "eliminarCategoriaDeEmpresa", summary = "Borra una categoría de la empresa (si ninguna pregunta la usa)")
+		public void eliminar(@PathVariable long empresaId, @PathVariable long id, @RequestParam(required = false) Long version) {
+			servicio.eliminarDeEmpresa(empresaId, id, version);
 		}
 	}
 

@@ -6,13 +6,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
 
 /**
  * Regla única de visibilidad de preguntas (plan §4.7): un usuario ve una pregunta si está
- * activa y es pública (en la fase 4 se añadirán las de las empresas de sus grupos).
+ * activa y es pública, o si es de una empresa (verificada) de cuyo equipo forma parte o en
+ * cuyos grupos está ({@link AccesoEmpresas}). Los anónimos solo ven las públicas.
  *
  * <p>Genera el {@code WHERE} SQL sobre el alias {@code p} de la tabla {@code pregunta}
  * para que lo reutilicen el sorteo de preguntas aleatorias, los exámenes y las
@@ -24,20 +26,36 @@ public final class VisibilidadPreguntas {
 	private final List<String> condiciones = new ArrayList<>();
 	private final Map<String, Object> parametros = new LinkedHashMap<>();
 
-	private VisibilidadPreguntas() {
+	private VisibilidadPreguntas(Long usuarioId) {
 		condiciones.add("p.eliminado = 0");
 		condiciones.add("p.version_actual_id IS NOT NULL");
 		condiciones.add("p.estado_id = :estadoActiva");
-		condiciones.add("p.visibilidad_id = :visibilidadPublica");
 		parametros.put("estadoActiva", EstadoPregunta.ACTIVA.id());
 		parametros.put("visibilidadPublica", Visibilidad.PUBLICA.id());
+		if (usuarioId == null) {
+			condiciones.add("p.visibilidad_id = :visibilidadPublica");
+		} else {
+			condiciones.add("(p.visibilidad_id = :visibilidadPublica OR (p.visibilidad_id = :visibilidadEmpresa"
+					+ " AND p.empresa_id IN (" + AccesoEmpresas.EMPRESAS_ACCESIBLES + ")))");
+			parametros.put("visibilidadEmpresa", Visibilidad.EMPRESA.id());
+			parametros.put("usuarioAcceso", usuarioId);
+		}
 	}
 
 	/**
 	 * @return preguntas que puede ver cualquier usuario, incluidos los anónimos
 	 */
 	public static VisibilidadPreguntas publicas() {
-		return new VisibilidadPreguntas();
+		return new VisibilidadPreguntas(null);
+	}
+
+	/**
+	 * @param usuarioId usuario ({@code null} = anónimo, como {@link #publicas()})
+	 * @return preguntas que puede ver ese usuario: las públicas y las de las empresas a las que
+	 *         tiene acceso
+	 */
+	public static VisibilidadPreguntas para(Long usuarioId) {
+		return new VisibilidadPreguntas(usuarioId);
 	}
 
 	/**

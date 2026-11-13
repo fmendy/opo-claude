@@ -74,8 +74,10 @@ public final class ContenidoDtos {
 	 * @param descripcion descripción
 	 * @param temaIds     temas relacionados (para sugerir y filtrar)
 	 * @param version     versión para concurrencia optimista
+	 * @param empresaId   empresa propietaria (null = global)
 	 */
-	public record CategoriaDto(Long id, String nombre, String descripcion, Set<Long> temaIds, Long version) {
+	public record CategoriaDto(Long id, String nombre, String descripcion, Set<Long> temaIds, Long version,
+			Long empresaId) {
 	}
 
 	/**

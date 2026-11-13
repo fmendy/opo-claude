@@ -28,12 +28,21 @@ export interface FormularioPregunta {
   detalleOrigen: string
   fundamentos: Fundamento[]
   publicar: boolean
+  /** Empresa a la que pertenece y cuyo equipo la gestiona; se elige al crearla. */
+  empresaId: number | null
+  /** En una pregunta de empresa: pública o solo para la empresa y sus alumnos. */
+  visibilidad: 'PUBLICA' | 'EMPRESA'
+}
+
+/** Categorías que admite: globales y, si es solo de su empresa, también las de esa empresa. */
+export function categoriaAdmitida(c: { empresaId?: number }, f: Pick<FormularioPregunta, 'empresaId' | 'visibilidad'>) {
+  return c.empresaId == null || (f.visibilidad === 'EMPRESA' && c.empresaId === f.empresaId)
 }
 
 export const MIN_OPCIONES = 2
 export const MAX_OPCIONES = 6
 
-export const formularioVacio = (): FormularioPregunta => ({
+export const formularioVacio = (empresaId: number | null = null): FormularioPregunta => ({
   tipo: 'TEST',
   enunciado: '',
   explicacion: '',
@@ -44,6 +53,8 @@ export const formularioVacio = (): FormularioPregunta => ({
   detalleOrigen: '',
   fundamentos: [],
   publicar: false,
+  empresaId,
+  visibilidad: empresaId === null ? 'PUBLICA' : 'EMPRESA',
 })
 
 export function desdeDetalle(d: Detalle): FormularioPregunta {
@@ -62,6 +73,8 @@ export function desdeDetalle(d: Detalle): FormularioPregunta {
       url: f.url ?? '',
     })),
     publicar: false,
+    empresaId: d.empresaId ?? null,
+    visibilidad: d.visibilidad === 'EMPRESA' ? 'EMPRESA' : 'PUBLICA',
   }
 }
 
@@ -96,5 +109,7 @@ export function aPeticion(f: FormularioPregunta, version?: number): Peticion {
     })),
     publicar: version === undefined ? f.publicar : undefined,
     version,
+    empresaId: version === undefined ? (f.empresaId ?? undefined) : undefined,
+    visibilidad: version === undefined && f.empresaId !== null ? f.visibilidad : undefined,
   }
 }
