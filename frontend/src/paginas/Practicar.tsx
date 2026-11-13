@@ -11,6 +11,7 @@ import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
 import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
+import { aCorreccion } from '@/lib/repaso'
 
 type PreguntaPractica = components['schemas']['PreguntaPractica']
 
@@ -90,16 +91,7 @@ export function Practicar() {
         body: { versionId: pregunta!.versionId!, opcionId: opcionId ?? undefined, tiempoMs },
       }),
     )
-    const fundamentos = (c.fundamentos ?? []).map((f) => ({
-      texto: [f.normaTitulo, f.articulo].filter(Boolean).join(', '),
-      url: f.url,
-    }))
-    return {
-      opcionCorrectaId: c.opcionCorrectaId ?? null,
-      explicacion: c.explicacion,
-      fundamentos,
-      nota: c.guardada ? null : t('practicar.sinGuardar'),
-    }
+    return aCorreccion(c, t)
   }
 
   const sinPreguntas = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'sin-preguntas'

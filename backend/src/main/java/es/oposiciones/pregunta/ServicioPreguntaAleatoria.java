@@ -67,6 +67,17 @@ public class ServicioPreguntaAleatoria {
 	}
 
 	/**
+	 * Una pregunta concreta lista para responder (repaso): versión actual, opciones barajadas.
+	 *
+	 * @param preguntaId pregunta
+	 * @return pregunta sin la respuesta correcta
+	 */
+	@Transactional(readOnly = true)
+	public PreguntaPractica practica(long preguntaId) {
+		return aPractica(preguntas.findById(preguntaId).orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", preguntaId)));
+	}
+
+	/**
 	 * Versión que se va a corregir. Se puede corregir cualquier versión de una pregunta
 	 * pública que no esté retirada ni eliminada (también si pasó a revisión después de
 	 * mostrarse: el usuario ya la vio).

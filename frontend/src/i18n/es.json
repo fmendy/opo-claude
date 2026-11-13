@@ -15,7 +15,8 @@
     "revision": "Revisión",
     "importar": "Importar preguntas",
     "misPreguntas": "Mis preguntas",
-    "admin": "Administración"
+    "admin": "Administración",
+    "repaso": "Repaso"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -41,7 +42,14 @@
     "plazo": "Solicitudes: {{plazo}}",
     "practicar": "Practicar",
     "examenesOficiales_one": "{{count}} examen oficial",
-    "examenesOficiales_other": "{{count}} exámenes oficiales"
+    "examenesOficiales_other": "{{count}} exámenes oficiales",
+    "repasoPendiente_one": "Hoy te toca repasar {{count}} pregunta",
+    "repasoPendiente_other": "Hoy te toca repasar {{count}} preguntas",
+    "repasoAlDia": "Estás al día con el repaso",
+    "repasoFalladas_one": "{{count}} pregunta fallada pendiente",
+    "repasoFalladas_other": "{{count}} preguntas falladas pendientes",
+    "repasarAhora": "Repasar ahora",
+    "verRepaso": "Ver repaso"
   },
   "acceso": {
     "titulo": "Entrar",
@@ -612,5 +620,30 @@
     "anadirPorNumero": "Añadir pregunta por número",
     "anadir": "Añadir",
     "preguntaNumero": "Pregunta {{id}}"
+  },
+  "repaso": {
+    "titulo": "Repaso",
+    "subtitulo": "Repetición espaciada: cada pregunta vuelve justo cuando empiezas a olvidarla.",
+    "vacio": "Aún no hay nada que repasar. Cada pregunta que respondas practicando o en un examen entra en tu repaso: si la fallas vuelve mañana; si la aciertas, cada vez más tarde.",
+    "hoyToca": "Hoy toca repasar",
+    "empezar": "Empezar el repaso",
+    "alDia": "Estás al día",
+    "misFalladas": "Mis falladas",
+    "repasarFalladas": "Repasar las falladas",
+    "cajas": "Tus preguntas por caja",
+    "cajasAyuda": "Un acierto sube la pregunta de caja y la aleja en el tiempo; un fallo la devuelve a la caja 1.",
+    "caja": "Caja {{n}}",
+    "cadaDias_one": "cada día",
+    "cadaDias_other": "cada {{count}} días",
+    "proximosDias": "Próximos 7 días",
+    "volver": "Volver al resumen",
+    "progreso": "{{hechas}} respondidas · {{aciertos}} aciertos",
+    "quedan_one": "Queda {{count}} (con esta)",
+    "quedan_other": "Quedan {{count}} (con esta)",
+    "terminadoHoy": "¡Repaso de hoy terminado!",
+    "terminadoFalladas": "¡No te quedan falladas!",
+    "resumenSesion": "Has respondido {{hechas}} y acertado {{aciertos}}.",
+    "vuelve_one": "Caja {{caja}}: vuelve a tu repaso mañana.",
+    "vuelve_other": "Caja {{caja}}: vuelve a tu repaso dentro de {{count}} días."
   }
 }

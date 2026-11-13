@@ -29,19 +29,23 @@ public class ServicioPractica {
 
 	private final ServicioPreguntaAleatoria aleatorias;
 	private final RespuestaUsuarioRepositorio respuestas;
+	private final ServicioRespuestas registro;
 	private final Clock reloj;
 	private final int recientesAEvitar;
 
 	/**
 	 * @param aleatorias       sorteo de preguntas
 	 * @param respuestas       repositorio de respuestas
+	 * @param registro         registro de respuestas y repaso
 	 * @param reloj            reloj UTC
 	 * @param recientesAEvitar cuántas respuestas recientes del usuario se evitan al sortear
 	 */
-	public ServicioPractica(ServicioPreguntaAleatoria aleatorias, RespuestaUsuarioRepositorio respuestas, Clock reloj,
+	public ServicioPractica(ServicioPreguntaAleatoria aleatorias, RespuestaUsuarioRepositorio respuestas,
+			ServicioRespuestas registro, Clock reloj,
 			@Value("${opo.practica.recientes-a-evitar:30}") int recientesAEvitar) {
 		this.aleatorias = aleatorias;
 		this.respuestas = respuestas;
+		this.registro = registro;
 		this.reloj = reloj;
 		this.recientesAEvitar = recientesAEvitar;
 	}
@@ -56,9 +60,10 @@ public class ServicioPractica {
 	 * @param explicacion      explicación
 	 * @param fundamentos      fundamento legal
 	 * @param guardada         si la respuesta se ha guardado (solo usuarios registrados)
+	 * @param repaso           caja y próxima revisión tras esta respuesta (solo usuarios registrados)
 	 */
 	public record Correccion(Boolean correcta, Long opcionCorrectaId, Long opcionElegidaId, String explicacion,
-			List<FundamentoDto> fundamentos, boolean guardada) {
+			List<FundamentoDto> fundamentos, boolean guardada, RepasoDtos.EstadoRepaso repaso) {
 	}
 
 	/**
@@ -85,14 +90,21 @@ public class ServicioPractica {
 	 * @param versionId  versión que se mostró
 	 * @param opcionId   opción elegida ({@code null} = en blanco)
 	 * @param tiempoMs   tiempo empleado (opcional)
+	 * @param origen     ALEATORIA (por defecto) o REPASO
 	 * @return corrección
 	 */
 	@Transactional
-	public Correccion corregir(long preguntaId, long versionId, Long opcionId, Integer tiempoMs) {
+	public Correccion corregir(long preguntaId, long versionId, Long opcionId, Integer tiempoMs, String origen) {
+		OrigenRespuesta tipo = origen == null || origen.isBlank() || "ALEATORIA".equalsIgnoreCase(origen.strip())
+				? OrigenRespuesta.ALEATORIA
+				: "REPASO".equalsIgnoreCase(origen.strip()) ? OrigenRespuesta.REPASO : null;
+		if (tipo == null) {
+			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido", "El origen es ALEATORIA o REPASO.");
+		}
 		PreguntaVersion v = aleatorias.versionParaCorregir(preguntaId, versionId);
 		List<FundamentoDto> fundamentos = v.getFundamentos().stream().map(FundamentoDto::de).toList();
 		if (v.getPregunta().getTipo() == TipoPregunta.DESARROLLO) {
-			return new Correccion(null, null, null, v.getExplicacion(), fundamentos, false);
+			return new Correccion(null, null, null, v.getExplicacion(), fundamentos, false, null);
 		}
 		if (opcionId != null && v.getOpciones().stream().noneMatch(o -> o.getId().equals(opcionId))) {
 			throw ErrorNegocio.reglaIncumplida("opcion-de-otra-version",
@@ -101,10 +113,12 @@ public class ServicioPractica {
 		OpcionRespuesta correcta = v.opcionCorrecta();
 		boolean acierto = correcta.getId().equals(opcionId);
 		Long usuario = UsuarioActual.idOrNull();
+		RepasoPregunta repaso = null;
 		if (usuario != null) {
-			respuestas.save(new RespuestaUsuario(usuario, v.getId(), opcionId, acierto, OrigenRespuesta.ALEATORIA,
-					tiempoMs, reloj.instant()));
+			repaso = registro.registrar(new RespuestaUsuario(usuario, v.getId(), opcionId, acierto, tipo, tiempoMs,
+					reloj.instant()), preguntaId);
 		}
-		return new Correccion(acierto, correcta.getId(), opcionId, v.getExplicacion(), fundamentos, usuario != null);
+		return new Correccion(acierto, correcta.getId(), opcionId, v.getExplicacion(), fundamentos, usuario != null,
+				RepasoDtos.EstadoRepaso.de(repaso));
 	}
 }

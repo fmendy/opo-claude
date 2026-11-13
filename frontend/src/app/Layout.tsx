@@ -1,4 +1,4 @@
-import { BarChart3, BookOpenCheck, Home, LogIn, LogOut, Monitor, Moon, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
+import { BarChart3, BookOpenCheck, Home, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
@@ -28,6 +28,7 @@ export function Layout() {
     { a: '/', icono: Home, texto: t('nav.inicio') },
     { a: '/practicar', icono: Shuffle, texto: t('nav.practicar') },
     { a: '/examenes', icono: BookOpenCheck, texto: t('nav.examenes') },
+    ...(usuario ? [{ a: '/repaso', icono: Repeat, texto: t('nav.repaso') }] : []),
     { a: '/estadisticas', icono: BarChart3, texto: t('nav.estadisticas') },
     ...(tieneRol(usuario, 'ADMINISTRADOR') ? [{ a: '/admin', icono: ShieldCheck, texto: t('nav.admin') }] : []),
   ]
@@ -101,7 +102,7 @@ export function Layout() {
 
       {/* Navegación inferior en móvil: pulgar primero. */}
       <nav aria-label="Principal móvil" className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        <ul className="grid grid-cols-4">
+        <ul className="grid" style={{ gridTemplateColumns: `repeat(${enlaces.length}, minmax(0, 1fr))` }}>
           {enlaces.map(({ a, icono: Icono, texto }) => (
             <li key={a}>
               <NavLink

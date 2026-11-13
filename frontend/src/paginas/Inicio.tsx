@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, BarChart3, BookOpenCheck, CalendarDays, FileText, Shuffle, Users } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpenCheck, CalendarDays, FileText, Repeat, Shuffle, Users } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -9,6 +9,7 @@ import { useSesion } from '@/auth/sesion'
 import { Boton } from '@/componentes/ui/boton'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { formatear } from '@/lib/formato'
+import { zonaUsuario } from '@/lib/repaso'
 import { MisIntentos } from '@/componentes/examen/MisIntentos'
 
 type Oposicion = components['schemas']['OposicionDto']
@@ -150,67 +151,86 @@ function Panel() {
     queryKey: ['estadisticas', 'oposiciones'],
     queryFn: async () => exigir(await api.GET('/api/v1/estadisticas/oposiciones')),
   })
+  const repaso = useQuery({
+    queryKey: ['repaso', 'hoy'],
+    queryFn: async () => exigir(await api.GET('/api/v1/repaso/hoy', { params: { query: { zona: zonaUsuario() } } })),
+  })
   const cifras = resumen.data?.cifras
   const grupos = (porOposicion.data ?? []).filter((g) => (g.cifras?.respuestas ?? 0) > 0)
+  const pendientes = repaso.data?.pendientesHoy ?? 0
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section aria-labelledby="titulo-examenes-usuario" className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="titulo-examenes-usuario" className="text-2xl font-bold">{t('inicio.tusExamenes')}</h2>
-          <Link to="/examenes?vista=intentos" className="inline-flex items-center gap-1 text-sm font-semibold text-marca">
-            {t('inicio.verTodos')} <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </div>
-        <MisIntentos limite={4} />
-      </section>
-
-      <section aria-labelledby="titulo-progreso" className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 id="titulo-progreso" className="text-2xl font-bold">{t('inicio.tuProgreso')}</h2>
-          <Link to="/estadisticas" className="inline-flex items-center gap-1 text-sm font-semibold text-marca">
-            <BarChart3 aria-hidden className="size-4" /> {t('nav.estadisticas')}
-          </Link>
-        </div>
-        <Tarjeta className="space-y-4">
-          {cifras && (cifras.respuestas ?? 0) > 0 ? (
-            <>
-              <p className="text-sm">
-                {t('inicio.resumenRespuestas', {
-                  count: cifras.respuestas ?? 0,
-                  porcentaje: formatear(cifras.porcentajeAcierto ?? 0),
-                })}
-              </p>
-              <ul className="space-y-3">
-                {grupos.map((g) => {
-                  const p = g.cifras?.porcentajeAcierto ?? 0
-                  return (
-                    <li key={g.id}>
-                      <div className="flex justify-between gap-2 text-sm">
-                        <span className="truncate font-semibold">{g.nombre}</span>
-                        <span className="shrink-0">{formatear(p)} %</span>
-                      </div>
-                      <div
-                        role="progressbar"
-                        aria-label={t('inicio.aciertoEn', { nombre: g.nombre })}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={Math.round(p)}
-                        className="mt-1 h-2 overflow-hidden rounded-full bg-superficie-2"
-                      >
-                        <div className="h-full rounded-full bg-marca" style={{ width: `${Math.max(0, Math.min(100, p))}%` }} />
-                      </div>
-                      <p className="mt-0.5 text-xs text-texto-suave">{t('inicio.respuestas', { count: g.cifras?.respuestas ?? 0 })}</p>
-                    </li>
-                  )
-                })}
-              </ul>
-            </>
-          ) : (
-            <p className="text-sm text-texto-suave">{resumen.isPending ? t('comun.cargando') : t('inicio.sinProgreso')}</p>
-          )}
+    <div className="space-y-6">
+      {(repaso.data?.total ?? 0) > 0 && (
+        <Tarjeta className="flex flex-wrap items-center gap-4">
+          <Repeat aria-hidden className="size-8 shrink-0 text-marca" />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold">{pendientes > 0 ? t('inicio.repasoPendiente', { count: pendientes }) : t('inicio.repasoAlDia')}</p>
+            <p className="text-sm text-texto-suave">{t('inicio.repasoFalladas', { count: repaso.data?.falladas ?? 0 })}</p>
+          </div>
+          <Boton variante={pendientes > 0 ? 'acento' : 'secundario'} comoHijo>
+            <Link to="/repaso">{pendientes > 0 ? t('inicio.repasarAhora') : t('inicio.verRepaso')}</Link>
+          </Boton>
         </Tarjeta>
-      </section>
+      )}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section aria-labelledby="titulo-examenes-usuario" className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="titulo-examenes-usuario" className="text-2xl font-bold">{t('inicio.tusExamenes')}</h2>
+            <Link to="/examenes?vista=intentos" className="inline-flex items-center gap-1 text-sm font-semibold text-marca">
+              {t('inicio.verTodos')} <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+          <MisIntentos limite={4} />
+        </section>
+
+        <section aria-labelledby="titulo-progreso" className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="titulo-progreso" className="text-2xl font-bold">{t('inicio.tuProgreso')}</h2>
+            <Link to="/estadisticas" className="inline-flex items-center gap-1 text-sm font-semibold text-marca">
+              <BarChart3 aria-hidden className="size-4" /> {t('nav.estadisticas')}
+            </Link>
+          </div>
+          <Tarjeta className="space-y-4">
+            {cifras && (cifras.respuestas ?? 0) > 0 ? (
+              <>
+                <p className="text-sm">
+                  {t('inicio.resumenRespuestas', {
+                    count: cifras.respuestas ?? 0,
+                    porcentaje: formatear(cifras.porcentajeAcierto ?? 0),
+                  })}
+                </p>
+                <ul className="space-y-3">
+                  {grupos.map((g) => {
+                    const p = g.cifras?.porcentajeAcierto ?? 0
+                    return (
+                      <li key={g.id}>
+                        <div className="flex justify-between gap-2 text-sm">
+                          <span className="truncate font-semibold">{g.nombre}</span>
+                          <span className="shrink-0">{formatear(p)} %</span>
+                        </div>
+                        <div
+                          role="progressbar"
+                          aria-label={t('inicio.aciertoEn', { nombre: g.nombre })}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={Math.round(p)}
+                          className="mt-1 h-2 overflow-hidden rounded-full bg-superficie-2"
+                        >
+                          <div className="h-full rounded-full bg-marca" style={{ width: `${Math.max(0, Math.min(100, p))}%` }} />
+                        </div>
+                        <p className="mt-0.5 text-xs text-texto-suave">{t('inicio.respuestas', { count: g.cifras?.respuestas ?? 0 })}</p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </>
+            ) : (
+              <p className="text-sm text-texto-suave">{resumen.isPending ? t('comun.cargando') : t('inicio.sinProgreso')}</p>
+            )}
+          </Tarjeta>
+        </section>
+      </div>
     </div>
   )
 }

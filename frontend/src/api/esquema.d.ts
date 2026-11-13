@@ -207,6 +207,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/repaso/siguiente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Siguiente pregunta que toca repasar */
+        post: operations["siguienteRepaso"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas": {
         parameters: {
             query?: never;
@@ -702,6 +719,23 @@ export interface paths {
         put?: never;
         /** Crea una categoría global */
         post: operations["adminCrearCategoria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/repaso/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lo que toca repasar hoy y la previsión de la semana */
+        get: operations["resumenRepaso"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1758,44 +1792,12 @@ export interface components {
             /** Format: int64 */
             version?: number;
         };
-        PeticionReporte: {
-            motivo: string;
-            comentario?: string;
-            /** Format: int64 */
-            versionId?: number;
-        };
-        ReporteCreado: {
-            /** Format: int64 */
-            id?: number;
-            motivo?: string;
-            /** Format: date-time */
-            fecha?: string;
-        };
-        PeticionCorreccion: {
-            /** Format: int64 */
-            versionId: number;
-            /** Format: int64 */
-            opcionId?: number;
-            /** Format: int32 */
-            tiempoMs?: number;
-        };
-        Correccion: {
-            correcta?: boolean;
-            /** Format: int64 */
-            opcionCorrectaId?: number;
-            /** Format: int64 */
-            opcionElegidaId?: number;
-            explicacion?: string;
-            fundamentos?: components["schemas"]["FundamentoDto"][];
-            guardada?: boolean;
-        };
-        PeticionAleatoria: {
-            categoriaIds?: number[];
-            temaIds?: number[];
+        PeticionRepaso: {
+            modo?: string;
             /** Format: int64 */
             oposicionId?: number;
-            incluirDesarrollo?: boolean;
             excluirIds?: number[];
+            zona?: string;
         };
         AparicionExamen: {
             /** Format: int64 */
@@ -1824,6 +1826,62 @@ export interface components {
             dificultad?: string;
             origen?: string;
             detalleOrigen?: string;
+        };
+        PreguntaRepaso: {
+            pregunta?: components["schemas"]["PreguntaPractica"];
+            /** Format: int32 */
+            caja?: number;
+            /** Format: int64 */
+            pendientes?: number;
+        };
+        PeticionReporte: {
+            motivo: string;
+            comentario?: string;
+            /** Format: int64 */
+            versionId?: number;
+        };
+        ReporteCreado: {
+            /** Format: int64 */
+            id?: number;
+            motivo?: string;
+            /** Format: date-time */
+            fecha?: string;
+        };
+        PeticionCorreccion: {
+            /** Format: int64 */
+            versionId: number;
+            /** Format: int64 */
+            opcionId?: number;
+            /** Format: int32 */
+            tiempoMs?: number;
+            origen?: string;
+        };
+        Correccion: {
+            correcta?: boolean;
+            /** Format: int64 */
+            opcionCorrectaId?: number;
+            /** Format: int64 */
+            opcionElegidaId?: number;
+            explicacion?: string;
+            fundamentos?: components["schemas"]["FundamentoDto"][];
+            guardada?: boolean;
+            repaso?: components["schemas"]["EstadoRepaso"];
+        };
+        EstadoRepaso: {
+            /** Format: int32 */
+            caja?: number;
+            /** Format: int32 */
+            intervaloDias?: number;
+            /** Format: date-time */
+            proximaRevision?: string;
+        };
+        PeticionAleatoria: {
+            categoriaIds?: number[];
+            temaIds?: number[];
+            /** Format: int64 */
+            oposicionId?: number;
+            incluirDesarrollo?: boolean;
+            excluirIds?: number[];
         };
         CorreccionPlantilla: {
             respuestas: components["schemas"]["RespuestaLibre"][];
@@ -2034,6 +2092,22 @@ export interface components {
             estado?: string;
             /** Format: int32 */
             reportesResueltos?: number;
+        };
+        DiaRepaso: {
+            /** Format: date */
+            fecha?: string;
+            /** Format: int64 */
+            preguntas?: number;
+        };
+        ResumenRepaso: {
+            /** Format: int64 */
+            pendientesHoy?: number;
+            /** Format: int64 */
+            falladas?: number;
+            /** Format: int64 */
+            total?: number;
+            cajas?: number[];
+            proximosDias?: components["schemas"]["DiaRepaso"][];
         };
         PaginaPreguntaResumen: {
             contenido?: components["schemas"]["PreguntaResumen"][];
@@ -2945,6 +3019,30 @@ export interface operations {
             };
         };
     };
+    siguienteRepaso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionRepaso"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaRepaso"];
+                };
+            };
+        };
+    };
     listarMisPreguntas: {
         parameters: {
             query?: {
@@ -3853,6 +3951,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
+    resumenRepaso: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumenRepaso"];
                 };
             };
         };

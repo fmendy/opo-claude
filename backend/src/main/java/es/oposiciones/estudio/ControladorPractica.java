@@ -38,9 +38,10 @@ public class ControladorPractica {
 	 * @param versionId versión que se mostró
 	 * @param opcionId  opción elegida ({@code null} = en blanco)
 	 * @param tiempoMs  milisegundos empleados
+	 * @param origen    ALEATORIA (por defecto) o REPASO
 	 */
 	public record PeticionCorreccion(@NotNull Long versionId, Long opcionId,
-			@Min(0) @Max(86_400_000) Integer tiempoMs) {
+			@Min(0) @Max(86_400_000) Integer tiempoMs, String origen) {
 	}
 
 	/**
@@ -61,6 +62,6 @@ public class ControladorPractica {
 	@PostMapping("/{id}/corregir")
 	@Operation(operationId = "corregirPregunta", summary = "Corrige una respuesta y la guarda si hay sesión")
 	public Correccion corregir(@PathVariable long id, @Valid @RequestBody PeticionCorreccion peticion) {
-		return servicio.corregir(id, peticion.versionId(), peticion.opcionId(), peticion.tiempoMs());
+		return servicio.corregir(id, peticion.versionId(), peticion.opcionId(), peticion.tiempoMs(), peticion.origen());
 	}
 }

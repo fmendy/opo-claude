@@ -144,6 +144,11 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Numeración y opciones en el PDF | — | Numeración correlativa de todo el examen (la del cuestionario oficial se reinicia por partes); los oficiales conservan el orden de las opciones y las plantillas lo barajan una vez por paquete, compartido por los tres documentos | Que examen, hoja y soluciones casen sin ambigüedad |
 | Explicaciones en las soluciones | — | La explicación que comparten al menos la mitad de las preguntas se imprime una vez («Salvo que se indique otra cosa…») | En los exámenes oficiales todas dicen «respuesta oficial según la plantilla» |
 | Fuentes del PDF | — | Fuentes estándar (Helvetica, WinAnsi) sin incrustar; los caracteres que no cubren se sustituyen por «?» | Cubren todo el español y € « » “ ”; el PDF ocupa unas decenas de KB |
+| Qué entra en el repaso | — | Toda respuesta de test de un usuario registrado: práctica, repaso y examen (en un examen, las contestadas de las secciones evaluadas y las comprobadas en modo estudio). Una pregunta nueva acertada entra en la caja 2; fallada o en blanco, en la 1 | Repetición espaciada de todo lo estudiado, no solo de lo fallado; «Mis falladas» cubre lo segundo |
+| Ajuste SM-2 | «tipo Leitner con ajuste SM-2» | Cada pregunta tiene una facilidad (2,50 al empezar; +0,10 por acierto, −0,20 por fallo; entre 1,30 y 3,00) que escala el intervalo base de su caja; en la caja 5 cada acierto multiplica el intervalo por la facilidad, hasta 365 días | Las preguntas difíciles vuelven antes que las fáciles de la misma caja |
+| «Hoy» del repaso | — | El día se calcula en la zona horaria del usuario (`?zona=`, IANA; por defecto Europe/Madrid) | Que lo pendiente cambie a medianoche del usuario, no del servidor |
+| Historial anterior al repaso | — | Las respuestas anteriores a V13 no se convierten en estado de repaso | El orden real de respuestas y fallos no se puede reconstruir con fiabilidad; el repaso empieza con la siguiente respuesta |
+| `repaso_pregunta` | auditoría en todas las tablas | Sin columnas de auditoría ni Envers | Datos de uso de gran volumen, como `respuesta_usuario` |
 | Intento sin sesión en el navegador | — | `localStorage` (`opo-examen-sin-sesion:<tipo>:<id>`) guarda preguntas, respuestas y resultado; sin almacenamiento (modo privado) dura lo que la página | Poder recargar o volver sin perder el examen |
 | Preguntas de una plantilla fija | selector de preguntas con filtros | Se crean guardando un examen hecho como plantilla o añadiendo preguntas por su número; el editor las reordena y quita | No hay aún un buscador de preguntas públicas para usuarios; llegará con el repaso (fase 3) |
 | Portada | — | Con sesión es el panel del usuario: exámenes recientes o en curso, progreso por oposición y, de cada oposición, su convocatoria más reciente (plazas y plazo de solicitud) | La convocatoria guarda el plazo como texto; marcar «abierta» exigirá fechas estructuradas |
@@ -177,6 +182,17 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Hecho (backend) |
 | 4 | PDF: examen, hoja de respuestas y soluciones | Hecho (backend) |
 | 5 | Pantallas: catálogo (`/examenes`), ficha y PDF, examen con cronómetro y autoguardado, revisión, sin sesión, generador aleatorio, editor de plantillas, administración de exámenes (`/admin/examenes`) y panel de inicio | Hecho |
+
+**Fase 3 (Estudio avanzado)** — en la rama `fase-3`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Repetición espaciada (Leitner con ajuste SM-2): «Hoy toca repasar», «Mis falladas», previsión semanal; pantalla `/repaso` y aviso en el panel | Hecho |
+| 2 | Marcadores y notas personales por pregunta | Pendiente |
+| 3 | Dificultad automática (tarea diaria y «Recalcular ahora») y ficha de respuestas de cada pregunta | Pendiente |
+| 4 | Vigencia de normas y detección de duplicados al crear | Pendiente |
+| 5 | Importación desde Excel, Aiken y GIFT, y exportación | Pendiente |
+| 6 | Gamificación ligera: racha, objetivo diario, medallas | Pendiente |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,
