@@ -129,20 +129,37 @@ public class IntentoExamen implements ConfiguracionPuntuacion {
 	 * @param ahora     inicio
 	 */
 	public IntentoExamen(Long usuarioId, ExamenOficial examen, ModoExamen modo, Instant ahora) {
-		this.usuarioId = usuarioId;
+		this(usuarioId, examen.getTitulo(), null, modo, ahora, examen.getDuracionMinutos(), examen);
 		this.examenOficial = examen;
-		this.titulo = examen.getTitulo();
+		this.supuestosAResolver = examen.getSupuestosAResolver();
+	}
+
+	/**
+	 * Intento de una plantilla o de un examen aleatorio (sin secciones).
+	 *
+	 * @param usuarioId       usuario
+	 * @param titulo          título
+	 * @param plantillaId     plantilla ({@code null} = aleatorio sin guardar)
+	 * @param modo            estudio o simulacro
+	 * @param ahora           inicio
+	 * @param duracionMinutos tiempo del simulacro
+	 * @param puntuacion      puntos que se copian
+	 */
+	public IntentoExamen(Long usuarioId, String titulo, Long plantillaId, ModoExamen modo, Instant ahora,
+			Integer duracionMinutos, ConfiguracionPuntuacion puntuacion) {
+		this.usuarioId = usuarioId;
+		this.titulo = titulo;
+		this.plantillaId = plantillaId;
 		this.modo = modo;
 		this.estado = EstadoIntento.EN_CURSO;
 		this.fechaInicio = ahora;
-		this.duracionMinutos = examen.getDuracionMinutos();
+		this.duracionMinutos = duracionMinutos;
 		if (modo == ModoExamen.SIMULACRO && duracionMinutos != null) {
 			this.fechaLimite = ahora.plusSeconds(duracionMinutos * 60L);
 		}
-		this.puntosAcierto = examen.getPuntosAcierto();
-		this.puntosFallo = examen.getPuntosFallo();
-		this.puntosBlanco = examen.getPuntosBlanco();
-		this.supuestosAResolver = examen.getSupuestosAResolver();
+		this.puntosAcierto = puntuacion.getPuntosAcierto();
+		this.puntosFallo = puntuacion.getPuntosFallo();
+		this.puntosBlanco = puntuacion.getPuntosBlanco();
 	}
 
 	/**

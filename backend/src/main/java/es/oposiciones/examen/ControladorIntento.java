@@ -28,6 +28,8 @@ import es.oposiciones.examen.IntentoDtos.IniciarIntento;
 import es.oposiciones.examen.IntentoDtos.IntentoDto;
 import es.oposiciones.examen.IntentoDtos.IntentoResumen;
 import es.oposiciones.examen.IntentoDtos.PreguntaIntento;
+import es.oposiciones.examen.PlantillaDtos.GuardarComoPlantilla;
+import es.oposiciones.examen.PlantillaDtos.PlantillaDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -43,12 +45,15 @@ public class ControladorIntento {
 	private static final int MAXIMO_CLAVE = 100;
 
 	private final ServicioIntento servicio;
+	private final ServicioPlantilla plantillas;
 
 	/**
-	 * @param servicio realización de exámenes
+	 * @param servicio   realización de exámenes
+	 * @param plantillas plantillas de examen
 	 */
-	public ControladorIntento(ServicioIntento servicio) {
+	public ControladorIntento(ServicioIntento servicio, ServicioPlantilla plantillas) {
 		this.servicio = servicio;
+		this.plantillas = plantillas;
 	}
 
 	/**
@@ -127,6 +132,19 @@ public class ControladorIntento {
 					"La cabecera Idempotency-Key debe tener entre 1 y " + MAXIMO_CLAVE + " caracteres.");
 		}
 		return servicio.corregir(id, clave, peticion);
+	}
+
+	/**
+	 * @param id       intento propio de una plantilla o aleatorio
+	 * @param peticion título y visibilidad
+	 * @return plantilla fija con sus preguntas
+	 */
+	@PostMapping("/{id}/plantilla")
+	@Operation(operationId = "guardarIntentoComoPlantilla", summary = "Guarda las preguntas de un intento como plantilla")
+	public ResponseEntity<PlantillaDto> comoPlantilla(@PathVariable long id,
+			@Valid @RequestBody GuardarComoPlantilla peticion) {
+		PlantillaDto p = plantillas.desdeIntento(id, peticion);
+		return ResponseEntity.created(URI.create("/api/v1/plantillas/" + p.resumen().id())).body(p);
 	}
 
 	/**

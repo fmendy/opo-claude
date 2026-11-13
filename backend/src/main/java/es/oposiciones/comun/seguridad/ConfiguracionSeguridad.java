@@ -68,14 +68,17 @@ public class ConfiguracionSeguridad {
 						.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/v1/auth/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/plantillas/mias").authenticated()
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**",
 								"/api/v1/convocatorias/**", "/api/v1/categorias/**", "/api/v1/normas",
-								"/api/v1/examenes/oficiales/**").permitAll()
+								"/api/v1/examenes/oficiales/**", "/api/v1/plantillas", "/api/v1/plantillas/*",
+								"/api/v1/plantillas/*/preguntas").permitAll()
 						// Práctica: anónimos sin guardar nada; con JWT se guardan las respuestas.
 						.requestMatchers(HttpMethod.POST, "/api/v1/preguntas/aleatoria", "/api/v1/preguntas/*/corregir")
 								.permitAll()
 						// Exámenes sin sesión: el intento vive en el navegador y se corrige sin guardar nada
-						.requestMatchers(HttpMethod.POST, "/api/v1/examenes/oficiales/*/corregir").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/v1/examenes/oficiales/*/corregir", "/api/v1/plantillas/*/corregir")
+								.permitAll()
 						// Telegram llama al webhook sin JWT; el controlador exige el secreto acordado
 						.requestMatchers(HttpMethod.POST, "/api/v1/telegram/webhook").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")

@@ -23,6 +23,25 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/plantillas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una plantilla */
+        get: operations["obtenerPlantilla"];
+        /** Modifica una plantilla propia */
+        put: operations["modificarPlantilla"];
+        post?: never;
+        /** Borrado lógico de una plantilla propia */
+        delete: operations["eliminarPlantilla"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intentos/{id}/respuestas": {
         parameters: {
             query?: never;
@@ -292,6 +311,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plantillas de examen públicas */
+        get: operations["listarPlantillas"];
+        put?: never;
+        /** Crea una plantilla de examen */
+        post: operations["crearPlantilla"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/{id}/corregir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Corrige una plantilla hecha sin sesión, sin guardar nada */
+        post: operations["corregirPlantillaAnonima"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intentos": {
         parameters: {
             query?: never;
@@ -321,6 +375,23 @@ export interface paths {
         put?: never;
         /** Modo estudio: fija la respuesta y muestra la solución */
         post: operations["comprobarPreguntaIntento"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos/{id}/plantilla": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Guarda las preguntas de un intento como plantilla */
+        post: operations["guardarIntentoComoPlantilla"];
         delete?: never;
         options?: never;
         head?: never;
@@ -407,6 +478,23 @@ export interface paths {
         put?: never;
         /** Corrige un examen hecho sin sesión, sin guardar nada */
         post: operations["corregirExamenOficialAnonimo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/aleatorio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Genera un examen aleatorio y lo empieza */
+        post: operations["iniciarExamenAleatorio"];
         delete?: never;
         options?: never;
         head?: never;
@@ -629,6 +717,40 @@ export interface paths {
         };
         /** Versiones del contenido de una pregunta */
         get: operations["listarVersionesPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/{id}/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de una plantilla para hacerla sin sesión */
+        get: operations["preguntasPlantilla"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/mias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis plantillas de examen */
+        get: operations["listarMisPlantillas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1264,6 +1386,76 @@ export interface components {
             oposicionId?: number;
             oposicionTitulo?: string;
         };
+        PlantillaPeticion: {
+            titulo: string;
+            descripcion?: string;
+            visibilidad?: string;
+            aleatoria?: boolean;
+            preguntaIds?: number[];
+            reglas?: components["schemas"]["ReglaPeticion"][];
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: int64 */
+            version?: number;
+        };
+        ReglaPeticion: {
+            /** Format: int64 */
+            categoriaId?: number;
+            /** Format: int64 */
+            temaId?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            /** Format: int32 */
+            numPreguntas: number;
+        };
+        PlantillaDto: {
+            resumen?: components["schemas"]["PlantillaResumen"];
+            descripcion?: string;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            reglas?: components["schemas"]["ReglaDto"][];
+            preguntas?: components["schemas"]["PreguntaPlantilla"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        PlantillaResumen: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            /** Format: int64 */
+            autorId?: number;
+            visibilidad?: string;
+            aleatoria?: boolean;
+            /** Format: int32 */
+            numPreguntas?: number;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            propia?: boolean;
+        };
+        PreguntaPlantilla: {
+            /** Format: int64 */
+            preguntaId?: number;
+            tipo?: string;
+            enunciado?: string;
+            disponible?: boolean;
+        };
+        ReglaDto: {
+            /** Format: int64 */
+            categoriaId?: number;
+            /** Format: int64 */
+            temaId?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            ambito?: string;
+            /** Format: int32 */
+            numPreguntas?: number;
+            /** Format: int32 */
+            disponibles?: number;
+        };
         GuardarRespuestas: {
             respuestas?: components["schemas"]["RespuestaPeticion"][];
             supuestosElegidos?: number[];
@@ -1599,38 +1791,18 @@ export interface components {
             origen?: string;
             detalleOrigen?: string;
         };
-        IniciarIntento: {
-            /** Format: int64 */
-            examenOficialId: number;
-            modo?: string;
+        CorreccionPlantilla: {
+            respuestas: components["schemas"]["RespuestaLibre"][];
         };
-        IntentoDto: {
-            /** Format: int64 */
-            id?: number;
-            /** Format: int64 */
-            examenOficialId?: number;
-            titulo?: string;
-            modo?: string;
-            estado?: string;
-            /** Format: date-time */
-            fechaInicio?: string;
-            /** Format: date-time */
-            fechaLimite?: string;
-            /** Format: date-time */
-            fechaFin?: string;
-            /** Format: int64 */
-            segundosRestantes?: number;
+        RespuestaLibre: {
             /** Format: int32 */
-            duracionMinutos?: number;
-            puntosAcierto?: number;
-            puntosFallo?: number;
-            puntosBlanco?: number;
-            /** Format: int32 */
-            supuestosAResolver?: number;
-            supuestosElegidos?: number[];
-            secciones?: components["schemas"]["SeccionDto"][];
-            preguntas?: components["schemas"]["PreguntaIntento"][];
-            resultado?: components["schemas"]["Resultado"];
+            orden: number;
+            /** Format: int64 */
+            preguntaId: number;
+            /** Format: int64 */
+            versionId: number;
+            /** Format: int64 */
+            opcionId?: number;
         };
         PreguntaIntento: {
             /** Format: int32 */
@@ -1663,6 +1835,11 @@ export interface components {
             tiempoUsadoSeg?: number;
             secciones?: components["schemas"]["ResultadoSeccion"][];
         };
+        ResultadoAnonimo: {
+            resultado?: components["schemas"]["Resultado"];
+            supuestosElegidos?: number[];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
+        };
         ResultadoSeccion: {
             /** Format: int64 */
             seccionId?: number;
@@ -1683,9 +1860,50 @@ export interface components {
             explicacion?: string;
             fundamentos?: components["schemas"]["FundamentoDto"][];
         };
+        IniciarIntento: {
+            /** Format: int64 */
+            examenOficialId?: number;
+            /** Format: int64 */
+            plantillaId?: number;
+            modo?: string;
+        };
+        IntentoDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            examenOficialId?: number;
+            /** Format: int64 */
+            plantillaId?: number;
+            titulo?: string;
+            modo?: string;
+            estado?: string;
+            /** Format: date-time */
+            fechaInicio?: string;
+            /** Format: date-time */
+            fechaLimite?: string;
+            /** Format: date-time */
+            fechaFin?: string;
+            /** Format: int64 */
+            segundosRestantes?: number;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: int32 */
+            supuestosAResolver?: number;
+            supuestosElegidos?: number[];
+            secciones?: components["schemas"]["SeccionDto"][];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
+            resultado?: components["schemas"]["Resultado"];
+        };
         Comprobar: {
             /** Format: int64 */
             opcionId?: number;
+        };
+        GuardarComoPlantilla: {
+            titulo: string;
+            visibilidad?: string;
         };
         Incidencia: {
             /** Format: int32 */
@@ -1732,10 +1950,17 @@ export interface components {
             /** Format: int64 */
             opcionId?: number;
         };
-        ResultadoAnonimo: {
-            resultado?: components["schemas"]["Resultado"];
-            supuestosElegidos?: number[];
-            preguntas?: components["schemas"]["PreguntaIntento"][];
+        ExamenAleatorio: {
+            titulo?: string;
+            reglas: components["schemas"]["ReglaPeticion"][];
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            modo?: string;
+            guardarComoPlantilla?: boolean;
+            visibilidad?: string;
         };
         InicioTelegram: {
             token?: string;
@@ -1824,6 +2049,21 @@ export interface components {
             /** Format: date-time */
             fecha?: string;
         };
+        PaginaPlantillaResumen: {
+            contenido?: components["schemas"]["PlantillaResumen"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        PlantillaParaHacer: {
+            plantilla?: components["schemas"]["PlantillaDto"];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
+        };
         PaginaOposicionDto: {
             contenido?: components["schemas"]["OposicionDto"][];
             /** Format: int32 */
@@ -1863,6 +2103,8 @@ export interface components {
             id?: number;
             /** Format: int64 */
             examenOficialId?: number;
+            /** Format: int64 */
+            plantillaId?: number;
             titulo?: string;
             oposicionTitulo?: string;
             modo?: string;
@@ -2080,6 +2322,76 @@ export interface operations {
         };
     };
     eliminarPregunta: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    obtenerPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    modificarPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlantillaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    eliminarPlantilla: {
         parameters: {
             query?: {
                 version?: number;
@@ -2793,6 +3105,84 @@ export interface operations {
             };
         };
     };
+    listarPlantillas: {
+        parameters: {
+            query?: {
+                texto?: string;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPlantillaResumen"];
+                };
+            };
+        };
+    };
+    crearPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlantillaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    corregirPlantillaAnonima: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorreccionPlantilla"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResultadoAnonimo"];
+                };
+            };
+        };
+    };
     listarIntentos: {
         parameters: {
             query?: {
@@ -2869,6 +3259,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PreguntaIntento"];
+                };
+            };
+        };
+    };
+    guardarIntentoComoPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardarComoPlantilla"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
                 };
             };
         };
@@ -3012,6 +3428,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ResultadoAnonimo"];
+                };
+            };
+        };
+    };
+    iniciarExamenAleatorio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenAleatorio"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IntentoDto"];
                 };
             };
         };
@@ -3401,6 +3841,55 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["VersionDto"][];
+                };
+            };
+        };
+    };
+    preguntasPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaParaHacer"];
+                };
+            };
+        };
+    };
+    listarMisPlantillas: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPlantillaResumen"];
                 };
             };
         };

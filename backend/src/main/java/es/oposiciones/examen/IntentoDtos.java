@@ -21,10 +21,13 @@ public final class IntentoDtos {
 	}
 
 	/**
+	 * Exactamente uno de los dos: examen oficial o plantilla.
+	 *
 	 * @param examenOficialId examen oficial publicado
+	 * @param plantillaId     plantilla pública o propia
 	 * @param modo            ESTUDIO (por defecto) o SIMULACRO
 	 */
-	public record IniciarIntento(@NotNull Long examenOficialId, String modo) {
+	public record IniciarIntento(Long examenOficialId, Long plantillaId, String modo) {
 	}
 
 	/**
@@ -114,6 +117,7 @@ public final class IntentoDtos {
 	/**
 	 * @param id                 intento
 	 * @param examenOficialId    examen oficial
+	 * @param plantillaId        plantilla
 	 * @param titulo             título del examen
 	 * @param modo               ESTUDIO o SIMULACRO
 	 * @param estado             EN_CURSO, FINALIZADO o ABANDONADO
@@ -131,7 +135,7 @@ public final class IntentoDtos {
 	 * @param preguntas          preguntas en orden
 	 * @param resultado          resultado (al corregir)
 	 */
-	public record IntentoDto(Long id, Long examenOficialId, String titulo, String modo, String estado,
+	public record IntentoDto(Long id, Long examenOficialId, Long plantillaId, String titulo, String modo, String estado,
 			Instant fechaInicio, Instant fechaLimite, Instant fechaFin, Long segundosRestantes, Integer duracionMinutos,
 			BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco, Integer supuestosAResolver,
 			List<Long> supuestosElegidos, List<SeccionDto> secciones, List<PreguntaIntento> preguntas,
@@ -141,6 +145,7 @@ public final class IntentoDtos {
 	/**
 	 * @param id              intento
 	 * @param examenOficialId examen oficial
+	 * @param plantillaId     plantilla
 	 * @param titulo          título del examen
 	 * @param oposicionTitulo oposición del examen
 	 * @param modo            modo
@@ -153,7 +158,7 @@ public final class IntentoDtos {
 	 * @param nota            nota (al corregir)
 	 * @param notaMaxima      nota máxima (al corregir)
 	 */
-	public record IntentoResumen(Long id, Long examenOficialId, String titulo, String oposicionTitulo, String modo,
+	public record IntentoResumen(Long id, Long examenOficialId, Long plantillaId, String titulo, String oposicionTitulo, String modo,
 			String estado, Instant fechaInicio, Instant fechaLimite, Instant fechaFin, int respondidas, int total,
 			BigDecimal nota, BigDecimal notaMaxima) {
 	}

@@ -134,6 +134,12 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Modo estudio | se ve la solución al corregir | Además, cada pregunta se puede comprobar al momento; queda fijada y cuenta ya en las estadísticas | Es el uso habitual al estudiar con exámenes; fijarla evita «probar» opciones |
 | Fin del tiempo del simulacro | — | Se aceptan guardados hasta 30 s después del límite; después, lo enviado no cuenta y el intento se corrige con lo guardado | Absorber la latencia del último guardado automático sin permitir ampliar el tiempo |
 | Idempotency-Key | en la corrección | Opcional: repetir con la misma clave devuelve el mismo resultado; corregir de nuevo con otra clave (o sin clave) es 409 | Un reintento de red no debe corregir dos veces ni duplicar estadísticas |
+| Visibilidad de las plantillas | privada, empresa o pública | Privada (solo el autor) y pública (cualquiera, también sin sesión); EMPRESA se rechaza hasta la fase 4 | Las empresas y sus grupos aún no existen |
+| Preguntas de una plantilla | — | Una pública solo admite preguntas públicas y activas; una privada, además, borradores propios. Nunca las que solo tienen sentido en su examen oficial | Publicar una plantilla no debe filtrar preguntas privadas; una pregunta de un supuesto no se entiende sin él |
+| Preguntas no disponibles | — | Si una pregunta fija se retira o se borra, la plantilla sigue existiendo y los intentos nuevos la omiten (el detalle la marca como no disponible) | No bloquear la moderación ni el borrado por estar en plantillas de terceros |
+| Exámenes aleatorios | reglas por categoría, tema u oposición | Cada regla tiene un solo ámbito; se sortea con `SecureRandom` sin repetir entre reglas, solo preguntas de test públicas y sueltas; sin bastantes preguntas, 422 con la regla que falla | Examen predecible y sin preguntas que no se pueden responder |
+| Guardar como plantilla | el examen aleatorio | Al generarlo (`guardarComoPlantilla`: guarda las reglas) o después desde el intento (`POST /intentos/{id}/plantilla`: guarda esas preguntas fijas) | Repetir el mismo tipo de examen o exactamente las mismas preguntas |
+| `plantilla_examen_pregunta_aud` | — | V12 añade `orden` a la clave primaria | Envers registra cada pregunta con su posición: al reordenar, la misma pregunta se da de baja y de alta en la misma revisión |
 | Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
 | Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
 
@@ -161,7 +167,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 |---|---|---|
 | 1 | Exámenes oficiales: secciones obligatorias y optativas, preguntas en orden con su número original, catálogo público y gestión; ejercicios reales del INAP en los datos de demostración | Hecho (backend) |
 | 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Hecho (backend) |
-| 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Pendiente |
+| 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Hecho (backend) |
 | 4 | PDF: examen, hoja de respuestas y soluciones | Pendiente |
 | 5 | Pantallas: catálogo, examen con cronómetro, revisión de resultados, editores | Pendiente |
 

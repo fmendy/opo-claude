@@ -1,5 +1,6 @@
 package es.oposiciones.examen;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -38,6 +39,12 @@ import es.oposiciones.examen.IntentoDtos.RespuestaAnonima;
 import es.oposiciones.examen.IntentoDtos.RespuestaPeticion;
 import es.oposiciones.examen.IntentoDtos.ResultadoAnonimo;
 import es.oposiciones.examen.IntentoDtos.Solucion;
+import es.oposiciones.examen.PlantillaDtos.CorreccionPlantilla;
+import es.oposiciones.examen.PlantillaDtos.ExamenAleatorio;
+import es.oposiciones.examen.PlantillaDtos.PlantillaParaHacer;
+import es.oposiciones.examen.PlantillaDtos.PlantillaPeticion;
+import es.oposiciones.examen.PlantillaDtos.RespuestaLibre;
+import es.oposiciones.pregunta.ServicioPreguntaAleatoria;
 import es.oposiciones.pregunta.BarajadorOpciones;
 import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
 import es.oposiciones.pregunta.OpcionRespuesta;
@@ -61,6 +68,8 @@ public class ServicioIntento {
 	private final ServicioExamenOficial examenes;
 	private final PreguntaVersionRepositorio versiones;
 	private final RespuestaUsuarioRepositorio respuestas;
+	private final ServicioPlantilla plantillas;
+	private final ServicioPreguntaAleatoria sorteo;
 	private final Clock reloj;
 
 	/**
@@ -68,14 +77,19 @@ public class ServicioIntento {
 	 * @param examenes   exámenes oficiales
 	 * @param versiones  versiones de pregunta
 	 * @param respuestas respuestas de los usuarios (estadísticas)
+	 * @param plantillas plantillas de examen
+	 * @param sorteo     preguntas utilizables
 	 * @param reloj      reloj UTC
 	 */
 	public ServicioIntento(IntentoExamenRepositorio intentos, ServicioExamenOficial examenes,
-			PreguntaVersionRepositorio versiones, RespuestaUsuarioRepositorio respuestas, Clock reloj) {
+			PreguntaVersionRepositorio versiones, RespuestaUsuarioRepositorio respuestas, ServicioPlantilla plantillas,
+			ServicioPreguntaAleatoria sorteo, Clock reloj) {
 		this.intentos = intentos;
 		this.examenes = examenes;
 		this.versiones = versiones;
 		this.respuestas = respuestas;
+		this.plantillas = plantillas;
+		this.sorteo = sorteo;
 		this.reloj = reloj;
 	}
 
@@ -88,9 +102,16 @@ public class ServicioIntento {
 	 */
 	@Transactional
 	public IntentoDto iniciar(IniciarIntento peticion) {
+		if ((peticion.examenOficialId() == null) == (peticion.plantillaId() == null)) {
+			throw ErrorNegocio.reglaIncumplida("examen-o-plantilla", "Indica un examen oficial o una plantilla (solo uno).");
+		}
+		ModoExamen modo = modo(peticion.modo());
+		if (peticion.plantillaId() != null) {
+			PlantillaExamen p = plantillas.visible(peticion.plantillaId());
+			return empezar(new IntentoExamen(UsuarioActual.id(), p.getTitulo(), p.getId(), modo, reloj.instant(),
+					p.getDuracionMinutos(), p), plantillas.preguntasPara(p));
+		}
 		ExamenOficial e = examenes.publicado(peticion.examenOficialId());
-		ModoExamen modo = ServicioExamenOficial.enumerado(ModoExamen.class, peticion.modo(), ModoExamen.ESTUDIO,
-				"modo de examen");
 		if (e.getPreguntas().isEmpty()) {
 			throw ErrorNegocio.reglaIncumplida("examen-sin-preguntas", "El examen todavía no tiene preguntas.");
 		}
@@ -100,6 +121,135 @@ public class ServicioIntento {
 			i.getPreguntas().add(new IntentoPregunta(i, v, pe.getNumeroOrden(), opciones(e, v), pe.getSeccion()));
 		}
 		return dto(intentos.save(i));
+	}
+
+	/**
+	 * Genera un examen aleatorio con las reglas y lo empieza. Si se pide, las reglas se guardan
+	 * como plantilla aleatoria y el intento queda asociado a ella.
+	 *
+	 * @param peticion reglas, puntuación y modo
+	 * @return intento empezado
+	 */
+	@Transactional
+	public IntentoDto iniciarAleatorio(ExamenAleatorio peticion) {
+		ModoExamen modo = modo(peticion.modo());
+		String titulo = peticion.titulo() == null || peticion.titulo().isBlank() ? "Examen aleatorio" : peticion.titulo().strip();
+		if (Boolean.TRUE.equals(peticion.guardarComoPlantilla())) {
+			PlantillaExamen p = plantillas.crearEntidad(new PlantillaPeticion(titulo, null, peticion.visibilidad(), true,
+					null, peticion.reglas(), peticion.duracionMinutos(), peticion.puntosAcierto(), peticion.puntosFallo(),
+					peticion.puntosBlanco(), null));
+			return empezar(new IntentoExamen(UsuarioActual.id(), p.getTitulo(), p.getId(), modo, reloj.instant(),
+					p.getDuracionMinutos(), p), plantillas.preguntasPara(p));
+		}
+		plantillas.validarReglas(peticion.reglas());
+		ConfiguracionPuntuacion puntos = puntuacion(peticion.puntosAcierto(), peticion.puntosFallo(),
+				peticion.puntosBlanco());
+		IntentoExamen i = new IntentoExamen(UsuarioActual.id(), es.oposiciones.comun.web.TextoSeguro.exigir(titulo, "titulo"),
+				null, modo, reloj.instant(), peticion.duracionMinutos(), puntos);
+		return empezar(i, plantillas.versiones(plantillas.sortear(peticion.reglas())));
+	}
+
+	private IntentoDto empezar(IntentoExamen i, List<PreguntaVersion> preguntas) {
+		if (preguntas.isEmpty()) {
+			throw ErrorNegocio.reglaIncumplida("examen-sin-preguntas", "El examen no tiene preguntas disponibles.");
+		}
+		for (int n = 0; n < preguntas.size(); n++) {
+			PreguntaVersion v = preguntas.get(n);
+			i.getPreguntas().add(new IntentoPregunta(i, v, n + 1, BarajadorOpciones.barajar(v.getOpciones()), null));
+		}
+		return dto(intentos.save(i));
+	}
+
+	private static ModoExamen modo(String modo) {
+		return ServicioExamenOficial.enumerado(ModoExamen.class, modo, ModoExamen.ESTUDIO, "modo de examen");
+	}
+
+	private static ConfiguracionPuntuacion puntuacion(BigDecimal acierto, BigDecimal fallo, BigDecimal blanco) {
+		BigDecimal pa = acierto == null ? BigDecimal.ONE : acierto;
+		BigDecimal pf = fallo == null ? BigDecimal.ZERO : fallo;
+		BigDecimal pb = blanco == null ? BigDecimal.ZERO : blanco;
+		if (pa.signum() <= 0) {
+			throw ErrorNegocio.reglaIncumplida("puntos-acierto", "Los puntos por acierto deben ser mayores que cero.");
+		}
+		return new ConfiguracionPuntuacion() {
+			@Override
+			public BigDecimal getPuntosAcierto() {
+				return pa;
+			}
+
+			@Override
+			public BigDecimal getPuntosFallo() {
+				return pf;
+			}
+
+			@Override
+			public BigDecimal getPuntosBlanco() {
+				return pb;
+			}
+		};
+	}
+
+	/**
+	 * Plantilla para hacerla sin sesión (si es aleatoria, sortea en cada petición).
+	 *
+	 * @param plantillaId plantilla pública (o propia)
+	 * @return configuración y preguntas sin solución
+	 */
+	@Transactional(readOnly = true)
+	public PlantillaParaHacer paraHacerPlantilla(long plantillaId) {
+		PlantillaExamen p = plantillas.visible(plantillaId);
+		List<PreguntaVersion> vs = plantillas.preguntasPara(p);
+		List<PreguntaIntento> lista = new ArrayList<>();
+		for (int n = 0; n < vs.size(); n++) {
+			PreguntaVersion v = vs.get(n);
+			lista.add(new PreguntaIntento(n + 1, null, null, v.getPregunta().getId(), v.getId(),
+					v.getPregunta().getTipo().name(), v.getEnunciado(), opcionesDto(BarajadorOpciones.barajar(v.getOpciones())),
+					null, false, null));
+		}
+		return new PlantillaParaHacer(plantillas.obtener(plantillaId), lista);
+	}
+
+	/**
+	 * Corrige sin guardar nada una plantilla hecha sin sesión. Hay que enviar todas las
+	 * preguntas mostradas (las de en blanco sin opción) con la versión que se vio.
+	 *
+	 * @param plantillaId plantilla pública (o propia)
+	 * @param peticion    respuestas
+	 * @return resultado y soluciones
+	 */
+	@Transactional(readOnly = true)
+	public ResultadoAnonimo corregirPlantilla(long plantillaId, CorreccionPlantilla peticion) {
+		PlantillaExamen p = plantillas.visible(plantillaId);
+		Set<Long> ids = new LinkedHashSet<>();
+		peticion.respuestas().forEach(r -> ids.add(r.preguntaId()));
+		if (ids.size() != peticion.respuestas().size()) {
+			throw ErrorNegocio.reglaIncumplida("preguntas-repetidas", "Hay preguntas repetidas.");
+		}
+		Set<Long> validas = p.isAleatoria() ? sorteo.utilizables(ids, null)
+				: sorteo.utilizables(ids, ServicioPlantilla.autorDePreguntas(p));
+		List<Item> items = new ArrayList<>();
+		List<RespuestaLibre> ordenadas = peticion.respuestas().stream()
+				.sorted(java.util.Comparator.comparing(RespuestaLibre::orden)).toList();
+		for (RespuestaLibre r : ordenadas) {
+			boolean dePlantilla = p.isAleatoria() || p.getPreguntaIds().contains(r.preguntaId());
+			PreguntaVersion v = versiones.findById(r.versionId()).filter(x -> x.getPregunta().getId().equals(r.preguntaId()))
+					.orElse(null);
+			if (v == null || !dePlantilla || !validas.contains(r.preguntaId())) {
+				throw ErrorNegocio.reglaIncumplida("pregunta-inexistente",
+						"La pregunta " + r.orden() + " no pertenece a este examen.");
+			}
+			exigirOpcion(v, r.opcionId());
+			items.add(new Item(null, v, r.opcionId()));
+		}
+		Calificacion c = Calificador.calificar(List.of(), null, Set.of(), items, p, null);
+		List<PreguntaIntento> lista = new ArrayList<>();
+		for (int n = 0; n < items.size(); n++) {
+			PreguntaVersion v = items.get(n).version();
+			lista.add(new PreguntaIntento(ordenadas.get(n).orden(), null, null, v.getPregunta().getId(), v.getId(),
+					v.getPregunta().getTipo().name(), v.getEnunciado(), opcionesDto(v.getOpciones()), items.get(n).elegida(),
+					false, solucion(v, c.aciertos().get(n))));
+		}
+		return new ResultadoAnonimo(c.resultado(), List.of(), lista);
 	}
 
 	/**
@@ -418,7 +568,7 @@ public class ServicioIntento {
 		if (i.getEstado() == EstadoIntento.EN_CURSO && i.getFechaLimite() != null) {
 			restantes = Math.max(0, Duration.between(reloj.instant(), i.getFechaLimite()).toSeconds());
 		}
-		return new IntentoDto(i.getId(), e == null ? null : e.getId(), i.getTitulo(), i.getModo().name(),
+		return new IntentoDto(i.getId(), e == null ? null : e.getId(), i.getPlantillaId(), i.getTitulo(), i.getModo().name(),
 				i.getEstado().name(), i.getFechaInicio(), i.getFechaLimite(), i.getFechaFin(), restantes,
 				i.getDuracionMinutos(), i.getPuntosAcierto(), i.getPuntosFallo(), i.getPuntosBlanco(),
 				i.getSupuestosAResolver(), List.copyOf(i.elegidos()), secciones, preguntas,
@@ -445,7 +595,7 @@ public class ServicioIntento {
 	private IntentoResumen resumen(IntentoExamen i) {
 		ExamenOficial e = i.getExamenOficial();
 		long respondidas = i.getPreguntas().stream().filter(p -> p.getOpcionElegidaId() != null).count();
-		return new IntentoResumen(i.getId(), e == null ? null : e.getId(), i.getTitulo(),
+		return new IntentoResumen(i.getId(), e == null ? null : e.getId(), i.getPlantillaId(), i.getTitulo(),
 				e == null ? null : e.getConvocatoria().getOposicion().getTitulo(), i.getModo().name(), i.getEstado().name(),
 				i.getFechaInicio(), i.getFechaLimite(), i.getFechaFin(), (int) respondidas, i.getPreguntas().size(),
 				i.getNota(), i.getNotaMaxima());
