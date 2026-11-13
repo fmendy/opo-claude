@@ -295,6 +295,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/vigencia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirma que la pregunta sigue vigente tras un cambio normativo */
+        post: operations["confirmarVigenciaPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}/reportes": {
         parameters: {
             query?: never;
@@ -358,6 +375,23 @@ export interface paths {
         put?: never;
         /** Corrige una respuesta y la guarda si hay sesión */
         post: operations["corregirPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/similares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preguntas idénticas o parecidas que ya existen */
+        post: operations["preguntasSimilares"];
         delete?: never;
         options?: never;
         head?: never;
@@ -737,6 +771,23 @@ export interface paths {
         put?: never;
         /** Crea una norma */
         post: operations["adminCrearNorma"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/normas/{id}/modificada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Registra una modificación de la norma: sus preguntas pasan a revisión de vigencia */
+        post: operations["adminMarcarNormaModificada"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1561,6 +1612,7 @@ export interface components {
             version?: number;
             avisos?: string[];
             soloEnExamen?: boolean;
+            revisionVigencia?: boolean;
         };
         Referencia: {
             /** Format: int64 */
@@ -1741,6 +1793,8 @@ export interface components {
             vigente?: boolean;
             /** Format: date */
             fechaUltimaRevision?: string;
+            /** Format: date */
+            fechaUltimaModificacion?: string;
             /** Format: int64 */
             version?: number;
         };
@@ -1965,6 +2019,7 @@ export interface components {
             dificultad?: string;
             origen?: string;
             detalleOrigen?: string;
+            revisionVigencia?: boolean;
         };
         PreguntaRepaso: {
             pregunta?: components["schemas"]["PreguntaPractica"];
@@ -2013,6 +2068,20 @@ export interface components {
             intervaloDias?: number;
             /** Format: date-time */
             proximaRevision?: string;
+        };
+        PeticionSimilares: {
+            enunciado: string;
+            opciones?: string[];
+            /** Format: int64 */
+            excluirId?: number;
+        };
+        Similar: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            identica?: boolean;
+            /** Format: int32 */
+            parecido?: number;
         };
         PeticionAleatoria: {
             categoriaIds?: number[];
@@ -2247,6 +2316,11 @@ export interface components {
             /** Format: date-time */
             fecha?: string;
         };
+        NormaModificadaDto: {
+            norma?: components["schemas"]["NormaDto"];
+            /** Format: int32 */
+            afectadas?: number;
+        };
         DiaRepaso: {
             /** Format: date */
             fecha?: string;
@@ -2287,6 +2361,7 @@ export interface components {
             dificultad?: string;
             /** Format: date-time */
             fechaModificacion?: string;
+            revisionVigencia?: boolean;
         };
         VersionDto: {
             /** Format: int32 */
@@ -3368,6 +3443,7 @@ export interface operations {
         parameters: {
             query?: {
                 estado?: string;
+                vigencia?: boolean;
                 /** @description Zero-based page index (0..N) */
                 pagina?: number;
                 /** @description The size of the page to be returned */
@@ -3404,6 +3480,28 @@ export interface operations {
                 "application/json": components["schemas"]["PreguntaPeticion"];
             };
         };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    confirmarVigenciaPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -3530,6 +3628,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Correccion"];
+                };
+            };
+        };
+    };
+    preguntasSimilares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionSimilares"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Similar"][];
                 };
             };
         };
@@ -4198,6 +4320,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["NormaDto"];
+                };
+            };
+        };
+    };
+    adminMarcarNormaModificada: {
+        parameters: {
+            query?: {
+                fecha?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaModificadaDto"];
                 };
             };
         };
@@ -5099,6 +5245,7 @@ export interface operations {
             query?: {
                 estado?: string;
                 texto?: string;
+                vigencia?: boolean;
                 /** @description Zero-based page index (0..N) */
                 pagina?: number;
                 /** @description The size of the page to be returned */

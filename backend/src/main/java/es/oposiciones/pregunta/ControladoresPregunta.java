@@ -44,12 +44,15 @@ public final class ControladoresPregunta {
 	public static class Propias {
 
 		private final ServicioPregunta servicio;
+		private final ServicioDuplicados duplicados;
 
 		/**
-		 * @param servicio servicio de preguntas
+		 * @param servicio   servicio de preguntas
+		 * @param duplicados detección de duplicados
 		 */
-		public Propias(ServicioPregunta servicio) {
+		public Propias(ServicioPregunta servicio, ServicioDuplicados duplicados) {
 			this.servicio = servicio;
+			this.duplicados = duplicados;
 		}
 
 		/**
@@ -60,9 +63,10 @@ public final class ControladoresPregunta {
 		@GetMapping
 		@Operation(operationId = "listarMisPreguntas", summary = "Mis preguntas")
 		public Pagina<PreguntaResumen> mias(@RequestParam(required = false) String estado,
+				@RequestParam(defaultValue = "false") boolean vigencia,
 				@ParameterObject @PageableDefault(size = 20, sort = "fechaCreacion", direction = Sort.Direction.DESC)
 				Pageable pageable) {
-			return servicio.mias(estado, pageable);
+			return servicio.mias(estado, vigencia, pageable);
 		}
 
 		/**
@@ -119,6 +123,27 @@ public final class ControladoresPregunta {
 		}
 
 		/**
+		 * @param id pregunta pendiente de revisar su vigencia
+		 * @return pregunta revisada
+		 */
+		@PostMapping("/{id}/vigencia")
+		@Operation(operationId = "confirmarVigenciaPregunta", summary = "Confirma que la pregunta sigue vigente tras un cambio normativo")
+		public PreguntaDetalle confirmarVigencia(@PathVariable long id) {
+			return servicio.confirmarVigencia(id);
+		}
+
+		/**
+		 * @param peticion enunciado y opciones de la pregunta que se escribe
+		 * @return preguntas idénticas o parecidas que ya existen
+		 */
+		@PostMapping("/similares")
+		@Operation(operationId = "preguntasSimilares", summary = "Preguntas idénticas o parecidas que ya existen")
+		public java.util.List<ServicioDuplicados.Similar> similares(@Valid @RequestBody ServicioDuplicados.PeticionSimilares peticion) {
+			return duplicados.similares(peticion.enunciado(), peticion.opciones(), peticion.excluirId(),
+					es.oposiciones.comun.seguridad.UsuarioActual.id());
+		}
+
+		/**
 		 * @param id pregunta
 		 * @return pregunta en borrador
 		 */
@@ -164,9 +189,10 @@ public final class ControladoresPregunta {
 		@Operation(operationId = "adminBuscarPreguntas", summary = "Busca preguntas de cualquier autor")
 		public Pagina<PreguntaResumen> buscar(@RequestParam(required = false) String estado,
 				@RequestParam(required = false) String texto,
+				@RequestParam(defaultValue = "false") boolean vigencia,
 				@ParameterObject @PageableDefault(size = 20, sort = "fechaCreacion", direction = Sort.Direction.DESC)
 				Pageable pageable) {
-			return servicio.buscar(estado, texto, pageable);
+			return servicio.buscar(estado, texto, vigencia, pageable);
 		}
 	}
 }

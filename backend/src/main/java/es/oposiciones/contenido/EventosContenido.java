@@ -20,4 +20,14 @@ public final class EventosContenido {
 	 */
 	public record CategoriaAEliminar(long categoriaId) {
 	}
+
+	/**
+	 * Una norma se ha modificado o derogado: las preguntas que la citan quedan pendientes de
+	 * revisar su vigencia. Quien escucha suma en {@code afectadas} las que marca.
+	 *
+	 * @param normaId   norma
+	 * @param afectadas preguntas marcadas (lo rellena el módulo de preguntas)
+	 */
+	public record NormaModificada(long normaId, java.util.concurrent.atomic.AtomicInteger afectadas) {
+	}
 }

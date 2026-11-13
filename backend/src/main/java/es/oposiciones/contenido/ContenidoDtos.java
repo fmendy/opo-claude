@@ -98,7 +98,7 @@ public final class ContenidoDtos {
 	 * @param version             versión para concurrencia optimista
 	 */
 	public record NormaDto(Long id, String titulo, String identificadorBoe, String url, boolean vigente,
-			LocalDate fechaUltimaRevision, Long version) {
+			LocalDate fechaUltimaRevision, LocalDate fechaUltimaModificacion, Long version) {
 	}
 
 	/**

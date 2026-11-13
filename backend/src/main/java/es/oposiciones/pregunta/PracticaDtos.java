@@ -43,11 +43,12 @@ public final class PracticaDtos {
 	 * @param dificultad         dificultad calculada
 	 * @param origen             origen
 	 * @param detalleOrigen      detalle del origen
+	 * @param revisionVigencia   puede estar desactualizada: cambió una norma que cita
 	 */
 	public record PreguntaPractica(Long id, Long versionId, String tipo, String enunciado,
 			List<OpcionPractica> opciones, List<Referencia> categorias, List<TemaReferencia> temas,
 			List<Referencia> oposiciones, List<AparicionExamen> examenesOficiales, String dificultad, String origen,
-			String detalleOrigen) {
+			String detalleOrigen, boolean revisionVigencia) {
 	}
 
 	/**

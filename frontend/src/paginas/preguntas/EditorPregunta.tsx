@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { AlertTriangle, ArrowLeft, Eye, EyeOff, History, Plus, Save, Trash2 } from 'lucide-react'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
@@ -20,6 +20,7 @@ import {
 } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { cn } from '@/lib/utils'
+import { AvisoSimilares } from '@/componentes/editor/AvisoSimilares'
 import { FichaRespuestas } from '@/paginas/admin/FichaRespuestas'
 import {
   aPeticion,
@@ -94,6 +95,9 @@ function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
   }
 
   const opciones = f.opciones
+  // Referencia estable para el aviso de parecidas (solo cambia si cambian los textos)
+  const claveOpciones = f.tipo === 'TEST' ? opciones.map((o) => o.texto).join('\n') : ''
+  const textosOpciones = useMemo(() => (claveOpciones ? claveOpciones.split('\n') : []), [claveOpciones])
   const editarOpcion = (i: number, parcial: Partial<Opcion>) =>
     cambiar({ opciones: opciones.map((o, j) => (j === i ? { ...o, ...parcial } : parcial.correcta ? { ...o, correcta: false } : o)) })
 
@@ -111,6 +115,8 @@ function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
           </>
         )}
       </div>
+
+      {detalle?.revisionVigencia && <AvisoVigencia preguntaId={detalle.id!} />}
 
       {(detalle?.avisos?.length ?? 0) > 0 && (
         <Tarjeta className="space-y-1 border-acento bg-superficie-2 p-4 sm:p-4">
@@ -138,6 +144,7 @@ function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
           <Campo etiqueta={t('editor.enunciado')} ayuda={t('editor.ayudaMarkdown')}>
             <AreaTexto rows={3} maxLength={4000} value={f.enunciado} onChange={(e) => cambiar({ enunciado: e.target.value })} />
           </Campo>
+          <AvisoSimilares enunciado={f.enunciado} opciones={textosOpciones} excluirId={detalle?.id} base={base} />
 
           {f.tipo === 'TEST' && (
             <fieldset className="space-y-2">
@@ -394,5 +401,31 @@ function Gestion({ detalle, base }: { detalle: Detalle; base: string }) {
         )}
       </Tarjeta>
     </>
+  )
+}
+
+/** Una norma citada ha cambiado: hay que revisar la pregunta o confirmar que sigue vigente. */
+function AvisoVigencia({ preguntaId }: { preguntaId: number }) {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const confirmar = useMutation({
+    mutationFn: async () => exigir(await api.POST('/api/v1/preguntas/{id}/vigencia', { params: { path: { id: preguntaId } } })),
+    onSuccess: (d) => {
+      cliente.setQueryData(['pregunta', preguntaId], d)
+      void cliente.invalidateQueries({ queryKey: ['mis-preguntas'] })
+      void cliente.invalidateQueries({ queryKey: ['admin-preguntas'] })
+    },
+  })
+  return (
+    <Tarjeta role="alert" className="space-y-2 border-acento bg-acento/10 p-4 sm:p-4">
+      <p className="flex gap-2 text-sm font-semibold">
+        <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-acento" /> {t('editor.vigenciaTitulo')}
+      </p>
+      <p className="text-sm">{t('editor.vigenciaTexto')}</p>
+      <Boton variante="secundario" tamano="sm" onClick={() => confirmar.mutate()} disabled={confirmar.isPending}>
+        {t('editor.confirmarVigencia')}
+      </Boton>
+      <ErrorOperacion error={confirmar.error} />
+    </Tarjeta>
   )
 }

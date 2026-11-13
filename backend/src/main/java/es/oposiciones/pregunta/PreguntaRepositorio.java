@@ -25,8 +25,10 @@ public interface PreguntaRepositorio extends JpaRepository<Pregunta, Long> {
 	 * @return preguntas del autor con su versión actual
 	 */
 	@EntityGraph(attributePaths = "versionActual")
-	@Query("select p from Pregunta p where p.autorId = :autorId and (:estado is null or p.estado = :estado)")
-	Page<Pregunta> delAutor(Long autorId, EstadoPregunta estado, Pageable pageable);
+	@Query("""
+			select p from Pregunta p where p.autorId = :autorId and (:estado is null or p.estado = :estado)
+			   and (:vigencia = false or p.revisionVigencia = true)""")
+	Page<Pregunta> delAutor(Long autorId, EstadoPregunta estado, boolean vigencia, Pageable pageable);
 
 	/**
 	 * @param estado   estado (opcional)
@@ -38,8 +40,9 @@ public interface PreguntaRepositorio extends JpaRepository<Pregunta, Long> {
 	@Query("""
 			select p from Pregunta p join p.versionActual v
 			 where (:estado is null or p.estado = :estado)
-			   and (:texto is null or lower(v.enunciado) like lower(concat('%', :texto, '%')))""")
-	Page<Pregunta> buscar(EstadoPregunta estado, String texto, Pageable pageable);
+			   and (:texto is null or lower(v.enunciado) like lower(concat('%', :texto, '%')))
+			   and (:vigencia = false or p.revisionVigencia = true)""")
+	Page<Pregunta> buscar(EstadoPregunta estado, String texto, boolean vigencia, Pageable pageable);
 
 	/**
 	 * @param temaId tema

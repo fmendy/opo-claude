@@ -316,5 +316,17 @@ public final class ControladoresContenido {
 		public void eliminar(@PathVariable long id, @RequestParam(required = false) Long version) {
 			servicio.eliminar(id, version);
 		}
+
+		/**
+		 * @param id    norma
+		 * @param fecha fecha de la modificación (por defecto hoy)
+		 * @return norma y preguntas que quedan pendientes de revisar su vigencia
+		 */
+		@PostMapping("/{id}/modificada")
+		@Operation(operationId = "adminMarcarNormaModificada", summary = "Registra una modificación de la norma: sus preguntas pasan a revisión de vigencia")
+		public ServicioNorma.NormaModificadaDto modificada(@PathVariable long id,
+				@RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate fecha) {
+			return servicio.marcarModificada(id, fecha);
+		}
 	}
 }

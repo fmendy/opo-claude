@@ -88,6 +88,13 @@ public class Pregunta extends EntidadBorrable {
 	@Column(name = "fecha_revision_vigencia")
 	private LocalDate fechaRevisionVigencia;
 
+	/** Pendiente de revisar porque cambió una norma que cita (plan §7.5). */
+	@Column(name = "revision_vigencia", nullable = false)
+	private boolean revisionVigencia;
+
+	@Column(name = "fecha_aviso_vigencia")
+	private Instant fechaAvisoVigencia;
+
 	/** Depende del contexto de un examen (supuesto, tabla): no sale en la práctica aleatoria. */
 	@Column(name = "solo_en_examen", nullable = false)
 	private boolean soloEnExamen;

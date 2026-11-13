@@ -45,6 +45,9 @@ public class Norma extends EntidadBorrable {
 	@Column(name = "fecha_ultima_revision")
 	private LocalDate fechaUltimaRevision;
 
+	@Column(name = "fecha_ultima_modificacion")
+	private LocalDate fechaUltimaModificacion;
+
 	/**
 	 * @param titulo título de la norma
 	 */

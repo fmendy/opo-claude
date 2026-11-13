@@ -231,6 +231,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
               temas: (pregunta.temas ?? []).map((tm) => tm.titulo!),
               categorias: (pregunta.categorias ?? []).map((c) => c.nombre!),
             }}
+            aviso={pregunta.revisionVigencia ? t('practicar.avisoVigencia') : undefined}
             corregir={corregir}
             alSiguiente={siguiente}
           />

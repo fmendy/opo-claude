@@ -156,6 +156,7 @@ export function Practicar() {
             opciones={(pregunta.opciones ?? []).map((o) => ({ id: o.id!, texto: o.texto! }))}
             tipo={pregunta.tipo === 'DESARROLLO' ? 'DESARROLLO' : 'TEST'}
             metadatos={metadatos}
+            aviso={pregunta.revisionVigencia ? t('practicar.avisoVigencia') : undefined}
             corregir={corregir}
             alSiguiente={siguiente}
           />

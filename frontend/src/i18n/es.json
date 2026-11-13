@@ -102,7 +102,8 @@
     "reintentar": "Reintentar",
     "aplicar": "Aplicar",
     "limpiar": "Quitar filtros",
-    "conDesarrollo": "Con desarrollo"
+    "conDesarrollo": "Con desarrollo",
+    "avisoVigencia": "Puede estar desactualizada: ha cambiado una norma en la que se basa y está pendiente de revisión."
   },
   "comun": {
     "proximamente": "Próximamente",
@@ -352,7 +353,16 @@
     "todosEstados": "Todos los estados",
     "sinResultados": "No hay preguntas con estos filtros.",
     "sinPreguntas": "Aún no has creado preguntas. Crea la primera o impórtalas desde un CSV.",
-    "sinOposicion": "Sin oposición"
+    "sinOposicion": "Sin oposición",
+    "vigenciaTitulo": "Revisa esta pregunta: ha cambiado una norma que cita",
+    "vigenciaTexto": "Si actualizas el contenido se dará por revisada. Si sigue siendo correcta tal cual, confírmalo.",
+    "confirmarVigencia": "Sigue vigente",
+    "soloVigencia": "Solo pendientes de revisar vigencia",
+    "revisarVigencia": "Revisar vigencia",
+    "similaresTitulo_one": "Ya existe una pregunta igual o parecida:",
+    "similaresTitulo_other": "Ya existen {{count}} preguntas iguales o parecidas:",
+    "identica": "Idéntica:",
+    "parecida": "Parecida ({{parecido}} %):"
   },
   "admin": {
     "panel": "Administración",
@@ -477,7 +487,13 @@
       "preguntasAyuda": "En el orden del examen. El número original es el del cuestionario oficial (p. ej. «R1 (anulada la 13)» para una reserva).",
       "numeroOriginal": "Número original",
       "guardarPreguntas": "Guardar preguntas"
-    }
+    },
+    "marcarModificada": "Marcar modificada",
+    "marcarModificadaDe": "Marcar modificada: {{nombre}}",
+    "confirmarModificada": "Sí, sus preguntas a revisión",
+    "preguntasARevisar_one": "{{count}} pregunta pasa a revisión de vigencia.",
+    "preguntasARevisar_other": "{{count}} preguntas pasan a revisión de vigencia.",
+    "modificadaEl": "Modificada el {{fecha}}"
   },
   "seleccion": {
     "todos": "Todos",

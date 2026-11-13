@@ -23,16 +23,20 @@ public class ServicioNorma {
 
 	private final NormaRepositorio repositorio;
 	private final ContenidoMapper mapper;
+	private final org.springframework.context.ApplicationEventPublisher eventos;
 	private final Clock reloj;
 
 	/**
 	 * @param repositorio repositorio de normas
 	 * @param mapper      conversor a DTO
+	 * @param eventos     aviso a las preguntas que la citan
 	 * @param reloj       reloj UTC
 	 */
-	public ServicioNorma(NormaRepositorio repositorio, ContenidoMapper mapper, Clock reloj) {
+	public ServicioNorma(NormaRepositorio repositorio, ContenidoMapper mapper,
+			org.springframework.context.ApplicationEventPublisher eventos, Clock reloj) {
 		this.repositorio = repositorio;
 		this.mapper = mapper;
+		this.eventos = eventos;
 		this.reloj = reloj;
 	}
 
@@ -79,9 +83,41 @@ public class ServicioNorma {
 	public NormaDto modificar(long id, NormaPeticion peticion) {
 		Norma n = buscarEntidad(id);
 		n.comprobarVersion(peticion.version());
+		boolean eraVigente = n.isVigente();
 		n.setTitulo(peticion.titulo().strip());
 		aplicar(n, peticion);
-		return mapper.aDto(repositorio.saveAndFlush(n));
+		NormaDto dto = mapper.aDto(repositorio.saveAndFlush(n));
+		if (eraVigente && !n.isVigente()) {
+			// Derogada: sus preguntas quedan pendientes de revisar
+			eventos.publishEvent(new EventosContenido.NormaModificada(id, new java.util.concurrent.atomic.AtomicInteger()));
+		}
+		return dto;
+	}
+
+	/**
+	 * @param norma     norma
+	 * @param afectadas preguntas que han quedado pendientes de revisar su vigencia
+	 */
+	public record NormaModificadaDto(NormaDto norma, int afectadas) {
+	}
+
+	/**
+	 * Registra que la norma ha cambiado: las preguntas cuya versión actual la citan quedan
+	 * pendientes de revisar su vigencia (plan §7.5).
+	 *
+	 * @param id    norma
+	 * @param fecha fecha de la modificación (por defecto hoy)
+	 * @return norma y número de preguntas afectadas
+	 */
+	@Transactional
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public NormaModificadaDto marcarModificada(long id, java.time.LocalDate fecha) {
+		Norma n = buscarEntidad(id);
+		n.setFechaUltimaModificacion(fecha != null ? fecha : java.time.LocalDate.ofInstant(reloj.instant(), java.time.ZoneOffset.UTC));
+		repositorio.saveAndFlush(n);
+		var afectadas = new java.util.concurrent.atomic.AtomicInteger();
+		eventos.publishEvent(new EventosContenido.NormaModificada(id, afectadas));
+		return new NormaModificadaDto(mapper.aDto(n), afectadas.get());
 	}
 
 	/**

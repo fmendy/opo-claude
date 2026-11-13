@@ -7,15 +7,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
@@ -41,8 +37,8 @@ import es.oposiciones.importacion.ImportacionDtos.VistaPrevia;
 import es.oposiciones.importacion.ImportacionLote.EstadoImportacion;
 import es.oposiciones.importacion.LectorCsv.Fichero;
 import es.oposiciones.importacion.LectorCsv.Fila;
-import es.oposiciones.pregunta.NormalizadorPregunta;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaPeticion;
+import es.oposiciones.pregunta.ServicioDuplicados;
 import es.oposiciones.pregunta.ServicioPregunta;
 
 /**
@@ -66,8 +62,6 @@ public class ServicioImportacion {
 	/** Incidencias que se devuelven en la vista previa; el resto, en el CSV de errores. */
 	static final int MAXIMO_INCIDENCIAS = 500;
 
-	/** Parecido mínimo (palabras en común) para avisar de una pregunta similar. */
-	private static final double PARECIDO_MINIMO = 0.7;
 
 	private static final Logger LOG = LoggerFactory.getLogger(ServicioImportacion.class);
 
@@ -86,6 +80,7 @@ public class ServicioImportacion {
 
 	private final ImportacionLoteRepositorio lotes;
 	private final ServicioPregunta preguntas;
+	private final ServicioDuplicados duplicados;
 	private final JdbcClient jdbc;
 	private final JdbcTemplate plantillaJdbc;
 	private final TransactionTemplate transaccion;
@@ -95,17 +90,20 @@ public class ServicioImportacion {
 	/**
 	 * @param lotes         repositorio de lotes
 	 * @param preguntas     alta y validación de preguntas
+	 * @param duplicados    detección de preguntas parecidas
 	 * @param jdbc          consultas
 	 * @param plantillaJdbc inserciones por lotes
 	 * @param transaccion   transacciones explícitas al confirmar
 	 * @param reloj         reloj UTC
 	 * @param ejecutor      hilos (virtuales) para importar en segundo plano
 	 */
-	public ServicioImportacion(ImportacionLoteRepositorio lotes, ServicioPregunta preguntas, JdbcClient jdbc,
+	public ServicioImportacion(ImportacionLoteRepositorio lotes, ServicioPregunta preguntas,
+			ServicioDuplicados duplicados, JdbcClient jdbc,
 			JdbcTemplate plantillaJdbc, TransactionTemplate transaccion, Clock reloj,
 			@Qualifier("applicationTaskExecutor") TaskExecutor ejecutor) {
 		this.lotes = lotes;
 		this.preguntas = preguntas;
+		this.duplicados = duplicados;
 		this.jdbc = jdbc;
 		this.plantillaJdbc = plantillaJdbc;
 		this.transaccion = transaccion;
@@ -330,7 +328,7 @@ public class ServicioImportacion {
 						"Ya existe una pregunta idéntica (id " + igual + "): no se importará.", true, igual))));
 				continue;
 			}
-			Long parecida = parecida(c.peticion().enunciado(), usuario);
+			Long parecida = duplicados.parecida(c.peticion().enunciado(), usuario);
 			resultado.add(new Analisis(fila, c.peticion(), parecida == null ? List.of()
 					: List.of(new Incidencia(n, "enunciado", "Se parece a la pregunta " + parecida
 							+ ". Revisa que no sea la misma; si lo es, quítala del fichero.", false, parecida))));
@@ -346,36 +344,6 @@ public class ServicioImportacion {
 				   AND (p.autor_id = :usuario OR (p.estado_id = 3 AND p.visibilidad_id = 3))
 				 ORDER BY p.id LIMIT 1""").param("hash", hash).param("usuario", usuario)
 				.query(Long.class).optional().orElse(null);
-	}
-
-	/**
-	 * Pregunta con el enunciado muy parecido: el índice de texto completo propone
-	 * candidatas y se confirma con el porcentaje de palabras en común.
-	 */
-	private Long parecida(String enunciado, long usuario) {
-		List<Map<String, Object>> candidatas = jdbc.sql("""
-				SELECT p.id, v.enunciado FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id
-				 WHERE MATCH (v.enunciado) AGAINST (:texto IN NATURAL LANGUAGE MODE) AND p.eliminado = 0
-				   AND (p.autor_id = :usuario OR (p.estado_id = 3 AND p.visibilidad_id = 3))
-				 ORDER BY MATCH (v.enunciado) AGAINST (:texto IN NATURAL LANGUAGE MODE) DESC LIMIT 3""")
-				.param("texto", enunciado).param("usuario", usuario).query().listOfRows();
-		Set<String> palabras = palabras(enunciado);
-		for (Map<String, Object> c : candidatas) {
-			Set<String> otras = palabras((String) c.get("enunciado"));
-			Set<String> comunes = new HashSet<>(palabras);
-			comunes.retainAll(otras);
-			Set<String> todas = new HashSet<>(palabras);
-			todas.addAll(otras);
-			if (!todas.isEmpty() && (double) comunes.size() / todas.size() >= PARECIDO_MINIMO) {
-				return ((Number) c.get("id")).longValue();
-			}
-		}
-		return null;
-	}
-
-	private static Set<String> palabras(String texto) {
-		return Arrays.stream(NormalizadorPregunta.normalizar(texto).split(" ")).filter(p -> p.length() >= 3)
-				.collect(Collectors.toSet());
 	}
 
 	private static Analisis conError(Analisis a, Incidencia error) {

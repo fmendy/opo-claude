@@ -8,14 +8,17 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.locks.ReentrantLock;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -40,7 +43,8 @@ import jakarta.validation.constraints.Size;
  * administrador pulsa «Recalcular ahora» se reclasifican las que tienen al menos
  * {@code opo.dificultad.minimo-respuestas} respuestas según su porcentaje de acierto y los
  * rangos de {@code cat_dificultad}. Solo se modifican (y quedan en el historial Envers) las
- * que cambian de nivel; a las demás evaluadas solo se les anota la fecha del cálculo.
+ * que cambian de nivel; el porcentaje, el número de respuestas y la fecha del cálculo se
+ * guardan por SQL (datos derivados, sin historial).
  */
 @Service
 public class ServicioDificultad {
@@ -49,6 +53,7 @@ public class ServicioDificultad {
 	private static final BigDecimal CIEN = BigDecimal.valueOf(100);
 
 	private final JdbcClient jdbc;
+	private final JdbcTemplate plantilla;
 	private final PreguntaRepositorio preguntas;
 	private final TransactionTemplate transacciones;
 	private final Clock reloj;
@@ -58,14 +63,17 @@ public class ServicioDificultad {
 
 	/**
 	 * @param jdbc             consultas
+	 * @param plantilla        actualizaciones por lotes
 	 * @param preguntas        repositorio de preguntas
 	 * @param transacciones    transacción del recálculo
 	 * @param reloj            reloj UTC
 	 * @param minimoRespuestas respuestas necesarias para reclasificar una pregunta
 	 */
-	public ServicioDificultad(JdbcClient jdbc, PreguntaRepositorio preguntas, TransactionTemplate transacciones,
+	public ServicioDificultad(JdbcClient jdbc, JdbcTemplate plantilla, PreguntaRepositorio preguntas,
+			TransactionTemplate transacciones,
 			Clock reloj, @Value("${opo.dificultad.minimo-respuestas:30}") int minimoRespuestas) {
 		this.jdbc = jdbc;
+		this.plantilla = plantilla;
 		this.preguntas = preguntas;
 		this.transacciones = transacciones;
 		this.reloj = reloj;
@@ -191,15 +199,23 @@ public class ServicioDificultad {
 		// Las que cambian, por la entidad: quedan en el historial con su versión
 		for (Pregunta p : preguntas.findAllById(cambios.keySet())) {
 			p.setDificultad(cambios.get(p.getId()));
-			p.setFechaCalculoDificultad(ahora);
 		}
 		preguntas.flush();
-		// Las que no cambian solo anotan la fecha (sin revisión ni versión nuevas)
-		for (int i = 0; i < sinCambio.size(); i += 1000) {
-			jdbc.sql("UPDATE pregunta SET fecha_calculo_dificultad = :fecha WHERE id IN (:ids)")
-					.param("fecha", Timestamp.from(ahora)).param("ids", sinCambio.subList(i, Math.min(i + 1000, sinCambio.size())))
-					.update();
-		}
+		// Porcentaje y respuestas de todas (datos derivados: por SQL, sin revisión ni versión nuevas);
+		// la fecha del cálculo, solo en las evaluadas
+		Timestamp fecha = Timestamp.from(ahora);
+		Set<Long> evaluadas = new HashSet<>(sinCambio);
+		evaluadas.addAll(cambios.keySet());
+		plantilla.batchUpdate("""
+				UPDATE pregunta SET porcentaje_acierto = ?, total_respuestas = ?,
+				       fecha_calculo_dificultad = CASE WHEN ? THEN ? ELSE fecha_calculo_dificultad END
+				 WHERE id = ?""", todas, 500, (ps, c) -> {
+			ps.setBigDecimal(1, porcentaje(c.aciertos(), c.respuestas()));
+			ps.setLong(2, c.respuestas());
+			ps.setBoolean(3, evaluadas.contains(c.preguntaId()));
+			ps.setTimestamp(4, fecha);
+			ps.setLong(5, c.preguntaId());
+		});
 		return new ResultadoRecalculo(cambios.size() + sinCambio.size(), cambios.size(), sinDatos, minimoRespuestas,
 				porNivel, ahora);
 	}

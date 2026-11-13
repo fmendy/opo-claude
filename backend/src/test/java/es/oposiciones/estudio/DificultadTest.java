@@ -80,6 +80,11 @@ class DificultadTest extends PruebaIntegracion {
 		assertThat(dificultad(facil[0])).isEqualTo(Dificultad.MUY_FACIL.id());
 		assertThat(dificultad(pocas[0])).isEqualTo(Dificultad.MEDIA.id());
 		assertThat(contar("SELECT COUNT(*) FROM pregunta WHERE id = ? AND fecha_calculo_dificultad IS NOT NULL", pocas[0])).isZero();
+		// Porcentaje y respuestas se guardan en todas, también en las que no llegan al mínimo
+		assertThat(contar("SELECT total_respuestas FROM pregunta WHERE id = ?", dificil[0])).isEqualTo(5);
+		assertThat(jdbc.sql("SELECT porcentaje_acierto FROM pregunta WHERE id = ?").param(dificil[0]).query(BigDecimal.class)
+				.single()).isEqualByComparingTo("20");
+		assertThat(contar("SELECT total_respuestas FROM pregunta WHERE id = ?", pocas[0])).isEqualTo(3);
 		long revisiones = revisiones(dificil[0]);
 
 		// Sin respuestas nuevas, la tarea nocturna no cambia nada ni crea revisiones (solo anota la fecha)

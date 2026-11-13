@@ -101,8 +101,9 @@ public class ServicioPregunta {
 	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
-	public Pagina<PreguntaResumen> mias(String estado, Pageable pageable) {
-		return Pagina.de(preguntas.delAutor(UsuarioActual.id(), estadoOpcional(estado), pageable), mapper::aResumen);
+	public Pagina<PreguntaResumen> mias(String estado, boolean vigencia, Pageable pageable) {
+		return Pagina.de(preguntas.delAutor(UsuarioActual.id(), estadoOpcional(estado), vigencia, pageable),
+				mapper::aResumen);
 	}
 
 	/**
@@ -113,8 +114,9 @@ public class ServicioPregunta {
 	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize("hasRole('ADMINISTRADOR')")
-	public Pagina<PreguntaResumen> buscar(String estado, String texto, Pageable pageable) {
-		return Pagina.de(preguntas.buscar(estadoOpcional(estado), Textos.limpiar(texto), pageable), mapper::aResumen);
+	public Pagina<PreguntaResumen> buscar(String estado, String texto, boolean vigencia, Pageable pageable) {
+		return Pagina.de(preguntas.buscar(estadoOpcional(estado), Textos.limpiar(texto), vigencia, pageable),
+				mapper::aResumen);
 	}
 
 	/**
@@ -198,12 +200,34 @@ public class ServicioPregunta {
 		Contenido contenido = validarContenido(p.getTipo(), peticion);
 		if (!contenido.equals(contenidoDe(p.getVersionActual()))) {
 			nuevaVersion(p, p.getVersionActual().getNumeroVersion() + 1, contenido);
+			marcarVigente(p);
 		}
 		if (peticion.origen() != null) {
 			p.setOrigen(enumerado(OrigenPregunta.class, peticion.origen(), OrigenPregunta.PROPIA, "origen"));
 		}
 		aplicarMetadatos(p, peticion);
 		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
+	 * El autor (o un administrador) confirma que la pregunta sigue vigente tras un cambio
+	 * normativo sin necesidad de cambiar su contenido.
+	 *
+	 * @param id pregunta
+	 * @return pregunta revisada
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle confirmarVigencia(long id) {
+		Pregunta p = propia(id);
+		marcarVigente(p);
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	private void marcarVigente(Pregunta p) {
+		p.setRevisionVigencia(false);
+		p.setFechaAvisoVigencia(null);
+		p.setFechaRevisionVigencia(java.time.LocalDate.ofInstant(reloj.instant(), java.time.ZoneOffset.UTC));
 	}
 
 	/**

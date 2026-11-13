@@ -152,6 +152,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Auditoría del recálculo | todo cambio auditado | Solo las preguntas que cambian de nivel se modifican por la entidad (revisión Envers y versión nueva); a las demás evaluadas solo se les anota `fecha_calculo_dificultad` por SQL | Un recálculo diario sin cambios no debe llenar el historial ni invalidar a quien está editando |
 | Rangos de dificultad | editables en `cat_dificultad` | `PUT /admin/preguntas/dificultad/rangos`: los cinco niveles de 100 a 0 sin huecos (cada uno empieza 0,01 por encima del siguiente); el cambio queda en `modificado_por`/`fecha_modificacion` (la tabla no tiene historial Envers) | Evitar porcentajes que no caen en ningún nivel |
 | Recálculos simultáneos | — | Un cerrojo en memoria: si el manual y el nocturno coinciden, el segundo responde 409 `recalculo-en-curso` (el nocturno lo ignora) | Una sola instancia del backend; con varias haría falta ShedLock |
+| Vigencia de las preguntas | si una norma se marca como modificada | Columna `pregunta.revision_vigencia` (V15). «Marcar modificada» en una norma (o derogarla) marca, por la entidad y con historial, las preguntas cuya **versión actual** la cita; editar el contenido o «Sigue vigente» lo quita. Siguen saliendo en la práctica con un aviso | Las versiones antiguas ya no se muestran; ocultarlas dejaría huecos en exámenes y repaso mientras se revisan |
+| Duplicados al crear | hash + texto completo | `POST /preguntas/similares` (idénticas por hash, parecidas por FULLTEXT con ≥ 70 % de palabras en común; solo públicas y activas o propias) y el editor avisa al escribir; no impide guardar. La importación usa el mismo servicio | Una idéntica puede ser legítima (otra oposición, otra redacción de opciones) |
 | Marcadores y notas | `pregunta_marcada`, `nota_pregunta` | Una nota por usuario y pregunta (texto sin HTML, hasta 4000 caracteres); sin Envers. Se puede marcar o anotar cualquier pregunta que el usuario pueda ver (pública o propia); si después se retira, sigue en su lista como «ya no disponible» | Son datos privados del usuario: el historial no aporta y complicaría borrarlos (RGPD) |
 | «Mis marcadas» | marcadores | Además de la lista `/repaso/guardadas` (con búsqueda en enunciado y nota), el repaso tiene un modo MARCADAS que las sirve de la más reciente a la más antigua | Repasar a propósito lo que uno ha señalado |
 | `repaso_pregunta` | auditoría en todas las tablas | Sin columnas de auditoría ni Envers | Datos de uso de gran volumen, como `respuesta_usuario` |
@@ -196,7 +198,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 1 | Repetición espaciada (Leitner con ajuste SM-2): «Hoy toca repasar», «Mis falladas», previsión semanal; pantalla `/repaso` y aviso en el panel | Hecho |
 | 2 | Marcadores y notas personales por pregunta: en la práctica y el repaso, modo «Mis marcadas» y pantalla `/repaso/guardadas` | Hecho |
 | 3 | Dificultad automática (tarea diaria y «Recalcular ahora», rangos editables en `/admin/dificultad`), ficha de respuestas en el editor de preguntas y dificultad visible al practicar | Hecho |
-| 4 | Vigencia de normas y detección de duplicados al crear | Pendiente |
+| 4 | Vigencia de normas (marcar modificada o derogar → preguntas a revisión, filtro y aviso) y detección de duplicados al escribir una pregunta | Hecho |
 | 5 | Importación desde Excel, Aiken y GIFT, y exportación | Pendiente |
 | 6 | Gamificación ligera: racha, objetivo diario, medallas | Pendiente |
 
