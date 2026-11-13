@@ -5,7 +5,7 @@ import { RutaProtegida } from '@/auth/RutaProtegida'
 import { Acceso } from '@/paginas/Acceso'
 import { Cuenta } from '@/paginas/Cuenta'
 import { Inicio } from '@/paginas/Inicio'
-import { NoEncontrada, Proximamente } from '@/paginas/Sencillas'
+import { NoEncontrada } from '@/paginas/Sencillas'
 import { Layout } from './Layout'
 
 const clienteConsultas = new QueryClient({
@@ -30,7 +30,76 @@ const enrutador = createBrowserRouter([
           return { Component: Practicar }
         },
       },
-      { path: 'examenes', element: <Proximamente titulo="Exámenes" fase={2} /> },
+      {
+        path: 'examenes',
+        lazy: async () => {
+          const { Catalogo } = await import('@/paginas/examenes/Catalogo')
+          return { Component: Catalogo }
+        },
+      },
+      {
+        path: 'examenes/oficiales/:id',
+        lazy: async () => {
+          const { DetalleOficial } = await import('@/paginas/examenes/Detalle')
+          return { Component: DetalleOficial }
+        },
+      },
+      {
+        path: 'examenes/plantillas/nueva',
+        lazy: async () => {
+          const { EditorPlantilla } = await import('@/paginas/examenes/EditorPlantilla')
+          return { element: <RutaProtegida><EditorPlantilla /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'examenes/plantillas/:id',
+        lazy: async () => {
+          const { DetallePlantilla } = await import('@/paginas/examenes/Detalle')
+          return { Component: DetallePlantilla }
+        },
+      },
+      {
+        path: 'examenes/plantillas/:id/editar',
+        lazy: async () => {
+          const { EditorPlantilla } = await import('@/paginas/examenes/EditorPlantilla')
+          return { element: <RutaProtegida><EditorPlantilla /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'examenes/crear',
+        lazy: async () => {
+          const { Generador } = await import('@/paginas/examenes/Generador')
+          return { element: <RutaProtegida><Generador /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'examenes/intentos/:id',
+        lazy: async () => {
+          const { Realizar } = await import('@/paginas/examenes/Realizar')
+          return { element: <RutaProtegida><Realizar /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'examenes/sin-sesion/:tipo/:id',
+        lazy: async () => {
+          const { RealizarSinSesion } = await import('@/paginas/examenes/RealizarSinSesion')
+          return { Component: RealizarSinSesion }
+        },
+      },
+      {
+        path: 'admin/examenes',
+        lazy: async () => {
+          const { AdminExamenes } = await import('@/paginas/admin/Examenes')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminExamenes /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'admin/examenes/:id',
+        lazy: async () => {
+          const { AdminExamen } = await import('@/paginas/admin/Examenes')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminExamen /></RutaProtegida> }
+        },
+      },
       {
         path: 'estadisticas',
         // Carga diferida: ECharts solo se descarga al abrir las estadísticas.

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookMarked, Building2, FileQuestion, Scale, ShieldCheck, Tags } from 'lucide-react'
+import { BookMarked, Building2, ClipboardList, FileQuestion, Scale, ShieldCheck, Tags } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -16,6 +16,7 @@ export function PanelAdmin() {
   const secciones: { a: string; icono: ComponentType<{ className?: string }>; clave: string; aviso?: string }[] = [
     { a: '/admin/revision', icono: ShieldCheck, clave: 'revision', aviso: pendientes > 0 ? t('admin.pendientes', { count: pendientes }) : undefined },
     { a: '/admin/oposiciones', icono: Building2, clave: 'oposiciones' },
+    { a: '/admin/examenes', icono: ClipboardList, clave: 'examenes' },
     { a: '/admin/preguntas', icono: FileQuestion, clave: 'preguntas' },
     { a: '/admin/categorias', icono: Tags, clave: 'categorias' },
     { a: '/admin/normas', icono: Scale, clave: 'normas' },

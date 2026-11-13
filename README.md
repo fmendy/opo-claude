@@ -144,6 +144,9 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Numeración y opciones en el PDF | — | Numeración correlativa de todo el examen (la del cuestionario oficial se reinicia por partes); los oficiales conservan el orden de las opciones y las plantillas lo barajan una vez por paquete, compartido por los tres documentos | Que examen, hoja y soluciones casen sin ambigüedad |
 | Explicaciones en las soluciones | — | La explicación que comparten al menos la mitad de las preguntas se imprime una vez («Salvo que se indique otra cosa…») | En los exámenes oficiales todas dicen «respuesta oficial según la plantilla» |
 | Fuentes del PDF | — | Fuentes estándar (Helvetica, WinAnsi) sin incrustar; los caracteres que no cubren se sustituyen por «?» | Cubren todo el español y € « » “ ”; el PDF ocupa unas decenas de KB |
+| Intento sin sesión en el navegador | — | `localStorage` (`opo-examen-sin-sesion:<tipo>:<id>`) guarda preguntas, respuestas y resultado; sin almacenamiento (modo privado) dura lo que la página | Poder recargar o volver sin perder el examen |
+| Preguntas de una plantilla fija | selector de preguntas con filtros | Se crean guardando un examen hecho como plantilla o añadiendo preguntas por su número; el editor las reordena y quita | No hay aún un buscador de preguntas públicas para usuarios; llegará con el repaso (fase 3) |
+| Portada | — | Con sesión es el panel del usuario: exámenes recientes o en curso, progreso por oposición y, de cada oposición, su convocatoria más reciente (plazas y plazo de solicitud) | La convocatoria guarda el plazo como texto; marcar «abierta» exigirá fechas estructuradas |
 | Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
 | Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
 
@@ -173,7 +176,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Hecho (backend) |
 | 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Hecho (backend) |
 | 4 | PDF: examen, hoja de respuestas y soluciones | Hecho (backend) |
-| 5 | Pantallas: catálogo, examen con cronómetro, revisión de resultados, editores | Pendiente |
+| 5 | Pantallas: catálogo (`/examenes`), ficha y PDF, examen con cronómetro y autoguardado, revisión, sin sesión, generador aleatorio, editor de plantillas, administración de exámenes (`/admin/examenes`) y panel de inicio | Hecho |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,
