@@ -280,7 +280,7 @@ public class ServicioExamenOficial {
 				e.getTipo().name(), e.isPublicado());
 	}
 
-	private static ExamenOficialDto aDto(ExamenOficial e) {
+	static ExamenOficialDto aDto(ExamenOficial e) {
 		List<SeccionDto> secciones = e.getSecciones().stream().map(s -> new SeccionDto(s.getId(), s.getNumero(),
 				s.getTitulo(), s.getEnunciado(), s.getTipo().name(), s.isObligatorio(),
 				(int) e.getPreguntas().stream().filter(p -> p.getSeccion() == s).count())).toList();
@@ -289,7 +289,7 @@ public class ServicioExamenOficial {
 				e.getEnlacePlantilla(), secciones, e.getVersion());
 	}
 
-	private static <E extends Enum<E>> E enumerado(Class<E> tipo, String codigo, E porDefecto, String nombre) {
+	static <E extends Enum<E>> E enumerado(Class<E> tipo, String codigo, E porDefecto, String nombre) {
 		if (codigo == null || codigo.isBlank()) {
 			return porDefecto;
 		}

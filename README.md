@@ -129,6 +129,12 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `pregunta.solo_en_examen` | — | Columna nueva (V11): la pregunta no sale en la práctica aleatoria | Las preguntas de un supuesto o de una tabla no se entienden sin su enunciado |
 | Tablas en el enunciado de una sección | — | Tabla Markdown (`\| a \| b \|`) | Los psicotécnicos del Auxiliar se responden sobre tablas; el texto del PDF desordena las columnas |
 | `intento_examen` | auditoría en todas las tablas | Sin Envers (como `respuesta_usuario`) | Datos de uso de gran volumen; la configuración se copia al intento al empezar |
+| Supuesto no elegido | — | Si al corregir no se ha elegido supuesto, se evalúan los que más preguntas respondidas tienen (a igualdad, el primero) | No penalizar al que contesta un supuesto sin marcarlo; es lo que haría el tribunal |
+| Blancos de un examen en las estadísticas | todas las respuestas se guardan | Al corregir, a `respuesta_usuario` van las respuestas contestadas de las secciones evaluadas; las preguntas en blanco no | Dejar una pregunta en blanco en un examen es una decisión, no un fallo de conocimiento |
+| Modo estudio | se ve la solución al corregir | Además, cada pregunta se puede comprobar al momento; queda fijada y cuenta ya en las estadísticas | Es el uso habitual al estudiar con exámenes; fijarla evita «probar» opciones |
+| Fin del tiempo del simulacro | — | Se aceptan guardados hasta 30 s después del límite; después, lo enviado no cuenta y el intento se corrige con lo guardado | Absorber la latencia del último guardado automático sin permitir ampliar el tiempo |
+| Idempotency-Key | en la corrección | Opcional: repetir con la misma clave devuelve el mismo resultado; corregir de nuevo con otra clave (o sin clave) es 409 | Un reintento de red no debe corregir dos veces ni duplicar estadísticas |
+| Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
 | Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
 
 ## Estado
@@ -154,7 +160,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | Bloque | Contenido | Estado |
 |---|---|---|
 | 1 | Exámenes oficiales: secciones obligatorias y optativas, preguntas en orden con su número original, catálogo público y gestión; ejercicios reales del INAP en los datos de demostración | Hecho (backend) |
-| 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Pendiente |
+| 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Hecho (backend) |
 | 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Pendiente |
 | 4 | PDF: examen, hoja de respuestas y soluciones | Pendiente |
 | 5 | Pantallas: catálogo, examen con cronómetro, revisión de resultados, editores | Pendiente |

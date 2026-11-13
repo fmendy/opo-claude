@@ -112,6 +112,15 @@ public final class PreguntaDtos {
 	 * @param url         enlace
 	 */
 	public record FundamentoDto(Long normaId, String normaTitulo, String articulo, String url) {
+
+		/**
+		 * @param f fundamento de una versión
+		 * @return DTO; sin enlace al artículo, lleva al menos el de la norma completa
+		 */
+		public static FundamentoDto de(PreguntaFundamento f) {
+			return new FundamentoDto(f.getNorma().getId(), f.getNorma().getTitulo(), f.getArticulo(),
+					f.getUrl() != null ? f.getUrl() : f.getNorma().getUrl());
+		}
 	}
 
 	/**

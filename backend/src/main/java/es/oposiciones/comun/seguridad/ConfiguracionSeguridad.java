@@ -74,6 +74,8 @@ public class ConfiguracionSeguridad {
 						// Práctica: anónimos sin guardar nada; con JWT se guardan las respuestas.
 						.requestMatchers(HttpMethod.POST, "/api/v1/preguntas/aleatoria", "/api/v1/preguntas/*/corregir")
 								.permitAll()
+						// Exámenes sin sesión: el intento vive en el navegador y se corrige sin guardar nada
+						.requestMatchers(HttpMethod.POST, "/api/v1/examenes/oficiales/*/corregir").permitAll()
 						// Telegram llama al webhook sin JWT; el controlador exige el secreto acordado
 						.requestMatchers(HttpMethod.POST, "/api/v1/telegram/webhook").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")

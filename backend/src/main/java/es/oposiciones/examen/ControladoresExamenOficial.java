@@ -21,6 +21,9 @@ import es.oposiciones.examen.ExamenDtos.ExamenOficialDto;
 import es.oposiciones.examen.ExamenDtos.ExamenOficialPeticion;
 import es.oposiciones.examen.ExamenDtos.ExamenOficialResumen;
 import es.oposiciones.examen.ExamenDtos.PreguntaDeExamen;
+import es.oposiciones.examen.IntentoDtos.CorreccionAnonima;
+import es.oposiciones.examen.IntentoDtos.ExamenParaHacer;
+import es.oposiciones.examen.IntentoDtos.ResultadoAnonimo;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -42,12 +45,15 @@ public final class ControladoresExamenOficial {
 	public static class Publico {
 
 		private final ServicioExamenOficial servicio;
+		private final ServicioIntento intentos;
 
 		/**
 		 * @param servicio servicio de exámenes oficiales
+		 * @param intentos realización de exámenes
 		 */
-		public Publico(ServicioExamenOficial servicio) {
+		public Publico(ServicioExamenOficial servicio, ServicioIntento intentos) {
 			this.servicio = servicio;
+			this.intentos = intentos;
 		}
 
 		/**
@@ -68,6 +74,29 @@ public final class ControladoresExamenOficial {
 		@Operation(operationId = "obtenerExamenOficial", summary = "Configuración y secciones de un examen oficial")
 		public ExamenOficialDto obtener(@PathVariable long id) {
 			return servicio.obtenerPublicado(id);
+		}
+
+		/**
+		 * Para hacer el examen sin sesión (con sesión, mejor {@code POST /api/v1/intentos}).
+		 *
+		 * @param id examen
+		 * @return configuración y preguntas sin solución
+		 */
+		@GetMapping("/{id}/preguntas")
+		@Operation(operationId = "preguntasExamenOficial", summary = "Preguntas de un examen oficial para hacerlo sin sesión")
+		public ExamenParaHacer preguntas(@PathVariable long id) {
+			return intentos.paraHacer(id);
+		}
+
+		/**
+		 * @param id       examen
+		 * @param peticion respuestas con la versión mostrada
+		 * @return resultado y soluciones (no se guarda nada)
+		 */
+		@PostMapping("/{id}/corregir")
+		@Operation(operationId = "corregirExamenOficialAnonimo", summary = "Corrige un examen hecho sin sesión, sin guardar nada")
+		public ResultadoAnonimo corregir(@PathVariable long id, @Valid @RequestBody CorreccionAnonima peticion) {
+			return intentos.corregirAnonimo(id, peticion);
 		}
 	}
 
