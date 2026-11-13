@@ -21,7 +21,7 @@
 		<mapstruct.version>1.6.3</mapstruct.version>
 		<lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
 		<jacoco.version>0.8.14</jacoco.version>
-		<bucket4j.version>8.14.0</bucket4j.version>
+		<bucket4j.version>8.22.0</bucket4j.version>
 		<commons-csv.version>1.14.1</commons-csv.version>
 		<openpdf.version>3.0.5</openpdf.version>
 		<fastexcel.version>0.20.2</fastexcel.version>
