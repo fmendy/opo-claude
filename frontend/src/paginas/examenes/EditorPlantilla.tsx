@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { BuscadorPreguntas } from '@/componentes/examen/BuscadorPreguntas'
 import { CamposPuntuacion } from '@/componentes/examen/CamposPuntuacion'
@@ -18,6 +18,8 @@ export function EditorPlantilla() {
   const { t } = useTranslation()
   const { id } = useParams()
   const plantillaId = id ? Number(id) : null
+  // Desde la ficha de un grupo: plantilla de la empresa (?empresa=)
+  const empresaInicial = Number(useSearchParams()[0].get('empresa')) || null
   const plantilla = useQuery({
     queryKey: ['plantilla', plantillaId],
     enabled: plantillaId !== null,
@@ -27,7 +29,7 @@ export function EditorPlantilla() {
     if (plantilla.isPending) return <p aria-busy="true">{t('comun.cargando')}</p>
     if (plantilla.isError) return <ErrorOperacion error={plantilla.error} />
   }
-  return <Formulario key={plantillaId ?? 'nueva'} plantilla={plantilla.data ?? null} />
+  return <Formulario key={plantillaId ?? 'nueva'} plantilla={plantilla.data ?? null} empresaInicial={empresaInicial} />
 }
 
 interface FijaEditable {
@@ -36,7 +38,7 @@ interface FijaEditable {
   disponible: boolean
 }
 
-function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
+function Formulario({ plantilla, empresaInicial }: { plantilla: Plantilla | null; empresaInicial: number | null }) {
   const { t } = useTranslation()
   const navegar = useNavigate()
   const cliente = useQueryClient()
@@ -44,12 +46,12 @@ function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
   const [titulo, setTitulo] = useState(r?.titulo ?? '')
   const [descripcion, setDescripcion] = useState(plantilla?.descripcion ?? '')
   const [publica, setPublica] = useState(r?.visibilidad === 'PUBLICA')
+  const deEmpresa = plantilla ? r?.visibilidad === 'EMPRESA' : empresaInicial !== null
   const [aleatoria, setAleatoria] = useState(r?.aleatoria ?? true)
   const [reglas, setReglas] = useState<ReglaEditable[]>(plantilla?.reglas?.length ? plantilla.reglas.map(deRegla) : [reglaVacia()])
   const [fijas, setFijas] = useState<FijaEditable[]>(
     (plantilla?.preguntas ?? []).map((p) => ({ preguntaId: p.preguntaId!, enunciado: p.enunciado ?? '', disponible: p.disponible ?? true })),
   )
-  const [nuevaId, setNuevaId] = useState('')
   const [puntuacion, setPuntuacion] = useState<Puntuacion>(
     plantilla
       ? {
@@ -66,7 +68,8 @@ function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
       const cuerpo = {
         titulo: titulo.trim(),
         descripcion: descripcion.trim() || undefined,
-        visibilidad: publica ? 'PUBLICA' : 'PRIVADA',
+        visibilidad: deEmpresa ? 'EMPRESA' : publica ? 'PUBLICA' : 'PRIVADA',
+        empresaId: plantilla ? undefined : (empresaInicial ?? undefined),
         aleatoria,
         reglas: aleatoria ? reglas.map(aPeticion).filter((x) => x !== null) : undefined,
         preguntaIds: aleatoria ? undefined : fijas.map((f) => f.preguntaId),
@@ -95,14 +98,6 @@ function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
       return c
     })
 
-  const anadir = () => {
-    const n = Number(nuevaId)
-    if (Number.isInteger(n) && n > 0 && !fijas.some((f) => f.preguntaId === n)) {
-      setFijas((l) => [...l, { preguntaId: n, enunciado: t('examenes.preguntaNumero', { id: n }), disponible: true }])
-    }
-    setNuevaId('')
-  }
-
   return (
     <form
       className="mx-auto max-w-3xl space-y-6"
@@ -119,11 +114,17 @@ function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
         <Campo etiqueta={t('examenes.descripcion')}>
           <AreaTexto rows={3} maxLength={10000} value={descripcion} onChange={(e) => setDescripcion(e.target.value)} />
         </Campo>
-        <label className="flex items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" className="size-5" checked={publica} onChange={(e) => setPublica(e.target.checked)} />
-          {t('examenes.hacerPublica')}
-        </label>
-        <p className="-mt-2 ml-7 text-xs text-texto-suave">{t('examenes.publicaAyuda')}</p>
+        {deEmpresa ? (
+          <p className="rounded-xl bg-marca-suave p-3 text-sm">{t('examenes.plantillaDeEmpresa')}</p>
+        ) : (
+          <>
+            <label className="flex items-center gap-2 text-sm font-semibold">
+              <input type="checkbox" className="size-5" checked={publica} onChange={(e) => setPublica(e.target.checked)} />
+              {t('examenes.hacerPublica')}
+            </label>
+            <p className="-mt-2 ml-7 text-xs text-texto-suave">{t('examenes.publicaAyuda')}</p>
+          </>
+        )}
       </Tarjeta>
 
       <Tarjeta className="space-y-4">
@@ -161,18 +162,10 @@ function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
               ))}
             </ol>
             <BuscadorPreguntas
-              soloPublicas={publica}
+              soloPublicas={publica && !deEmpresa}
               excluir={fijas.map((f) => f.preguntaId)}
               anadir={(p) => setFijas((l) => [...l, { preguntaId: p.id, enunciado: p.enunciado, disponible: true }])}
             />
-            <div className="flex flex-wrap items-end gap-2">
-              <Campo etiqueta={t('examenes.anadirPorNumero')} className="w-48">
-                <Entrada type="number" min={1} value={nuevaId} onChange={(e) => setNuevaId(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); anadir() } }} />
-              </Campo>
-              <Boton type="button" variante="secundario" tamano="sm" onClick={anadir} disabled={!nuevaId}>
-                <Plus /> {t('examenes.anadir')}
-              </Boton>
-            </div>
           </div>
         )}
       </Tarjeta>

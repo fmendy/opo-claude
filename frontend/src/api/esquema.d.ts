@@ -131,6 +131,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/grupos/{id}/favoritas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Fija las categorías favoritas del grupo */
+        put: operations["fijarFavoritasGrupo"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/empresas/{id}": {
         parameters: {
             query?: never;
@@ -689,6 +706,24 @@ export interface paths {
         put?: never;
         /** Crea en segundo plano las preguntas válidas; consulta la importación hasta que esté IMPORTADA */
         post: operations["confirmarImportacion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exámenes asignados al grupo con su plazo */
+        get: operations["plantillasAsignadasGrupo"];
+        put?: never;
+        /** Asigna una plantilla al grupo con fecha de apertura y de cierre */
+        post: operations["asignarPlantillaGrupo"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1381,6 +1416,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mis-grupos/examenes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exámenes asignados a los grupos en los que estoy, con su plazo */
+        get: operations["misExamenesAsignados"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitaciones": {
         parameters: {
             query?: never;
@@ -1721,6 +1773,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/empresas/{empresaId}/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plantillas de examen de una empresa de cuyo equipo formo parte */
+        get: operations["plantillasDeEmpresa"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/empresas/mias": {
         parameters: {
             query?: never;
@@ -2027,6 +2096,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/grupos/{id}/plantillas/{asignacionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Retira un examen asignado al grupo */
+        delete: operations["quitarPlantillaGrupo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/grupos/{id}/miembros/{usuarioId}": {
         parameters: {
             query?: never;
@@ -2200,6 +2286,8 @@ export interface components {
             puntosBlanco?: number;
             /** Format: int64 */
             version?: number;
+            /** Format: int64 */
+            empresaId?: number;
         };
         ReglaPeticion: {
             /** Format: int64 */
@@ -2302,6 +2390,10 @@ export interface components {
             /** Format: int64 */
             version?: number;
             ranking?: boolean;
+            categoriaFavoritaIds?: number[];
+        };
+        PeticionFavoritas: {
+            categoriaIds: number[];
         };
         PeticionEmpresa: {
             nombre: string;
@@ -2706,6 +2798,8 @@ export interface components {
             oposicionId?: number;
             incluirDesarrollo?: boolean;
             excluirIds?: number[];
+            /** Format: int64 */
+            grupoId?: number;
         };
         CorreccionPlantilla: {
             respuestas: components["schemas"]["RespuestaLibre"][];
@@ -2776,6 +2870,11 @@ export interface components {
             explicacion?: string;
             fundamentos?: components["schemas"]["FundamentoDto"][];
         };
+        CategoriaFavorita: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+        };
         MiGrupoDto: {
             /** Format: int64 */
             grupoId?: number;
@@ -2785,6 +2884,7 @@ export interface components {
             /** Format: date-time */
             desde?: string;
             ranking?: boolean;
+            favoritas?: components["schemas"]["CategoriaFavorita"][];
         };
         IniciarIntento: {
             /** Format: int64 */
@@ -2864,6 +2964,35 @@ export interface components {
             incidencias?: components["schemas"]["Incidencia"][];
             /** Format: int32 */
             incidenciasOmitidas?: number;
+        };
+        PeticionAsignacion: {
+            /** Format: int64 */
+            plantillaId: number;
+            /** Format: date-time */
+            apertura?: string;
+            /** Format: date-time */
+            cierre?: string;
+        };
+        ExamenAsignado: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            grupoId?: number;
+            grupoTitulo?: string;
+            empresaNombre?: string;
+            /** Format: int64 */
+            plantillaId?: number;
+            titulo?: string;
+            /** Format: int32 */
+            numPreguntas?: number;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            /** Format: date-time */
+            apertura?: string;
+            /** Format: date-time */
+            cierre?: string;
+            /** @enum {string} */
+            plazo?: "PROXIMA" | "ABIERTA" | "CERRADA";
         };
         PeticionInvitacion: {
             nick: string;
@@ -3783,6 +3912,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    fijarFavoritasGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionFavoritas"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoDto"];
+                };
             };
         };
     };
@@ -5038,6 +5193,54 @@ export interface operations {
             };
         };
     };
+    plantillasAsignadasGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenAsignado"][];
+                };
+            };
+        };
+    };
+    asignarPlantillaGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAsignacion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenAsignado"];
+                };
+            };
+        };
+    };
     invitacionesGrupo: {
         parameters: {
             query?: never;
@@ -6143,6 +6346,26 @@ export interface operations {
             };
         };
     };
+    misExamenesAsignados: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenAsignado"][];
+                };
+            };
+        };
+    };
     misInvitaciones: {
         parameters: {
             query?: never;
@@ -6600,6 +6823,28 @@ export interface operations {
             };
         };
     };
+    plantillasDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaResumen"][];
+                };
+            };
+        };
+    };
     misEmpresas: {
         parameters: {
             query?: never;
@@ -6992,6 +7237,27 @@ export interface operations {
             header?: never;
             path: {
                 grupoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    quitarPlantillaGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                asignacionId: number;
             };
             cookie?: never;
         };

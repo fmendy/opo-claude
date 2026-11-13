@@ -109,7 +109,10 @@
     "aplicar": "Aplicar",
     "limpiar": "Quitar filtros",
     "conDesarrollo": "Con desarrollo",
-    "avisoVigencia": "Puede estar desactualizada: ha cambiado una norma en la que se basa y está pendiente de revisión."
+    "avisoVigencia": "Puede estar desactualizada: ha cambiado una norma en la que se basa y está pendiente de revisión.",
+    "favoritasGrupo": "Favoritas de tu grupo",
+    "usandoFavoritas": "Practicas las categorías favoritas de tu grupo.",
+    "quitarFavoritas": "Practicar otra cosa"
   },
   "comun": {
     "proximamente": "Próximamente",
@@ -673,11 +676,10 @@
     "tipoPlantilla": "Tipo",
     "aleatoriaExplicada": "Aleatoria: se sortean preguntas nuevas cada vez",
     "fijaExplicada": "Fija: siempre las mismas preguntas",
-    "fijaAyuda": "Busca las preguntas por su enunciado y elige la que quieras añadir; también puedes guardar como plantilla un examen ya hecho desde su resultado, o añadir una pregunta por su número.",
+    "fijaAyuda": "Busca las preguntas por su enunciado (o su número) y elige la que quieras añadir. También puedes guardar como plantilla un examen ya hecho desde su resultado.",
     "subir": "Subir",
     "bajar": "Bajar",
     "quitar": "Quitar",
-    "anadirPorNumero": "Añadir pregunta por número",
     "anadir": "Añadir",
     "preguntaNumero": "Pregunta {{id}}",
     "buscarPregunta": "Buscar pregunta para añadir",
@@ -685,7 +687,9 @@
     "resultadosBusqueda": "Preguntas encontradas",
     "sinCoincidencias": "No hay preguntas que coincidan (o ya están en la plantilla).",
     "anadirElegida": "Añadir la elegida",
-    "borrador": "borrador"
+    "borrador": "borrador",
+    "anadirPorNumero": "Añadir pregunta por número",
+    "plantillaDeEmpresa": "Plantilla de la empresa: la gestiona todo su equipo y solo la hacen los alumnos de los grupos a los que se asigne, dentro de su plazo."
   },
   "repaso": {
     "titulo": "Repaso",
@@ -950,7 +954,27 @@
     "activo": "Activo (admite invitaciones)",
     "ayudaEliminar": "Al borrar el grupo sus alumnos salen de él y se retiran las invitaciones pendientes.",
     "ranking": "Mostrar a los alumnos la clasificación del grupo",
-    "ayudaRanking": "Verán el nick, los aciertos y el porcentaje de cada compañero en las preguntas de la empresa."
+    "ayudaRanking": "Verán el nick, los aciertos y el porcentaje de cada compañero en las preguntas de la empresa.",
+    "examenesAsignados": "Exámenes asignados",
+    "explicacionAsignados": "Los alumnos los verán en «Mis grupos» y podrán hacerlos entre la apertura y el cierre.",
+    "sinAsignados": "Aún no hay exámenes asignados.",
+    "plantilla": "Plantilla",
+    "elegirPlantilla": "Elige una plantilla de la empresa",
+    "apertura": "Apertura",
+    "cierre": "Cierre",
+    "ayudaFechas": "Vacío: abierta ya / sin fecha de cierre.",
+    "asignar": "Asignar",
+    "crearPlantilla": "Crear una plantilla de la empresa",
+    "plazos": {
+      "PROXIMA": "Próximamente",
+      "ABIERTA": "Abierto",
+      "CERRADA": "Cerrado"
+    },
+    "desdeHasta": "{{desde}} – {{hasta}}",
+    "sinFecha": "sin fecha",
+    "favoritas": "Categorías favoritas",
+    "explicacionFavoritas": "Tus alumnos podrán practicarlas de una vez desde «Mis grupos». Si las cambias, se aplica al momento.",
+    "guardarFavoritas": "Guardar favoritas"
   },
   "misGrupos": {
     "titulo": "Mis grupos",
@@ -974,7 +998,13 @@
     "alumno": "Alumno",
     "aciertos": "Aciertos",
     "acierto": "Acierto",
-    "tu": "tú"
+    "tu": "tú",
+    "examenes": "Exámenes asignados",
+    "hacerExamen": "Hacer el examen",
+    "practicarFavoritas": "Practicar sus favoritas",
+    "abreEl": "Abre el {{fecha}}",
+    "cierraEl": "Cierra el {{fecha}}",
+    "cerroEl": "Cerró el {{fecha}}"
   },
   "preguntasEmpresa": {
     "titulo": "Preguntas de {{empresa}}",

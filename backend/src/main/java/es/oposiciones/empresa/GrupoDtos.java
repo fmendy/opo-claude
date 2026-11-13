@@ -46,9 +46,24 @@ public final class GrupoDtos {
 	 * @param invitacionesPendientes invitaciones sin responder
 	 * @param version                versión para concurrencia optimista
 	 * @param ranking                si los alumnos ven la clasificación
+	 * @param categoriaFavoritaIds   categorías favoritas del grupo
 	 */
 	public record GrupoDto(long id, long empresaId, String titulo, Long oposicionId, String oposicionTitulo,
-			String descripcion, boolean activo, long miembros, long invitacionesPendientes, Long version, boolean ranking) {
+			String descripcion, boolean activo, long miembros, long invitacionesPendientes, Long version, boolean ranking,
+			java.util.Set<Long> categoriaFavoritaIds) {
+	}
+
+	/**
+	 * @param categoriaIds categorías globales o de la empresa del grupo (vacío = ninguna)
+	 */
+	public record PeticionFavoritas(@jakarta.validation.constraints.NotNull @Size(max = 50) java.util.Set<Long> categoriaIds) {
+	}
+
+	/**
+	 * @param id     categoría
+	 * @param nombre nombre
+	 */
+	public record CategoriaFavorita(long id, String nombre) {
 	}
 
 	/**
@@ -91,8 +106,9 @@ public final class GrupoDtos {
 	 * @param oposicionTitulo oposición que prepara
 	 * @param desde           fecha de entrada
 	 * @param ranking         si el grupo muestra la clasificación a sus alumnos
+	 * @param favoritas       categorías favoritas del grupo (para practicarlas)
 	 */
 	public record MiGrupoDto(long grupoId, String titulo, String empresaNombre, String oposicionTitulo, Instant desde,
-			boolean ranking) {
+			boolean ranking, java.util.List<CategoriaFavorita> favoritas) {
 	}
 }

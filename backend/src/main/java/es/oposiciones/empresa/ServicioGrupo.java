@@ -45,6 +45,7 @@ public class ServicioGrupo {
 	private final ServicioUsuario usuarios;
 	private final ServicioOposicion oposiciones;
 	private final Clock reloj;
+	private final org.springframework.jdbc.core.simple.JdbcClient jdbc;
 
 	/**
 	 * @param grupos              repositorio de grupos
@@ -55,10 +56,11 @@ public class ServicioGrupo {
 	 * @param usuarios            servicio de usuarios (nicks)
 	 * @param oposiciones         servicio de oposiciones
 	 * @param reloj               reloj UTC
+	 * @param jdbc                consultas de solo lectura sobre categorías
 	 */
 	public ServicioGrupo(GrupoRepositorio grupos, MiembroGrupoRepositorio miembros, InvitacionGrupoRepositorio invitaciones,
 			ServicioEmpresa empresas, EmpresaRepositorio repositorioEmpresas, ServicioUsuario usuarios,
-			ServicioOposicion oposiciones, Clock reloj) {
+			ServicioOposicion oposiciones, Clock reloj, org.springframework.jdbc.core.simple.JdbcClient jdbc) {
 		this.grupos = grupos;
 		this.miembros = miembros;
 		this.invitaciones = invitaciones;
@@ -67,6 +69,7 @@ public class ServicioGrupo {
 		this.usuarios = usuarios;
 		this.oposiciones = oposiciones;
 		this.reloj = reloj;
+		this.jdbc = jdbc;
 	}
 
 	// --- Empresa ---
@@ -222,6 +225,32 @@ public class ServicioGrupo {
 		i.cerrar(EstadoInvitacion.CANCELADA, reloj.instant());
 	}
 
+	/**
+	 * Fija las categorías favoritas del grupo (sustituye las anteriores).
+	 *
+	 * @param id           grupo
+	 * @param categoriaIds categorías globales o de la empresa del grupo
+	 * @return grupo con sus favoritas
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public GrupoDto fijarFavoritas(long id, java.util.Set<Long> categoriaIds) {
+		Grupo g = gestionable(id);
+		if (!categoriaIds.isEmpty()) {
+			long validas = jdbc.sql("""
+					SELECT COUNT(*) FROM categoria WHERE id IN (:ids) AND eliminado = 0
+					   AND (empresa_id IS NULL OR empresa_id = :empresa)""")
+					.param("ids", categoriaIds).param("empresa", g.getEmpresaId()).query(Long.class).single();
+			if (validas != categoriaIds.size()) {
+				throw ErrorNegocio.reglaIncumplida("categoria-inexistente",
+						"Alguna categoría no existe o es de otra empresa.");
+			}
+		}
+		g.getCategoriaFavoritaIds().clear();
+		g.getCategoriaFavoritaIds().addAll(categoriaIds);
+		return aDto(grupos.saveAndFlush(g));
+	}
+
 	// --- Opositor ---
 
 	/**
@@ -259,7 +288,7 @@ public class ServicioGrupo {
 		MiembroGrupo m = miembros.findByGrupoIdAndUsuarioId(g.getId(), i.getUsuarioId())
 				.orElseGet(() -> miembros.saveAndFlush(new MiembroGrupo(g.getId(), i.getUsuarioId())));
 		return new MiGrupoDto(g.getId(), g.getTitulo(), e.getNombre(), tituloOposicion(g), m.getFechaCreacion(),
-				g.isRankingActivo());
+				g.isRankingActivo(), favoritas(g));
 	}
 
 	/**
@@ -288,7 +317,7 @@ public class ServicioGrupo {
 		return lista.stream().filter(m -> porId.containsKey(m.getGrupoId())).map(m -> {
 			Grupo g = porId.get(m.getGrupoId());
 			return new MiGrupoDto(g.getId(), g.getTitulo(), nombres.get(g.getEmpresaId()), tituloOposicion(g),
-					m.getFechaCreacion(), g.isRankingActivo());
+					m.getFechaCreacion(), g.isRankingActivo(), favoritas(g));
 		}).sorted(Comparator.comparing(MiGrupoDto::empresaNombre).thenComparing(MiGrupoDto::titulo)).toList();
 	}
 
@@ -355,6 +384,15 @@ public class ServicioGrupo {
 		return TextoSeguro.exigir(p.titulo(), "titulo");
 	}
 
+	private List<GrupoDtos.CategoriaFavorita> favoritas(Grupo g) {
+		if (g.getCategoriaFavoritaIds().isEmpty()) {
+			return List.of();
+		}
+		return jdbc.sql("SELECT id, nombre FROM categoria WHERE id IN (:ids) AND eliminado = 0 ORDER BY nombre")
+				.param("ids", g.getCategoriaFavoritaIds())
+				.query((rs, i) -> new GrupoDtos.CategoriaFavorita(rs.getLong(1), rs.getString(2))).list();
+	}
+
 	private String tituloOposicion(Grupo g) {
 		return g.getOposicionId() == null ? null : oposiciones.buscar(g.getOposicionId()).getTitulo();
 	}
@@ -363,7 +401,7 @@ public class ServicioGrupo {
 		return new GrupoDto(g.getId(), g.getEmpresaId(), g.getTitulo(), g.getOposicionId(), tituloOposicion(g),
 				g.getDescripcion(), g.isActivo(), miembros.countByGrupoId(g.getId()),
 				invitaciones.findByGrupoIdAndEstado(g.getId(), EstadoInvitacion.PENDIENTE).size(), g.getVersion(),
-				g.isRankingActivo());
+				g.isRankingActivo(), java.util.Set.copyOf(g.getCategoriaFavoritaIds()));
 	}
 
 	private InvitacionDto aDto(InvitacionGrupo i, Grupo g, Map<Long, String> nicks) {

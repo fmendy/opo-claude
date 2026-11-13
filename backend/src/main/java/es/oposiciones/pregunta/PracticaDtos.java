@@ -23,9 +23,11 @@ public final class PracticaDtos {
 	 * @param oposicionId       oposición (deducida de los temas de cada pregunta)
 	 * @param incluirDesarrollo si pueden salir preguntas de desarrollo (por defecto no)
 	 * @param excluirIds        preguntas vistas hace poco (lo usan los anónimos, que no guardan nada)
+	 * @param grupoId           practicar las categorías favoritas de este grupo del usuario (se leen
+	 *                          en cada sorteo; sustituye a {@code categoriaIds})
 	 */
 	public record PeticionAleatoria(@Size(max = 50) Set<Long> categoriaIds, @Size(max = 50) Set<Long> temaIds,
-			Long oposicionId, Boolean incluirDesarrollo, @Size(max = 50) Set<Long> excluirIds) {
+			Long oposicionId, Boolean incluirDesarrollo, @Size(max = 50) Set<Long> excluirIds, Long grupoId) {
 	}
 
 	/**

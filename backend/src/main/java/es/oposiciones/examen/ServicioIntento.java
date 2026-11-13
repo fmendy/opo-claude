@@ -137,7 +137,7 @@ public class ServicioIntento {
 		if (Boolean.TRUE.equals(peticion.guardarComoPlantilla())) {
 			PlantillaExamen p = plantillas.crearEntidad(new PlantillaPeticion(titulo, null, peticion.visibilidad(), true,
 					null, peticion.reglas(), peticion.duracionMinutos(), peticion.puntosAcierto(), peticion.puntosFallo(),
-					peticion.puntosBlanco(), null));
+					peticion.puntosBlanco(), null, null));
 			return empezar(new IntentoExamen(UsuarioActual.id(), p.getTitulo(), p.getId(), modo, reloj.instant(),
 					p.getDuracionMinutos(), p), plantillas.preguntasPara(p));
 		}

@@ -6,6 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { AreaTexto, BotonEliminar, Campo, Casilla, Entrada, ErrorOperacion, Guardado, Selector } from '@/componentes/ui/formulario'
+import { ExamenesAsignados, Favoritas } from '@/componentes/empresa/GrupoExamenesFavoritas'
 import { ResultadosGrupo } from '@/componentes/empresa/ResultadosGrupo'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { claveGrupo, type Grupo as DatosGrupo } from '@/lib/grupos'
@@ -35,6 +36,8 @@ export function FichaGrupo() {
           <h1 className="text-3xl font-extrabold">{datos.titulo}</h1>
           <ResultadosGrupo grupoId={id} />
           <Alumnos grupoId={id} />
+          <ExamenesAsignados grupo={datos} />
+          <Favoritas key={`fav-${datos.version}`} grupo={datos} />
           <Invitaciones grupo={datos} />
           <DatosDelGrupo key={datos.version} grupo={datos} />
         </>

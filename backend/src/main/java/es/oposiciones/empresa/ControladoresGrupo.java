@@ -140,6 +140,17 @@ public final class ControladoresGrupo {
 		}
 
 		/**
+		 * @param id       grupo
+		 * @param peticion categorías favoritas
+		 * @return grupo con sus favoritas
+		 */
+		@PutMapping("/grupos/{id}/favoritas")
+		@Operation(operationId = "fijarFavoritasGrupo", summary = "Fija las categorías favoritas del grupo")
+		public GrupoDto favoritas(@PathVariable long id, @Valid @RequestBody GrupoDtos.PeticionFavoritas peticion) {
+			return servicio.fijarFavoritas(id, peticion.categoriaIds());
+		}
+
+		/**
 		 * @param id grupo
 		 * @return alumnos
 		 */

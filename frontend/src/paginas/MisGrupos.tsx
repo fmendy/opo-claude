@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, LogOut, Trophy, Users, X } from 'lucide-react'
+import { Check, ClipboardList, LogOut, Shuffle, Trophy, Users, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { ErrorOperacion } from '@/componentes/ui/formulario'
-import { Tarjeta } from '@/componentes/ui/tarjeta'
+import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { formatear } from '@/lib/formato'
 import { CLAVE_MIS_GRUPOS, CLAVE_MIS_INVITACIONES, useMisGrupos, useMisInvitaciones } from '@/lib/grupos'
 
@@ -88,6 +89,8 @@ export function MisGrupos() {
         </section>
       )}
 
+      <ExamenesAsignados />
+
       <section aria-labelledby="titulo-mis-grupos" className="space-y-3">
         <h2 id="titulo-mis-grupos" className="text-2xl font-bold">
           {t('misGrupos.grupos')}
@@ -112,6 +115,13 @@ export function MisGrupos() {
                       {g.oposicionTitulo && <> · {g.oposicionTitulo}</>} · {t('misGrupos.desde', { fecha: fecha(g.desde) })}
                     </p>
                   </div>
+                  {(g.favoritas ?? []).length > 0 && (
+                    <Boton tamano="sm" variante="secundario" comoHijo>
+                      <Link to={`/practicar?grupo=${g.grupoId}`} title={(g.favoritas ?? []).map((c) => c.nombre).join(', ')}>
+                        <Shuffle /> {t('misGrupos.practicarFavoritas')}
+                      </Link>
+                    </Boton>
+                  )}
                   {g.ranking && (
                     <Boton
                       tamano="sm"
@@ -190,5 +200,52 @@ function Ranking({ grupoId }: { grupoId: number }) {
         </table>
       )}
     </Tarjeta>
+  )
+}
+
+const fechaHora = (iso?: string) => (iso ? new Date(iso).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) : '')
+
+/** Exámenes que la empresa ha asignado a mis grupos, con su plazo. */
+function ExamenesAsignados() {
+  const { t } = useTranslation()
+  const examenes = useQuery({
+    queryKey: ['mis-grupos', 'examenes'],
+    queryFn: async () => exigir(await api.GET('/api/v1/mis-grupos/examenes')),
+  })
+  const lista = examenes.data ?? []
+  if (lista.length === 0) return <ErrorOperacion error={examenes.error} />
+  return (
+    <section aria-labelledby="titulo-examenes-asignados" className="space-y-3">
+      <h2 id="titulo-examenes-asignados" className="text-2xl font-bold">
+        {t('misGrupos.examenes')}
+      </h2>
+      <ul className="space-y-3">
+        {lista.map((e) => (
+          <li key={e.id}>
+            <Tarjeta className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-bold">
+                  {e.titulo}{' '}
+                  <Etiqueta className={e.plazo === 'ABIERTA' ? 'bg-acierto-suave' : 'bg-superficie-2'}>{t(`grupo.plazos.${e.plazo}`)}</Etiqueta>
+                </p>
+                <p className="text-sm text-texto-suave">
+                  {e.empresaNombre} · {e.grupoTitulo}
+                  {e.plazo === 'PROXIMA' && e.apertura && <> · {t('misGrupos.abreEl', { fecha: fechaHora(e.apertura) })}</>}
+                  {e.plazo === 'ABIERTA' && e.cierre && <> · {t('misGrupos.cierraEl', { fecha: fechaHora(e.cierre) })}</>}
+                  {e.plazo === 'CERRADA' && e.cierre && <> · {t('misGrupos.cerroEl', { fecha: fechaHora(e.cierre) })}</>}
+                </p>
+              </div>
+              {e.plazo === 'ABIERTA' && (
+                <Boton tamano="sm" comoHijo>
+                  <Link to={`/examenes/plantillas/${e.plantillaId}`}>
+                    <ClipboardList /> {t('misGrupos.hacerExamen')}
+                  </Link>
+                </Boton>
+              )}
+            </Tarjeta>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

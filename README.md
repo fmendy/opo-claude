@@ -180,6 +180,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Qué ve la empresa de un alumno | «limitado a lo relacionado con ella» | Solo sus respuestas a **preguntas de la empresa** (públicas o no), dadas **desde que entró en el grupo** y mientras siga en él (`ServicioEstadisticasGrupo`). Panel en `/grupos/:id`: total, por alumno (con detalle por categoría) y por categoría. Probado en `EstadisticasGrupoTest` (criterio de terminado de la fase 4) | Sin esa limitación la empresa vería toda la actividad del opositor en la plataforma |
 | Ranking | opcional por grupo | Columna `grupo.ranking_activo` (V19); si la empresa lo activa, los alumnos del grupo ven en `/mis-grupos` la clasificación por aciertos (nick, aciertos, porcentaje) con las mismas respuestas que cuenta el panel; se avisa en «Mis grupos» | Los nicks solo se enseñan a los compañeros cuando la empresa lo decide |
 | Añadir preguntas a una plantilla fija | selector con filtros | Buscador por texto del enunciado (o número) que muestra una lista para elegir (`GET /preguntas/buscar`): en plantillas públicas solo preguntas públicas y activas; en privadas, también las de las empresas del usuario y las propias no retiradas; nunca las de `solo_en_examen` | Petición del cliente |
+| Categorías favoritas | «se aplican dinámicamente por consulta» | El equipo de la empresa elige las favoritas del grupo (globales o propias); el alumno practica con «Practicar sus favoritas» (`/practicar?grupo=`) y el servidor las lee en cada sorteo (`grupoId` en la petición), así que un cambio se nota al momento | — |
+| Plantillas de empresa y asignadas | `grupo_plantilla_examen` con apertura y cierre | Plantillas con visibilidad EMPRESA (las gestiona su equipo; se crean desde la ficha del grupo). Se asignan a un grupo con plazo opcional; sus alumnos las ven en «Mis grupos» y solo pueden empezarlas con el plazo abierto. El PDF (lleva las soluciones) de una plantilla de empresa solo lo descarga su equipo. Un intento ya empezado no se corta al cerrar el plazo | El simulacro con soluciones no debe llegar antes a los alumnos |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 
@@ -222,14 +224,14 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 5 | Importación desde Excel, Aiken y GIFT, y exportación en los cuatro formatos (`/importar`) | Hecho |
 | 6 | Gamificación ligera: racha, objetivo diario, medallas por hitos y progreso por oposición, activable por usuario (`/progreso` y tarjeta en el inicio) | Hecho |
 
-**Fase 4 (Empresas y grupos)** — en la rama `fase-4`, en bloques:
+**Fase 4 (Empresas y grupos)** — terminada en la rama `fase-4`, pendiente de fusionar (criterio de terminado cumplido: `EstadisticasGrupoTest` y `AislamientoEmpresasTest`), en bloques:
 
 | Bloque | Contenido | Estado |
 |---|---|---|
 | 1 | Registro y verificación de empresas, gestores y rol EMPRESA (`/empresa`, `/admin/empresas`); prueba de que toda la administración es solo para administradores | Hecho |
 | 2 | Grupos e invitaciones: la empresa crea grupos e invita por nick; el opositor acepta, rechaza o sale (`/grupos/:id`, `/mis-grupos`); usuarios de prueba con botón en `/entrar` | Hecho |
 | 3 | Preguntas y categorías privadas de empresa, publicar y despublicar (`/empresa/:id/preguntas` y destino en el editor); aislamiento entre empresas probado | Hecho |
-| 4 | Categorías favoritas y plantillas asignadas a grupos | Pendiente |
+| 4 | Categorías favoritas del grupo (práctica) y plantillas de empresa asignadas a grupos con plazo (`/grupos/:id`, `/mis-grupos`) | Hecho |
 | 5 | Panel de estadísticas por grupo y alumno (`/grupos/:id`) y ranking opcional (`/mis-grupos`); buscador de preguntas en el editor de plantillas fijas | Hecho |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y

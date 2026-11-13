@@ -55,6 +55,46 @@ public class AccesoEmpresas {
 
 	/**
 	 * @param usuarioId usuario ({@code null} = anónimo)
+	 * @param grupoId   grupo
+	 * @return si es del equipo de la empresa (verificada) dueña del grupo
+	 */
+	public boolean gestionaGrupo(Long usuarioId, long grupoId) {
+		return empresaDeGrupo(grupoId).map(e -> gestiona(usuarioId, e)).orElse(false);
+	}
+
+	/**
+	 * @param grupoId grupo
+	 * @return empresa del grupo, si existe y no está borrado
+	 */
+	public java.util.Optional<Long> empresaDeGrupo(long grupoId) {
+		return jdbc.sql("SELECT empresa_id FROM grupo WHERE id = ? AND eliminado = 0").param(grupoId).query(Long.class).optional();
+	}
+
+	/**
+	 * Categorías favoritas de un grupo para practicar; se leen en cada consulta, así que un
+	 * cambio de la empresa se aplica al momento.
+	 *
+	 * @param usuarioId alumno
+	 * @param grupoId   grupo
+	 * @return sus categorías favoritas (no eliminadas), o vacío si el usuario no es alumno del grupo
+	 *         o la empresa no está verificada
+	 */
+	public java.util.Optional<java.util.List<Long>> favoritasDeMiGrupo(long usuarioId, long grupoId) {
+		boolean alumno = jdbc.sql("""
+				SELECT COUNT(*) FROM grupo_miembro gm JOIN grupo g ON g.id = gm.grupo_id AND g.eliminado = 0
+				  JOIN empresa e ON e.id = g.empresa_id AND e.estado_id = 2 AND e.eliminado = 0
+				 WHERE gm.grupo_id = :grupo AND gm.usuario_id = :usuario""")
+				.param("grupo", grupoId).param("usuario", usuarioId).query(Long.class).single() > 0;
+		if (!alumno) {
+			return java.util.Optional.empty();
+		}
+		return java.util.Optional.of(jdbc.sql("""
+				SELECT f.categoria_id FROM grupo_categoria_favorita f JOIN categoria c ON c.id = f.categoria_id AND c.eliminado = 0
+				 WHERE f.grupo_id = ?""").param(grupoId).query(Long.class).list());
+	}
+
+	/**
+	 * @param usuarioId usuario ({@code null} = anónimo)
 	 * @param empresaId empresa
 	 * @return si es del equipo (propietario o gestor) de la empresa y esta está verificada
 	 */

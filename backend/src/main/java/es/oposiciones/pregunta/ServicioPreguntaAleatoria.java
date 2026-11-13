@@ -189,6 +189,32 @@ public class ServicioPreguntaAleatoria {
 				.list();
 	}
 
+	/**
+	 * Para explicar en un mensaje qué preguntas fallan sin revelar el texto de las que el
+	 * usuario no puede ver.
+	 *
+	 * @param ids preguntas
+	 * @return enunciado actual (recortado a 80 caracteres) de las que el usuario ve o son suyas
+	 */
+	@Transactional(readOnly = true)
+	public Map<Long, String> enunciadosVisibles(Collection<Long> ids) {
+		if (ids.isEmpty()) {
+			return Map.of();
+		}
+		Long usuario = UsuarioActual.idOrNull();
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(usuario);
+		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
+		parametros.put("ids", ids);
+		parametros.put("autor", usuario == null ? -1L : usuario);
+		Map<Long, String> resultado = new java.util.HashMap<>();
+		// Sin el filtro de estado: también las propias en borrador o retiradas
+		jdbc.sql("SELECT p.id, v.enunciado FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
+				+ " WHERE p.id IN (:ids) AND ((" + filtro.where() + ") OR p.autor_id = :autor)")
+				.params(parametros).query((rs, i) -> Map.entry(rs.getLong(1), rs.getString(2))).list()
+				.forEach(e -> resultado.put(e.getKey(), e.getValue().length() > 80 ? e.getValue().substring(0, 80) + "…" : e.getValue()));
+		return resultado;
+	}
+
 	private static String recortar(String texto) {
 		return texto.length() > 200 ? texto.substring(0, 200) + "…" : texto;
 	}
@@ -197,7 +223,7 @@ public class ServicioPreguntaAleatoria {
 		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull())
 				.sueltas()
 				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
-				.enCategorias(peticion.categoriaIds())
+				.enCategorias(peticion.grupoId() == null ? peticion.categoriaIds() : favoritas(peticion.grupoId()))
 				.enTemas(peticion.temaIds())
 				.deOposicion(peticion.oposicionId())
 				.excluyendo(excluir);
@@ -211,6 +237,17 @@ public class ServicioPreguntaAleatoria {
 		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where()
 				+ " ORDER BY p.id LIMIT 1 OFFSET " + desplazamiento)
 				.params(parametros).query(Long.class).optional();
+	}
+
+	/** Categorías favoritas de un grupo del usuario, leídas en este momento (plan §2). */
+	private Collection<Long> favoritas(long grupoId) {
+		Long usuario = UsuarioActual.idOrNull();
+		List<Long> favoritas = (usuario == null ? Optional.<List<Long>>empty() : accesoEmpresas.favoritasDeMiGrupo(usuario, grupoId))
+				.orElseThrow(() -> ErrorNegocio.noEncontrado("grupo", grupoId));
+		if (favoritas.isEmpty()) {
+			throw ErrorNegocio.reglaIncumplida("grupo-sin-favoritas", "Tu grupo aún no tiene categorías favoritas.");
+		}
+		return favoritas;
 	}
 
 	/** Pública, o de una empresa a la que el usuario actual tiene acceso. */

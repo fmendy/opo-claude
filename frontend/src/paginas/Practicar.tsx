@@ -21,6 +21,8 @@ interface Filtros {
   temaIds: number[]
   categoriaIds: number[]
   incluirDesarrollo: boolean
+  /** Practicar las categorías favoritas de este grupo (el servidor las lee en cada sorteo). */
+  grupoId: number | null
 }
 
 /** Cuántas preguntas recientes se evitan al pedir la siguiente (los anónimos no guardan nada en el servidor). */
@@ -38,6 +40,7 @@ function filtrosDeUrl(p: URLSearchParams): Filtros {
     temaIds: tema ? [tema] : [],
     categoriaIds: categoria ? [categoria] : [],
     incluirDesarrollo: false,
+    grupoId: id('grupo'),
   }
 }
 
@@ -65,6 +68,7 @@ export function Practicar() {
             categoriaIds: f.categoriaIds,
             incluirDesarrollo: f.incluirDesarrollo,
             excluirIds: recientes.current,
+            grupoId: f.grupoId ?? undefined,
           },
         }),
       ),
@@ -170,7 +174,7 @@ export function Practicar() {
   )
 }
 
-const SIN_FILTROS: Filtros = { oposicionId: null, temaIds: [], categoriaIds: [], incluirDesarrollo: false }
+const SIN_FILTROS: Filtros = { oposicionId: null, temaIds: [], categoriaIds: [], incluirDesarrollo: false, grupoId: null }
 
 /** Bloque del temario a partir de la descripción («I. Organización pública. Tema 3. …»). */
 function elementoTema(tm: { id?: number; titulo?: string; orden?: number; descripcion?: string }) {
@@ -205,6 +209,14 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
 
   return (
     <Tarjeta className="space-y-3 p-4 sm:p-4">
+      {borrador.grupoId !== null && (
+        <p className="flex flex-wrap items-center gap-2 rounded-xl bg-marca-suave px-3 py-2 text-sm">
+          {t('practicar.usandoFavoritas')}
+          <button type="button" className="font-semibold text-marca underline" onClick={() => setBorrador({ ...borrador, grupoId: null })}>
+            {t('practicar.quitarFavoritas')}
+          </button>
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-56 text-sm font-semibold">
           {t('practicar.oposicion')}
@@ -273,6 +285,7 @@ function ResumenFiltros({ filtros, abrir }: { filtros: Filtros; abrir: () => voi
     filtros.temaIds.length > 0 && t('metadatos.temas', { count: filtros.temaIds.length }),
     filtros.categoriaIds.length > 0 && t('metadatos.categorias', { count: filtros.categoriaIds.length }),
     filtros.incluirDesarrollo && t('practicar.conDesarrollo'),
+    filtros.grupoId !== null && t('practicar.favoritasGrupo'),
   ].filter(Boolean) as string[]
   if (partes.length === 0) return null
   return (
