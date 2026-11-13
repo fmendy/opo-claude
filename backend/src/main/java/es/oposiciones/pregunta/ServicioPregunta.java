@@ -24,6 +24,7 @@ import es.oposiciones.contenido.Norma;
 import es.oposiciones.contenido.ServicioNorma;
 import es.oposiciones.contenido.Tema;
 import es.oposiciones.contenido.TemaRepositorio;
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.OrigenPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
@@ -56,6 +57,7 @@ public class ServicioPregunta {
 	private final ServicioNorma normas;
 	private final PreguntaMapper mapper;
 	private final EntityManager em;
+	private final AccesoEmpresas accesoEmpresas;
 	private final Clock reloj;
 	private final ApplicationEventPublisher eventos;
 
@@ -69,10 +71,11 @@ public class ServicioPregunta {
 	 * @param em         gestor de entidades
 	 * @param reloj      reloj UTC
 	 * @param eventos    publicador de eventos (vetos de borrado)
+	 * @param accesoEmpresas equipo de cada empresa (preguntas de empresa)
 	 */
 	public ServicioPregunta(PreguntaRepositorio preguntas, PreguntaVersionRepositorio versiones,
 			CategoriaRepositorio categorias, TemaRepositorio temas, ServicioNorma normas, PreguntaMapper mapper,
-			EntityManager em, Clock reloj, ApplicationEventPublisher eventos) {
+			EntityManager em, Clock reloj, ApplicationEventPublisher eventos, AccesoEmpresas accesoEmpresas) {
 		this.preguntas = preguntas;
 		this.versiones = versiones;
 		this.categorias = categorias;
@@ -82,6 +85,7 @@ public class ServicioPregunta {
 		this.em = em;
 		this.reloj = reloj;
 		this.eventos = eventos;
+		this.accesoEmpresas = accesoEmpresas;
 	}
 
 	/** Contenido versionado tal y como llega en la petición, ya validado y normalizado. */
@@ -100,10 +104,24 @@ public class ServicioPregunta {
 	 * @return preguntas del usuario autenticado
 	 */
 	@Transactional(readOnly = true)
-	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
+	@PreAuthorize("hasAnyRole('OPOSITOR','EMPRESA','ADMINISTRADOR')")
 	public Pagina<PreguntaResumen> mias(String estado, boolean vigencia, Pageable pageable) {
 		return Pagina.de(preguntas.delAutor(UsuarioActual.id(), estadoOpcional(estado), vigencia, pageable),
 				mapper::aResumen);
+	}
+
+	/**
+	 * @param empresaId empresa de cuyo equipo forma parte el usuario (si no, 404)
+	 * @param estado    filtro opcional
+	 * @param vigencia  solo las pendientes de revisar su vigencia
+	 * @param pageable  paginación
+	 * @return preguntas de la empresa
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public Pagina<PreguntaResumen> deEmpresa(long empresaId, String estado, boolean vigencia, Pageable pageable) {
+		exigirEquipo(empresaId);
+		return Pagina.de(preguntas.deEmpresa(empresaId, estadoOpcional(estado), vigencia, pageable), mapper::aResumen);
 	}
 
 	/**
@@ -145,13 +163,22 @@ public class ServicioPregunta {
 	 * @return pregunta creada (versión 1)
 	 */
 	@Transactional
-	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
+	@PreAuthorize("hasAnyRole('OPOSITOR','EMPRESA','ADMINISTRADOR')")
 	public PreguntaDetalle crear(PreguntaPeticion peticion) {
 		TipoPregunta tipo = enumerado(TipoPregunta.class, peticion.tipo(), TipoPregunta.TEST, "tipo de pregunta");
+		Long empresaId = peticion.empresaId();
+		if (empresaId != null) {
+			exigirEquipo(empresaId);
+		} else if (!UsuarioActual.tieneRol("OPOSITOR") && !esAdmin()) {
+			// Plan §5: con el rol EMPRESA solo se crean preguntas de la propia empresa, no públicas
+			throw new org.springframework.security.access.AccessDeniedException("Solo opositores y administradores crean preguntas públicas");
+		}
 		Contenido contenido = validarContenido(tipo, peticion);
 		EstadoPregunta estado = Boolean.TRUE.equals(peticion.publicar()) ? EstadoPregunta.ACTIVA : EstadoPregunta.BORRADOR;
-		Pregunta p = new Pregunta(tipo, estado, Visibilidad.PUBLICA,
+		Visibilidad visibilidad = empresaId == null ? Visibilidad.PUBLICA : visibilidadDeEmpresa(peticion.visibilidad());
+		Pregunta p = new Pregunta(tipo, estado, visibilidad,
 				enumerado(OrigenPregunta.class, peticion.origen(), OrigenPregunta.PROPIA, "origen"), UsuarioActual.id());
+		p.setEmpresaId(empresaId);
 		aplicarMetadatos(p, peticion);
 		preguntas.save(p);
 		nuevaVersion(p, 1, contenido);
@@ -167,13 +194,13 @@ public class ServicioPregunta {
 	 * @throws ErrorNegocio con la primera regla incumplida
 	 */
 	@Transactional(readOnly = true)
-	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
+	@PreAuthorize("hasAnyRole('OPOSITOR','EMPRESA','ADMINISTRADOR')")
 	public String validar(PreguntaPeticion peticion) {
 		TipoPregunta tipo = enumerado(TipoPregunta.class, peticion.tipo(), TipoPregunta.TEST, "tipo de pregunta");
 		Contenido c = validarContenido(tipo, peticion);
 		enumerado(OrigenPregunta.class, peticion.origen(), OrigenPregunta.PROPIA, "origen");
 		TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen");
-		categoriasDe(peticion);
+		categoriasDe(peticion, null);
 		temasDe(peticion);
 		c.fundamentos().forEach(f -> normas.buscarEntidad(f.normaId()));
 		return NormalizadorPregunta.hash(c.enunciado(), c.opciones().stream().map(Opcion::texto).toList());
@@ -261,6 +288,32 @@ public class ServicioPregunta {
 	}
 
 	/**
+	 * Una pregunta de empresa pasa a pública (la ve todo el mundo; su equipo la sigue
+	 * gestionando) o solo a la empresa y sus alumnos. Una pública solo admite categorías
+	 * globales.
+	 *
+	 * @param id          pregunta de una empresa del equipo del usuario
+	 * @param visibilidad PUBLICA o EMPRESA
+	 * @return pregunta modificada
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle cambiarVisibilidad(long id, String visibilidad) {
+		Pregunta p = propia(id);
+		if (p.getEmpresaId() == null) {
+			throw ErrorNegocio.reglaIncumplida("solo-preguntas-de-empresa",
+					"Solo las preguntas de una empresa pueden limitarse a sus alumnos.");
+		}
+		Visibilidad nueva = visibilidadDeEmpresa(visibilidad);
+		if (nueva == Visibilidad.PUBLICA && p.getCategorias().stream().anyMatch(c -> c.getEmpresaId() != null)) {
+			throw ErrorNegocio.reglaIncumplida("categorias-de-empresa",
+					"Quita antes las categorías propias de la empresa: una pregunta pública solo admite categorías generales.");
+		}
+		p.setVisibilidad(nueva);
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
 	 * Borrado lógico; las respuestas ya dadas conservan su versión.
 	 *
 	 * @param id      pregunta
@@ -279,15 +332,33 @@ public class ServicioPregunta {
 	}
 
 	/**
-	 * Busca una pregunta que el usuario puede gestionar. Si no es suya, responde 404 en
-	 * vez de 403 para no revelar qué ids existen.
+	 * Busca una pregunta que el usuario puede gestionar: suya, de una empresa (verificada) de
+	 * cuyo equipo forma parte, o cualquiera si es administrador. Si no, responde 404 en vez de
+	 * 403 para no revelar qué ids existen.
 	 */
 	private Pregunta propia(long id) {
 		Pregunta p = preguntas.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", id));
-		if (!esAdmin() && !p.getAutorId().equals(UsuarioActual.id())) {
+		boolean deSuEmpresa = p.getEmpresaId() != null && accesoEmpresas.gestiona(UsuarioActual.id(), p.getEmpresaId());
+		if (!esAdmin() && !p.getAutorId().equals(UsuarioActual.id()) && !deSuEmpresa) {
 			throw ErrorNegocio.noEncontrado("pregunta", id);
 		}
 		return p;
+	}
+
+	private static Visibilidad visibilidadDeEmpresa(String codigo) {
+		Visibilidad v = enumerado(Visibilidad.class, codigo, Visibilidad.EMPRESA, "visibilidad");
+		if (v == Visibilidad.PRIVADA) {
+			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido",
+					"Una pregunta de empresa es PUBLICA o EMPRESA.");
+		}
+		return v;
+	}
+
+	/** El usuario forma parte del equipo de la empresa y está verificada; si no, 404. */
+	private void exigirEquipo(long empresaId) {
+		if (!accesoEmpresas.gestiona(UsuarioActual.id(), empresaId)) {
+			throw ErrorNegocio.noEncontrado("empresa", empresaId);
+		}
 	}
 
 	private static boolean esAdmin() {
@@ -323,7 +394,7 @@ public class ServicioPregunta {
 			p.setSoloEnExamen(peticion.soloEnExamen());
 		}
 		p.setDetalleOrigen(TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen"));
-		List<Categoria> cats = categoriasDe(peticion);
+		List<Categoria> cats = categoriasDe(peticion, p.getVisibilidad() == Visibilidad.EMPRESA ? p.getEmpresaId() : null);
 		List<Tema> ts = temasDe(peticion);
 		p.getCategorias().clear();
 		p.getCategorias().addAll(cats);
@@ -331,9 +402,11 @@ public class ServicioPregunta {
 		p.getTemas().addAll(ts);
 	}
 
-	private List<Categoria> categoriasDe(PreguntaPeticion peticion) {
+	/** Categorías globales o, en una pregunta de empresa, también las de esa empresa (plan §7.7). */
+	private List<Categoria> categoriasDe(PreguntaPeticion peticion, Long empresaId) {
 		Set<Long> ids = peticion.categoriaIds() == null ? Set.of() : peticion.categoriaIds();
-		List<Categoria> cats = categorias.findAllById(ids).stream().filter(c -> c.getEmpresaId() == null).toList();
+		List<Categoria> cats = categorias.findAllById(ids).stream()
+				.filter(c -> c.getEmpresaId() == null || c.getEmpresaId().equals(empresaId)).toList();
 		if (cats.size() != ids.size()) {
 			throw ErrorNegocio.reglaIncumplida("categoria-inexistente", "Alguna de las categorías no existe.");
 		}

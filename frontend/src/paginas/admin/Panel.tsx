@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookMarked, Building2, ClipboardList, Gauge, FileQuestion, Scale, ShieldCheck, Tags } from 'lucide-react'
+import { BookMarked, Briefcase, Building2, ClipboardList, Gauge, FileQuestion, Scale, ShieldCheck, Tags } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -13,8 +13,15 @@ export function PanelAdmin() {
     queryFn: async () => exigir(await api.GET('/api/v1/admin/revision', { params: { query: { tamano: 50 } } })),
   })
   const pendientes = cola.data?.totalElementos ?? 0
+  const empresas = useQuery({
+    queryKey: ['admin', 'empresas', 'PENDIENTE_VERIFICACION', 0],
+    queryFn: async () =>
+      exigir(await api.GET('/api/v1/admin/empresas', { params: { query: { estado: 'PENDIENTE_VERIFICACION', pagina: 0, tamano: 20 } } })),
+  })
+  const pendientesEmpresas = empresas.data?.totalElementos ?? 0
   const secciones: { a: string; icono: ComponentType<{ className?: string }>; clave: string; aviso?: string }[] = [
     { a: '/admin/revision', icono: ShieldCheck, clave: 'revision', aviso: pendientes > 0 ? t('admin.pendientes', { count: pendientes }) : undefined },
+    { a: '/admin/empresas', icono: Briefcase, clave: 'empresas', aviso: pendientesEmpresas > 0 ? t('admin.pendientesEmpresas', { count: pendientesEmpresas }) : undefined },
     { a: '/admin/oposiciones', icono: Building2, clave: 'oposiciones' },
     { a: '/admin/examenes', icono: ClipboardList, clave: 'examenes' },
     { a: '/admin/preguntas', icono: FileQuestion, clave: 'preguntas' },

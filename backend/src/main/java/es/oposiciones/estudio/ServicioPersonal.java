@@ -138,7 +138,7 @@ public class ServicioPersonal {
 		}
 		int t = Math.clamp(tamano, 1, 100);
 		int pag = Math.max(0, pagina);
-		VisibilidadPreguntas v = VisibilidadPreguntas.publicas();
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(UsuarioActual.id());
 		Map<String, Object> p = new HashMap<>(v.parametros());
 		p.put("usuario", UsuarioActual.id());
 		// Unión de marcadas y anotadas, con su fecha más reciente
@@ -184,9 +184,9 @@ public class ServicioPersonal {
 		return new EstadoPersonal(marcada, nota.texto(), nota.fecha());
 	}
 
-	/** Visible para todos o propia (no eliminada); si no, 404 como si no existiera. */
+	/** Visible para el usuario o propia (no eliminada); si no, 404 como si no existiera. */
 	private void exigirVisible(long preguntaId) {
-		VisibilidadPreguntas v = VisibilidadPreguntas.publicas();
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(UsuarioActual.id());
 		Map<String, Object> p = new HashMap<>(v.parametros());
 		p.put("id", preguntaId);
 		p.put("usuario", UsuarioActual.id());

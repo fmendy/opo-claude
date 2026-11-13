@@ -27,13 +27,14 @@ public interface IntentoExamenRepositorio extends JpaRepository<IntentoExamen, L
 	/**
 	 * @param usuarioId usuario
 	 * @param estado    estado ({@code null} = todos)
-	 * @param examenId  examen oficial ({@code null} = todos)
+	 * @param examenId  examen oficial ({@code null} = todos). Con LEFT JOIN: navegar {@code i.examenOficial.id}
+	 *                  sería un JOIN interno y dejaría fuera los intentos de plantillas y aleatorios
 	 * @param pageable  página
 	 * @return intentos del usuario
 	 */
 	@Query("""
-			select i from IntentoExamen i
+			select i from IntentoExamen i left join i.examenOficial e
 			 where i.usuarioId = :usuarioId and (:estado is null or i.estado = :estado)
-			   and (:examenId is null or i.examenOficial.id = :examenId)""")
+			   and (:examenId is null or e.id = :examenId)""")
 	Page<IntentoExamen> delUsuario(long usuarioId, EstadoIntento estado, Long examenId, Pageable pageable);
 }

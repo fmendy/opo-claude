@@ -161,7 +161,7 @@ final class ConversorFila {
 					NormalizadorPregunta.seRefiereAOtras(o)));
 		}
 		return new Conversion(new PreguntaPeticion(tipo, enunciado, explicacion, opcionesPeticion, categorias, temas,
-				origen.isEmpty() ? null : origen, detalle, fundamentos, true, null, null), List.of());
+				origen.isEmpty() ? null : origen, detalle, fundamentos, true, null, null, null, null), List.of());
 	}
 
 	/**

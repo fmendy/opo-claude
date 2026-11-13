@@ -16,7 +16,8 @@
     "importar": "Importar preguntas",
     "misPreguntas": "Mis preguntas",
     "admin": "Administración",
-    "repaso": "Repaso"
+    "repaso": "Repaso",
+    "empresa": "Mi empresa"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -71,7 +72,12 @@
     "pasoConfirmar": "Pulsa «Sí, soy yo»: esta página seguirá sola.",
     "esperandoBot": "Esperando a que abras el bot…",
     "esperandoConfirmacion": "Ya te hemos reconocido: pulsa «Sí, soy yo» en Telegram.",
-    "entrando": "¡Hecho! Entrando…"
+    "entrando": "¡Hecho! Entrando…",
+    "usuariosPrueba": "Usuarios de prueba",
+    "entrarAdmin": "Entrar como administrador",
+    "entrarEmpresa": "Entrar como empresa",
+    "entrarOpositor": "Entrar como opositor",
+    "otroUsuario": "O con cualquier otro usuario:"
   },
   "pregunta": {
     "corregir": "Corregir",
@@ -103,7 +109,10 @@
     "aplicar": "Aplicar",
     "limpiar": "Quitar filtros",
     "conDesarrollo": "Con desarrollo",
-    "avisoVigencia": "Puede estar desactualizada: ha cambiado una norma en la que se basa y está pendiente de revisión."
+    "avisoVigencia": "Puede estar desactualizada: ha cambiado una norma en la que se basa y está pendiente de revisión.",
+    "favoritasGrupo": "Favoritas de tu grupo",
+    "usandoFavoritas": "Practicas las categorías favoritas de tu grupo.",
+    "quitarFavoritas": "Practicar otra cosa"
   },
   "comun": {
     "proximamente": "Próximamente",
@@ -380,7 +389,16 @@
     "similaresTitulo_one": "Ya existe una pregunta igual o parecida:",
     "similaresTitulo_other": "Ya existen {{count}} preguntas iguales o parecidas:",
     "identica": "Idéntica:",
-    "parecida": "Parecida ({{parecido}} %):"
+    "parecida": "Parecida ({{parecido}} %):",
+    "destino": "¿Quién verá esta pregunta?",
+    "ayudaDestino": "Si es de tu empresa, la gestiona todo su equipo. Puedes cambiar después entre pública y solo para tus alumnos.",
+    "destinoPublico": "Pregunta personal: la ve todo el mundo",
+    "destinoEmpresa": "De {{empresa}}: solo su equipo y sus alumnos",
+    "deEmpresa": "Pregunta de {{empresa}}: solo la ven su equipo y los alumnos de sus grupos. Publícala para que sus alumnos puedan practicarla.",
+    "destinoEmpresaPublica": "De {{empresa}}: pública, la ve todo el mundo",
+    "deEmpresaPublica": "Pregunta pública de {{empresa}}: la ve todo el mundo y la gestiona el equipo de la empresa.",
+    "hacerPublica": "Hacerla pública",
+    "limitarAEmpresa": "Solo para la empresa y sus alumnos"
   },
   "admin": {
     "panel": "Administración",
@@ -421,6 +439,10 @@
       "dificultad": {
         "titulo": "Dificultad",
         "texto": "Rangos de acierto y recálculo de la dificultad."
+      },
+      "empresas": {
+        "titulo": "Empresas",
+        "texto": "Verificar, rechazar o suspender academias y preparadores."
       }
     },
     "oposiciones": "Oposiciones",
@@ -511,7 +533,9 @@
     "confirmarModificada": "Sí, sus preguntas a revisión",
     "preguntasARevisar_one": "{{count}} pregunta pasa a revisión de vigencia.",
     "preguntasARevisar_other": "{{count}} preguntas pasan a revisión de vigencia.",
-    "modificadaEl": "Modificada el {{fecha}}"
+    "modificadaEl": "Modificada el {{fecha}}",
+    "pendientesEmpresas_one": "{{count}} pendiente de verificar",
+    "pendientesEmpresas_other": "{{count}} pendientes de verificar"
   },
   "seleccion": {
     "todos": "Todos",
@@ -652,13 +676,20 @@
     "tipoPlantilla": "Tipo",
     "aleatoriaExplicada": "Aleatoria: se sortean preguntas nuevas cada vez",
     "fijaExplicada": "Fija: siempre las mismas preguntas",
-    "fijaAyuda": "Lo más cómodo es guardar un examen ya hecho como plantilla desde su resultado. También puedes añadir preguntas por su número.",
+    "fijaAyuda": "Busca las preguntas por su enunciado (o su número) y elige la que quieras añadir. También puedes guardar como plantilla un examen ya hecho desde su resultado.",
     "subir": "Subir",
     "bajar": "Bajar",
     "quitar": "Quitar",
-    "anadirPorNumero": "Añadir pregunta por número",
     "anadir": "Añadir",
-    "preguntaNumero": "Pregunta {{id}}"
+    "preguntaNumero": "Pregunta {{id}}",
+    "buscarPregunta": "Buscar pregunta para añadir",
+    "buscarPreguntaAyuda": "Escribe parte del enunciado (3 letras como mínimo) o su número",
+    "resultadosBusqueda": "Preguntas encontradas",
+    "sinCoincidencias": "No hay preguntas que coincidan (o ya están en la plantilla).",
+    "anadirElegida": "Añadir la elegida",
+    "borrador": "borrador",
+    "anadirPorNumero": "Añadir pregunta por número",
+    "plantillaDeEmpresa": "Plantilla de la empresa: la gestiona todo su equipo y solo la hacen los alumnos de los grupos a los que se asigne, dentro de su plazo."
   },
   "repaso": {
     "titulo": "Repaso",
@@ -834,5 +865,177 @@
         "descripcion": "Lleva 100 preguntas a la última caja del repaso."
       }
     }
+  },
+  "empresa": {
+    "titulo": "Mi empresa",
+    "explicacion": "Si eres una academia o un preparador, registra tu empresa. La revisaremos y, cuando esté verificada, podrás crear grupos, invitar a tus alumnos y preparar preguntas y exámenes solo para ellos.",
+    "enlaceCuenta": "Mi empresa (academias y preparadores)",
+    "registrar": "Registrar mi empresa",
+    "registrarOtra": "Registrar otra empresa",
+    "enviarSolicitud": "Enviar solicitud",
+    "nombre": "Nombre comercial",
+    "nif": "NIF o CIF",
+    "ayudaNif": "De la empresa o, si eres autónomo, tu NIF. Solo lo verá el equipo de administración.",
+    "ayudaNifFijo": "No se puede cambiar en una empresa verificada.",
+    "descripcion": "Descripción",
+    "ayudaDescripcion": "Opcional: qué oposiciones preparáis, web, ciudad… Nos ayuda a verificarla.",
+    "solicitada": "solicitada el {{fecha}}",
+    "motivo": "Motivo",
+    "editar": "Editar datos",
+    "corregir": "Corregir y reenviar",
+    "miembros": "Miembros",
+    "nickGestor": "Nick del nuevo gestor",
+    "ayudaGestor": "Debe tener ya cuenta en la aplicación. Podrá gestionar grupos, preguntas y plantillas de la empresa.",
+    "anadirGestor": "Añadir gestor",
+    "salir": "Salir de la empresa",
+    "estados": {
+      "PENDIENTE_VERIFICACION": "Pendiente de verificación",
+      "VERIFICADA": "Verificada",
+      "RECHAZADA": "Rechazada",
+      "SUSPENDIDA": "Suspendida"
+    },
+    "textoEstado": {
+      "PENDIENTE_VERIFICACION": "Estamos revisando la solicitud. Te avisaremos cuando esté verificada.",
+      "VERIFICADA": "La empresa está verificada: ya puedes usar las funciones de empresa.",
+      "RECHAZADA": "No hemos podido verificarla. Corrige los datos según el motivo y vuelve a enviarla.",
+      "SUSPENDIDA": "La empresa está suspendida y sus funciones no están disponibles. Escríbenos si crees que es un error."
+    },
+    "roles": {
+      "PROPIETARIO": "propietario",
+      "GESTOR": "gestor"
+    },
+    "grupos": "Grupos",
+    "sinGrupos": "Aún no hay grupos. Crea uno e invita a tus alumnos.",
+    "alumnos_one": "{{count}} alumno",
+    "alumnos_other": "{{count}} alumnos",
+    "invitacionesPendientes_one": "{{count}} invitación pendiente",
+    "invitacionesPendientes_other": "{{count}} invitaciones pendientes",
+    "grupoInactivo": "inactivo",
+    "nuevoGrupo": "Nombre del nuevo grupo",
+    "crearGrupo": "Crear grupo",
+    "preguntasYCategorias": "Preguntas y categorías de la empresa"
+  },
+  "adminEmpresas": {
+    "titulo": "Empresas",
+    "explicacion": "Comprueba que cada academia o preparador existe antes de verificarla. Al verificarla, sus miembros reciben el rol de empresa; al suspenderla, lo pierden.",
+    "filtro": "Estado",
+    "vacia": "No hay empresas en este estado.",
+    "propietario": "propietario: {{nick}}",
+    "verificar": "Verificar",
+    "reactivar": "Reactivar",
+    "rechazar": "Rechazar",
+    "suspender": "Suspender",
+    "motivo": "Motivo",
+    "ayudaMotivo": "Lo verá el propietario de la empresa."
+  },
+  "grupo": {
+    "volver": "Mi empresa",
+    "alumnos_one": "{{count}} alumno",
+    "alumnos_other": "{{count}} alumnos",
+    "sinAlumnos": "Todavía no hay alumnos. Invítalos por su nick: entrarán cuando acepten.",
+    "desde": "desde el {{fecha}}",
+    "invitaciones": "Invitaciones",
+    "nickInvitado": "Nick del opositor",
+    "ayudaInvitar": "El opositor verá la invitación al entrar y decidirá si acepta. Hasta entonces no compartirá nada con la empresa.",
+    "invitar": "Invitar",
+    "inactivoSinInvitar": "El grupo está inactivo: actívalo para enviar invitaciones.",
+    "cancelarInvitacion": "Retirar",
+    "estadosInvitacion": {
+      "PENDIENTE": "Pendiente",
+      "ACEPTADA": "Aceptada",
+      "RECHAZADA": "Rechazada",
+      "CANCELADA": "Retirada"
+    },
+    "datos": "Datos del grupo",
+    "titulo": "Nombre",
+    "oposicion": "Oposición que prepara",
+    "sinOposicion": "Sin indicar",
+    "descripcion": "Descripción",
+    "activo": "Activo (admite invitaciones)",
+    "ayudaEliminar": "Al borrar el grupo sus alumnos salen de él y se retiran las invitaciones pendientes.",
+    "ranking": "Mostrar a los alumnos la clasificación del grupo",
+    "ayudaRanking": "Verán el nick, los aciertos y el porcentaje de cada compañero en las preguntas de la empresa.",
+    "examenesAsignados": "Exámenes asignados",
+    "explicacionAsignados": "Los alumnos los verán en «Mis grupos» y podrán hacerlos entre la apertura y el cierre.",
+    "sinAsignados": "Aún no hay exámenes asignados.",
+    "plantilla": "Plantilla",
+    "elegirPlantilla": "Elige una plantilla de la empresa",
+    "apertura": "Apertura",
+    "cierre": "Cierre",
+    "ayudaFechas": "Vacío: abierta ya / sin fecha de cierre.",
+    "asignar": "Asignar",
+    "crearPlantilla": "Crear una plantilla de la empresa",
+    "plazos": {
+      "PROXIMA": "Próximamente",
+      "ABIERTA": "Abierto",
+      "CERRADA": "Cerrado"
+    },
+    "desdeHasta": "{{desde}} – {{hasta}}",
+    "sinFecha": "sin fecha",
+    "favoritas": "Categorías favoritas",
+    "explicacionFavoritas": "Tus alumnos podrán practicarlas de una vez desde «Mis grupos». Si las cambias, se aplica al momento.",
+    "guardarFavoritas": "Guardar favoritas"
+  },
+  "misGrupos": {
+    "titulo": "Mis grupos",
+    "invitaciones": "Invitaciones",
+    "teInvita": "{{empresa}} te invita al grupo «{{grupo}}».",
+    "alAceptar": "Si aceptas, {{empresa}} podrá ver tus resultados en las preguntas y exámenes relacionados con ella. Puedes salir cuando quieras.",
+    "aceptar": "Aceptar",
+    "rechazar": "Rechazar",
+    "grupos": "Grupos en los que estás",
+    "privacidad": "Cada empresa solo ve tus respuestas a sus propias preguntas desde que entraste en su grupo, y deja de verlas en cuanto sales. Si el grupo tiene clasificación, tus compañeros verán tu nick y tus aciertos.",
+    "ninguno": "No estás en ningún grupo.",
+    "desde": "desde el {{fecha}}",
+    "salir": "Salir del grupo",
+    "confirmarSalir": "Sí, salir",
+    "avisoInicio_one": "Tienes {{count}} invitación a un grupo",
+    "avisoInicio_other": "Tienes {{count}} invitaciones a grupos",
+    "verInvitaciones": "Ver invitaciones",
+    "verRanking": "Clasificación",
+    "explicacionRanking": "Aciertos en las preguntas de la academia desde que entrasteis en el grupo.",
+    "rankingVacio": "Aún nadie ha respondido preguntas de la academia.",
+    "alumno": "Alumno",
+    "aciertos": "Aciertos",
+    "acierto": "Acierto",
+    "tu": "tú",
+    "examenes": "Exámenes asignados",
+    "hacerExamen": "Hacer el examen",
+    "practicarFavoritas": "Practicar sus favoritas",
+    "abreEl": "Abre el {{fecha}}",
+    "cierraEl": "Cierra el {{fecha}}",
+    "cerroEl": "Cerró el {{fecha}}"
+  },
+  "preguntasEmpresa": {
+    "titulo": "Preguntas de {{empresa}}",
+    "explicacion": "Las gestiona todo el equipo de la empresa. Cada una puede ser pública (la ve todo el mundo) o solo para la empresa y los alumnos de sus grupos. Las publicadas salen en la práctica, el repaso y los exámenes; los borradores, solo aquí.",
+    "preguntas": "Preguntas",
+    "nueva": "Nueva pregunta",
+    "filtroEstado": "Estado",
+    "todas": "Todas",
+    "publicadas": "Publicadas",
+    "borradores": "Borradores",
+    "publicada": "Publicada",
+    "sinPreguntas": "La empresa aún no tiene preguntas.",
+    "categorias": "Categorías propias",
+    "explicacionCategorias": "Sirven para clasificar las preguntas de la empresa y para que tus alumnos practiquen por ellas. No se pueden usar en preguntas públicas.",
+    "nuevaCategoria": "Nombre de la nueva categoría",
+    "crearCategoria": "Crear categoría",
+    "publica": "Pública",
+    "soloEmpresa": "Solo alumnos"
+  },
+  "resultadosGrupo": {
+    "titulo": "Resultados",
+    "explicacion": "Respuestas de los alumnos actuales a las preguntas de la empresa, desde que entraron en el grupo. Si un alumno sale, sus resultados dejan de verse.",
+    "respuestas": "Respuestas",
+    "acierto": "Acierto",
+    "alumnos": "Alumnos",
+    "alumno": "Alumno",
+    "ultima": "Última respuesta",
+    "porAlumno": "Resultados por alumno",
+    "porCategoria": "Por categoría",
+    "categoria": "Categoría",
+    "categoriasDe": "Categorías de {{nick}}",
+    "sinCategorias": "Aún no ha respondido preguntas con categoría."
   }
 }

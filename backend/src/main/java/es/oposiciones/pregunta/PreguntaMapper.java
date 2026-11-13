@@ -48,7 +48,7 @@ public class PreguntaMapper {
 						.map(t -> new TemaReferencia(t.getId(), t.getTitulo(), t.getOposicion().getId(),
 								t.getOposicion().getTitulo()))
 						.toList(),
-				p.getVersion(), avisos(p, v), p.isSoloEnExamen(), p.isRevisionVigencia());
+				p.getVersion(), avisos(p, v), p.isSoloEnExamen(), p.isRevisionVigencia(), p.getEmpresaId());
 	}
 
 	/**
@@ -61,7 +61,7 @@ public class PreguntaMapper {
 				? v.getEnunciado().substring(0, LONGITUD_RESUMEN) + "…" : v.getEnunciado();
 		Instant fecha = p.getFechaModificacion() != null ? p.getFechaModificacion() : p.getFechaCreacion();
 		return new PreguntaResumen(p.getId(), p.getTipo().name(), p.getEstado().name(), enunciado,
-				v.getNumeroVersion(), p.getDificultad().name(), fecha, p.isRevisionVigencia());
+				v.getNumeroVersion(), p.getDificultad().name(), fecha, p.isRevisionVigencia(), p.getVisibilidad().name());
 	}
 
 	/**

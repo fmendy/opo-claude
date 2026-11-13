@@ -30,4 +30,10 @@ public interface PlantillaExamenRepositorio extends JpaRepository<PlantillaExame
 	 * @return plantillas del autor
 	 */
 	Page<PlantillaExamen> findByAutorId(Long autorId, Pageable pageable);
+
+	/**
+	 * @param empresaId empresa
+	 * @return plantillas de la empresa, por título
+	 */
+	java.util.List<PlantillaExamen> findByEmpresaIdOrderByTitulo(Long empresaId);
 }

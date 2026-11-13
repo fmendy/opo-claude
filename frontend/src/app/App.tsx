@@ -200,6 +200,41 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'admin/empresas',
+        lazy: async () => {
+          const { AdminEmpresas } = await import('@/paginas/admin/Empresas')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminEmpresas /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'empresa',
+        lazy: async () => {
+          const { MiEmpresa } = await import('@/paginas/Empresa')
+          return { element: <RutaProtegida><MiEmpresa /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'empresa/:empresaId/preguntas',
+        lazy: async () => {
+          const { PreguntasEmpresa } = await import('@/paginas/PreguntasEmpresa')
+          return { element: <RutaProtegida><PreguntasEmpresa /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'grupos/:id',
+        lazy: async () => {
+          const { FichaGrupo } = await import('@/paginas/Grupo')
+          return { element: <RutaProtegida><FichaGrupo /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'mis-grupos',
+        lazy: async () => {
+          const { MisGrupos } = await import('@/paginas/MisGrupos')
+          return { element: <RutaProtegida><MisGrupos /></RutaProtegida> }
+        },
+      },
+      {
         path: 'admin/revision',
         lazy: async () => {
           const { Revision } = await import('@/paginas/admin/Revision')

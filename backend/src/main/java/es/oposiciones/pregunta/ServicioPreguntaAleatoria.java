@@ -10,14 +10,19 @@ import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.oposiciones.catalogo.ValorFijo;
 import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.comun.seguridad.UsuarioActual;
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
 import es.oposiciones.pregunta.PracticaDtos.OpcionPractica;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
+import es.oposiciones.pregunta.PracticaDtos.PreguntaEncontrada;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
 import es.oposiciones.pregunta.PreguntaDtos.Referencia;
 import es.oposiciones.pregunta.PreguntaDtos.TemaReferencia;
@@ -36,20 +41,26 @@ public class ServicioPreguntaAleatoria {
 	/** Tope de candidatas que se leen para un sorteo de varias preguntas. */
 	public static final int MAXIMO_CANDIDATAS = 20_000;
 
+	/** Resultados como mucho de una búsqueda por texto. */
+	public static final int MAXIMO_BUSQUEDA = 20;
+
 	private final JdbcClient jdbc;
 	private final PreguntaRepositorio preguntas;
 	private final PreguntaVersionRepositorio versiones;
+	private final AccesoEmpresas accesoEmpresas;
 
 	/**
-	 * @param jdbc      cliente JDBC para el sorteo
-	 * @param preguntas repositorio de preguntas
-	 * @param versiones repositorio de versiones
+	 * @param jdbc           cliente JDBC para el sorteo
+	 * @param preguntas      repositorio de preguntas
+	 * @param versiones      repositorio de versiones
+	 * @param accesoEmpresas acceso a las preguntas de empresa
 	 */
 	public ServicioPreguntaAleatoria(JdbcClient jdbc, PreguntaRepositorio preguntas,
-			PreguntaVersionRepositorio versiones) {
+			PreguntaVersionRepositorio versiones, AccesoEmpresas accesoEmpresas) {
 		this.jdbc = jdbc;
 		this.preguntas = preguntas;
 		this.versiones = versiones;
+		this.accesoEmpresas = accesoEmpresas;
 	}
 
 	/**
@@ -89,7 +100,7 @@ public class ServicioPreguntaAleatoria {
 	@Transactional(readOnly = true)
 	public PreguntaVersion versionParaCorregir(long preguntaId, long versionId) {
 		Pregunta p = preguntas.findById(preguntaId)
-				.filter(x -> x.getVisibilidad() == Visibilidad.PUBLICA)
+				.filter(this::visibleParaUsuario)
 				.filter(x -> x.getEstado() == EstadoPregunta.ACTIVA || x.getEstado() == EstadoPregunta.EN_REVISION)
 				.orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", preguntaId));
 		PreguntaVersion v = versiones.findById(versionId)
@@ -111,7 +122,7 @@ public class ServicioPreguntaAleatoria {
 	 */
 	@Transactional(readOnly = true)
 	public List<Long> candidatas(Long categoriaId, Long temaId, Long oposicionId, Collection<Long> excluir) {
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas().sueltas().soloTest(false)
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull()).sueltas().soloTest(false)
 				.enCategorias(categoriaId == null ? null : Set.of(categoriaId))
 				.enTemas(temaId == null ? null : Set.of(temaId))
 				.deOposicion(oposicionId)
@@ -122,16 +133,17 @@ public class ServicioPreguntaAleatoria {
 
 	/**
 	 * @param ids     preguntas
-	 * @param autorId autor cuyas preguntas propias (no retiradas) también valen ({@code null} = ninguno)
-	 * @return los ids que se pueden usar en un examen de usuario: visibles para todos o propias del
-	 *         autor, y nunca las que solo tienen sentido dentro de su examen oficial
+	 * @param autorId autor cuyas preguntas propias (no retiradas) y de sus empresas también valen
+	 *                ({@code null} = solo las públicas)
+	 * @return los ids que se pueden usar en un examen de usuario: visibles para el autor (públicas o
+	 *         de sus empresas) o propias, y nunca las que solo tienen sentido dentro de su examen oficial
 	 */
 	@Transactional(readOnly = true)
 	public Set<Long> utilizables(Collection<Long> ids, Long autorId) {
 		if (ids.isEmpty()) {
 			return Set.of();
 		}
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas();
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(autorId);
 		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
 		parametros.put("ids", ids);
 		parametros.put("autor", autorId == null ? -1L : autorId);
@@ -142,11 +154,76 @@ public class ServicioPreguntaAleatoria {
 				.params(parametros).query(Long.class).list());
 	}
 
+	/**
+	 * Busca por texto del enunciado (o por número) las preguntas que el usuario puede poner en
+	 * una plantilla fija: en una pública, solo públicas y activas; en una privada, también las de
+	 * sus empresas y las propias no retiradas. Nunca las que solo tienen sentido en su examen.
+	 *
+	 * @param texto        al menos 3 caracteres del enunciado, o el número de la pregunta
+	 * @param soloPublicas si la plantilla es pública
+	 * @return hasta {@value #MAXIMO_BUSQUEDA} preguntas, las más recientes primero
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public List<PreguntaEncontrada> buscar(String texto, boolean soloPublicas) {
+		String limpio = texto == null ? "" : texto.strip();
+		boolean numero = limpio.matches("[0-9]{1,18}");
+		if (limpio.length() < 3 && !numero) {
+			return List.of();
+		}
+		long usuario = UsuarioActual.id();
+		VisibilidadPreguntas filtro = soloPublicas ? VisibilidadPreguntas.publicas() : VisibilidadPreguntas.para(usuario);
+		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
+		parametros.put("autor", soloPublicas ? -1L : usuario);
+		parametros.put("retirada", EstadoPregunta.RETIRADA.id());
+		// LIKE con '\' como escape por defecto en MySQL: se escapan los comodines del usuario
+		parametros.put("patron", "%" + limpio.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%");
+		parametros.put("numero", numero ? Long.parseLong(limpio) : -1L);
+		return jdbc.sql("SELECT p.id, v.enunciado, p.estado_id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
+				+ " WHERE p.solo_en_examen = 0 AND ((" + filtro.where() + ") OR (p.autor_id = :autor AND p.eliminado = 0"
+				+ " AND p.estado_id <> :retirada)) AND (v.enunciado LIKE :patron OR p.id = :numero)"
+				+ " ORDER BY p.id DESC LIMIT " + MAXIMO_BUSQUEDA)
+				.params(parametros)
+				.query((rs, i) -> new PreguntaEncontrada(rs.getLong(1), recortar(rs.getString(2)),
+						ValorFijo.deId(EstadoPregunta.class, rs.getLong(3)).name()))
+				.list();
+	}
+
+	/**
+	 * Para explicar en un mensaje qué preguntas fallan sin revelar el texto de las que el
+	 * usuario no puede ver.
+	 *
+	 * @param ids preguntas
+	 * @return enunciado actual (recortado a 80 caracteres) de las que el usuario ve o son suyas
+	 */
+	@Transactional(readOnly = true)
+	public Map<Long, String> enunciadosVisibles(Collection<Long> ids) {
+		if (ids.isEmpty()) {
+			return Map.of();
+		}
+		Long usuario = UsuarioActual.idOrNull();
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(usuario);
+		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
+		parametros.put("ids", ids);
+		parametros.put("autor", usuario == null ? -1L : usuario);
+		Map<Long, String> resultado = new java.util.HashMap<>();
+		// Sin el filtro de estado: también las propias en borrador o retiradas
+		jdbc.sql("SELECT p.id, v.enunciado FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
+				+ " WHERE p.id IN (:ids) AND ((" + filtro.where() + ") OR p.autor_id = :autor)")
+				.params(parametros).query((rs, i) -> Map.entry(rs.getLong(1), rs.getString(2))).list()
+				.forEach(e -> resultado.put(e.getKey(), e.getValue().length() > 80 ? e.getValue().substring(0, 80) + "…" : e.getValue()));
+		return resultado;
+	}
+
+	private static String recortar(String texto) {
+		return texto.length() > 200 ? texto.substring(0, 200) + "…" : texto;
+	}
+
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas()
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull())
 				.sueltas()
 				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
-				.enCategorias(peticion.categoriaIds())
+				.enCategorias(peticion.grupoId() == null ? peticion.categoriaIds() : favoritas(peticion.grupoId()))
 				.enTemas(peticion.temaIds())
 				.deOposicion(peticion.oposicionId())
 				.excluyendo(excluir);
@@ -160,6 +237,23 @@ public class ServicioPreguntaAleatoria {
 		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where()
 				+ " ORDER BY p.id LIMIT 1 OFFSET " + desplazamiento)
 				.params(parametros).query(Long.class).optional();
+	}
+
+	/** Categorías favoritas de un grupo del usuario, leídas en este momento (plan §2). */
+	private Collection<Long> favoritas(long grupoId) {
+		Long usuario = UsuarioActual.idOrNull();
+		List<Long> favoritas = (usuario == null ? Optional.<List<Long>>empty() : accesoEmpresas.favoritasDeMiGrupo(usuario, grupoId))
+				.orElseThrow(() -> ErrorNegocio.noEncontrado("grupo", grupoId));
+		if (favoritas.isEmpty()) {
+			throw ErrorNegocio.reglaIncumplida("grupo-sin-favoritas", "Tu grupo aún no tiene categorías favoritas.");
+		}
+		return favoritas;
+	}
+
+	/** Pública, o de una empresa a la que el usuario actual tiene acceso. */
+	private boolean visibleParaUsuario(Pregunta p) {
+		return p.getVisibilidad() == Visibilidad.PUBLICA || (p.getVisibilidad() == Visibilidad.EMPRESA
+				&& p.getEmpresaId() != null && accesoEmpresas.puedeVer(UsuarioActual.idOrNull(), p.getEmpresaId()));
 	}
 
 	private static PreguntaPractica aPractica(Pregunta p) {

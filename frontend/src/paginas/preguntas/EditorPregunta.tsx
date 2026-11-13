@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { AlertTriangle, ArrowLeft, Eye, EyeOff, History, Plus, Save, Trash2 } from 'lucide-react'
 import { type FormEvent, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { SelectorNorma } from '@/componentes/editor/SelectorNorma'
@@ -16,14 +16,18 @@ import {
   Entrada,
   ErrorOperacion,
   Guardado,
+  Selector,
   SelectorCatalogo,
 } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
+import { tieneRol, useSesion } from '@/auth/sesion'
+import { useMisEmpresas } from '@/lib/empresas'
 import { cn } from '@/lib/utils'
 import { AvisoSimilares } from '@/componentes/editor/AvisoSimilares'
 import { FichaRespuestas } from '@/paginas/admin/FichaRespuestas'
 import {
   aPeticion,
+  categoriaAdmitida,
   desdeDetalle,
   type Fundamento,
   type FormularioPregunta,
@@ -43,6 +47,7 @@ export function EditorPregunta() {
   const base = ubicacion.pathname.startsWith('/admin') ? '/admin/preguntas' : '/mis-preguntas'
   const nueva = id === undefined || id === 'nueva'
   const preguntaId = nueva ? null : Number(id)
+  const empresaInicial = Number(useSearchParams()[0].get('empresa')) || null
   const detalle = useQuery({
     queryKey: ['pregunta', preguntaId],
     enabled: preguntaId !== null,
@@ -56,14 +61,14 @@ export function EditorPregunta() {
     )
   }
   // La clave reinicia el formulario solo al cambiar de pregunta (no al guardar)
-  return <Formulario key={String(preguntaId)} base={base} detalle={detalle.data} />
+  return <Formulario key={String(preguntaId)} base={base} detalle={detalle.data} empresaInicial={empresaInicial} />
 }
 
-function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
+function Formulario({ base, detalle, empresaInicial }: { base: string; detalle?: Detalle; empresaInicial: number | null }) {
   const { t } = useTranslation()
   const navegar = useNavigate()
   const cliente = useQueryClient()
-  const [f, setF] = useState<FormularioPregunta>(() => (detalle ? desdeDetalle(detalle) : formularioVacio()))
+  const [f, setF] = useState<FormularioPregunta>(() => (detalle ? desdeDetalle(detalle) : formularioVacio(empresaInicial)))
   const [intentado, setIntentado] = useState(false)
   const [guardado, setGuardado] = useState(false)
   const errores = problemas(f, t)
@@ -73,6 +78,20 @@ function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
   }
 
   const categorias = useQuery({ queryKey: ['categorias'], queryFn: async () => exigir(await api.GET('/api/v1/categorias')) })
+  const empresas = useMisEmpresas()
+  const usuario = useSesion((s) => s.usuario)
+  const verificadas = (empresas.data ?? []).filter((e) => e.estado === 'VERIFICADA')
+  // Una pregunta pública solo admite categorías globales; una solo de empresa, también las suyas
+  const categoriasValidas = (categorias.data ?? []).filter((c) => categoriaAdmitida(c, f))
+  const nombreEmpresa = (empresas.data ?? []).find((e) => e.id === f.empresaId)?.nombre
+  const visibilidad = useMutation({
+    mutationFn: async (nueva: 'PUBLICA' | 'EMPRESA') =>
+      exigir(await api.POST('/api/v1/preguntas/{id}/visibilidad', { params: { path: { id: detalle!.id! } }, body: { visibilidad: nueva } })),
+    onSuccess: (d) => {
+      cambiar({ visibilidad: d.visibilidad === 'EMPRESA' ? 'EMPRESA' : 'PUBLICA' })
+      void cliente.invalidateQueries({ queryKey: ['pregunta', detalle!.id] })
+    },
+  })
 
   const guardar = useMutation({
     mutationFn: async () =>
@@ -196,6 +215,51 @@ function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
           </Campo>
         </Tarjeta>
 
+        {!detalle && verificadas.length > 0 && (
+          <Tarjeta className="space-y-2">
+            <Campo etiqueta={t('editor.destino')} ayuda={t('editor.ayudaDestino')}>
+              <Selector
+                value={f.empresaId === null ? '' : `${f.empresaId}:${f.visibilidad}`}
+                onChange={(e) => {
+                  const [id, vis] = e.target.value.split(':')
+                  const destino = { empresaId: id ? Number(id) : null, visibilidad: (vis === 'EMPRESA' ? 'EMPRESA' : 'PUBLICA') as 'PUBLICA' | 'EMPRESA' }
+                  const validas = new Set((categorias.data ?? []).filter((c) => categoriaAdmitida(c, destino)).map((c) => c.id))
+                  cambiar({ ...destino, categoriaIds: f.categoriaIds.filter((x) => validas.has(x)) })
+                }}
+              >
+                {tieneRol(usuario, 'OPOSITOR') && <option value="">{t('editor.destinoPublico')}</option>}
+                {verificadas.map((e) => [
+                  <option key={`${e.id}:EMPRESA`} value={`${e.id}:EMPRESA`}>
+                    {t('editor.destinoEmpresa', { empresa: e.nombre })}
+                  </option>,
+                  <option key={`${e.id}:PUBLICA`} value={`${e.id}:PUBLICA`}>
+                    {t('editor.destinoEmpresaPublica', { empresa: e.nombre })}
+                  </option>,
+                ])}
+              </Selector>
+            </Campo>
+          </Tarjeta>
+        )}
+        {detalle?.empresaId != null && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-marca-suave p-3 text-sm">
+            <p>
+              {f.visibilidad === 'EMPRESA'
+                ? t('editor.deEmpresa', { empresa: nombreEmpresa ?? '' })
+                : t('editor.deEmpresaPublica', { empresa: nombreEmpresa ?? '' })}
+            </p>
+            <Boton
+              type="button"
+              tamano="sm"
+              variante="secundario"
+              disabled={visibilidad.isPending}
+              onClick={() => visibilidad.mutate(f.visibilidad === 'EMPRESA' ? 'PUBLICA' : 'EMPRESA')}
+            >
+              {f.visibilidad === 'EMPRESA' ? t('editor.hacerPublica') : t('editor.limitarAEmpresa')}
+            </Boton>
+            <ErrorOperacion error={visibilidad.error} />
+          </div>
+        )}
+
         <Tarjeta className="space-y-4">
           <h2 className="text-lg font-bold">{t('editor.clasificacion')}</h2>
           <div className="space-y-1 text-sm font-semibold">
@@ -205,7 +269,7 @@ function Formulario({ base, detalle }: { base: string; detalle?: Detalle }) {
           <fieldset>
             <legend className="mb-2 text-sm font-semibold">{t('editor.categorias')}</legend>
             <div className="flex flex-wrap gap-2">
-              {categorias.data?.map((c) => {
+              {categoriasValidas.map((c) => {
                 const activa = f.categoriaIds.includes(c.id!)
                 return (
                   <button

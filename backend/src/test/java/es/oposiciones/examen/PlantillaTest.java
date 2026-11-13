@@ -1,6 +1,7 @@
 package es.oposiciones.examen;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
@@ -82,7 +83,9 @@ class PlantillaTest extends PruebaIntegracion {
 		// Una plantilla pública no puede llevar preguntas que no sean públicas (un borrador propio)
 		enviar(usuario, post("/api/v1/plantillas"), fija("PUBLICA", deA.get(0), privada, null))
 				.andExpect(status().isUnprocessableEntity())
-				.andExpect(jsonPath("$.codigo").value("pregunta-no-disponible"));
+				.andExpect(jsonPath("$.codigo").value("pregunta-no-disponible"))
+				// El mensaje identifica la pregunta por su enunciado (es del propio usuario)
+				.andExpect(jsonPath("$.detail", containsString("«Pregunta Borrador de plantillas")));
 		enviar(usuario, post("/api/v1/plantillas"), fija("PRIVADA", deA.get(0), soloExamen, null))
 				.andExpect(status().isUnprocessableEntity())
 				.andExpect(jsonPath("$.codigo").value("pregunta-no-disponible"));
@@ -103,12 +106,16 @@ class PlantillaTest extends PruebaIntegracion {
 		mvc.perform(get("/api/v1/plantillas/{id}/preguntas", plantilla)).andExpect(status().isNotFound());
 
 		// El autor la hace: preguntas en el orden de la plantilla
-		enviar(usuario, post("/api/v1/intentos"), "{\"plantillaId\":" + plantilla + "}")
+		String hecho = enviar(usuario, post("/api/v1/intentos"), "{\"plantillaId\":" + plantilla + "}")
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.plantillaId").value(plantilla))
 				.andExpect(jsonPath("$.preguntas", hasSize(3)))
 				.andExpect(jsonPath("$.preguntas[0].preguntaId").value(deA.get(0)))
-				.andExpect(jsonPath("$.preguntas[2].preguntaId").value(privada));
+				.andExpect(jsonPath("$.preguntas[2].preguntaId").value(privada))
+				.andReturn().getResponse().getContentAsString();
+		// Sale en «Mis exámenes» aunque no sea de un examen oficial
+		mvc.perform(get("/api/v1/intentos").header(HttpHeaders.AUTHORIZATION, usuario.bearer()))
+				.andExpect(jsonPath("$.contenido[*].id", hasItem(((Number) JsonPath.read(hecho, "$.id")).intValue())));
 		enviar(usuario, post("/api/v1/intentos"), "{\"plantillaId\":" + plantilla + ",\"examenOficialId\":1}")
 				.andExpect(status().isUnprocessableEntity())
 				.andExpect(jsonPath("$.codigo").value("examen-o-plantilla"));

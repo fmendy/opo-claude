@@ -1,4 +1,4 @@
-import { BarChart3, BookOpenCheck, Home, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
+import { BarChart3, BookOpenCheck, Building2, Home, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet } from 'react-router'
@@ -30,6 +30,7 @@ export function Layout() {
     { a: '/examenes', icono: BookOpenCheck, texto: t('nav.examenes') },
     ...(usuario ? [{ a: '/repaso', icono: Repeat, texto: t('nav.repaso') }] : []),
     { a: '/estadisticas', icono: BarChart3, texto: t('nav.estadisticas') },
+    ...(tieneRol(usuario, 'EMPRESA') ? [{ a: '/empresa', icono: Building2, texto: t('nav.empresa') }] : []),
     ...(tieneRol(usuario, 'ADMINISTRADOR') ? [{ a: '/admin', icono: ShieldCheck, texto: t('nav.admin') }] : []),
   ]
   const IconoTema = tema === 'oscuro' ? Moon : tema === 'claro' ? Sun : Monitor

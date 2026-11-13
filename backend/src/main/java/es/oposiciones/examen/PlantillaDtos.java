@@ -48,6 +48,8 @@ public final class PlantillaDtos {
 	 * @param puntosFallo     descuento por fallo (por defecto 0)
 	 * @param puntosBlanco    descuento por blanco (por defecto 0)
 	 * @param version         versión leída (al modificar)
+	 * @param empresaId       en el alta: empresa del equipo del usuario; la plantilla es de la empresa
+	 *                        (visibilidad EMPRESA), la gestiona su equipo y se asigna a sus grupos
 	 */
 	public record PlantillaPeticion(
 			@NotBlank @Size(max = 300) String titulo,
@@ -60,7 +62,8 @@ public final class PlantillaDtos {
 			@DecimalMin("0") BigDecimal puntosAcierto,
 			@DecimalMin("0") BigDecimal puntosFallo,
 			@DecimalMin("0") BigDecimal puntosBlanco,
-			Long version) {
+			Long version,
+			Long empresaId) {
 	}
 
 	/**

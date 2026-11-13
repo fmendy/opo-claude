@@ -34,4 +34,17 @@ public interface CategoriaRepositorio extends JpaRepository<Categoria, Long> {
 	 * @return si ya existe una categoría global con ese nombre
 	 */
 	boolean existsByNombreIgnoreCaseAndEmpresaIdIsNull(String nombre);
+
+	/**
+	 * @param nombre    nombre
+	 * @param empresaId empresa
+	 * @return si la empresa ya tiene una categoría con ese nombre
+	 */
+	boolean existsByNombreIgnoreCaseAndEmpresaId(String nombre, Long empresaId);
+
+	/**
+	 * @param empresaIds empresas
+	 * @return sus categorías, por nombre
+	 */
+	List<Categoria> findByEmpresaIdInOrderByNombreAsc(java.util.Collection<Long> empresaIds);
 }

@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { api, exigir, ErrorApi } from '@/api/cliente'
 import { useSesion } from '@/auth/sesion'
 import { EntrarConTelegram } from '@/componentes/EntrarConTelegram'
+import { Building2, ShieldCheck, UserRound } from 'lucide-react'
 import { Boton } from '@/componentes/ui/boton'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
 
@@ -15,6 +16,13 @@ const esquemaDesarrollo = z.object({
   rol: z.enum(['OPOSITOR', 'EMPRESA', 'ADMINISTRADOR']),
 })
 type DatosDesarrollo = z.infer<typeof esquemaDesarrollo>
+
+/** Usuarios de prueba que crea el backend en el perfil dev (UsuariosDemostracion). */
+const USUARIOS_PRUEBA = [
+  { nick: 'demo-admin', rol: 'ADMINISTRADOR', icono: ShieldCheck, clave: 'entrarAdmin' },
+  { nick: 'demo-empresa', rol: 'OPOSITOR', icono: Building2, clave: 'entrarEmpresa' },
+  { nick: 'demo-opositor', rol: 'OPOSITOR', icono: UserRound, clave: 'entrarOpositor' },
+] as const
 
 /** Pantalla de acceso: con Telegram y, solo en local, un acceso de desarrollo. */
 export function Entrar() {
@@ -46,6 +54,7 @@ function AccesoDesarrollo() {
   const navegar = useNavigate()
   const iniciar = useSesion((s) => s.iniciar)
   const [error, setError] = useState<string | null>(null)
+  const [entrando, setEntrando] = useState(false)
   const { register, handleSubmit, formState } = useForm<DatosDesarrollo>({
     resolver: zodResolver(esquemaDesarrollo),
     defaultValues: { nick: 'opositor-demo', rol: 'OPOSITOR' },
@@ -74,6 +83,25 @@ function AccesoDesarrollo() {
     <Tarjeta className="border-dashed">
       <h2 className="text-lg font-bold">{t('acceso.desarrollo')}</h2>
       <p className="mb-4 text-sm text-texto-suave">{t('acceso.desarrolloAyuda')}</p>
+      <div role="group" aria-label={t('acceso.usuariosPrueba')} className="mb-4 grid gap-2">
+        {USUARIOS_PRUEBA.map(({ nick, rol, icono: Icono, clave }) => (
+          <Boton
+            key={nick}
+            type="button"
+            variante="secundario"
+            disabled={formState.isSubmitting || entrando}
+            onClick={async () => {
+              setEntrando(true)
+              await entrar({ nick, rol })
+              setEntrando(false)
+            }}
+            className="justify-start"
+          >
+            <Icono /> {t(`acceso.${clave}`)} <span className="font-mono text-xs font-normal text-texto-suave">{nick}</span>
+          </Boton>
+        ))}
+      </div>
+      <p className="mb-2 text-sm font-semibold">{t('acceso.otroUsuario')}</p>
       <form onSubmit={handleSubmit(entrar)} className="space-y-4" noValidate>
         <label className="block text-sm font-semibold">
           {t('acceso.nick')}

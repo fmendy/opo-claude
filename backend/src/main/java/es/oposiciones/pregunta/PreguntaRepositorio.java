@@ -31,6 +31,19 @@ public interface PreguntaRepositorio extends JpaRepository<Pregunta, Long> {
 	Page<Pregunta> delAutor(Long autorId, EstadoPregunta estado, boolean vigencia, Pageable pageable);
 
 	/**
+	 * @param empresaId empresa
+	 * @param estado    estado (opcional)
+	 * @param vigencia  solo las pendientes de revisar su vigencia
+	 * @param pageable  paginación
+	 * @return preguntas de la empresa con su versión actual
+	 */
+	@EntityGraph(attributePaths = "versionActual")
+	@Query("""
+			select p from Pregunta p where p.empresaId = :empresaId and (:estado is null or p.estado = :estado)
+			   and (:vigencia = false or p.revisionVigencia = true)""")
+	Page<Pregunta> deEmpresa(Long empresaId, EstadoPregunta estado, boolean vigencia, Pageable pageable);
+
+	/**
 	 * @param estado   estado (opcional)
 	 * @param texto    texto a buscar en el enunciado actual (opcional)
 	 * @param pageable paginación

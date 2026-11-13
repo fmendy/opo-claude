@@ -34,6 +34,10 @@ public final class PreguntaDtos {
 	 * @param publicar      en el alta: si se publica ya (ACTIVA) o queda en borrador
 	 * @param version       versión leída de la pregunta (obligatoria al modificar)
 	 * @param soloEnExamen  depende del contexto de un examen y no sale en la práctica aleatoria
+	 * @param empresaId     en el alta: empresa (del equipo del usuario) a la que pertenece y cuyo
+	 *                      equipo la gestiona. No se puede cambiar después
+	 * @param visibilidad   en el alta de una pregunta de empresa: EMPRESA (por defecto; solo la ven
+	 *                      su equipo y los alumnos de sus grupos) o PUBLICA (la ve todo el mundo)
 	 */
 	public record PreguntaPeticion(
 			String tipo,
@@ -47,7 +51,15 @@ public final class PreguntaDtos {
 			@Size(max = 10) List<@Valid FundamentoPeticion> fundamentos,
 			Boolean publicar,
 			Long version,
-			Boolean soloEnExamen) {
+			Boolean soloEnExamen,
+			Long empresaId,
+			String visibilidad) {
+	}
+
+	/**
+	 * @param visibilidad EMPRESA (solo su equipo y sus alumnos) o PUBLICA (todo el mundo)
+	 */
+	public record PeticionVisibilidad(@jakarta.validation.constraints.NotBlank String visibilidad) {
 	}
 
 	/**
@@ -89,12 +101,13 @@ public final class PreguntaDtos {
 	 * @param avisos        advertencias para el editor (no impiden guardar)
 	 * @param soloEnExamen  depende del contexto de un examen y no sale en la práctica aleatoria
 	 * @param revisionVigencia pendiente de revisar porque cambió una norma que cita
+	 * @param empresaId     empresa a la que pertenece (null si es de un usuario)
 	 */
 	public record PreguntaDetalle(Long id, String tipo, String estado, String visibilidad, String origen,
 			String detalleOrigen, Long autorId, String dificultad, int numeroVersion, String enunciado,
 			String explicacion, List<OpcionDetalle> opciones, List<FundamentoDto> fundamentos,
 			List<Referencia> categorias, List<TemaReferencia> temas, Long version, List<String> avisos, boolean soloEnExamen,
-			boolean revisionVigencia) {
+			boolean revisionVigencia, Long empresaId) {
 	}
 
 	/**
@@ -152,9 +165,10 @@ public final class PreguntaDtos {
 	 * @param dificultad        dificultad
 	 * @param fechaModificacion última modificación (o creación)
 	 * @param revisionVigencia  pendiente de revisar por un cambio normativo
+	 * @param visibilidad       PUBLICA o EMPRESA
 	 */
 	public record PreguntaResumen(Long id, String tipo, String estado, String enunciado, int numeroVersion,
-			String dificultad, Instant fechaModificacion, boolean revisionVigencia) {
+			String dificultad, Instant fechaModificacion, boolean revisionVigencia, String visibilidad) {
 	}
 
 	/**

@@ -89,7 +89,7 @@ public class ServicioPdfExamen {
 	 */
 	@Transactional(readOnly = true)
 	public byte[] plantilla(long id) {
-		PlantillaExamen p = plantillas.visible(id);
+		PlantillaExamen p = plantillas.paraPdf(id);
 		List<PreguntaVersion> versiones = plantillas.preguntasPara(p);
 		List<PreguntaCuaderno> preguntas = new ArrayList<>();
 		for (int n = 0; n < versiones.size(); n++) {

@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.oposiciones.comun.web.Pagina;
+import es.oposiciones.pregunta.PracticaDtos.PreguntaEncontrada;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaDetalle;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaPeticion;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaResumen;
@@ -45,14 +46,17 @@ public final class ControladoresPregunta {
 
 		private final ServicioPregunta servicio;
 		private final ServicioDuplicados duplicados;
+		private final ServicioPreguntaAleatoria aleatorias;
 
 		/**
 		 * @param servicio   servicio de preguntas
 		 * @param duplicados detección de duplicados
+		 * @param aleatorias búsqueda de preguntas visibles
 		 */
-		public Propias(ServicioPregunta servicio, ServicioDuplicados duplicados) {
+		public Propias(ServicioPregunta servicio, ServicioDuplicados duplicados, ServicioPreguntaAleatoria aleatorias) {
 			this.servicio = servicio;
 			this.duplicados = duplicados;
+			this.aleatorias = aleatorias;
 		}
 
 		/**
@@ -67,6 +71,35 @@ public final class ControladoresPregunta {
 				@ParameterObject @PageableDefault(size = 20, sort = "fechaCreacion", direction = Sort.Direction.DESC)
 				Pageable pageable) {
 			return servicio.mias(estado, vigencia, pageable);
+		}
+
+		/**
+		 * @param texto        parte del enunciado (3 caracteres como mínimo) o número de la pregunta
+		 * @param soloPublicas si es para una plantilla pública (solo preguntas públicas y activas)
+		 * @return hasta 20 preguntas que puedo poner en una plantilla fija
+		 */
+		@GetMapping("/buscar")
+		@Operation(operationId = "buscarPreguntasParaPlantilla",
+				summary = "Busca por texto preguntas que puedo añadir a una plantilla fija (sin respuestas)")
+		public List<PreguntaEncontrada> buscar(@RequestParam String texto,
+				@RequestParam(defaultValue = "false") boolean soloPublicas) {
+			return aleatorias.buscar(texto, soloPublicas);
+		}
+
+		/**
+		 * @param empresaId empresa de cuyo equipo formo parte
+		 * @param estado    filtro opcional (BORRADOR, ACTIVA...)
+		 * @param vigencia  solo las pendientes de revisar su vigencia
+		 * @param pageable  paginación
+		 * @return preguntas de la empresa
+		 */
+		@GetMapping("/empresa/{empresaId}")
+		@Operation(operationId = "preguntasDeEmpresa", summary = "Preguntas de una empresa de cuyo equipo formo parte")
+		public Pagina<PreguntaResumen> deEmpresa(@PathVariable long empresaId, @RequestParam(required = false) String estado,
+				@RequestParam(defaultValue = "false") boolean vigencia,
+				@ParameterObject @PageableDefault(size = 20, sort = "fechaCreacion", direction = Sort.Direction.DESC)
+				Pageable pageable) {
+			return servicio.deEmpresa(empresaId, estado, vigencia, pageable);
 		}
 
 		/**
@@ -151,6 +184,19 @@ public final class ControladoresPregunta {
 		@Operation(operationId = "despublicarPregunta", summary = "Devuelve una pregunta a borrador")
 		public PreguntaDetalle despublicar(@PathVariable long id) {
 			return servicio.despublicar(id);
+		}
+
+		/**
+		 * @param id       pregunta de empresa
+		 * @param peticion PUBLICA o EMPRESA
+		 * @return pregunta modificada
+		 */
+		@PostMapping("/{id}/visibilidad")
+		@Operation(operationId = "cambiarVisibilidadPregunta",
+				summary = "Una pregunta de empresa pasa a pública o solo para la empresa y sus alumnos")
+		public PreguntaDetalle cambiarVisibilidad(@PathVariable long id,
+				@Valid @RequestBody PreguntaDtos.PeticionVisibilidad peticion) {
+			return servicio.cambiarVisibilidad(id, peticion.visibilidad());
 		}
 
 		/**

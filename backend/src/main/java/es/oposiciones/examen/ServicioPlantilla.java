@@ -23,6 +23,7 @@ import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.comun.web.Pagina;
 import es.oposiciones.comun.web.TextoSeguro;
 import es.oposiciones.comun.web.Textos;
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.examen.PlantillaDtos.GuardarComoPlantilla;
 import es.oposiciones.examen.PlantillaDtos.PlantillaDto;
 import es.oposiciones.examen.PlantillaDtos.PlantillaPeticion;
@@ -54,6 +55,7 @@ public class ServicioPlantilla {
 	private final ServicioPreguntaAleatoria sorteo;
 	private final JdbcClient jdbc;
 	private final java.time.Clock reloj;
+	private final AccesoEmpresas accesoEmpresas;
 
 	/**
 	 * @param plantillas repositorio de plantillas
@@ -62,15 +64,18 @@ public class ServicioPlantilla {
 	 * @param sorteo     candidatas y preguntas utilizables
 	 * @param jdbc       nombres de categorías, temas y oposiciones
 	 * @param reloj      reloj UTC
+	 * @param accesoEmpresas equipo de cada empresa (plantillas de empresa)
 	 */
 	public ServicioPlantilla(PlantillaExamenRepositorio plantillas, IntentoExamenRepositorio intentos,
-			PreguntaRepositorio preguntas, ServicioPreguntaAleatoria sorteo, JdbcClient jdbc, java.time.Clock reloj) {
+			PreguntaRepositorio preguntas, ServicioPreguntaAleatoria sorteo, JdbcClient jdbc, java.time.Clock reloj,
+			AccesoEmpresas accesoEmpresas) {
 		this.plantillas = plantillas;
 		this.intentos = intentos;
 		this.preguntas = preguntas;
 		this.sorteo = sorteo;
 		this.jdbc = jdbc;
 		this.reloj = reloj;
+		this.accesoEmpresas = accesoEmpresas;
 	}
 
 	// --- Consulta ---
@@ -106,16 +111,64 @@ public class ServicioPlantilla {
 
 	/**
 	 * @param id plantilla
-	 * @return la plantilla si es pública, del usuario o el usuario es administrador
+	 * @return la plantilla si es pública, la gestiona el usuario (autor, equipo de su empresa o
+	 *         administrador) o es de una empresa y está asignada, con el plazo abierto, a un grupo
+	 *         del que el usuario es alumno
 	 * @throws ErrorNegocio 404 en otro caso
 	 */
 	@Transactional(readOnly = true)
 	public PlantillaExamen visible(long id) {
 		PlantillaExamen p = plantillas.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("plantilla", id));
-		if (p.getVisibilidad() != Visibilidad.PUBLICA && !gestionable(p)) {
+		if (p.getVisibilidad() != Visibilidad.PUBLICA && !gestionable(p) && !asignadaAbierta(p)) {
 			throw ErrorNegocio.noEncontrado("plantilla", id);
 		}
 		return p;
+	}
+
+	/**
+	 * El PDF lleva las soluciones: de una plantilla de empresa solo lo descarga su equipo.
+	 *
+	 * @param id plantilla
+	 * @return la plantilla si se puede descargar
+	 */
+	@Transactional(readOnly = true)
+	public PlantillaExamen paraPdf(long id) {
+		PlantillaExamen p = visible(id);
+		if (p.getVisibilidad() == Visibilidad.EMPRESA && !gestionable(p)) {
+			throw ErrorNegocio.noEncontrado("plantilla", id);
+		}
+		return p;
+	}
+
+	/**
+	 * @param empresaId empresa de cuyo equipo forma parte el usuario (si no, 404)
+	 * @return plantillas de la empresa
+	 */
+	@Transactional(readOnly = true)
+	public List<PlantillaResumen> deEmpresa(long empresaId) {
+		if (!accesoEmpresas.gestiona(UsuarioActual.idOrNull(), empresaId)) {
+			throw ErrorNegocio.noEncontrado("empresa", empresaId);
+		}
+		return plantillas.findByEmpresaIdOrderByTitulo(empresaId).stream().map(ServicioPlantilla::resumen).toList();
+	}
+
+	/** De una empresa y asignada, con el plazo abierto, a un grupo del que el usuario es alumno. */
+	private boolean asignadaAbierta(PlantillaExamen p) {
+		Long usuario = UsuarioActual.idOrNull();
+		if (usuario == null || p.getVisibilidad() != Visibilidad.EMPRESA) {
+			return false;
+		}
+		return jdbc.sql("""
+				SELECT COUNT(*) FROM grupo_plantilla_examen gp
+				  JOIN grupo g ON g.id = gp.grupo_id AND g.eliminado = 0 AND g.empresa_id = :empresa
+				  JOIN grupo_miembro gm ON gm.grupo_id = g.id AND gm.usuario_id = :usuario
+				  JOIN empresa e ON e.id = g.empresa_id AND e.estado_id = 2 AND e.eliminado = 0
+				 WHERE gp.plantilla_id = :plantilla
+				   AND (gp.fecha_apertura IS NULL OR gp.fecha_apertura <= :ahora)
+				   AND (gp.fecha_cierre IS NULL OR gp.fecha_cierre > :ahora)""")
+				.param("empresa", p.getEmpresaId()).param("usuario", usuario).param("plantilla", p.getId())
+				.param("ahora", java.time.LocalDateTime.ofInstant(reloj.instant(), java.time.ZoneOffset.UTC))
+				.query(Long.class).single() > 0;
 	}
 
 	// --- Gestión ---
@@ -127,6 +180,12 @@ public class ServicioPlantilla {
 	@Transactional
 	public PlantillaDto crear(PlantillaPeticion peticion) {
 		PlantillaExamen p = new PlantillaExamen(UsuarioActual.id());
+		if (peticion.empresaId() != null) {
+			if (!accesoEmpresas.gestiona(UsuarioActual.id(), peticion.empresaId())) {
+				throw ErrorNegocio.noEncontrado("empresa", peticion.empresaId());
+			}
+			p.setEmpresaId(peticion.empresaId());
+		}
 		aplicar(p, peticion);
 		return dto(plantillas.save(p));
 	}
@@ -176,7 +235,7 @@ public class ServicioPlantilla {
 		}
 		List<Long> ids = i.getPreguntas().stream().map(p -> p.getVersion().getPregunta().getId()).distinct().toList();
 		return crear(new PlantillaPeticion(peticion.titulo(), null, peticion.visibilidad(), false, ids, null,
-				i.getDuracionMinutos(), i.getPuntosAcierto(), i.getPuntosFallo(), i.getPuntosBlanco(), null));
+				i.getDuracionMinutos(), i.getPuntosAcierto(), i.getPuntosFallo(), i.getPuntosBlanco(), null, null));
 	}
 
 	/**
@@ -297,17 +356,20 @@ public class ServicioPlantilla {
 		return p;
 	}
 
-	private static boolean gestionable(PlantillaExamen p) {
+	private boolean gestionable(PlantillaExamen p) {
 		Long usuario = UsuarioActual.idOrNull();
-		return usuario != null && (usuario.equals(p.getAutorId()) || UsuarioActual.tieneRol(ADMINISTRADOR));
+		return usuario != null && (usuario.equals(p.getAutorId()) || UsuarioActual.tieneRol(ADMINISTRADOR)
+				|| (p.getEmpresaId() != null && accesoEmpresas.gestiona(usuario, p.getEmpresaId())));
 	}
 
 	private void aplicar(PlantillaExamen p, PlantillaPeticion peticion) {
 		Visibilidad visibilidad = ServicioExamenOficial.enumerado(Visibilidad.class, peticion.visibilidad(),
 				Visibilidad.PRIVADA, "visibilidad");
-		if (visibilidad == Visibilidad.EMPRESA) {
-			throw ErrorNegocio.reglaIncumplida("visibilidad-no-disponible",
-					"Las plantillas de empresa llegarán con las empresas (fase 4).");
+		// Una plantilla de empresa lo es siempre; para crear una hay que indicar la empresa
+		if (p.getEmpresaId() != null) {
+			visibilidad = Visibilidad.EMPRESA;
+		} else if (visibilidad == Visibilidad.EMPRESA) {
+			throw ErrorNegocio.reglaIncumplida("plantilla-sin-empresa", "Indica la empresa a la que pertenece la plantilla.");
 		}
 		boolean aleatoria = Boolean.TRUE.equals(peticion.aleatoria());
 		List<ReglaPeticion> reglas = peticion.reglas() == null ? List.of() : peticion.reglas();
@@ -329,9 +391,15 @@ public class ServicioPlantilla {
 			Set<Long> utiles = sorteo.utilizables(ids, autor);
 			List<Long> malas = ids.stream().filter(id -> !utiles.contains(id)).toList();
 			if (!malas.isEmpty()) {
-				throw ErrorNegocio.reglaIncumplida("pregunta-no-disponible", "No se pueden usar las preguntas " + malas
-						+ (visibilidad == Visibilidad.PUBLICA ? " en una plantilla pública (solo valen preguntas públicas y activas)."
-								: " (no existen, están retiradas o solo tienen sentido en su examen oficial)."));
+				Map<Long, String> enunciados = sorteo.enunciadosVisibles(malas);
+				String cuales = malas.stream()
+						.map(id -> enunciados.containsKey(id) ? "«" + enunciados.get(id) + "» (nº " + id + ")" : "nº " + id)
+						.collect(java.util.stream.Collectors.joining("; "));
+				throw ErrorNegocio.reglaIncumplida("pregunta-no-disponible", (malas.size() == 1 ? "No se puede usar la pregunta "
+						: "No se pueden usar estas preguntas: ") + cuales
+						+ (visibilidad == Visibilidad.PUBLICA
+								? " en una plantilla pública: solo valen preguntas públicas y activas. Quítala o haz privada la plantilla."
+								: ". No existe, está retirada o solo tiene sentido en su examen oficial."));
 			}
 		}
 		p.setTitulo(TextoSeguro.exigir(peticion.titulo().strip(), "titulo"));

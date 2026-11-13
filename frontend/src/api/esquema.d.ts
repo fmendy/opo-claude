@@ -112,6 +112,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/grupos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de un grupo de mi empresa */
+        get: operations["obtenerGrupo"];
+        /** Modifica un grupo (requiere la versión leída) */
+        put: operations["modificarGrupo"];
+        post?: never;
+        /** Borra un grupo: saca a sus alumnos y cancela las invitaciones */
+        delete: operations["eliminarGrupo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/favoritas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Fija las categorías favoritas del grupo */
+        put: operations["fijarFavoritasGrupo"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una empresa de la que soy miembro */
+        get: operations["obtenerEmpresa"];
+        /** El propietario corrige los datos (si estaba rechazada, se reenvía) */
+        put: operations["modificarEmpresa"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{empresaId}/categorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica una categoría de la empresa */
+        put: operations["modificarCategoriaDeEmpresa"];
+        post?: never;
+        /** Borra una categoría de la empresa (si ninguna pregunta la usa) */
+        delete: operations["eliminarCategoriaDeEmpresa"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/temas/{id}": {
         parameters: {
             query?: never;
@@ -313,6 +385,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/visibilidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Una pregunta de empresa pasa a pública o solo para la empresa y sus alumnos */
+        post: operations["cambiarVisibilidadPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}/vigencia": {
         parameters: {
             query?: never;
@@ -468,6 +557,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/invitaciones/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechaza una invitación */
+        post: operations["rechazarInvitacion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitaciones/{id}/aceptar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acepta una invitación y entra en el grupo */
+        post: operations["aceptarInvitacion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intentos": {
         parameters: {
             query?: never;
@@ -589,6 +712,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/grupos/{id}/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exámenes asignados al grupo con su plazo */
+        get: operations["plantillasAsignadasGrupo"];
+        put?: never;
+        /** Asigna una plantilla al grupo con fecha de apertura y de cierre */
+        post: operations["asignarPlantillaGrupo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/invitaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitaciones del grupo, de la más reciente a la más antigua */
+        get: operations["invitacionesGrupo"];
+        put?: never;
+        /** Invita a un opositor por su nick */
+        post: operations["invitarAGrupo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/examenes/oficiales/{id}/corregir": {
         parameters: {
             query?: never;
@@ -617,6 +776,76 @@ export interface paths {
         put?: never;
         /** Genera un examen aleatorio y lo empieza */
         post: operations["iniciarExamenAleatorio"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Solicita el alta de una empresa (queda pendiente de verificación) */
+        post: operations["solicitarEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{id}/gestores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El propietario añade un gestor por su nick */
+        post: operations["anadirGestorEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{empresaId}/grupos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Grupos de una empresa de la que soy miembro */
+        get: operations["gruposEmpresa"];
+        put?: never;
+        /** Crea un grupo en la empresa */
+        post: operations["crearGrupo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{empresaId}/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categorías propias de una empresa de cuyo equipo formo parte */
+        get: operations["categoriasDeEmpresa"];
+        put?: never;
+        /** Crea una categoría solo visible para la empresa y sus alumnos */
+        post: operations["crearCategoriaDeEmpresa"];
         delete?: never;
         options?: never;
         head?: never;
@@ -830,6 +1059,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/empresas/{id}/verificar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verifica una empresa pendiente o reactiva una suspendida */
+        post: operations["adminVerificarEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/empresas/{id}/suspender": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suspende una empresa verificada con un motivo */
+        post: operations["adminSuspenderEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/empresas/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechaza una empresa pendiente con un motivo */
+        post: operations["adminRechazarEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/convocatorias": {
         parameters: {
             query?: never;
@@ -924,6 +1204,40 @@ export interface paths {
         };
         /** Marcador y nota del usuario sobre una pregunta */
         get: operations["estadoPersonalPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/empresa/{empresaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de una empresa de cuyo equipo formo parte */
+        get: operations["preguntasDeEmpresa"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/buscar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca por texto preguntas que puedo añadir a una plantilla fija (sin respuestas) */
+        get: operations["buscarPreguntasParaPlantilla"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1068,6 +1382,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mis-grupos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Grupos en los que estoy: con qué empresas comparto resultados */
+        get: operations["misGrupos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mis-grupos/{grupoId}/ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clasificación del grupo, si la empresa la ha activado */
+        get: operations["rankingDeMiGrupo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mis-grupos/examenes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exámenes asignados a los grupos en los que estoy, con su plazo */
+        get: operations["misExamenesAsignados"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitaciones pendientes a grupos de empresas */
+        get: operations["misInvitaciones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intentos/{id}": {
         parameters: {
             query?: never;
@@ -1179,6 +1561,57 @@ export interface paths {
         };
         /** Mis preguntas marcadas y con nota */
         get: operations["listarGuardadas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/miembros": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Alumnos del grupo */
+        get: operations["miembrosGrupo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/miembros/{usuarioId}/estadisticas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resultados de un alumno del grupo, por categoría */
+        get: operations["estadisticasAlumnoGrupo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/estadisticas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resultados de los alumnos del grupo en preguntas de la empresa, desde que entraron */
+        get: operations["estadisticasGrupo"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1332,6 +1765,40 @@ export interface paths {
         };
         /** Cifras del usuario por categoría */
         get: operations["estadisticasCategorias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{empresaId}/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plantillas de examen de una empresa de cuyo equipo formo parte */
+        get: operations["plantillasDeEmpresa"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/mias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Empresas a las que pertenezco, con mi rol */
+        get: operations["misEmpresas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1561,6 +2028,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/empresas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Empresas, filtrables por estado (las más antiguas primero) */
+        get: operations["adminListarEmpresas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/auditoria": {
         parameters: {
             query?: never;
@@ -1590,6 +2074,91 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mis-grupos/{grupoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Salgo de un grupo; la empresa deja de ver mis resultados */
+        delete: operations["salirDeGrupo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/plantillas/{asignacionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Retira un examen asignado al grupo */
+        delete: operations["quitarPlantillaGrupo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/miembros/{usuarioId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Saca a un alumno del grupo */
+        delete: operations["expulsarDeGrupo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/invitaciones/{invitacionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Retira una invitación pendiente */
+        delete: operations["cancelarInvitacionGrupo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{id}/miembros/{usuarioId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Quita un gestor (el propietario o el propio gestor) */
+        delete: operations["quitarMiembroEmpresa"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1634,6 +2203,9 @@ export interface components {
             /** Format: int64 */
             version?: number;
             soloEnExamen?: boolean;
+            /** Format: int64 */
+            empresaId?: number;
+            visibilidad?: string;
         };
         FundamentoDto: {
             /** Format: int64 */
@@ -1675,6 +2247,8 @@ export interface components {
             avisos?: string[];
             soloEnExamen?: boolean;
             revisionVigencia?: boolean;
+            /** Format: int64 */
+            empresaId?: number;
         };
         Referencia: {
             /** Format: int64 */
@@ -1712,6 +2286,8 @@ export interface components {
             puntosBlanco?: number;
             /** Format: int64 */
             version?: number;
+            /** Format: int64 */
+            empresaId?: number;
         };
         ReglaPeticion: {
             /** Format: int64 */
@@ -1785,6 +2361,89 @@ export interface components {
             total?: number;
             /** Format: date-time */
             guardado?: string;
+        };
+        PeticionGrupo: {
+            titulo: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            descripcion?: string;
+            activo?: boolean;
+            /** Format: int64 */
+            version?: number;
+            ranking?: boolean;
+        };
+        GrupoDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            empresaId?: number;
+            titulo?: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            oposicionTitulo?: string;
+            descripcion?: string;
+            activo?: boolean;
+            /** Format: int64 */
+            miembros?: number;
+            /** Format: int64 */
+            invitacionesPendientes?: number;
+            /** Format: int64 */
+            version?: number;
+            ranking?: boolean;
+            categoriaFavoritaIds?: number[];
+        };
+        PeticionFavoritas: {
+            categoriaIds: number[];
+        };
+        PeticionEmpresa: {
+            nombre: string;
+            identificadorFiscal: string;
+            descripcion?: string;
+            /** Format: int64 */
+            version?: number;
+        };
+        EmpresaDto: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            identificadorFiscal?: string;
+            descripcion?: string;
+            estado?: string;
+            motivoEstado?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: date-time */
+            fechaVerificacion?: string;
+            miRol?: string;
+            miembros?: components["schemas"]["Miembro"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        Miembro: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            rol?: string;
+            /** Format: date-time */
+            desde?: string;
+        };
+        CategoriaPeticion: {
+            nombre: string;
+            descripcion?: string;
+            temaIds?: number[];
+            /** Format: int64 */
+            version?: number;
+        };
+        CategoriaDto: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            descripcion?: string;
+            temaIds?: number[];
+            /** Format: int64 */
+            version?: number;
+            /** Format: int64 */
+            empresaId?: number;
         };
         TemaPeticion: {
             /** Format: int64 */
@@ -2031,22 +2690,6 @@ export interface components {
             temaId?: number;
             titulo?: string;
         };
-        CategoriaPeticion: {
-            nombre: string;
-            descripcion?: string;
-            temaIds?: number[];
-            /** Format: int64 */
-            version?: number;
-        };
-        CategoriaDto: {
-            /** Format: int64 */
-            id?: number;
-            nombre?: string;
-            descripcion?: string;
-            temaIds?: number[];
-            /** Format: int64 */
-            version?: number;
-        };
         PeticionRepaso: {
             modo?: string;
             /** Format: int64 */
@@ -2089,6 +2732,9 @@ export interface components {
             caja?: number;
             /** Format: int64 */
             pendientes?: number;
+        };
+        PeticionVisibilidad: {
+            visibilidad: string;
         };
         PeticionReporte: {
             motivo: string;
@@ -2152,6 +2798,8 @@ export interface components {
             oposicionId?: number;
             incluirDesarrollo?: boolean;
             excluirIds?: number[];
+            /** Format: int64 */
+            grupoId?: number;
         };
         CorreccionPlantilla: {
             respuestas: components["schemas"]["RespuestaLibre"][];
@@ -2221,6 +2869,22 @@ export interface components {
             acierto?: boolean;
             explicacion?: string;
             fundamentos?: components["schemas"]["FundamentoDto"][];
+        };
+        CategoriaFavorita: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+        };
+        MiGrupoDto: {
+            /** Format: int64 */
+            grupoId?: number;
+            titulo?: string;
+            empresaNombre?: string;
+            oposicionTitulo?: string;
+            /** Format: date-time */
+            desde?: string;
+            ranking?: boolean;
+            favoritas?: components["schemas"]["CategoriaFavorita"][];
         };
         IniciarIntento: {
             /** Format: int64 */
@@ -2301,6 +2965,52 @@ export interface components {
             /** Format: int32 */
             incidenciasOmitidas?: number;
         };
+        PeticionAsignacion: {
+            /** Format: int64 */
+            plantillaId: number;
+            /** Format: date-time */
+            apertura?: string;
+            /** Format: date-time */
+            cierre?: string;
+        };
+        ExamenAsignado: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            grupoId?: number;
+            grupoTitulo?: string;
+            empresaNombre?: string;
+            /** Format: int64 */
+            plantillaId?: number;
+            titulo?: string;
+            /** Format: int32 */
+            numPreguntas?: number;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            /** Format: date-time */
+            apertura?: string;
+            /** Format: date-time */
+            cierre?: string;
+            /** @enum {string} */
+            plazo?: "PROXIMA" | "ABIERTA" | "CERRADA";
+        };
+        PeticionInvitacion: {
+            nick: string;
+        };
+        InvitacionDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            grupoId?: number;
+            grupoTitulo?: string;
+            empresaNombre?: string;
+            nick?: string;
+            estado?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: date-time */
+            fechaRespuesta?: string;
+        };
         CorreccionAnonima: {
             respuestas: components["schemas"]["RespuestaAnonima"][];
             supuestosElegidos?: number[];
@@ -2324,6 +3034,9 @@ export interface components {
             modo?: string;
             guardarComoPlantilla?: boolean;
             visibilidad?: string;
+        };
+        PeticionGestor: {
+            nick: string;
         };
         InicioTelegram: {
             token?: string;
@@ -2383,6 +3096,9 @@ export interface components {
             norma?: components["schemas"]["NormaDto"];
             /** Format: int32 */
             afectadas?: number;
+        };
+        PeticionMotivo: {
+            motivo: string;
         };
         DiaRepaso: {
             /** Format: date */
@@ -2467,6 +3183,7 @@ export interface components {
             /** Format: date-time */
             fechaModificacion?: string;
             revisionVigencia?: boolean;
+            visibilidad?: string;
         };
         VersionDto: {
             /** Format: int32 */
@@ -2492,6 +3209,12 @@ export interface components {
             notaResolucion?: string;
             /** Format: date-time */
             fecha?: string;
+        };
+        PreguntaEncontrada: {
+            /** Format: int64 */
+            id?: number;
+            enunciado?: string;
+            estado?: string;
         };
         PaginaPlantillaResumen: {
             contenido?: components["schemas"]["PlantillaResumen"][];
@@ -2541,6 +3264,18 @@ export interface components {
             totalElementos?: number;
             /** Format: int32 */
             totalPaginas?: number;
+        };
+        PuestoRanking: {
+            /** Format: int32 */
+            posicion?: number;
+            nick?: string;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: double */
+            porcentajeAcierto?: number;
+            yo?: boolean;
         };
         IntentoResumen: {
             /** Format: int64 */
@@ -2598,6 +3333,57 @@ export interface components {
             /** Format: date-time */
             fecha?: string;
             visible?: boolean;
+        };
+        MiembroGrupoDto: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            /** Format: date-time */
+            desde?: string;
+        };
+        Categoria: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            cifras?: components["schemas"]["CifrasGrupo"];
+        };
+        CifrasGrupo: {
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: int64 */
+            blancos?: number;
+            /** Format: double */
+            porcentajeAcierto?: number;
+            /** Format: int64 */
+            tiempoMedioMs?: number;
+        };
+        EstadisticasAlumno: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            cifras?: components["schemas"]["CifrasGrupo"];
+            porCategoria?: components["schemas"]["Categoria"][];
+        };
+        Alumno: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            /** Format: date-time */
+            desde?: string;
+            /** Format: date-time */
+            ultimaRespuesta?: string;
+            cifras?: components["schemas"]["CifrasGrupo"];
+        };
+        EstadisticasGrupo: {
+            /** Format: int64 */
+            grupoId?: number;
+            cifras?: components["schemas"]["CifrasGrupo"];
+            alumnos?: components["schemas"]["Alumno"][];
+            porCategoria?: components["schemas"]["Categoria"][];
         };
         ExamenParaHacer: {
             examen?: components["schemas"]["ExamenOficialDto"];
@@ -2744,6 +3530,17 @@ export interface components {
             masElegidaId?: number;
             /** Format: int64 */
             otrasVersiones?: number;
+        };
+        PaginaEmpresaDto: {
+            contenido?: components["schemas"]["EmpresaDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
         };
         EntradaHistorial: {
             /** Format: int64 */
@@ -3045,6 +3842,200 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["EstadoGuardado"];
                 };
+            };
+        };
+    };
+    obtenerGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoDto"];
+                };
+            };
+        };
+    };
+    modificarGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionGrupo"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoDto"];
+                };
+            };
+        };
+    };
+    eliminarGrupo: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    fijarFavoritasGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionFavoritas"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoDto"];
+                };
+            };
+        };
+    };
+    obtenerEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    modificarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEmpresa"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    modificarCategoriaDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
+    eliminarCategoriaDeEmpresa: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                empresaId: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -3641,6 +4632,32 @@ export interface operations {
             };
         };
     };
+    cambiarVisibilidadPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionVisibilidad"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
     confirmarVigenciaPregunta: {
         parameters: {
             query?: never;
@@ -3907,6 +4924,48 @@ export interface operations {
             };
         };
     };
+    rechazarInvitacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    aceptarInvitacion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MiGrupoDto"];
+                };
+            };
+        };
+    };
     listarIntentos: {
         parameters: {
             query?: {
@@ -4134,6 +5193,102 @@ export interface operations {
             };
         };
     };
+    plantillasAsignadasGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenAsignado"][];
+                };
+            };
+        };
+    };
+    asignarPlantillaGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAsignacion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenAsignado"];
+                };
+            };
+        };
+    };
+    invitacionesGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitacionDto"][];
+                };
+            };
+        };
+    };
+    invitarAGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionInvitacion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitacionDto"];
+                };
+            };
+        };
+    };
     corregirExamenOficialAnonimo: {
         parameters: {
             query?: never;
@@ -4180,6 +5335,152 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["IntentoDto"];
+                };
+            };
+        };
+    };
+    solicitarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEmpresa"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    anadirGestorEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionGestor"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    gruposEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoDto"][];
+                };
+            };
+        };
+    };
+    crearGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionGrupo"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoDto"];
+                };
+            };
+        };
+    };
+    categoriasDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"][];
+                };
+            };
+        };
+    };
+    crearCategoriaDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoriaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaDto"];
                 };
             };
         };
@@ -4547,6 +5848,80 @@ export interface operations {
             };
         };
     };
+    adminVerificarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    adminSuspenderEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMotivo"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    adminRechazarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMotivo"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
     adminCrearConvocatoria: {
         parameters: {
             query?: never;
@@ -4679,6 +6054,60 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    preguntasDeEmpresa: {
+        parameters: {
+            query?: {
+                estado?: string;
+                vigencia?: boolean;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPreguntaResumen"];
+                };
+            };
+        };
+    };
+    buscarPreguntasParaPlantilla: {
+        parameters: {
+            query: {
+                texto: string;
+                soloPublicas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaEncontrada"][];
                 };
             };
         };
@@ -4875,6 +6304,88 @@ export interface operations {
             };
         };
     };
+    misGrupos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MiGrupoDto"][];
+                };
+            };
+        };
+    };
+    rankingDeMiGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grupoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PuestoRanking"][];
+                };
+            };
+        };
+    };
+    misExamenesAsignados: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenAsignado"][];
+                };
+            };
+        };
+    };
+    misInvitaciones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitacionDto"][];
+                };
+            };
+        };
+    };
     obtenerIntento: {
         parameters: {
             query?: never;
@@ -5025,6 +6536,79 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PaginaPreguntaGuardada"];
+                };
+            };
+        };
+    };
+    miembrosGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MiembroGrupoDto"][];
+                };
+            };
+        };
+    };
+    estadisticasAlumnoGrupo: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+                usuarioId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadisticasAlumno"];
+                };
+            };
+        };
+    };
+    estadisticasGrupo: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadisticasGrupo"];
                 };
             };
         };
@@ -5235,6 +6819,48 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Grupo"][];
+                };
+            };
+        };
+    };
+    plantillasDeEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                empresaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaResumen"][];
+                };
+            };
+        };
+    };
+    misEmpresas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"][];
                 };
             };
         };
@@ -5534,6 +7160,34 @@ export interface operations {
             };
         };
     };
+    adminListarEmpresas: {
+        parameters: {
+            query?: {
+                estado?: "PENDIENTE_VERIFICACION" | "VERIFICADA" | "RECHAZADA" | "SUSPENDIDA";
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaEmpresaDto"];
+                };
+            };
+        };
+    };
     entidades: {
         parameters: {
             query?: never;
@@ -5574,6 +7228,110 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["EntradaHistorial"][];
                 };
+            };
+        };
+    };
+    salirDeGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grupoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    quitarPlantillaGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                asignacionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    expulsarDeGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                usuarioId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cancelarInvitacionGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                invitacionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    quitarMiembroEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                usuarioId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
