@@ -23,8 +23,11 @@ export function ListaSeleccion({
   elementos,
   elegidos,
   cambiar,
+  textoVacio,
 }: {
   titulo: string
+  /** Lo que se muestra sin nada elegido (por defecto «Todos», como filtro). */
+  textoVacio?: string
   elementos: ElementoSeleccion[]
   elegidos: number[]
   cambiar: (ids: number[]) => void
@@ -51,7 +54,7 @@ export function ListaSeleccion({
       >
         <span className="font-semibold">{titulo}</span>
         <span className="min-w-0 flex-1 truncate text-texto-suave" title={nombresElegidos.join(' · ')}>
-          {elegidos.length === 0 ? t('seleccion.todos') : nombresElegidos.length === 1 ? nombresElegidos[0] : t('seleccion.elegidos', { count: elegidos.length })}
+          {elegidos.length === 0 ? (textoVacio ?? t('seleccion.todos')) : nombresElegidos.length === 1 ? nombresElegidos[0] : t('seleccion.elegidos', { count: elegidos.length })}
         </span>
         <ChevronDown aria-hidden className={cn('size-4 shrink-0 transition-transform', abierta && 'rotate-180')} />
       </button>

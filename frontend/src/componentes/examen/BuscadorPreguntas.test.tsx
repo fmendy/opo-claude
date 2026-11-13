@@ -31,6 +31,8 @@ describe('BuscadorPreguntas', () => {
     expect(screen.queryByRole('option', { name: /Ya añadida/ })).not.toBeInTheDocument()
     expect(screen.getByRole('option', { name: '15. ¿Quién convoca las elecciones? (borrador)' })).toBeInTheDocument()
 
+    // La primera coincidencia ya está elegida: se puede añadir sin tocar la lista
+    expect(screen.getByRole('button', { name: 'Añadir la elegida' })).toBeEnabled()
     await userEvent.selectOptions(lista, '12')
     await userEvent.click(screen.getByRole('button', { name: 'Añadir la elegida' }))
     expect(anadir).toHaveBeenCalledWith({ id: 12, enunciado: '¿Quién sanciona las leyes?' })

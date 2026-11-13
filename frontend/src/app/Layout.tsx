@@ -1,7 +1,7 @@
 import { BarChart3, BookOpenCheck, Building2, Home, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { api } from '@/api/cliente'
 import { tieneRol, useSesion } from '@/auth/sesion'
 import { Boton } from '@/componentes/ui/boton'
@@ -63,7 +63,7 @@ export function Layout() {
                 to={a}
                 end={a === '/'}
                 className={({ isActive }) =>
-                  cn('rounded-full px-3 py-2 text-sm font-semibold transition-colors lg:px-4', isActive ? 'bg-marca-suave text-texto' : 'text-texto-suave hover:text-texto')
+                  cn('whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors lg:px-4', isActive ? 'bg-marca-suave text-texto' : 'text-texto-suave hover:text-texto')
                 }
               >
                 {texto}
@@ -99,6 +99,8 @@ export function Layout() {
 
       <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-6 md:pb-12">
         <Outlet />
+        {/* Cada página nueva empieza arriba; volver atrás recupera la posición */}
+        <ScrollRestoration />
       </main>
 
       {/* Navegación inferior en móvil: pulgar primero. */}
