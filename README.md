@@ -156,7 +156,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 (columnas + historial Envers con usuario, IP, origen y operación) y hay endpoints protegidos, probados de extremo a
 extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `AccesoTest`).
 
-**Fase 1 (Contenido y estudio)** — en la rama `fase-1`, en bloques:
+**Fase 1 (Contenido y estudio)** — terminada y fusionada en `main`, en bloques:
 
 | Bloque | Contenido | Estado |
 |---|---|---|
