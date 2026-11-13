@@ -46,7 +46,7 @@ export function Layout() {
       </a>
 
       <header className="sticky top-0 z-30 border-b border-borde/70 bg-fondo/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4">
+        <div className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-4 lg:gap-4">
           <Link to="/" className="flex items-center gap-2 font-titulo text-xl font-extrabold">
             <span aria-hidden className="grid size-8 place-items-center rounded-xl bg-marca text-marca-contraste">
               O
@@ -54,14 +54,14 @@ export function Layout() {
             {t('app.nombre')}
           </Link>
 
-          <nav aria-label="Principal" className="ml-6 hidden gap-1 md:flex">
+          <nav aria-label="Principal" className="ml-2 hidden gap-0.5 md:flex lg:ml-6 lg:gap-1">
             {enlaces.map(({ a, texto }) => (
               <NavLink
                 key={a}
                 to={a}
                 end={a === '/'}
                 className={({ isActive }) =>
-                  cn('rounded-full px-4 py-2 text-sm font-semibold transition-colors', isActive ? 'bg-marca-suave text-texto' : 'text-texto-suave hover:text-texto')
+                  cn('rounded-full px-3 py-2 text-sm font-semibold transition-colors lg:px-4', isActive ? 'bg-marca-suave text-texto' : 'text-texto-suave hover:text-texto')
                 }
               >
                 {texto}
@@ -77,7 +77,7 @@ export function Layout() {
               <>
                 <Boton variante="fantasma" tamano="sm" comoHijo>
                   <Link to="/cuenta">
-                    <UserRound /> <span className="hidden sm:inline">{usuario.nick}</span>
+                    <UserRound /> <span className="hidden sm:inline md:hidden lg:inline">{usuario.nick}</span>
                   </Link>
                 </Boton>
                 <Boton variante="fantasma" tamano="icono" onClick={() => void salir()} aria-label={t('nav.salir')}>

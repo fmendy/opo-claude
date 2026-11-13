@@ -48,7 +48,7 @@ public class PreguntaMapper {
 						.map(t -> new TemaReferencia(t.getId(), t.getTitulo(), t.getOposicion().getId(),
 								t.getOposicion().getTitulo()))
 						.toList(),
-				p.getVersion(), avisos(p, v));
+				p.getVersion(), avisos(p, v), p.isSoloEnExamen());
 	}
 
 	/**

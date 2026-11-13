@@ -3,8 +3,10 @@ package es.oposiciones.desarrollo;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -35,6 +37,12 @@ import es.oposiciones.contenido.ContenidoDtos.TemaPeticion;
 import es.oposiciones.contenido.ServicioCategoria;
 import es.oposiciones.contenido.ServicioNorma;
 import es.oposiciones.contenido.ServicioTema;
+import es.oposiciones.examen.ExamenDtos.AsignacionPreguntas;
+import es.oposiciones.examen.ExamenDtos.ExamenOficialDto;
+import es.oposiciones.examen.ExamenDtos.ExamenOficialPeticion;
+import es.oposiciones.examen.ExamenDtos.PreguntaAsignada;
+import es.oposiciones.examen.ExamenDtos.SeccionPeticion;
+import es.oposiciones.examen.ServicioExamenOficial;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
@@ -53,11 +61,13 @@ import tools.jackson.databind.json.JsonMapper;
  * Administración General del Estado con su temario oficial y la convocatoria de ingreso libre
  * de 2025 (fuente: normas específicas del INAP y BOE-A-2025-26262), las normas citadas, varias
  * categorías y unas 175 preguntas cuya respuesta se ha comprobado contra el texto consolidado
- * del BOE, con enlace al artículo exacto.
+ * del BOE, con enlace al artículo exacto. Incluye además los ejercicios oficiales del INAP del
+ * 23 de mayo de 2026 (Auxiliar y Administrativo, modelo A) con la plantilla definitiva de
+ * respuestas: anuladas sustituidas por las de reserva y opciones en el orden del cuestionario.
  *
  * <p>Es idempotente: crea solo lo que falte (oposiciones por título, normas por su
  * identificador del BOE, categorías por nombre y preguntas por su contenido normalizado), así
- * que también completa una base de datos que ya tenga datos. Usa los servicios normales: pasa
+ * que también completa una base de datos que ya tenga datos; los exámenes, por convocatoria y título. Usa los servicios normales: pasa
  * por todas las validaciones y queda auditado con origen SISTEMA.</p>
  *
  * <p>Se activa con {@code opo.datos-demo.habilitado=true} (perfil {@code dev}).</p>
@@ -70,7 +80,8 @@ public class DatosDemostracion implements ApplicationRunner {
 	private static final int MAXIMO_TEMAS_POR_PREGUNTA = 20;
 
 	/** Estructura del fichero. */
-	record Datos(List<Norma> normas, List<Categoria> categorias, List<Oposicion> oposiciones, List<Pregunta> preguntas) {
+	record Datos(List<Norma> normas, List<Categoria> categorias, List<Oposicion> oposiciones, List<Pregunta> preguntas,
+			List<Examen> examenes) {
 	}
 
 	record Norma(String clave, String titulo, String boe, String url) {
@@ -90,10 +101,26 @@ public class DatosDemostracion implements ApplicationRunner {
 			List<EnlacePeticion> enlaces, List<DatoPeticion> datos) {
 	}
 
-	/** Pregunta: en las de test la primera opción es la correcta (se barajan al mostrarlas). */
-	record Pregunta(String tipo, String enunciado, List<String> opciones, String explicacion, String norma,
-			String articulo, String url, String origen, String detalleOrigen, List<String> categorias,
-			List<List<Object>> temas) {
+	/**
+	 * Pregunta: en las de test la correcta es la de índice {@code correcta} (la primera si falta). Las
+	 * del banco se barajan al mostrarlas; las de examen oficial conservan el orden del cuestionario.
+	 */
+	record Pregunta(String tipo, String enunciado, List<String> opciones, Integer correcta, String explicacion,
+			String norma, String articulo, String url, String origen, String detalleOrigen, List<String> categorias,
+			List<List<Object>> temas, Boolean soloEnExamen) {
+	}
+
+	/** Examen oficial de la convocatoria del fichero de su oposición; las reservas no usadas van al banco. */
+	record Examen(String oposicion, String titulo, String descripcion, String tipo, LocalDate fecha,
+			Integer duracionMinutos, BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco,
+			Integer supuestosAResolver, String enlaceCuestionario, String enlacePlantilla, List<Seccion> secciones,
+			List<Pregunta> reservas) {
+	}
+
+	record Seccion(String titulo, String enunciado, Boolean obligatorio, List<PreguntaNumerada> preguntas) {
+	}
+
+	record PreguntaNumerada(String numeroOriginal, Pregunta pregunta) {
 	}
 
 	private final JdbcClient jdbc;
@@ -104,6 +131,7 @@ public class DatosDemostracion implements ApplicationRunner {
 	private final ServicioCategoria categorias;
 	private final ServicioNorma normas;
 	private final ServicioPregunta preguntas;
+	private final ServicioExamenOficial examenes;
 
 	/**
 	 * @param jdbc          consultas para saber qué existe ya
@@ -114,10 +142,11 @@ public class DatosDemostracion implements ApplicationRunner {
 	 * @param categorias    servicio de categorías
 	 * @param normas        servicio de normas
 	 * @param preguntas     servicio de preguntas
+	 * @param examenes      servicio de exámenes oficiales
 	 */
 	public DatosDemostracion(JdbcClient jdbc, JsonMapper json, ServicioOposicion oposiciones,
 			ServicioConvocatoria convocatorias, ServicioTema temas, ServicioCategoria categorias, ServicioNorma normas,
-			ServicioPregunta preguntas) {
+			ServicioPregunta preguntas, ServicioExamenOficial examenes) {
 		this.jdbc = jdbc;
 		this.json = json;
 		this.oposiciones = oposiciones;
@@ -126,6 +155,7 @@ public class DatosDemostracion implements ApplicationRunner {
 		this.categorias = categorias;
 		this.normas = normas;
 		this.preguntas = preguntas;
+		this.examenes = examenes;
 	}
 
 	@Override
@@ -199,25 +229,78 @@ public class DatosDemostracion implements ApplicationRunner {
 					new CategoriaPeticion(c.nombre(), c.descripcion(), temasDe(c.temas(), idTema, 200), null)).id()));
 		}
 
+		Referencias refs = new Referencias(idNorma, idCategoria, idTema);
 		for (Pregunta p : datos.preguntas()) {
-			String hash = NormalizadorPregunta.hash(p.enunciado(), p.opciones());
-			if (id("SELECT p.id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
-					+ " WHERE v.hash_normalizado = ? AND p.eliminado = 0 LIMIT 1", hash).isPresent()) {
-				continue;
+			if (pregunta(p, refs).nueva()) {
+				creadas++;
 			}
-			List<OpcionPeticion> opciones = IntStream.range(0, p.opciones().size())
-					.mapToObj(i -> new OpcionPeticion(p.opciones().get(i), i == 0,
-							NormalizadorPregunta.seRefiereAOtras(p.opciones().get(i))))
-					.toList();
-			List<FundamentoPeticion> fundamentos = p.norma() == null ? List.of()
-					: List.of(new FundamentoPeticion(idNorma.get(p.norma()), p.articulo(), p.url()));
-			Set<Long> cats = new LinkedHashSet<>();
-			p.categorias().forEach(n -> cats.add(idCategoria.get(n)));
-			preguntas.crear(new PreguntaPeticion(p.tipo(), p.enunciado(), p.explicacion(), opciones, cats,
-					temasDe(p.temas(), idTema, MAXIMO_TEMAS_POR_PREGUNTA), p.origen(), p.detalleOrigen(), fundamentos,
-					true, null));
-			creadas++;
 		}
+
+		Map<String, Oposicion> porClave = new HashMap<>();
+		datos.oposiciones().forEach(o -> porClave.put(o.clave(), o));
+		for (Examen e : datos.examenes() == null ? List.<Examen>of() : datos.examenes()) {
+			creadas += examen(e, porClave.get(e.oposicion()), refs);
+		}
+		return creadas;
+	}
+
+	/** Ids de normas (por clave), categorías (por nombre) y temas ({@code clave#índice}). */
+	private record Referencias(Map<String, Long> normas, Map<String, Long> categorias, Map<String, Long> temas) {
+	}
+
+	private record Creada(long id, boolean nueva) {
+	}
+
+	/** Busca la pregunta por su contenido normalizado y, si no está, la crea. */
+	private Creada pregunta(Pregunta p, Referencias refs) {
+		String hash = NormalizadorPregunta.hash(p.enunciado(), p.opciones());
+		Optional<Long> existente = id("SELECT p.id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
+				+ " WHERE v.hash_normalizado = ? AND p.eliminado = 0 LIMIT 1", hash);
+		if (existente.isPresent()) {
+			return new Creada(existente.get(), false);
+		}
+		int correcta = p.correcta() == null ? 0 : p.correcta();
+		List<OpcionPeticion> opciones = IntStream.range(0, p.opciones().size())
+				.mapToObj(i -> new OpcionPeticion(p.opciones().get(i), i == correcta,
+						NormalizadorPregunta.seRefiereAOtras(p.opciones().get(i))))
+				.toList();
+		List<FundamentoPeticion> fundamentos = p.norma() == null ? List.of()
+				: List.of(new FundamentoPeticion(refs.normas().get(p.norma()), p.articulo(), p.url()));
+		Set<Long> cats = new LinkedHashSet<>();
+		p.categorias().forEach(n -> cats.add(refs.categorias().get(n)));
+		long id = preguntas.crear(new PreguntaPeticion(p.tipo(), p.enunciado(), p.explicacion(), opciones, cats,
+				temasDe(p.temas(), refs.temas(), MAXIMO_TEMAS_POR_PREGUNTA), p.origen(), p.detalleOrigen(), fundamentos,
+				true, null, p.soloEnExamen())).id();
+		return new Creada(id, true);
+	}
+
+	/** Crea el examen (si no existe ya en la convocatoria del fichero) con sus preguntas en orden. */
+	private int examen(Examen e, Oposicion o, Referencias refs) {
+		Optional<Long> conv = id("SELECT c.id FROM convocatoria c JOIN oposicion o ON o.id = c.oposicion_id"
+				+ " WHERE o.titulo = ? AND c.titulo = ? AND o.eliminado = 0 AND c.eliminado = 0 LIMIT 1",
+				o.titulo(), o.convocatoria().titulo());
+		if (conv.isEmpty() || id("SELECT id FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ?"
+				+ " AND eliminado = 0", conv.get(), e.titulo()).isPresent()) {
+			return 0;
+		}
+		int creadas = 1;
+		List<PreguntaAsignada> asignadas = new ArrayList<>();
+		for (int s = 0; s < e.secciones().size(); s++) {
+			for (PreguntaNumerada pn : e.secciones().get(s).preguntas()) {
+				Creada c = pregunta(pn.pregunta(), refs);
+				creadas += c.nueva() ? 1 : 0;
+				asignadas.add(new PreguntaAsignada(c.id(), s + 1, pn.numeroOriginal()));
+			}
+		}
+		for (Pregunta r : e.reservas()) {
+			creadas += pregunta(r, refs).nueva() ? 1 : 0;
+		}
+		List<SeccionPeticion> secciones = e.secciones().stream()
+				.map(s -> new SeccionPeticion(s.titulo(), s.enunciado(), "TEST", s.obligatorio())).toList();
+		ExamenOficialDto creado = examenes.crear(new ExamenOficialPeticion(conv.get(), e.titulo(), e.descripcion(),
+				e.tipo(), e.fecha(), e.duracionMinutos(), e.puntosAcierto(), e.puntosFallo(), e.puntosBlanco(),
+				e.supuestosAResolver(), false, e.enlaceCuestionario(), e.enlacePlantilla(), true, secciones, null));
+		examenes.asignarPreguntas(creado.resumen().id(), new AsignacionPreguntas(asignadas, creado.version()));
 		return creadas;
 	}
 

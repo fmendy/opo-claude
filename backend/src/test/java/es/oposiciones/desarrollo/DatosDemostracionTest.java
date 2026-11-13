@@ -18,7 +18,8 @@ import es.oposiciones.PruebaIntegracion;
 
 /**
  * Los datos de demostración pasan todas las validaciones de los servicios, se cargan una
- * sola vez aunque se ejecute de nuevo y cada pregunta enlaza al artículo del BOE.
+ * sola vez aunque se ejecute de nuevo, cada pregunta enlaza al artículo del BOE y los
+ * exámenes oficiales del INAP reproducen el cuestionario original.
  */
 @TestPropertySource(properties = "opo.datos-demo.habilitado=true")
 class DatosDemostracionTest extends PruebaIntegracion {
@@ -36,13 +37,15 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		long preguntas = contar("SELECT COUNT(*) FROM pregunta");
 		assertThat(oposiciones).isEqualTo(5);
 		assertThat(temas).isGreaterThanOrEqualTo(221);
-		assertThat(preguntas).isGreaterThanOrEqualTo(176);
+		assertThat(preguntas).isGreaterThanOrEqualTo(400);
 		assertThat(contar("SELECT COUNT(*) FROM convocatoria_tema")).isGreaterThanOrEqualTo(221);
 
 		// Idempotente: una segunda ejecución no crea nada
+		long examenes = contar("SELECT COUNT(*) FROM examen_oficial_pregunta");
 		datos.run(null);
 		assertThat(contar("SELECT COUNT(*) FROM tema")).isEqualTo(temas);
 		assertThat(contar("SELECT COUNT(*) FROM pregunta")).isEqualTo(preguntas);
+		assertThat(contar("SELECT COUNT(*) FROM examen_oficial_pregunta")).isEqualTo(examenes);
 
 		// Las preguntas con fundamento enlazan al artículo exacto del BOE
 		assertThat(contar("""
@@ -63,6 +66,27 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		if (JsonPath.<Integer>read(correccion, "$.fundamentos.length()") > 0) {
 			assertThat(JsonPath.<String>read(correccion, "$.fundamentos[0].url")).startsWith("https://");
 		}
+
+		// Exámenes oficiales del INAP: publicados, con las anuladas sustituidas y en el orden original
+		mvc.perform(get("/api/v1/examenes/oficiales").param("oposicionId", String.valueOf(auxiliar)))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[0].numPreguntas").value(110))
+				.andExpect(jsonPath("$[0].duracionMinutos").value(90));
+		assertThat(contar("SELECT COUNT(*) FROM examen_oficial WHERE publicado = 1")).isGreaterThanOrEqualTo(2);
+		assertThat(contar("SELECT COUNT(*) FROM examen_oficial_supuesto WHERE obligatorio = 0")).isGreaterThanOrEqualTo(2);
+		// Opciones en el orden del cuestionario: la primera pregunta del Auxiliar es la a) y la del
+		// Administrativo, la d)
+		assertThat(jdbc.sql("""
+				SELECT o.orden FROM examen_oficial e
+				  JOIN examen_oficial_pregunta ep ON ep.examen_oficial_id = e.id AND ep.numero_orden = 1
+				  JOIN pregunta p ON p.id = ep.pregunta_id
+				  JOIN opcion_respuesta o ON o.pregunta_version_id = p.version_actual_id AND o.es_correcta = 1
+				 WHERE e.titulo LIKE 'Ejercicio único del 23 de mayo de 2026%' AND p.origen_id = 1
+				 ORDER BY o.orden""").query(Integer.class).list()).containsExactly(0, 3);
+		assertThat(contar("SELECT COUNT(*) FROM pregunta WHERE solo_en_examen = 1")).isGreaterThanOrEqualTo(52);
+		assertThat(contar("""
+				SELECT COUNT(*) FROM examen_oficial_pregunta WHERE numero_original LIKE 'R%(anulada%'"""))
+				.isGreaterThanOrEqualTo(5);
 
 		// La convocatoria es pública, con sus enlaces y datos
 		mvc.perform(get("/api/v1/oposiciones/{id}/convocatorias", auxiliar))

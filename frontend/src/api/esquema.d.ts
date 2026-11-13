@@ -23,6 +23,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/plantillas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una plantilla */
+        get: operations["obtenerPlantilla"];
+        /** Modifica una plantilla propia */
+        put: operations["modificarPlantilla"];
+        post?: never;
+        /** Borrado lógico de una plantilla propia */
+        delete: operations["eliminarPlantilla"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos/{id}/respuestas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Guardado automático de respuestas y supuestos elegidos */
+        put: operations["guardarRespuestasIntento"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/temas/{id}": {
         parameters: {
             query?: never;
@@ -74,6 +110,43 @@ export interface paths {
         post?: never;
         /** Borrado lógico de una norma */
         delete: operations["adminEliminarNorma"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/examenes-oficiales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de un examen oficial */
+        get: operations["adminObtenerExamenOficial"];
+        /** Modifica un examen oficial */
+        put: operations["adminModificarExamenOficial"];
+        post?: never;
+        /** Borrado lógico de un examen oficial */
+        delete: operations["adminEliminarExamenOficial"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/examenes-oficiales/{id}/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de un examen oficial */
+        get: operations["adminPreguntasExamenOficial"];
+        /** Sustituye las preguntas de un examen oficial */
+        put: operations["adminAsignarPreguntasExamenOficial"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -238,6 +311,127 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/plantillas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plantillas de examen públicas */
+        get: operations["listarPlantillas"];
+        put?: never;
+        /** Crea una plantilla de examen */
+        post: operations["crearPlantilla"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/{id}/corregir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Corrige una plantilla hecha sin sesión, sin guardar nada */
+        post: operations["corregirPlantillaAnonima"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis intentos de examen */
+        get: operations["listarIntentos"];
+        put?: never;
+        /** Empieza un intento de examen */
+        post: operations["iniciarIntento"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos/{id}/preguntas/{orden}/comprobar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Modo estudio: fija la respuesta y muestra la solución */
+        post: operations["comprobarPreguntaIntento"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos/{id}/plantilla": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Guarda las preguntas de un intento como plantilla */
+        post: operations["guardarIntentoComoPlantilla"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos/{id}/corregir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Corrige un intento (idempotente con Idempotency-Key) */
+        post: operations["corregirIntento"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/intentos/{id}/abandonar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Abandona un intento en curso */
+        post: operations["abandonarIntento"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/importaciones": {
         parameters: {
             query?: never;
@@ -267,6 +461,40 @@ export interface paths {
         put?: never;
         /** Crea en segundo plano las preguntas válidas; consulta la importación hasta que esté IMPORTADA */
         post: operations["confirmarImportacion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales/{id}/corregir": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Corrige un examen hecho sin sesión, sin guardar nada */
+        post: operations["corregirExamenOficialAnonimo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/aleatorio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Genera un examen aleatorio y lo empieza */
+        post: operations["iniciarExamenAleatorio"];
         delete?: never;
         options?: never;
         head?: never;
@@ -428,6 +656,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/examenes-oficiales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Todos los exámenes oficiales */
+        get: operations["adminListarExamenesOficiales"];
+        put?: never;
+        /** Crea un examen oficial */
+        post: operations["adminCrearExamenOficial"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/convocatorias": {
         parameters: {
             query?: never;
@@ -471,6 +717,57 @@ export interface paths {
         };
         /** Versiones del contenido de una pregunta */
         get: operations["listarVersionesPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/{id}/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de una plantilla para hacerla sin sesión */
+        get: operations["preguntasPlantilla"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Examen, hoja de respuestas y soluciones en PDF (ZIP) */
+        get: operations["pdfPlantilla"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plantillas/mias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis plantillas de examen */
+        get: operations["listarMisPlantillas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -564,6 +861,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/intentos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Un intento con sus respuestas */
+        get: operations["obtenerIntento"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/importaciones/{id}": {
         parameters: {
             query?: never;
@@ -624,6 +938,74 @@ export interface paths {
         };
         /** Plantilla CSV para importar preguntas */
         get: operations["plantillaImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exámenes oficiales publicados */
+        get: operations["listarExamenesOficiales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configuración y secciones de un examen oficial */
+        get: operations["obtenerExamenOficial"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales/{id}/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de un examen oficial para hacerlo sin sesión */
+        get: operations["preguntasExamenOficial"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Examen, hoja de respuestas y soluciones en PDF (ZIP) */
+        get: operations["pdfExamenOficial"];
         put?: never;
         post?: never;
         delete?: never;
@@ -983,6 +1365,7 @@ export interface components {
             publicar?: boolean;
             /** Format: int64 */
             version?: number;
+            soloEnExamen?: boolean;
         };
         FundamentoDto: {
             /** Format: int64 */
@@ -1022,6 +1405,7 @@ export interface components {
             /** Format: int64 */
             version?: number;
             avisos?: string[];
+            soloEnExamen?: boolean;
         };
         Referencia: {
             /** Format: int64 */
@@ -1035,6 +1419,94 @@ export interface components {
             /** Format: int64 */
             oposicionId?: number;
             oposicionTitulo?: string;
+        };
+        PlantillaPeticion: {
+            titulo: string;
+            descripcion?: string;
+            visibilidad?: string;
+            aleatoria?: boolean;
+            preguntaIds?: number[];
+            reglas?: components["schemas"]["ReglaPeticion"][];
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: int64 */
+            version?: number;
+        };
+        ReglaPeticion: {
+            /** Format: int64 */
+            categoriaId?: number;
+            /** Format: int64 */
+            temaId?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            /** Format: int32 */
+            numPreguntas: number;
+        };
+        PlantillaDto: {
+            resumen?: components["schemas"]["PlantillaResumen"];
+            descripcion?: string;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            reglas?: components["schemas"]["ReglaDto"][];
+            preguntas?: components["schemas"]["PreguntaPlantilla"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        PlantillaResumen: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            /** Format: int64 */
+            autorId?: number;
+            visibilidad?: string;
+            aleatoria?: boolean;
+            /** Format: int32 */
+            numPreguntas?: number;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            propia?: boolean;
+        };
+        PreguntaPlantilla: {
+            /** Format: int64 */
+            preguntaId?: number;
+            tipo?: string;
+            enunciado?: string;
+            disponible?: boolean;
+        };
+        ReglaDto: {
+            /** Format: int64 */
+            categoriaId?: number;
+            /** Format: int64 */
+            temaId?: number;
+            /** Format: int64 */
+            oposicionId?: number;
+            ambito?: string;
+            /** Format: int32 */
+            numPreguntas?: number;
+            /** Format: int32 */
+            disponibles?: number;
+        };
+        GuardarRespuestas: {
+            respuestas?: components["schemas"]["RespuestaPeticion"][];
+            supuestosElegidos?: number[];
+        };
+        RespuestaPeticion: {
+            /** Format: int32 */
+            orden: number;
+            /** Format: int64 */
+            opcionId?: number;
+        };
+        EstadoGuardado: {
+            /** Format: int32 */
+            respondidas?: number;
+            /** Format: int32 */
+            total?: number;
+            /** Format: date-time */
+            guardado?: string;
         };
         TemaPeticion: {
             /** Format: int64 */
@@ -1098,6 +1570,104 @@ export interface components {
             fechaUltimaRevision?: string;
             /** Format: int64 */
             version?: number;
+        };
+        ExamenOficialPeticion: {
+            /** Format: int64 */
+            convocatoriaId?: number;
+            titulo: string;
+            descripcion?: string;
+            tipo?: string;
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto: number;
+            puntosFallo: number;
+            puntosBlanco: number;
+            /** Format: int32 */
+            supuestosAResolver?: number;
+            barajarOpciones?: boolean;
+            enlaceCuestionario?: string;
+            enlacePlantilla?: string;
+            publicado?: boolean;
+            secciones?: components["schemas"]["SeccionPeticion"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        SeccionPeticion: {
+            titulo: string;
+            enunciado?: string;
+            tipo?: string;
+            obligatorio?: boolean;
+        };
+        ExamenOficialDto: {
+            resumen?: components["schemas"]["ExamenOficialResumen"];
+            descripcion?: string;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: int32 */
+            supuestosAResolver?: number;
+            barajarOpciones?: boolean;
+            enlaceCuestionario?: string;
+            enlacePlantilla?: string;
+            secciones?: components["schemas"]["SeccionDto"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        ExamenOficialResumen: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            /** Format: int64 */
+            convocatoriaId?: number;
+            convocatoriaTitulo?: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            oposicionTitulo?: string;
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            /** Format: int32 */
+            numPreguntas?: number;
+            tipo?: string;
+            publicado?: boolean;
+        };
+        SeccionDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            numero?: number;
+            titulo?: string;
+            enunciado?: string;
+            tipo?: string;
+            obligatorio?: boolean;
+            /** Format: int32 */
+            numPreguntas?: number;
+        };
+        AsignacionPreguntas: {
+            preguntas: components["schemas"]["PreguntaAsignada"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        PreguntaAsignada: {
+            /** Format: int64 */
+            preguntaId: number;
+            /** Format: int32 */
+            seccion?: number;
+            numeroOriginal?: string;
+        };
+        PreguntaDeExamen: {
+            /** Format: int32 */
+            numeroOrden?: number;
+            numeroOriginal?: string;
+            /** Format: int32 */
+            seccion?: number;
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            estado?: string;
         };
         ConvocatoriaPeticion: {
             /** Format: int64 */
@@ -1255,6 +1825,120 @@ export interface components {
             origen?: string;
             detalleOrigen?: string;
         };
+        CorreccionPlantilla: {
+            respuestas: components["schemas"]["RespuestaLibre"][];
+        };
+        RespuestaLibre: {
+            /** Format: int32 */
+            orden: number;
+            /** Format: int64 */
+            preguntaId: number;
+            /** Format: int64 */
+            versionId: number;
+            /** Format: int64 */
+            opcionId?: number;
+        };
+        PreguntaIntento: {
+            /** Format: int32 */
+            orden?: number;
+            numeroOriginal?: string;
+            /** Format: int64 */
+            seccionId?: number;
+            /** Format: int64 */
+            preguntaId?: number;
+            /** Format: int64 */
+            versionId?: number;
+            tipo?: string;
+            enunciado?: string;
+            opciones?: components["schemas"]["OpcionPractica"][];
+            /** Format: int64 */
+            opcionElegidaId?: number;
+            comprobada?: boolean;
+            solucion?: components["schemas"]["Solucion"];
+        };
+        Resultado: {
+            /** Format: int32 */
+            aciertos?: number;
+            /** Format: int32 */
+            fallos?: number;
+            /** Format: int32 */
+            blancos?: number;
+            nota?: number;
+            notaMaxima?: number;
+            /** Format: int32 */
+            tiempoUsadoSeg?: number;
+            secciones?: components["schemas"]["ResultadoSeccion"][];
+        };
+        ResultadoAnonimo: {
+            resultado?: components["schemas"]["Resultado"];
+            supuestosElegidos?: number[];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
+        };
+        ResultadoSeccion: {
+            /** Format: int64 */
+            seccionId?: number;
+            titulo?: string;
+            evaluada?: boolean;
+            /** Format: int32 */
+            aciertos?: number;
+            /** Format: int32 */
+            fallos?: number;
+            /** Format: int32 */
+            blancos?: number;
+            nota?: number;
+        };
+        Solucion: {
+            /** Format: int64 */
+            opcionCorrectaId?: number;
+            acierto?: boolean;
+            explicacion?: string;
+            fundamentos?: components["schemas"]["FundamentoDto"][];
+        };
+        IniciarIntento: {
+            /** Format: int64 */
+            examenOficialId?: number;
+            /** Format: int64 */
+            plantillaId?: number;
+            modo?: string;
+        };
+        IntentoDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            examenOficialId?: number;
+            /** Format: int64 */
+            plantillaId?: number;
+            titulo?: string;
+            modo?: string;
+            estado?: string;
+            /** Format: date-time */
+            fechaInicio?: string;
+            /** Format: date-time */
+            fechaLimite?: string;
+            /** Format: date-time */
+            fechaFin?: string;
+            /** Format: int64 */
+            segundosRestantes?: number;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: int32 */
+            supuestosAResolver?: number;
+            supuestosElegidos?: number[];
+            secciones?: components["schemas"]["SeccionDto"][];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
+            resultado?: components["schemas"]["Resultado"];
+        };
+        Comprobar: {
+            /** Format: int64 */
+            opcionId?: number;
+        };
+        GuardarComoPlantilla: {
+            titulo: string;
+            visibilidad?: string;
+        };
         Incidencia: {
             /** Format: int32 */
             fila?: number;
@@ -1287,6 +1971,30 @@ export interface components {
             incidencias?: components["schemas"]["Incidencia"][];
             /** Format: int32 */
             incidenciasOmitidas?: number;
+        };
+        CorreccionAnonima: {
+            respuestas: components["schemas"]["RespuestaAnonima"][];
+            supuestosElegidos?: number[];
+        };
+        RespuestaAnonima: {
+            /** Format: int32 */
+            orden: number;
+            /** Format: int64 */
+            versionId: number;
+            /** Format: int64 */
+            opcionId?: number;
+        };
+        ExamenAleatorio: {
+            titulo?: string;
+            reglas: components["schemas"]["ReglaPeticion"][];
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            modo?: string;
+            guardarComoPlantilla?: boolean;
+            visibilidad?: string;
         };
         InicioTelegram: {
             token?: string;
@@ -1375,6 +2083,21 @@ export interface components {
             /** Format: date-time */
             fecha?: string;
         };
+        PaginaPlantillaResumen: {
+            contenido?: components["schemas"]["PlantillaResumen"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        PlantillaParaHacer: {
+            plantilla?: components["schemas"]["PlantillaDto"];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
+        };
         PaginaOposicionDto: {
             contenido?: components["schemas"]["OposicionDto"][];
             /** Format: int32 */
@@ -1408,6 +2131,45 @@ export interface components {
             totalElementos?: number;
             /** Format: int32 */
             totalPaginas?: number;
+        };
+        IntentoResumen: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            examenOficialId?: number;
+            /** Format: int64 */
+            plantillaId?: number;
+            titulo?: string;
+            oposicionTitulo?: string;
+            modo?: string;
+            estado?: string;
+            /** Format: date-time */
+            fechaInicio?: string;
+            /** Format: date-time */
+            fechaLimite?: string;
+            /** Format: date-time */
+            fechaFin?: string;
+            /** Format: int32 */
+            respondidas?: number;
+            /** Format: int32 */
+            total?: number;
+            nota?: number;
+            notaMaxima?: number;
+        };
+        PaginaIntentoResumen: {
+            contenido?: components["schemas"]["IntentoResumen"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        ExamenParaHacer: {
+            examen?: components["schemas"]["ExamenOficialDto"];
+            preguntas?: components["schemas"]["PreguntaIntento"][];
         };
         Cifras: {
             /** Format: int64 */
@@ -1615,6 +2377,102 @@ export interface operations {
             };
         };
     };
+    obtenerPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    modificarPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlantillaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    eliminarPlantilla: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    guardarRespuestasIntento: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardarRespuestas"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoGuardado"];
+                };
+            };
+        };
+    };
     adminModificarTema: {
         parameters: {
             query?: never;
@@ -1800,6 +2658,124 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    adminObtenerExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
+    adminModificarExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenOficialPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
+    adminEliminarExamenOficial: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminPreguntasExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDeExamen"][];
+                };
+            };
+        };
+    };
+    adminAsignarPreguntasExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AsignacionPreguntas"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDeExamen"][];
+                };
             };
         };
     };
@@ -2163,6 +3139,238 @@ export interface operations {
             };
         };
     };
+    listarPlantillas: {
+        parameters: {
+            query?: {
+                texto?: string;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPlantillaResumen"];
+                };
+            };
+        };
+    };
+    crearPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlantillaPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    corregirPlantillaAnonima: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorreccionPlantilla"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResultadoAnonimo"];
+                };
+            };
+        };
+    };
+    listarIntentos: {
+        parameters: {
+            query?: {
+                estado?: string;
+                examenOficialId?: number;
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaIntentoResumen"];
+                };
+            };
+        };
+    };
+    iniciarIntento: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IniciarIntento"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IntentoDto"];
+                };
+            };
+        };
+    };
+    comprobarPreguntaIntento: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                orden: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["Comprobar"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaIntento"];
+                };
+            };
+        };
+    };
+    guardarIntentoComoPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuardarComoPlantilla"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaDto"];
+                };
+            };
+        };
+    };
+    corregirIntento: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["GuardarRespuestas"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IntentoDto"];
+                };
+            };
+        };
+    };
+    abandonarIntento: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listarImportaciones: {
         parameters: {
             query?: never;
@@ -2228,6 +3436,56 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["VistaPrevia"];
+                };
+            };
+        };
+    };
+    corregirExamenOficialAnonimo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorreccionAnonima"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResultadoAnonimo"];
+                };
+            };
+        };
+    };
+    iniciarExamenAleatorio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenAleatorio"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IntentoDto"];
                 };
             };
         };
@@ -2505,6 +3763,52 @@ export interface operations {
             };
         };
     };
+    adminListarExamenesOficiales: {
+        parameters: {
+            query?: {
+                convocatoriaId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialResumen"][];
+                };
+            };
+        };
+    };
+    adminCrearExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenOficialPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
     adminCrearConvocatoria: {
         parameters: {
             query?: never;
@@ -2571,6 +3875,77 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["VersionDto"][];
+                };
+            };
+        };
+    };
+    preguntasPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlantillaParaHacer"];
+                };
+            };
+        };
+    };
+    pdfPlantilla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+        };
+    };
+    listarMisPlantillas: {
+        parameters: {
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPlantillaResumen"];
                 };
             };
         };
@@ -2696,6 +4071,28 @@ export interface operations {
             };
         };
     };
+    obtenerIntento: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IntentoDto"];
+                };
+            };
+        };
+    };
     obtenerImportacion: {
         parameters: {
             query?: never;
@@ -2776,6 +4173,94 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+        };
+    };
+    listarExamenesOficiales: {
+        parameters: {
+            query?: {
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialResumen"][];
+                };
+            };
+        };
+    };
+    obtenerExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
+    preguntasExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenParaHacer"];
+                };
+            };
+        };
+    };
+    pdfExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
                 };
             };
         };

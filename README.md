@@ -123,6 +123,32 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente (crea solo lo que falta, también sobre una base con datos) | Poder enseñar y probar con volumen real sin borrar la base local |
 | Enlace del fundamento | — | Si la pregunta no trae enlace al artículo, la corrección enlaza a la norma completa | Que el usuario siempre pueda comprobar la respuesta en la fuente |
 | Búsqueda de normas | solo administración | `GET /api/v1/normas` es público (crear y modificar siguen siendo de administración) | Los opositores citan normas como fundamento en el editor de preguntas |
+| Partes y supuestos de un examen oficial | `examen_oficial_supuesto` | La tabla modela cualquier sección (parte, supuesto, tabla de datos) con `obligatorio`; `examen_oficial.supuestos_a_resolver` dice cuántas optativas se eligen | Los ejercicios reales mezclan partes obligatorias y supuestos a elegir (el Administrativo: 1 de 2) |
+| Orden de las opciones en un examen oficial | se barajan | Por defecto se conserva el del cuestionario (`barajar_opciones = false`); plantillas y exámenes aleatorios barajan una vez por intento y guardan el orden | Reproducir el examen tal como se hizo y poder comparar con la plantilla oficial |
+| Preguntas anuladas | — | Se sustituyen por las de reserva en orden, como en la corrección real; las reservas no usadas van al banco como preguntas sueltas | La plantilla definitiva del INAP anula preguntas y declara cuáles entran |
+| `pregunta.solo_en_examen` | — | Columna nueva (V11): la pregunta no sale en la práctica aleatoria | Las preguntas de un supuesto o de una tabla no se entienden sin su enunciado |
+| Tablas en el enunciado de una sección | — | Tabla Markdown (`\| a \| b \|`) | Los psicotécnicos del Auxiliar se responden sobre tablas; el texto del PDF desordena las columnas |
+| `intento_examen` | auditoría en todas las tablas | Sin Envers (como `respuesta_usuario`) | Datos de uso de gran volumen; la configuración se copia al intento al empezar |
+| Supuesto no elegido | — | Si al corregir no se ha elegido supuesto, se evalúan los que más preguntas respondidas tienen (a igualdad, el primero) | No penalizar al que contesta un supuesto sin marcarlo; es lo que haría el tribunal |
+| Blancos de un examen en las estadísticas | todas las respuestas se guardan | Al corregir, a `respuesta_usuario` van las respuestas contestadas de las secciones evaluadas; las preguntas en blanco no | Dejar una pregunta en blanco en un examen es una decisión, no un fallo de conocimiento |
+| Modo estudio | se ve la solución al corregir | Además, cada pregunta se puede comprobar al momento; queda fijada y cuenta ya en las estadísticas | Es el uso habitual al estudiar con exámenes; fijarla evita «probar» opciones |
+| Fin del tiempo del simulacro | — | Se aceptan guardados hasta 30 s después del límite; después, lo enviado no cuenta y el intento se corrige con lo guardado | Absorber la latencia del último guardado automático sin permitir ampliar el tiempo |
+| Idempotency-Key | en la corrección | Opcional: repetir con la misma clave devuelve el mismo resultado; corregir de nuevo con otra clave (o sin clave) es 409 | Un reintento de red no debe corregir dos veces ni duplicar estadísticas |
+| Visibilidad de las plantillas | privada, empresa o pública | Privada (solo el autor) y pública (cualquiera, también sin sesión); EMPRESA se rechaza hasta la fase 4 | Las empresas y sus grupos aún no existen |
+| Preguntas de una plantilla | — | Una pública solo admite preguntas públicas y activas; una privada, además, borradores propios. Nunca las que solo tienen sentido en su examen oficial | Publicar una plantilla no debe filtrar preguntas privadas; una pregunta de un supuesto no se entiende sin él |
+| Preguntas no disponibles | — | Si una pregunta fija se retira o se borra, la plantilla sigue existiendo y los intentos nuevos la omiten (el detalle la marca como no disponible) | No bloquear la moderación ni el borrado por estar en plantillas de terceros |
+| Exámenes aleatorios | reglas por categoría, tema u oposición | Cada regla tiene un solo ámbito; se sortea con `SecureRandom` sin repetir entre reglas, solo preguntas de test públicas y sueltas; sin bastantes preguntas, 422 con la regla que falla | Examen predecible y sin preguntas que no se pueden responder |
+| Guardar como plantilla | el examen aleatorio | Al generarlo (`guardarComoPlantilla`: guarda las reglas) o después desde el intento (`POST /intentos/{id}/plantilla`: guarda esas preguntas fijas) | Repetir el mismo tipo de examen o exactamente las mismas preguntas |
+| `plantilla_examen_pregunta_aud` | — | V12 añade `orden` a la clave primaria | Envers registra cada pregunta con su posición: al reordenar, la misma pregunta se da de baja y de alta en la misma revisión |
+| PDF de un examen | tres documentos en un paquete | ZIP con `1-examen.pdf`, `2-hoja-de-respuestas.pdf` y `3-soluciones.pdf` (OpenPDF 3); `GET /examenes/oficiales/{id}/pdf` y `GET /plantillas/{id}/pdf`, también sin sesión y con el mismo límite por hora que las preguntas de un examen | Las soluciones ya se obtienen corrigiendo sin sesión; el límite evita el volcado del banco |
+| Numeración y opciones en el PDF | — | Numeración correlativa de todo el examen (la del cuestionario oficial se reinicia por partes); los oficiales conservan el orden de las opciones y las plantillas lo barajan una vez por paquete, compartido por los tres documentos | Que examen, hoja y soluciones casen sin ambigüedad |
+| Explicaciones en las soluciones | — | La explicación que comparten al menos la mitad de las preguntas se imprime una vez («Salvo que se indique otra cosa…») | En los exámenes oficiales todas dicen «respuesta oficial según la plantilla» |
+| Fuentes del PDF | — | Fuentes estándar (Helvetica, WinAnsi) sin incrustar; los caracteres que no cubren se sustituyen por «?» | Cubren todo el español y € « » “ ”; el PDF ocupa unas decenas de KB |
+| Intento sin sesión en el navegador | — | `localStorage` (`opo-examen-sin-sesion:<tipo>:<id>`) guarda preguntas, respuestas y resultado; sin almacenamiento (modo privado) dura lo que la página | Poder recargar o volver sin perder el examen |
+| Preguntas de una plantilla fija | selector de preguntas con filtros | Se crean guardando un examen hecho como plantilla o añadiendo preguntas por su número; el editor las reordena y quita | No hay aún un buscador de preguntas públicas para usuarios; llegará con el repaso (fase 3) |
+| Portada | — | Con sesión es el panel del usuario: exámenes recientes o en curso, progreso por oposición y, de cada oposición, su convocatoria más reciente (plazas y plazo de solicitud) | La convocatoria guarda el plazo como texto; marcar «abierta» exigirá fechas estructuradas |
+| Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
+| Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
 
 ## Estado
 
@@ -141,6 +167,16 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 5 | Reportes con regla de 3 y cola de revisión; pantalla `/admin/revision` | Hecho |
 | 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
 | 7 | Acceso por Telegram (bot `@oposiciones_web_bot`) y avisos al autor de una pregunta reportada | Hecho |
+
+**Fase 2 (Exámenes)** — en la rama `fase-2`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Exámenes oficiales: secciones obligatorias y optativas, preguntas en orden con su número original, catálogo público y gestión; ejercicios reales del INAP en los datos de demostración | Hecho (backend) |
+| 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Hecho (backend) |
+| 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Hecho (backend) |
+| 4 | PDF: examen, hoja de respuestas y soluciones | Hecho (backend) |
+| 5 | Pantallas: catálogo (`/examenes`), ficha y PDF, examen con cronómetro y autoguardado, revisión, sin sesión, generador aleatorio, editor de plantillas, administración de exámenes (`/admin/examenes`) y panel de inicio | Hecho |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,

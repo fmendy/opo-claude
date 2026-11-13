@@ -23,6 +23,7 @@
 		<jacoco.version>0.8.14</jacoco.version>
 		<bucket4j.version>8.14.0</bucket4j.version>
 		<commons-csv.version>1.14.1</commons-csv.version>
+		<openpdf.version>3.0.5</openpdf.version>
 	</properties>
 
 	<dependencies>
@@ -98,6 +99,13 @@
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-csv</artifactId>
 			<version>${commons-csv.version}</version>
+		</dependency>
+
+		<!-- PDF del examen, la hoja de respuestas y las soluciones (plan §7.2) -->
+		<dependency>
+			<groupId>com.github.librepdf</groupId>
+			<artifactId>openpdf</artifactId>
+			<version>${openpdf.version}</version>
 		</dependency>
 
 		<!-- Código -->

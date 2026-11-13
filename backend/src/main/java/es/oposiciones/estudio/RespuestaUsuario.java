@@ -102,4 +102,23 @@ public class RespuestaUsuario {
 		this.tiempoMs = tiempoMs;
 		this.fecha = fecha;
 	}
+
+	/**
+	 * Respuesta dada dentro de un intento de examen.
+	 *
+	 * @param usuarioId         usuario
+	 * @param preguntaVersionId versión contestada
+	 * @param opcionId          opción elegida
+	 * @param acierto           si acertó
+	 * @param intentoId         intento
+	 * @param fecha             instante
+	 * @return respuesta con origen EXAMEN
+	 */
+	public static RespuestaUsuario deExamen(Long usuarioId, Long preguntaVersionId, Long opcionId, boolean acierto,
+			long intentoId, Instant fecha) {
+		RespuestaUsuario r = new RespuestaUsuario(usuarioId, preguntaVersionId, opcionId, acierto, OrigenRespuesta.EXAMEN,
+				null, fecha);
+		r.intentoId = intentoId;
+		return r;
+	}
 }

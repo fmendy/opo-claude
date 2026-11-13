@@ -90,11 +90,7 @@ public class ServicioPractica {
 	@Transactional
 	public Correccion corregir(long preguntaId, long versionId, Long opcionId, Integer tiempoMs) {
 		PreguntaVersion v = aleatorias.versionParaCorregir(preguntaId, versionId);
-		List<FundamentoDto> fundamentos = v.getFundamentos().stream()
-				.map(f -> new FundamentoDto(f.getNorma().getId(), f.getNorma().getTitulo(), f.getArticulo(),
-					// Sin enlace al artículo, al menos el de la norma completa
-					f.getUrl() != null ? f.getUrl() : f.getNorma().getUrl()))
-				.toList();
+		List<FundamentoDto> fundamentos = v.getFundamentos().stream().map(FundamentoDto::de).toList();
 		if (v.getPregunta().getTipo() == TipoPregunta.DESARROLLO) {
 			return new Correccion(null, null, null, v.getExplicacion(), fundamentos, false);
 		}

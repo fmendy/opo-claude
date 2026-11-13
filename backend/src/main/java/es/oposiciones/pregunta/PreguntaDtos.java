@@ -33,6 +33,7 @@ public final class PreguntaDtos {
 	 * @param fundamentos   fundamento legal
 	 * @param publicar      en el alta: si se publica ya (ACTIVA) o queda en borrador
 	 * @param version       versión leída de la pregunta (obligatoria al modificar)
+	 * @param soloEnExamen  depende del contexto de un examen y no sale en la práctica aleatoria
 	 */
 	public record PreguntaPeticion(
 			String tipo,
@@ -45,7 +46,8 @@ public final class PreguntaDtos {
 			@Size(max = 500) String detalleOrigen,
 			@Size(max = 10) List<@Valid FundamentoPeticion> fundamentos,
 			Boolean publicar,
-			Long version) {
+			Long version,
+			Boolean soloEnExamen) {
 	}
 
 	/**
@@ -85,11 +87,12 @@ public final class PreguntaDtos {
 	 * @param temas         temas con su oposición
 	 * @param version       versión de la pregunta para concurrencia optimista
 	 * @param avisos        advertencias para el editor (no impiden guardar)
+	 * @param soloEnExamen  depende del contexto de un examen y no sale en la práctica aleatoria
 	 */
 	public record PreguntaDetalle(Long id, String tipo, String estado, String visibilidad, String origen,
 			String detalleOrigen, Long autorId, String dificultad, int numeroVersion, String enunciado,
 			String explicacion, List<OpcionDetalle> opciones, List<FundamentoDto> fundamentos,
-			List<Referencia> categorias, List<TemaReferencia> temas, Long version, List<String> avisos) {
+			List<Referencia> categorias, List<TemaReferencia> temas, Long version, List<String> avisos, boolean soloEnExamen) {
 	}
 
 	/**
@@ -109,6 +112,15 @@ public final class PreguntaDtos {
 	 * @param url         enlace
 	 */
 	public record FundamentoDto(Long normaId, String normaTitulo, String articulo, String url) {
+
+		/**
+		 * @param f fundamento de una versión
+		 * @return DTO; sin enlace al artículo, lleva al menos el de la norma completa
+		 */
+		public static FundamentoDto de(PreguntaFundamento f) {
+			return new FundamentoDto(f.getNorma().getId(), f.getNorma().getTitulo(), f.getArticulo(),
+					f.getUrl() != null ? f.getUrl() : f.getNorma().getUrl());
+		}
 	}
 
 	/**

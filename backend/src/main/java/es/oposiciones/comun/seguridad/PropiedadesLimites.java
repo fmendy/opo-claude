@@ -14,6 +14,8 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param corregirUsuario   correcciones por minuto y usuario
  * @param acceso            solicitudes y canjes de enlaces de acceso por minuto e IP
  * @param estadoTelegram    consultas del estado del acceso por Telegram por minuto e IP
+ * @param examenesAnonimo   exámenes descargados o corregidos sin sesión por hora e IP
+ * @param examenesUsuario   exámenes descargados, empezados o corregidos por hora y usuario
  * @param reportes          reportes por hora y usuario
  * @param importaciones     ficheros subidos para importar por hora y usuario
  */
@@ -26,6 +28,8 @@ public record PropiedadesLimites(
 		@DefaultValue("240") int corregirUsuario,
 		@DefaultValue("10") int acceso,
 		@DefaultValue("60") int estadoTelegram,
+		@DefaultValue("10") int examenesAnonimo,
+		@DefaultValue("60") int examenesUsuario,
 		@DefaultValue("20") int reportes,
 		@DefaultValue("10") int importaciones) {
 }

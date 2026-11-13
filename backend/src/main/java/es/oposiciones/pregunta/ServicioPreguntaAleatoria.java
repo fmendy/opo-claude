@@ -33,6 +33,9 @@ import es.oposiciones.pregunta.PreguntaDtos.TemaReferencia;
 @Service
 public class ServicioPreguntaAleatoria {
 
+	/** Tope de candidatas que se leen para un sorteo de varias preguntas. */
+	public static final int MAXIMO_CANDIDATAS = 20_000;
+
 	private final JdbcClient jdbc;
 	private final PreguntaRepositorio preguntas;
 	private final PreguntaVersionRepositorio versiones;
@@ -86,8 +89,51 @@ public class ServicioPreguntaAleatoria {
 		return v;
 	}
 
+	/**
+	 * Candidatas para un examen aleatorio: preguntas de test visibles, sueltas y del alcance.
+	 *
+	 * @param categoriaId categoría (o {@code null})
+	 * @param temaId      tema (o {@code null})
+	 * @param oposicionId oposición (o {@code null})
+	 * @param excluir     preguntas ya elegidas por otras reglas
+	 * @return ids (como mucho {@value #MAXIMO_CANDIDATAS})
+	 */
+	@Transactional(readOnly = true)
+	public List<Long> candidatas(Long categoriaId, Long temaId, Long oposicionId, Collection<Long> excluir) {
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas().sueltas().soloTest(false)
+				.enCategorias(categoriaId == null ? null : Set.of(categoriaId))
+				.enTemas(temaId == null ? null : Set.of(temaId))
+				.deOposicion(oposicionId)
+				.excluyendo(excluir);
+		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where() + " ORDER BY p.id LIMIT " + MAXIMO_CANDIDATAS)
+				.params(filtro.parametros()).query(Long.class).list();
+	}
+
+	/**
+	 * @param ids     preguntas
+	 * @param autorId autor cuyas preguntas propias (no retiradas) también valen ({@code null} = ninguno)
+	 * @return los ids que se pueden usar en un examen de usuario: visibles para todos o propias del
+	 *         autor, y nunca las que solo tienen sentido dentro de su examen oficial
+	 */
+	@Transactional(readOnly = true)
+	public Set<Long> utilizables(Collection<Long> ids, Long autorId) {
+		if (ids.isEmpty()) {
+			return Set.of();
+		}
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas();
+		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
+		parametros.put("ids", ids);
+		parametros.put("autor", autorId == null ? -1L : autorId);
+		parametros.put("retirada", EstadoPregunta.RETIRADA.id());
+		return new java.util.HashSet<>(jdbc.sql("SELECT p.id FROM pregunta p WHERE p.id IN (:ids) AND p.solo_en_examen = 0 AND ((" + filtro.where()
+				+ ") OR (p.autor_id = :autor AND p.eliminado = 0 AND p.version_actual_id IS NOT NULL"
+				+ " AND p.estado_id <> :retirada))")
+				.params(parametros).query(Long.class).list());
+	}
+
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
 		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas()
+				.sueltas()
 				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
 				.enCategorias(peticion.categoriaIds())
 				.enTemas(peticion.temaIds())

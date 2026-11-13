@@ -24,6 +24,8 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+        # Carga por lotes de colecciones y relaciones perezosas (un examen tiene 100 preguntas)
+        default_batch_fetch_size: 100
         type:
           preferred_instant_jdbc_type: TIMESTAMP
       org:
