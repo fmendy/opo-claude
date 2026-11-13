@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, CalendarCheck, PartyPopper, RotateCcw, XCircle } from 'lucide-react'
+import { ArrowLeft, BookmarkCheck, CalendarCheck, PartyPopper, RotateCcw, XCircle } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { api, ErrorApi, exigir } from '@/api/cliente'
 import type { components } from '@/api/esquema'
+import { AccionesPersonales } from '@/componentes/AccionesPersonales'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
@@ -11,7 +13,7 @@ import { ErrorOperacion, Selector } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { aCorreccion, INTERVALOS_CAJA, zonaUsuario } from '@/lib/repaso'
 
-type Modo = 'HOY' | 'FALLADAS'
+type Modo = 'HOY' | 'FALLADAS' | 'MARCADAS'
 type PreguntaRepaso = components['schemas']['PreguntaRepaso']
 
 /**
@@ -68,12 +70,12 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
   const maxCaja = Math.max(1, ...cajas)
   const maxDia = Math.max(1, ...(r.proximosDias ?? []).map((d) => d.preguntas ?? 0))
 
-  if ((r.total ?? 0) === 0) {
+  if ((r.total ?? 0) === 0 && (r.marcadas ?? 0) === 0) {
     return <Tarjeta className="text-texto-suave">{t('repaso.vacio')}</Tarjeta>
   }
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-3">
         <Tarjeta className="flex flex-col gap-3">
           <p className="flex items-center gap-2 font-semibold text-texto-suave">
             <CalendarCheck aria-hidden className="size-5 text-marca" /> {t('repaso.hoyToca')}
@@ -92,7 +94,21 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
             <RotateCcw /> {t('repaso.repasarFalladas')}
           </Boton>
         </Tarjeta>
+        <Tarjeta className="flex flex-col gap-3">
+          <p className="flex items-center gap-2 font-semibold text-texto-suave">
+            <BookmarkCheck aria-hidden className="size-5 text-acento" /> {t('repaso.misMarcadas')}
+          </p>
+          <p className="font-titulo text-5xl font-extrabold">{r.marcadas}</p>
+          <Boton variante="secundario" onClick={() => empezar('MARCADAS')} disabled={(r.marcadas ?? 0) === 0} className="mt-auto">
+            {t('repaso.repasarMarcadas')}
+          </Boton>
+        </Tarjeta>
       </div>
+      <p className="text-sm">
+        <Link to="/repaso/guardadas" className="font-semibold text-marca underline">
+          {t('repaso.verGuardadas')}
+        </Link>
+      </p>
 
       <Tarjeta className="space-y-3">
         <h2 className="font-bold">{t('repaso.cajas')}</h2>
@@ -193,7 +209,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
       {terminado ? (
         <Tarjeta className="space-y-3 text-center">
           <PartyPopper aria-hidden className="mx-auto size-10 text-acento" />
-          <p className="text-lg font-bold">{modo === 'HOY' ? t('repaso.terminadoHoy') : t('repaso.terminadoFalladas')}</p>
+          <p className="text-lg font-bold">{t(`repaso.terminado_${modo}`)}</p>
           {hechas > 0 && <p className="text-texto-suave">{t('repaso.resumenSesion', { hechas, aciertos })}</p>}
           <Boton onClick={salir}>{t('repaso.volver')}</Boton>
         </Tarjeta>
@@ -217,6 +233,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
             corregir={corregir}
             alSiguiente={siguiente}
           />
+          <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />
           <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />
         </>
       ) : (

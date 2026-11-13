@@ -148,6 +148,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Ajuste SM-2 | «tipo Leitner con ajuste SM-2» | Cada pregunta tiene una facilidad (2,50 al empezar; +0,10 por acierto, −0,20 por fallo; entre 1,30 y 3,00) que escala el intervalo base de su caja; en la caja 5 cada acierto multiplica el intervalo por la facilidad, hasta 365 días | Las preguntas difíciles vuelven antes que las fáciles de la misma caja |
 | «Hoy» del repaso | — | El día se calcula en la zona horaria del usuario (`?zona=`, IANA; por defecto Europe/Madrid) | Que lo pendiente cambie a medianoche del usuario, no del servidor |
 | Historial anterior al repaso | — | Las respuestas anteriores a V13 no se convierten en estado de repaso | El orden real de respuestas y fallos no se puede reconstruir con fiabilidad; el repaso empieza con la siguiente respuesta |
+| Marcadores y notas | `pregunta_marcada`, `nota_pregunta` | Una nota por usuario y pregunta (texto sin HTML, hasta 4000 caracteres); sin Envers. Se puede marcar o anotar cualquier pregunta que el usuario pueda ver (pública o propia); si después se retira, sigue en su lista como «ya no disponible» | Son datos privados del usuario: el historial no aporta y complicaría borrarlos (RGPD) |
+| «Mis marcadas» | marcadores | Además de la lista `/repaso/guardadas` (con búsqueda en enunciado y nota), el repaso tiene un modo MARCADAS que las sirve de la más reciente a la más antigua | Repasar a propósito lo que uno ha señalado |
 | `repaso_pregunta` | auditoría en todas las tablas | Sin columnas de auditoría ni Envers | Datos de uso de gran volumen, como `respuesta_usuario` |
 | Intento sin sesión en el navegador | — | `localStorage` (`opo-examen-sin-sesion:<tipo>:<id>`) guarda preguntas, respuestas y resultado; sin almacenamiento (modo privado) dura lo que la página | Poder recargar o volver sin perder el examen |
 | Preguntas de una plantilla fija | selector de preguntas con filtros | Se crean guardando un examen hecho como plantilla o añadiendo preguntas por su número; el editor las reordena y quita | No hay aún un buscador de preguntas públicas para usuarios; llegará con el repaso (fase 3) |
@@ -188,7 +190,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | Bloque | Contenido | Estado |
 |---|---|---|
 | 1 | Repetición espaciada (Leitner con ajuste SM-2): «Hoy toca repasar», «Mis falladas», previsión semanal; pantalla `/repaso` y aviso en el panel | Hecho |
-| 2 | Marcadores y notas personales por pregunta | Pendiente |
+| 2 | Marcadores y notas personales por pregunta: en la práctica y el repaso, modo «Mis marcadas» y pantalla `/repaso/guardadas` | Hecho |
 | 3 | Dificultad automática (tarea diaria y «Recalcular ahora») y ficha de respuestas de cada pregunta | Pendiente |
 | 4 | Vigencia de normas y detección de duplicados al crear | Pendiente |
 | 5 | Importación desde Excel, Aiken y GIFT, y exportación | Pendiente |

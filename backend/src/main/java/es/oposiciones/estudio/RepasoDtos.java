@@ -26,16 +26,17 @@ public final class RepasoDtos {
 	/**
 	 * @param pendientesHoy preguntas que tocan hoy (incluye las atrasadas)
 	 * @param falladas      preguntas cuya última respuesta fue un fallo
+	 * @param marcadas      preguntas marcadas por el usuario
 	 * @param total         preguntas en el sistema de repaso
 	 * @param cajas         preguntas en cada caja (1 a 5)
 	 * @param proximosDias  previsión de los próximos 7 días (sin hoy)
 	 */
-	public record ResumenRepaso(long pendientesHoy, long falladas, long total, List<Long> cajas,
+	public record ResumenRepaso(long pendientesHoy, long falladas, long marcadas, long total, List<Long> cajas,
 			List<DiaRepaso> proximosDias) {
 	}
 
 	/**
-	 * @param modo        HOY (por defecto) o FALLADAS
+	 * @param modo        HOY (por defecto), FALLADAS o MARCADAS
 	 * @param oposicionId oposición (opcional)
 	 * @param excluirIds  preguntas ya vistas en esta sesión
 	 * @param zona        zona horaria IANA del usuario (por defecto Europe/Madrid)

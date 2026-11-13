@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router'
 import { api, exigir, ErrorApi } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
+import { AccionesPersonales } from '@/componentes/AccionesPersonales'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
@@ -157,6 +158,7 @@ export function Practicar() {
             corregir={corregir}
             alSiguiente={siguiente}
           />
+          {usuario && <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
         </>
       ) : (

@@ -69,6 +69,8 @@ public class ServicioRepaso {
 				+ f.where();
 		long pendientes = contar("SELECT COUNT(*) " + base + " AND r.proxima_revision < :finHoy", p);
 		long falladas = contar("SELECT COUNT(*) " + base + " AND r.ultimo_acierto = 0", p);
+		long marcadas = contar("SELECT COUNT(*) FROM pregunta_marcada m JOIN pregunta p ON p.id = m.pregunta_id"
+				+ " WHERE m.usuario_id = :usuario AND " + f.where(), p);
 		List<Long> cajas = new ArrayList<>(List.of(0L, 0L, 0L, 0L, 0L));
 		jdbc.sql("SELECT r.caja, COUNT(*) " + base + " GROUP BY r.caja").params(p)
 				.query((rs, n) -> {
@@ -88,7 +90,7 @@ public class ServicioRepaso {
 				+ " AND r.proxima_revision < :finSemana").params(p).query(Timestamp.class).list()
 				.forEach(t -> porDia.merge(LocalDate.ofInstant(t.toInstant(), z), 1L, Long::sum));
 		List<DiaRepaso> dias = porDia.entrySet().stream().map(e -> new DiaRepaso(e.getKey(), e.getValue())).toList();
-		return new ResumenRepaso(pendientes, falladas, total, cajas, dias);
+		return new ResumenRepaso(pendientes, falladas, marcadas, total, cajas, dias);
 	}
 
 	/**
@@ -99,30 +101,49 @@ public class ServicioRepaso {
 	 */
 	@Transactional(readOnly = true)
 	public PreguntaRepaso siguiente(PeticionRepaso peticion) {
-		boolean falladas = "FALLADAS".equalsIgnoreCase(peticion.modo());
-		if (peticion.modo() != null && !falladas && !"HOY".equalsIgnoreCase(peticion.modo())) {
-			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido", "El modo de repaso es HOY o FALLADAS.");
+		String modo = peticion.modo() == null || peticion.modo().isBlank() ? "HOY" : peticion.modo().strip().toUpperCase();
+		if (!List.of("HOY", "FALLADAS", "MARCADAS").contains(modo)) {
+			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido", "El modo de repaso es HOY, FALLADAS o MARCADAS.");
 		}
+		boolean falladas = modo.equals("FALLADAS");
 		Filtro f = filtro(peticion.oposicionId(), peticion.excluirIds());
 		Map<String, Object> p = new HashMap<>(f.parametros());
 		p.put("usuario", UsuarioActual.id());
 		String condicion;
-		if (falladas) {
+		String base;
+		String seleccion = "SELECT r.pregunta_id, r.caja ";
+		String orden;
+		if (modo.equals("MARCADAS")) {
+			// Las marcadas pueden no estar aún en el repaso: entonces cuentan como caja 1
+			base = "FROM pregunta_marcada m JOIN pregunta p ON p.id = m.pregunta_id LEFT JOIN repaso_pregunta r"
+					+ " ON r.usuario_id = m.usuario_id AND r.pregunta_id = m.pregunta_id WHERE m.usuario_id = :usuario AND "
+					+ f.where();
+			seleccion = "SELECT m.pregunta_id, COALESCE(r.caja, 1) ";
+			orden = " ORDER BY m.fecha DESC, m.pregunta_id";
+			return servir(seleccion, base, orden, p, modo);
+		} else if (falladas) {
 			condicion = " AND r.ultimo_acierto = 0";
 		} else {
 			condicion = " AND r.proxima_revision < :finHoy";
 			p.put("finHoy", Timestamp.from(finDelDia(zona(peticion.zona()), 0)));
 		}
-		String base = "FROM repaso_pregunta r JOIN pregunta p ON p.id = r.pregunta_id WHERE r.usuario_id = :usuario AND "
+		base = "FROM repaso_pregunta r JOIN pregunta p ON p.id = r.pregunta_id WHERE r.usuario_id = :usuario AND "
 				+ f.where() + condicion;
-		String orden = falladas ? " ORDER BY r.fecha_ultima_respuesta DESC, r.id" : " ORDER BY r.caja, r.proxima_revision, r.id";
+		orden = falladas ? " ORDER BY r.fecha_ultima_respuesta DESC, r.id" : " ORDER BY r.caja, r.proxima_revision, r.id";
+		return servir(seleccion, base, orden, p, modo);
+	}
+
+	private PreguntaRepaso servir(String seleccion, String base, String orden, Map<String, Object> p, String modo) {
 		record Fila(long preguntaId, int caja) {
 		}
-		Optional<Fila> fila = jdbc.sql("SELECT r.pregunta_id, r.caja " + base + orden + " LIMIT 1").params(p)
+		Optional<Fila> fila = jdbc.sql(seleccion + base + orden + " LIMIT 1").params(p)
 				.query((rs, n) -> new Fila(rs.getLong(1), rs.getInt(2))).optional();
 		if (fila.isEmpty()) {
-			throw new ErrorNegocio(HttpStatus.NOT_FOUND, "sin-preguntas",
-					falladas ? "No tienes preguntas falladas pendientes." : "Hoy no te toca repasar nada más.");
+			throw new ErrorNegocio(HttpStatus.NOT_FOUND, "sin-preguntas", switch (modo) {
+				case "FALLADAS" -> "No tienes preguntas falladas pendientes.";
+				case "MARCADAS" -> "No te quedan preguntas marcadas por repasar.";
+				default -> "Hoy no te toca repasar nada más.";
+			});
 		}
 		long pendientes = contar("SELECT COUNT(*) " + base, p);
 		return new PreguntaRepaso(preguntas.practica(fila.get().preguntaId()), fila.get().caja(), pendientes);

@@ -640,10 +640,32 @@
     "progreso": "{{hechas}} respondidas · {{aciertos}} aciertos",
     "quedan_one": "Queda {{count}} (con esta)",
     "quedan_other": "Quedan {{count}} (con esta)",
-    "terminadoHoy": "¡Repaso de hoy terminado!",
-    "terminadoFalladas": "¡No te quedan falladas!",
     "resumenSesion": "Has respondido {{hechas}} y acertado {{aciertos}}.",
     "vuelve_one": "Caja {{caja}}: vuelve a tu repaso mañana.",
-    "vuelve_other": "Caja {{caja}}: vuelve a tu repaso dentro de {{count}} días."
+    "vuelve_other": "Caja {{caja}}: vuelve a tu repaso dentro de {{count}} días.",
+    "terminado_HOY": "¡Repaso de hoy terminado!",
+    "terminado_FALLADAS": "¡No te quedan falladas!",
+    "terminado_MARCADAS": "¡Has repasado todas tus marcadas!",
+    "misMarcadas": "Mis marcadas",
+    "repasarMarcadas": "Repasar las marcadas",
+    "verGuardadas": "Ver mis marcadas y notas"
+  },
+  "personal": {
+    "marcar": "Marcar",
+    "marcada": "Marcada",
+    "anadirNota": "Añadir nota",
+    "editarNota": "Editar nota",
+    "tuNota": "Tu nota",
+    "ejemploNota": "Por ejemplo: «ojo, es el artículo 57 y no el 56»",
+    "borrarNota": "Borrar la nota",
+    "titulo": "Mis marcadas y notas",
+    "volverRepaso": "Volver al repaso",
+    "filtro_TODAS": "Todas",
+    "filtro_MARCADAS": "Marcadas",
+    "filtro_NOTAS": "Con nota",
+    "buscar": "Buscar en el enunciado o en tus notas",
+    "vacio": "Aún no has marcado ni anotado ninguna pregunta. Hazlo desde la práctica o el repaso.",
+    "sinResultados": "Nada coincide con esa búsqueda.",
+    "noDisponible": "Ya no disponible"
   }
 }

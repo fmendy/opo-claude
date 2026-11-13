@@ -23,6 +23,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/nota": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Guarda (o borra, si va vacía) la nota personal */
+        put: operations["guardarNotaPregunta"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/marcador": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Marca una pregunta (idempotente) */
+        put: operations["marcarPregunta"];
+        post?: never;
+        /** Quita el marcador de una pregunta */
+        delete: operations["desmarcarPregunta"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plantillas/{id}": {
         parameters: {
             query?: never;
@@ -759,6 +794,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/personal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Marcador y nota del usuario sobre una pregunta */
+        get: operations["estadoPersonalPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plantillas/{id}/preguntas": {
         parameters: {
             query?: never;
@@ -972,6 +1024,23 @@ export interface paths {
         };
         /** Plantilla CSV para importar preguntas */
         get: operations["plantillaImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guardadas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis preguntas marcadas y con nota */
+        get: operations["listarGuardadas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1453,6 +1522,15 @@ export interface components {
             /** Format: int64 */
             oposicionId?: number;
             oposicionTitulo?: string;
+        };
+        PeticionNota: {
+            texto?: string;
+        };
+        EstadoPersonal: {
+            marcada?: boolean;
+            nota?: string;
+            /** Format: date-time */
+            notaModificada?: string;
         };
         PlantillaPeticion: {
             titulo: string;
@@ -2105,6 +2183,8 @@ export interface components {
             /** Format: int64 */
             falladas?: number;
             /** Format: int64 */
+            marcadas?: number;
+            /** Format: int64 */
             total?: number;
             cajas?: number[];
             proximosDias?: components["schemas"]["DiaRepaso"][];
@@ -2240,6 +2320,28 @@ export interface components {
             totalElementos?: number;
             /** Format: int32 */
             totalPaginas?: number;
+        };
+        PaginaPreguntaGuardada: {
+            contenido?: components["schemas"]["PreguntaGuardada"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        PreguntaGuardada: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            tipo?: string;
+            marcada?: boolean;
+            nota?: string;
+            /** Format: date-time */
+            fecha?: string;
+            visible?: boolean;
         };
         ExamenParaHacer: {
             examen?: components["schemas"]["ExamenOficialDto"];
@@ -2448,6 +2550,76 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    guardarNotaPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionNota"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    marcarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    desmarcarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
             };
         };
     };
@@ -3999,6 +4171,28 @@ export interface operations {
             };
         };
     };
+    estadoPersonalPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
     preguntasPlantilla: {
         parameters: {
             query?: never;
@@ -4293,6 +4487,31 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+        };
+    };
+    listarGuardadas: {
+        parameters: {
+            query?: {
+                filtro?: string;
+                texto?: string;
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPreguntaGuardada"];
                 };
             };
         };
