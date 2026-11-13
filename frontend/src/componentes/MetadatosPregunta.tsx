@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { Etiqueta } from '@/componentes/ui/tarjeta'
 
 export interface Metadatos {
+  /** Nivel de dificultad ya traducido (p. ej. «Difícil»). */
+  dificultad?: string
   oposiciones?: string[]
   temas?: string[]
   categorias?: string[]
@@ -23,10 +25,11 @@ export function MetadatosPregunta({ metadatos }: { metadatos: Metadatos }) {
     { clave: 'temas', elementos: metadatos.temas ?? [], maximo: 3 },
     { clave: 'categorias', elementos: metadatos.categorias ?? [], maximo: 3 },
   ].filter((g) => g.elementos.length > 0)
-  if (grupos.length === 0) return null
+  if (grupos.length === 0 && !metadatos.dificultad) return null
 
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label={t('metadatos.etiqueta')}>
+      {metadatos.dificultad && <Etiqueta className="bg-superficie-2">{t('metadatos.dificultad', { nivel: metadatos.dificultad })}</Etiqueta>}
       {grupos.map((g) =>
         g.elementos.length > g.maximo ? (
           <Desplegable key={g.clave} titulo={t(`metadatos.${g.clave}`, { count: g.elementos.length })} elementos={g.elementos} />

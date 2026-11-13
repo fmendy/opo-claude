@@ -97,6 +97,7 @@ export function Practicar() {
 
   const sinPreguntas = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'sin-preguntas'
   const metadatos = {
+    dificultad: pregunta?.dificultad ? t(`dificultad.niveles.${pregunta.dificultad}`) : undefined,
     oposiciones: (pregunta?.oposiciones ?? []).map((o) => o.nombre!),
     temas: (pregunta?.temas ?? []).map((tm) => tm.titulo!),
     categorias: (pregunta?.categorias ?? []).map((c) => c.nombre!),

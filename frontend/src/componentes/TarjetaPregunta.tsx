@@ -254,7 +254,7 @@ export function TarjetaPregunta({
         </AnimatePresence>
       </div>
 
-      {[metadatos.oposiciones, metadatos.temas, metadatos.categorias].some((l) => (l?.length ?? 0) > 0) && (
+      {(!!metadatos.dificultad || [metadatos.oposiciones, metadatos.temas, metadatos.categorias].some((l) => (l?.length ?? 0) > 0)) && (
         <div className="mt-5 border-t border-borde pt-3">
           <MetadatosPregunta metadatos={metadatos} />
         </div>

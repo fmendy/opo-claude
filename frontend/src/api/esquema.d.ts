@@ -112,6 +112,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/preguntas/dificultad/rangos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rangos de acierto de cada nivel de dificultad */
+        get: operations["rangosDificultad"];
+        /** Cambia los rangos de acierto de cada nivel */
+        put: operations["cambiarRangosDificultad"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones/{id}": {
         parameters: {
             query?: never;
@@ -666,6 +684,23 @@ export interface paths {
         put?: never;
         /** Resuelve los reportes pendientes: descartar, corregir o retirar */
         post: operations["adminResolverReportes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/preguntas/dificultad/recalcular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recalcula ahora la dificultad de todas las preguntas */
+        post: operations["recalcularDificultad"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1372,6 +1407,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/preguntas/{id}/respuestas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Respuestas registradas de una pregunta */
+        get: operations["respuestasPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones/{id}/temas": {
         parameters: {
             query?: never;
@@ -1641,6 +1693,15 @@ export interface components {
             orden?: number;
             /** Format: int64 */
             version?: number;
+        };
+        PeticionRangos: {
+            rangos: components["schemas"]["Rango"][];
+        };
+        Rango: {
+            codigo: string;
+            nombre?: string;
+            aciertoMinimo: number;
+            aciertoMaximo: number;
         };
         OposicionPeticion: {
             titulo: string;
@@ -2171,6 +2232,21 @@ export interface components {
             /** Format: int32 */
             reportesResueltos?: number;
         };
+        ResultadoRecalculo: {
+            /** Format: int32 */
+            evaluadas?: number;
+            /** Format: int32 */
+            cambiadas?: number;
+            /** Format: int32 */
+            sinDatos?: number;
+            /** Format: int32 */
+            minimoRespuestas?: number;
+            porNivel?: {
+                [key: string]: number;
+            };
+            /** Format: date-time */
+            fecha?: string;
+        };
         DiaRepaso: {
             /** Format: date */
             fecha?: string;
@@ -2459,6 +2535,35 @@ export interface components {
             fecha?: string;
             /** Format: date-time */
             fechaResolucion?: string;
+        };
+        OpcionElegida: {
+            /** Format: int64 */
+            opcionId?: number;
+            texto?: string;
+            correcta?: boolean;
+            /** Format: int64 */
+            elegida?: number;
+        };
+        RespuestasPregunta: {
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: int64 */
+            blancos?: number;
+            porcentajeAcierto?: number;
+            dificultad?: string;
+            /** Format: date-time */
+            fechaCalculo?: string;
+            /** Format: int32 */
+            minimoRespuestas?: number;
+            opciones?: components["schemas"]["OpcionElegida"][];
+            /** Format: int64 */
+            masElegidaId?: number;
+            /** Format: int64 */
+            otrasVersiones?: number;
         };
         EntradaHistorial: {
             /** Format: int64 */
@@ -2764,6 +2869,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    rangosDificultad: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Rango"][];
+                };
+            };
+        };
+    };
+    cambiarRangosDificultad: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionRangos"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Rango"][];
+                };
             };
         };
     };
@@ -3930,6 +4079,26 @@ export interface operations {
             };
         };
     };
+    recalcularDificultad: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResultadoRecalculo"];
+                };
+            };
+        };
+    };
     adminListarOposiciones: {
         parameters: {
             query?: {
@@ -4950,6 +5119,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PaginaPreguntaResumen"];
+                };
+            };
+        };
+    };
+    respuestasPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RespuestasPregunta"];
                 };
             };
         };

@@ -226,6 +226,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
             enunciado={pregunta.enunciado!}
             opciones={(pregunta.opciones ?? []).map((o) => ({ id: o.id!, texto: o.texto! }))}
             metadatos={{
+              dificultad: pregunta.dificultad ? t(`dificultad.niveles.${pregunta.dificultad}`) : undefined,
               oposiciones: (pregunta.oposiciones ?? []).map((o) => o.nombre!),
               temas: (pregunta.temas ?? []).map((tm) => tm.titulo!),
               categorias: (pregunta.categorias ?? []).map((c) => c.nombre!),

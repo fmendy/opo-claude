@@ -20,6 +20,7 @@ import {
 } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { cn } from '@/lib/utils'
+import { FichaRespuestas } from '@/paginas/admin/FichaRespuestas'
 import {
   aPeticion,
   desdeDetalle,
@@ -364,6 +365,8 @@ function Gestion({ detalle, base }: { detalle: Detalle; base: string }) {
           </ul>
         </Tarjeta>
       )}
+
+      {base === '/admin/preguntas' && detalle.tipo === 'TEST' && <FichaRespuestas preguntaId={id} />}
 
       <Tarjeta className="space-y-2">
         <button type="button" className="flex items-center gap-2 text-lg font-bold" aria-expanded={verVersiones} onClick={() => setVerVersiones((v) => !v)}>

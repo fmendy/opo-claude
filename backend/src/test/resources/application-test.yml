@@ -4,6 +4,10 @@ opo:
     acceso-desarrollo-habilitado: false
   estadisticas:
     minimo-usuarios-media: 3
+  dificultad:
+    # Pocas respuestas bastan en las pruebas; la tarea nocturna no se programa
+    minimo-respuestas: 4
+    cron: "-"
   limites:
     # Solo LimitesTest los activa: el resto de pruebas hacen muchas peticiones desde la misma IP
     habilitado: false

@@ -251,7 +251,8 @@
     "temas_one": "{{count}} tema",
     "temas_other": "{{count}} temas",
     "categorias_one": "{{count}} categoría",
-    "categorias_other": "{{count}} categorías"
+    "categorias_other": "{{count}} categorías",
+    "dificultad": "Dificultad: {{nivel}}"
   },
   "formulario": {
     "versionObsoleta": "Otra persona ha cambiado este registro mientras lo editabas. Recarga la página para ver los cambios.",
@@ -388,6 +389,10 @@
       "examenes": {
         "titulo": "Exámenes oficiales",
         "texto": "Partes, supuestos y preguntas de cada ejercicio."
+      },
+      "dificultad": {
+        "titulo": "Dificultad",
+        "texto": "Rangos de acierto y recálculo de la dificultad."
       }
     },
     "oposiciones": "Oposiciones",
@@ -667,5 +672,38 @@
     "vacio": "Aún no has marcado ni anotado ninguna pregunta. Hazlo desde la práctica o el repaso.",
     "sinResultados": "Nada coincide con esa búsqueda.",
     "noDisponible": "Ya no disponible"
+  },
+  "dificultad": {
+    "titulo": "Dificultad automática",
+    "explicacion": "Toda pregunta nace con dificultad media. Cada madrugada (y cuando pulsas «Recalcular ahora») se reclasifican las que tienen respuestas suficientes según su porcentaje de aciertos. Los cambios quedan en el historial de cada pregunta.",
+    "niveles": {
+      "MUY_FACIL": "Muy fácil",
+      "FACIL": "Fácil",
+      "MEDIA": "Media",
+      "DIFICIL": "Difícil",
+      "MUY_DIFICIL": "Muy difícil"
+    },
+    "recalcular": "Recálculo",
+    "recalcularAhora": "Recalcular ahora",
+    "resultado": "{{evaluadas}} preguntas evaluadas; {{cambiadas}} han cambiado de nivel.",
+    "sinDatos_one": "{{count}} pregunta tiene respuestas pero menos de {{minimo}}: se queda como está.",
+    "sinDatos_other": "{{count}} preguntas tienen respuestas pero menos de {{minimo}}: se quedan como están.",
+    "rangos": "Rangos de acierto",
+    "rangosAyuda": "Porcentaje de aciertos de cada nivel, de 100 a 0 sin huecos: cada nivel empieza 0,01 por encima de donde acaba el siguiente.",
+    "nivel": "Nivel",
+    "desde": "Desde (%)",
+    "hasta": "Hasta (%)",
+    "desdeDe": "Desde, {{nivel}}",
+    "hastaDe": "Hasta, {{nivel}}",
+    "respuestas": "Respuestas de los usuarios",
+    "sinRespuestas": "Nadie ha respondido todavía a esta pregunta.",
+    "resumenRespuestas_one": "{{count}} respuesta, {{porcentaje}} % de aciertos ({{aciertos}} aciertos, {{fallos}} fallos, {{blancos}} en blanco).",
+    "resumenRespuestas_other": "{{count}} respuestas, {{porcentaje}} % de aciertos ({{aciertos}} aciertos, {{fallos}} fallos, {{blancos}} en blanco).",
+    "masElegida": "La más elegida",
+    "otrasVersiones_one": "{{count}} respuesta corresponde a versiones anteriores (cuenta en el total, no en las opciones).",
+    "otrasVersiones_other": "{{count}} respuestas corresponden a versiones anteriores (cuentan en el total, no en las opciones).",
+    "ultimoCalculo": "Último recálculo: {{fecha}}.",
+    "nuncaCalculada_one": "Aún no se ha recalculado: hace falta {{count}} respuesta.",
+    "nuncaCalculada_other": "Aún no se ha recalculado: hacen falta {{count}} respuestas."
   }
 }
