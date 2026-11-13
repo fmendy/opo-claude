@@ -168,7 +168,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
 | 7 | Acceso por Telegram (bot `@oposiciones_web_bot`) y avisos al autor de una pregunta reportada | Hecho |
 
-**Fase 2 (Exámenes)** — en la rama `fase-2`, en bloques:
+**Fase 2 (Exámenes)** — terminada y fusionada en `main` (criterio de terminado cumplido: un examen oficial y uno aleatorio completos, con nota correcta según la configuración y PDF generado):
 
 | Bloque | Contenido | Estado |
 |---|---|---|
