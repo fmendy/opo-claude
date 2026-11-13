@@ -42,6 +42,9 @@ public class Grupo extends EntidadBorrable {
 	@Column(name = "activo", nullable = false)
 	private boolean activo = true;
 
+	@Column(name = "ranking_activo", nullable = false)
+	private boolean rankingActivo;
+
 	/**
 	 * @param empresaId empresa propietaria
 	 * @param titulo    nombre del grupo

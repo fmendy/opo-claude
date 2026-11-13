@@ -10,9 +10,11 @@ import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.oposiciones.catalogo.ValorFijo;
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.empresa.AccesoEmpresas;
@@ -20,6 +22,7 @@ import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
 import es.oposiciones.pregunta.PracticaDtos.OpcionPractica;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
+import es.oposiciones.pregunta.PracticaDtos.PreguntaEncontrada;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
 import es.oposiciones.pregunta.PreguntaDtos.Referencia;
 import es.oposiciones.pregunta.PreguntaDtos.TemaReferencia;
@@ -37,6 +40,9 @@ public class ServicioPreguntaAleatoria {
 
 	/** Tope de candidatas que se leen para un sorteo de varias preguntas. */
 	public static final int MAXIMO_CANDIDATAS = 20_000;
+
+	/** Resultados como mucho de una búsqueda por texto. */
+	public static final int MAXIMO_BUSQUEDA = 20;
 
 	private final JdbcClient jdbc;
 	private final PreguntaRepositorio preguntas;
@@ -146,6 +152,45 @@ public class ServicioPreguntaAleatoria {
 				+ ") OR (p.autor_id = :autor AND p.eliminado = 0 AND p.version_actual_id IS NOT NULL"
 				+ " AND p.estado_id <> :retirada))")
 				.params(parametros).query(Long.class).list());
+	}
+
+	/**
+	 * Busca por texto del enunciado (o por número) las preguntas que el usuario puede poner en
+	 * una plantilla fija: en una pública, solo públicas y activas; en una privada, también las de
+	 * sus empresas y las propias no retiradas. Nunca las que solo tienen sentido en su examen.
+	 *
+	 * @param texto        al menos 3 caracteres del enunciado, o el número de la pregunta
+	 * @param soloPublicas si la plantilla es pública
+	 * @return hasta {@value #MAXIMO_BUSQUEDA} preguntas, las más recientes primero
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public List<PreguntaEncontrada> buscar(String texto, boolean soloPublicas) {
+		String limpio = texto == null ? "" : texto.strip();
+		boolean numero = limpio.matches("[0-9]{1,18}");
+		if (limpio.length() < 3 && !numero) {
+			return List.of();
+		}
+		long usuario = UsuarioActual.id();
+		VisibilidadPreguntas filtro = soloPublicas ? VisibilidadPreguntas.publicas() : VisibilidadPreguntas.para(usuario);
+		Map<String, Object> parametros = new java.util.HashMap<>(filtro.parametros());
+		parametros.put("autor", soloPublicas ? -1L : usuario);
+		parametros.put("retirada", EstadoPregunta.RETIRADA.id());
+		// LIKE con '\' como escape por defecto en MySQL: se escapan los comodines del usuario
+		parametros.put("patron", "%" + limpio.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%");
+		parametros.put("numero", numero ? Long.parseLong(limpio) : -1L);
+		return jdbc.sql("SELECT p.id, v.enunciado, p.estado_id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
+				+ " WHERE p.solo_en_examen = 0 AND ((" + filtro.where() + ") OR (p.autor_id = :autor AND p.eliminado = 0"
+				+ " AND p.estado_id <> :retirada)) AND (v.enunciado LIKE :patron OR p.id = :numero)"
+				+ " ORDER BY p.id DESC LIMIT " + MAXIMO_BUSQUEDA)
+				.params(parametros)
+				.query((rs, i) -> new PreguntaEncontrada(rs.getLong(1), recortar(rs.getString(2)),
+						ValorFijo.deId(EstadoPregunta.class, rs.getLong(3)).name()))
+				.list();
+	}
+
+	private static String recortar(String texto) {
+		return texto.length() > 200 ? texto.substring(0, 200) + "…" : texto;
 	}
 
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {

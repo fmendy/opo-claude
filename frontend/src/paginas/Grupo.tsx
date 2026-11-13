@@ -6,6 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { AreaTexto, BotonEliminar, Campo, Casilla, Entrada, ErrorOperacion, Guardado, Selector } from '@/componentes/ui/formulario'
+import { ResultadosGrupo } from '@/componentes/empresa/ResultadosGrupo'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { claveGrupo, type Grupo as DatosGrupo } from '@/lib/grupos'
 import { cn } from '@/lib/utils'
@@ -32,6 +33,7 @@ export function FichaGrupo() {
       {datos && (
         <>
           <h1 className="text-3xl font-extrabold">{datos.titulo}</h1>
+          <ResultadosGrupo grupoId={id} />
           <Alumnos grupoId={id} />
           <Invitaciones grupo={datos} />
           <DatosDelGrupo key={datos.version} grupo={datos} />
@@ -166,6 +168,7 @@ function DatosDelGrupo({ grupo }: { grupo: DatosGrupo }) {
   const [oposicionId, setOposicionId] = useState(grupo.oposicionId ? String(grupo.oposicionId) : '')
   const [descripcion, setDescripcion] = useState(grupo.descripcion ?? '')
   const [activo, setActivo] = useState(grupo.activo ?? true)
+  const [ranking, setRanking] = useState(grupo.ranking ?? false)
   const oposiciones = useQuery({
     queryKey: ['oposiciones', 'todas'],
     queryFn: async () => exigir(await api.GET('/api/v1/oposiciones', { params: { query: { tamano: 100 } } })),
@@ -175,7 +178,7 @@ function DatosDelGrupo({ grupo }: { grupo: DatosGrupo }) {
       exigir(
         await api.PUT('/api/v1/grupos/{id}', {
           params: { path: { id } },
-          body: { titulo, oposicionId: oposicionId ? Number(oposicionId) : undefined, descripcion: descripcion || undefined, activo, version: grupo.version },
+          body: { titulo, oposicionId: oposicionId ? Number(oposicionId) : undefined, descripcion: descripcion || undefined, activo, ranking, version: grupo.version },
         }),
       ),
     onSuccess: () => void cliente.invalidateQueries({ queryKey: claveGrupo(id) }),
@@ -220,6 +223,10 @@ function DatosDelGrupo({ grupo }: { grupo: DatosGrupo }) {
             <AreaTexto rows={3} maxLength={2000} value={descripcion} onChange={(e) => setDescripcion(e.target.value)} />
           </Campo>
           <Casilla etiqueta={t('grupo.activo')} checked={activo} onChange={(e) => setActivo(e.target.checked)} />
+          <div>
+            <Casilla etiqueta={t('grupo.ranking')} checked={ranking} onChange={(e) => setRanking(e.target.checked)} />
+            <p className="ml-6 text-xs text-texto-suave">{t('grupo.ayudaRanking')}</p>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="flex items-center gap-3">
               <Boton type="submit" disabled={guardar.isPending}>

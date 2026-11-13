@@ -673,13 +673,19 @@
     "tipoPlantilla": "Tipo",
     "aleatoriaExplicada": "Aleatoria: se sortean preguntas nuevas cada vez",
     "fijaExplicada": "Fija: siempre las mismas preguntas",
-    "fijaAyuda": "Lo más cómodo es guardar un examen ya hecho como plantilla desde su resultado. También puedes añadir preguntas por su número.",
+    "fijaAyuda": "Busca las preguntas por su enunciado y elige la que quieras añadir; también puedes guardar como plantilla un examen ya hecho desde su resultado, o añadir una pregunta por su número.",
     "subir": "Subir",
     "bajar": "Bajar",
     "quitar": "Quitar",
     "anadirPorNumero": "Añadir pregunta por número",
     "anadir": "Añadir",
-    "preguntaNumero": "Pregunta {{id}}"
+    "preguntaNumero": "Pregunta {{id}}",
+    "buscarPregunta": "Buscar pregunta para añadir",
+    "buscarPreguntaAyuda": "Escribe parte del enunciado (3 letras como mínimo) o su número",
+    "resultadosBusqueda": "Preguntas encontradas",
+    "sinCoincidencias": "No hay preguntas que coincidan (o ya están en la plantilla).",
+    "anadirElegida": "Añadir la elegida",
+    "borrador": "borrador"
   },
   "repaso": {
     "titulo": "Repaso",
@@ -942,7 +948,9 @@
     "sinOposicion": "Sin indicar",
     "descripcion": "Descripción",
     "activo": "Activo (admite invitaciones)",
-    "ayudaEliminar": "Al borrar el grupo sus alumnos salen de él y se retiran las invitaciones pendientes."
+    "ayudaEliminar": "Al borrar el grupo sus alumnos salen de él y se retiran las invitaciones pendientes.",
+    "ranking": "Mostrar a los alumnos la clasificación del grupo",
+    "ayudaRanking": "Verán el nick, los aciertos y el porcentaje de cada compañero en las preguntas de la empresa."
   },
   "misGrupos": {
     "titulo": "Mis grupos",
@@ -952,14 +960,21 @@
     "aceptar": "Aceptar",
     "rechazar": "Rechazar",
     "grupos": "Grupos en los que estás",
-    "privacidad": "Cada empresa solo ve tus resultados relacionados con ella, y deja de verlos en cuanto sales del grupo.",
+    "privacidad": "Cada empresa solo ve tus respuestas a sus propias preguntas desde que entraste en su grupo, y deja de verlas en cuanto sales. Si el grupo tiene clasificación, tus compañeros verán tu nick y tus aciertos.",
     "ninguno": "No estás en ningún grupo.",
     "desde": "desde el {{fecha}}",
     "salir": "Salir del grupo",
     "confirmarSalir": "Sí, salir",
     "avisoInicio_one": "Tienes {{count}} invitación a un grupo",
     "avisoInicio_other": "Tienes {{count}} invitaciones a grupos",
-    "verInvitaciones": "Ver invitaciones"
+    "verInvitaciones": "Ver invitaciones",
+    "verRanking": "Clasificación",
+    "explicacionRanking": "Aciertos en las preguntas de la academia desde que entrasteis en el grupo.",
+    "rankingVacio": "Aún nadie ha respondido preguntas de la academia.",
+    "alumno": "Alumno",
+    "aciertos": "Aciertos",
+    "acierto": "Acierto",
+    "tu": "tú"
   },
   "preguntasEmpresa": {
     "titulo": "Preguntas de {{empresa}}",
@@ -978,5 +993,19 @@
     "crearCategoria": "Crear categoría",
     "publica": "Pública",
     "soloEmpresa": "Solo alumnos"
+  },
+  "resultadosGrupo": {
+    "titulo": "Resultados",
+    "explicacion": "Respuestas de los alumnos actuales a las preguntas de la empresa, desde que entraron en el grupo. Si un alumno sale, sus resultados dejan de verse.",
+    "respuestas": "Respuestas",
+    "acierto": "Acierto",
+    "alumnos": "Alumnos",
+    "alumno": "Alumno",
+    "ultima": "Última respuesta",
+    "porAlumno": "Resultados por alumno",
+    "porCategoria": "Por categoría",
+    "categoria": "Categoría",
+    "categoriasDe": "Categorías de {{nick}}",
+    "sinCategorias": "Aún no ha respondido preguntas con categoría."
   }
 }

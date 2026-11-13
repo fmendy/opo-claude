@@ -1194,6 +1194,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/buscar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca por texto preguntas que puedo añadir a una plantilla fija (sin respuestas) */
+        get: operations["buscarPreguntasParaPlantilla"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plantillas/{id}/preguntas": {
         parameters: {
             query?: never;
@@ -1347,6 +1364,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mis-grupos/{grupoId}/ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clasificación del grupo, si la empresa la ha activado */
+        get: operations["rankingDeMiGrupo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitaciones": {
         parameters: {
             query?: never;
@@ -1492,6 +1526,40 @@ export interface paths {
         };
         /** Alumnos del grupo */
         get: operations["miembrosGrupo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/miembros/{usuarioId}/estadisticas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resultados de un alumno del grupo, por categoría */
+        get: operations["estadisticasAlumnoGrupo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grupos/{id}/estadisticas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resultados de los alumnos del grupo en preguntas de la empresa, desde que entraron */
+        get: operations["estadisticasGrupo"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2214,6 +2282,7 @@ export interface components {
             activo?: boolean;
             /** Format: int64 */
             version?: number;
+            ranking?: boolean;
         };
         GrupoDto: {
             /** Format: int64 */
@@ -2232,6 +2301,7 @@ export interface components {
             invitacionesPendientes?: number;
             /** Format: int64 */
             version?: number;
+            ranking?: boolean;
         };
         PeticionEmpresa: {
             nombre: string;
@@ -2714,6 +2784,7 @@ export interface components {
             oposicionTitulo?: string;
             /** Format: date-time */
             desde?: string;
+            ranking?: boolean;
         };
         IniciarIntento: {
             /** Format: int64 */
@@ -3010,6 +3081,12 @@ export interface components {
             /** Format: date-time */
             fecha?: string;
         };
+        PreguntaEncontrada: {
+            /** Format: int64 */
+            id?: number;
+            enunciado?: string;
+            estado?: string;
+        };
         PaginaPlantillaResumen: {
             contenido?: components["schemas"]["PlantillaResumen"][];
             /** Format: int32 */
@@ -3058,6 +3135,18 @@ export interface components {
             totalElementos?: number;
             /** Format: int32 */
             totalPaginas?: number;
+        };
+        PuestoRanking: {
+            /** Format: int32 */
+            posicion?: number;
+            nick?: string;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: double */
+            porcentajeAcierto?: number;
+            yo?: boolean;
         };
         IntentoResumen: {
             /** Format: int64 */
@@ -3122,6 +3211,50 @@ export interface components {
             nick?: string;
             /** Format: date-time */
             desde?: string;
+        };
+        Categoria: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            cifras?: components["schemas"]["CifrasGrupo"];
+        };
+        CifrasGrupo: {
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: int64 */
+            blancos?: number;
+            /** Format: double */
+            porcentajeAcierto?: number;
+            /** Format: int64 */
+            tiempoMedioMs?: number;
+        };
+        EstadisticasAlumno: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            cifras?: components["schemas"]["CifrasGrupo"];
+            porCategoria?: components["schemas"]["Categoria"][];
+        };
+        Alumno: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            /** Format: date-time */
+            desde?: string;
+            /** Format: date-time */
+            ultimaRespuesta?: string;
+            cifras?: components["schemas"]["CifrasGrupo"];
+        };
+        EstadisticasGrupo: {
+            /** Format: int64 */
+            grupoId?: number;
+            cifras?: components["schemas"]["CifrasGrupo"];
+            alumnos?: components["schemas"]["Alumno"][];
+            porCategoria?: components["schemas"]["Categoria"][];
         };
         ExamenParaHacer: {
             examen?: components["schemas"]["ExamenOficialDto"];
@@ -5753,6 +5886,29 @@ export interface operations {
             };
         };
     };
+    buscarPreguntasParaPlantilla: {
+        parameters: {
+            query: {
+                texto: string;
+                soloPublicas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaEncontrada"][];
+                };
+            };
+        };
+    };
     preguntasPlantilla: {
         parameters: {
             query?: never;
@@ -5965,6 +6121,28 @@ export interface operations {
             };
         };
     };
+    rankingDeMiGrupo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grupoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PuestoRanking"][];
+                };
+            };
+        };
+    };
     misInvitaciones: {
         parameters: {
             query?: never;
@@ -6157,6 +6335,57 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MiembroGrupoDto"][];
+                };
+            };
+        };
+    };
+    estadisticasAlumnoGrupo: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+                usuarioId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadisticasAlumno"];
+                };
+            };
+        };
+    };
+    estadisticasGrupo: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadisticasGrupo"];
                 };
             };
         };

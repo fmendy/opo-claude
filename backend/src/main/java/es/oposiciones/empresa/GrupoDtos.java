@@ -21,13 +21,15 @@ public final class GrupoDtos {
 	 * @param descripcion descripción opcional
 	 * @param activo      si admite invitaciones (por defecto sí)
 	 * @param version     versión leída (obligatoria al modificar)
+	 * @param ranking     si los alumnos ven la clasificación del grupo (por defecto no)
 	 */
 	public record PeticionGrupo(
 			@NotBlank @Size(max = 200) String titulo,
 			Long oposicionId,
 			@Size(max = 2000) String descripcion,
 			Boolean activo,
-			Long version) {
+			Long version,
+			Boolean ranking) {
 	}
 
 	/**
@@ -43,9 +45,10 @@ public final class GrupoDtos {
 	 * @param miembros               número de alumnos
 	 * @param invitacionesPendientes invitaciones sin responder
 	 * @param version                versión para concurrencia optimista
+	 * @param ranking                si los alumnos ven la clasificación
 	 */
 	public record GrupoDto(long id, long empresaId, String titulo, Long oposicionId, String oposicionTitulo,
-			String descripcion, boolean activo, long miembros, long invitacionesPendientes, Long version) {
+			String descripcion, boolean activo, long miembros, long invitacionesPendientes, Long version, boolean ranking) {
 	}
 
 	/**
@@ -87,7 +90,9 @@ public final class GrupoDtos {
 	 * @param empresaNombre   empresa
 	 * @param oposicionTitulo oposición que prepara
 	 * @param desde           fecha de entrada
+	 * @param ranking         si el grupo muestra la clasificación a sus alumnos
 	 */
-	public record MiGrupoDto(long grupoId, String titulo, String empresaNombre, String oposicionTitulo, Instant desde) {
+	public record MiGrupoDto(long grupoId, String titulo, String empresaNombre, String oposicionTitulo, Instant desde,
+			boolean ranking) {
 	}
 }

@@ -1,6 +1,7 @@
 package es.oposiciones.empresa;
 
 import java.net.URI;
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -16,6 +17,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.oposiciones.empresa.EstadisticasGrupoDtos.EstadisticasAlumno;
+import es.oposiciones.empresa.EstadisticasGrupoDtos.EstadisticasGrupo;
+import es.oposiciones.empresa.EstadisticasGrupoDtos.PuestoRanking;
 import es.oposiciones.empresa.GrupoDtos.GrupoDto;
 import es.oposiciones.empresa.GrupoDtos.InvitacionDto;
 import es.oposiciones.empresa.GrupoDtos.MiGrupoDto;
@@ -42,12 +46,43 @@ public final class ControladoresGrupo {
 	public static class Gestion {
 
 		private final ServicioGrupo servicio;
+		private final ServicioEstadisticasGrupo estadisticas;
 
 		/**
-		 * @param servicio servicio de grupos
+		 * @param servicio     servicio de grupos
+		 * @param estadisticas panel de estadísticas
 		 */
-		public Gestion(ServicioGrupo servicio) {
+		public Gestion(ServicioGrupo servicio, ServicioEstadisticasGrupo estadisticas) {
 			this.servicio = servicio;
+			this.estadisticas = estadisticas;
+		}
+
+		/**
+		 * @param id    grupo
+		 * @param desde desde (opcional, ISO-8601)
+		 * @param hasta hasta, excluido (opcional)
+		 * @return panel del grupo: total, alumnos y categorías
+		 */
+		@GetMapping("/grupos/{id}/estadisticas")
+		@Operation(operationId = "estadisticasGrupo",
+				summary = "Resultados de los alumnos del grupo en preguntas de la empresa, desde que entraron")
+		public EstadisticasGrupo estadisticas(@PathVariable long id, @RequestParam(required = false) Instant desde,
+				@RequestParam(required = false) Instant hasta) {
+			return estadisticas.deGrupo(id, desde, hasta);
+		}
+
+		/**
+		 * @param id        grupo
+		 * @param usuarioId alumno
+		 * @param desde     desde (opcional)
+		 * @param hasta     hasta, excluido (opcional)
+		 * @return cifras del alumno por categoría
+		 */
+		@GetMapping("/grupos/{id}/miembros/{usuarioId}/estadisticas")
+		@Operation(operationId = "estadisticasAlumnoGrupo", summary = "Resultados de un alumno del grupo, por categoría")
+		public EstadisticasAlumno estadisticasAlumno(@PathVariable long id, @PathVariable long usuarioId,
+				@RequestParam(required = false) Instant desde, @RequestParam(required = false) Instant hasta) {
+			return estadisticas.deAlumno(id, usuarioId, desde, hasta);
 		}
 
 		/**
@@ -165,12 +200,25 @@ public final class ControladoresGrupo {
 	public static class Alumno {
 
 		private final ServicioGrupo servicio;
+		private final ServicioEstadisticasGrupo estadisticas;
 
 		/**
-		 * @param servicio servicio de grupos
+		 * @param servicio     servicio de grupos
+		 * @param estadisticas ranking
 		 */
-		public Alumno(ServicioGrupo servicio) {
+		public Alumno(ServicioGrupo servicio, ServicioEstadisticasGrupo estadisticas) {
 			this.servicio = servicio;
+			this.estadisticas = estadisticas;
+		}
+
+		/**
+		 * @param grupoId grupo con el ranking activado
+		 * @return clasificación del grupo
+		 */
+		@GetMapping("/mis-grupos/{grupoId}/ranking")
+		@Operation(operationId = "rankingDeMiGrupo", summary = "Clasificación del grupo, si la empresa la ha activado")
+		public List<PuestoRanking> ranking(@PathVariable long grupoId) {
+			return estadisticas.ranking(grupoId);
 		}
 
 		/**

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
+import { BuscadorPreguntas } from '@/componentes/examen/BuscadorPreguntas'
 import { CamposPuntuacion } from '@/componentes/examen/CamposPuntuacion'
 import { EditorReglas } from '@/componentes/examen/EditorReglas'
 import { Boton } from '@/componentes/ui/boton'
@@ -159,6 +160,11 @@ function Formulario({ plantilla }: { plantilla: Plantilla | null }) {
                 </li>
               ))}
             </ol>
+            <BuscadorPreguntas
+              soloPublicas={publica}
+              excluir={fijas.map((f) => f.preguntaId)}
+              anadir={(p) => setFijas((l) => [...l, { preguntaId: p.id, enunciado: p.enunciado, disponible: true }])}
+            />
             <div className="flex flex-wrap items-end gap-2">
               <Campo etiqueta={t('examenes.anadirPorNumero')} className="w-48">
                 <Entrada type="number" min={1} value={nuevaId} onChange={(e) => setNuevaId(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); anadir() } }} />

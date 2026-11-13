@@ -67,4 +67,15 @@ public final class PracticaDtos {
 	 */
 	public record AparicionExamen(Long examenId, String convocatoria, Integer anio) {
 	}
+
+	/**
+	 * Pregunta encontrada al buscar por texto (para añadirla a una plantilla). Sin opciones ni
+	 * respuesta correcta.
+	 *
+	 * @param id        id
+	 * @param enunciado enunciado de la versión actual (recortado)
+	 * @param estado    ACTIVA o, si es propia, BORRADOR
+	 */
+	public record PreguntaEncontrada(long id, String enunciado, String estado) {
+	}
 }

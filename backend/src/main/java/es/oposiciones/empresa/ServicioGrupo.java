@@ -258,7 +258,8 @@ public class ServicioGrupo {
 		i.cerrar(EstadoInvitacion.ACEPTADA, reloj.instant());
 		MiembroGrupo m = miembros.findByGrupoIdAndUsuarioId(g.getId(), i.getUsuarioId())
 				.orElseGet(() -> miembros.saveAndFlush(new MiembroGrupo(g.getId(), i.getUsuarioId())));
-		return new MiGrupoDto(g.getId(), g.getTitulo(), e.getNombre(), tituloOposicion(g), m.getFechaCreacion());
+		return new MiGrupoDto(g.getId(), g.getTitulo(), e.getNombre(), tituloOposicion(g), m.getFechaCreacion(),
+				g.isRankingActivo());
 	}
 
 	/**
@@ -287,7 +288,7 @@ public class ServicioGrupo {
 		return lista.stream().filter(m -> porId.containsKey(m.getGrupoId())).map(m -> {
 			Grupo g = porId.get(m.getGrupoId());
 			return new MiGrupoDto(g.getId(), g.getTitulo(), nombres.get(g.getEmpresaId()), tituloOposicion(g),
-					m.getFechaCreacion());
+					m.getFechaCreacion(), g.isRankingActivo());
 		}).sorted(Comparator.comparing(MiGrupoDto::empresaNombre).thenComparing(MiGrupoDto::titulo)).toList();
 	}
 
@@ -306,8 +307,13 @@ public class ServicioGrupo {
 
 	// --- Apoyo ---
 
-	/** Grupo existente cuya empresa (verificada) tiene al usuario como miembro; si no, 404. */
-	private Grupo gestionable(long id) {
+	/**
+	 * Para las estadísticas del grupo.
+	 *
+	 * @param id grupo
+	 * @return grupo existente cuya empresa (verificada) tiene al usuario en su equipo; si no, 404
+	 */
+	Grupo gestionable(long id) {
 		Grupo g = grupos.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("grupo", id));
 		try {
 			empresas.exigirMiembroVerificada(g.getEmpresaId());
@@ -340,6 +346,9 @@ public class ServicioGrupo {
 		if (p.activo() != null) {
 			g.setActivo(p.activo());
 		}
+		if (p.ranking() != null) {
+			g.setRankingActivo(p.ranking());
+		}
 	}
 
 	private static String titulo(PeticionGrupo p) {
@@ -353,7 +362,8 @@ public class ServicioGrupo {
 	private GrupoDto aDto(Grupo g) {
 		return new GrupoDto(g.getId(), g.getEmpresaId(), g.getTitulo(), g.getOposicionId(), tituloOposicion(g),
 				g.getDescripcion(), g.isActivo(), miembros.countByGrupoId(g.getId()),
-				invitaciones.findByGrupoIdAndEstado(g.getId(), EstadoInvitacion.PENDIENTE).size(), g.getVersion());
+				invitaciones.findByGrupoIdAndEstado(g.getId(), EstadoInvitacion.PENDIENTE).size(), g.getVersion(),
+				g.isRankingActivo());
 	}
 
 	private InvitacionDto aDto(InvitacionGrupo i, Grupo g, Map<Long, String> nicks) {

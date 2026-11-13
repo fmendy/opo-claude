@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.oposiciones.comun.web.Pagina;
+import es.oposiciones.pregunta.PracticaDtos.PreguntaEncontrada;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaDetalle;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaPeticion;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaResumen;
@@ -45,14 +46,17 @@ public final class ControladoresPregunta {
 
 		private final ServicioPregunta servicio;
 		private final ServicioDuplicados duplicados;
+		private final ServicioPreguntaAleatoria aleatorias;
 
 		/**
 		 * @param servicio   servicio de preguntas
 		 * @param duplicados detección de duplicados
+		 * @param aleatorias búsqueda de preguntas visibles
 		 */
-		public Propias(ServicioPregunta servicio, ServicioDuplicados duplicados) {
+		public Propias(ServicioPregunta servicio, ServicioDuplicados duplicados, ServicioPreguntaAleatoria aleatorias) {
 			this.servicio = servicio;
 			this.duplicados = duplicados;
+			this.aleatorias = aleatorias;
 		}
 
 		/**
@@ -67,6 +71,19 @@ public final class ControladoresPregunta {
 				@ParameterObject @PageableDefault(size = 20, sort = "fechaCreacion", direction = Sort.Direction.DESC)
 				Pageable pageable) {
 			return servicio.mias(estado, vigencia, pageable);
+		}
+
+		/**
+		 * @param texto        parte del enunciado (3 caracteres como mínimo) o número de la pregunta
+		 * @param soloPublicas si es para una plantilla pública (solo preguntas públicas y activas)
+		 * @return hasta 20 preguntas que puedo poner en una plantilla fija
+		 */
+		@GetMapping("/buscar")
+		@Operation(operationId = "buscarPreguntasParaPlantilla",
+				summary = "Busca por texto preguntas que puedo añadir a una plantilla fija (sin respuestas)")
+		public List<PreguntaEncontrada> buscar(@RequestParam String texto,
+				@RequestParam(defaultValue = "false") boolean soloPublicas) {
+			return aleatorias.buscar(texto, soloPublicas);
 		}
 
 		/**

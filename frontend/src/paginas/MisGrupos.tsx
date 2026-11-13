@@ -1,11 +1,12 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Check, LogOut, Users, X } from 'lucide-react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Check, LogOut, Trophy, Users, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { ErrorOperacion } from '@/componentes/ui/formulario'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
+import { formatear } from '@/lib/formato'
 import { CLAVE_MIS_GRUPOS, CLAVE_MIS_INVITACIONES, useMisGrupos, useMisInvitaciones } from '@/lib/grupos'
 
 const fecha = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('es-ES', { dateStyle: 'medium' }) : '')
@@ -20,6 +21,7 @@ export function MisGrupos() {
   const invitaciones = useMisInvitaciones()
   const grupos = useMisGrupos()
   const [saliendo, setSaliendo] = useState<number | null>(null)
+  const [clasificacion, setClasificacion] = useState<number | null>(null)
   const recargar = () => {
     void cliente.invalidateQueries({ queryKey: CLAVE_MIS_INVITACIONES })
     void cliente.invalidateQueries({ queryKey: CLAVE_MIS_GRUPOS })
@@ -101,7 +103,7 @@ export function MisGrupos() {
         ) : (
           <ul className="space-y-3">
             {lista.map((g) => (
-              <li key={g.grupoId}>
+              <li key={g.grupoId} className="space-y-2">
                 <Tarjeta className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-bold">{g.titulo}</p>
@@ -110,6 +112,16 @@ export function MisGrupos() {
                       {g.oposicionTitulo && <> · {g.oposicionTitulo}</>} · {t('misGrupos.desde', { fecha: fecha(g.desde) })}
                     </p>
                   </div>
+                  {g.ranking && (
+                    <Boton
+                      tamano="sm"
+                      variante="secundario"
+                      aria-expanded={clasificacion === g.grupoId}
+                      onClick={() => setClasificacion(clasificacion === g.grupoId ? null : g.grupoId!)}
+                    >
+                      <Trophy /> {t('misGrupos.verRanking')}
+                    </Boton>
+                  )}
                   {saliendo === g.grupoId ? (
                     <span className="inline-flex flex-wrap items-center gap-2">
                       <Boton tamano="sm" variante="peligro" disabled={salir.isPending} onClick={() => salir.mutate(g.grupoId!)}>
@@ -125,6 +137,7 @@ export function MisGrupos() {
                     </Boton>
                   )}
                 </Tarjeta>
+                {clasificacion === g.grupoId && <Ranking grupoId={g.grupoId!} />}
               </li>
             ))}
           </ul>
@@ -132,5 +145,50 @@ export function MisGrupos() {
         <ErrorOperacion error={salir.error} />
       </section>
     </div>
+  )
+}
+
+function Ranking({ grupoId }: { grupoId: number }) {
+  const { t } = useTranslation()
+  const puestos = useQuery({
+    queryKey: ['grupos', grupoId, 'ranking'],
+    queryFn: async () => exigir(await api.GET('/api/v1/mis-grupos/{grupoId}/ranking', { params: { path: { grupoId } } })),
+  })
+  if (puestos.error) return <ErrorOperacion error={puestos.error} />
+  const lista = puestos.data ?? []
+  return (
+    <Tarjeta className="overflow-x-auto">
+      <p className="mb-2 text-sm text-texto-suave">{t('misGrupos.explicacionRanking')}</p>
+      {lista.length === 0 ? (
+        <p className="text-sm">{t('misGrupos.rankingVacio')}</p>
+      ) : (
+        <table className="w-full text-sm">
+          <caption className="sr-only">{t('misGrupos.verRanking')}</caption>
+          <thead className="text-left text-texto-suave">
+            <tr>
+              <th className="p-2">#</th>
+              <th className="p-2">{t('misGrupos.alumno')}</th>
+              <th className="p-2 text-right">{t('misGrupos.aciertos')}</th>
+              <th className="p-2 text-right">{t('misGrupos.acierto')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((p) => (
+              <tr key={p.posicion} className={p.yo ? 'border-t border-borde bg-marca-suave font-semibold' : 'border-t border-borde'}>
+                <td className="p-2 tabular-nums">{p.posicion}</td>
+                <td className="p-2">
+                  {p.nick}
+                  {p.yo && <span className="text-texto-suave"> ({t('misGrupos.tu')})</span>}
+                </td>
+                <td className="p-2 text-right tabular-nums">
+                  {formatear(p.aciertos ?? 0)} / {formatear(p.respuestas ?? 0)}
+                </td>
+                <td className="p-2 text-right tabular-nums">{p.porcentajeAcierto == null ? '—' : `${formatear(p.porcentajeAcierto)} %`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </Tarjeta>
   )
 }

@@ -72,6 +72,18 @@ class AislamientoEmpresasTest extends PruebaIntegracion {
 		enviar(post("/api/v1/preguntas"), equipoA.bearer(), pregunta("Personal con categoría de A " + s, categoria, null, true))
 				.andExpect(jsonPath("$.codigo").value("categoria-inexistente"));
 
+		// Búsqueda para plantillas: el alumno de A la encuentra para sus plantillas privadas, no para
+		// las públicas; el alumno de B no la encuentra
+		String buscar = "/api/v1/preguntas/buscar?texto=privada de la empresa A " + s;
+		mvc.perform(get(buscar).header(HttpHeaders.AUTHORIZATION, ana.bearer()))
+				.andExpect(jsonPath("$[*].id", hasItem((int) pregunta)));
+		mvc.perform(get(buscar + "&soloPublicas=true").header(HttpHeaders.AUTHORIZATION, ana.bearer()))
+				.andExpect(jsonPath("$.length()").value(0));
+		mvc.perform(get(buscar).header(HttpHeaders.AUTHORIZATION, luis.bearer())).andExpect(jsonPath("$.length()").value(0));
+		mvc.perform(get("/api/v1/preguntas/buscar?texto=" + pregunta).header(HttpHeaders.AUTHORIZATION, equipoA.bearer()))
+				.andExpect(jsonPath("$[0].id").value(pregunta));
+		mvc.perform(get(buscar)).andExpect(status().isUnauthorized());
+
 		// Gestión: el equipo de A la edita y la lista; B no
 		mvc.perform(get("/api/v1/preguntas/" + pregunta).header(HttpHeaders.AUTHORIZATION, equipoB.bearer()))
 				.andExpect(status().isNotFound());
