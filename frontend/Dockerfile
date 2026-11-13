@@ -8,7 +8,7 @@ COPY . .
 RUN npm run build
 
 # ---- Ejecución: Nginx sin privilegios -------------------------------------
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=compilacion /src/dist /usr/share/nginx/html
 EXPOSE 8080
