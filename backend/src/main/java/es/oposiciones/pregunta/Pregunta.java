@@ -88,6 +88,10 @@ public class Pregunta extends EntidadBorrable {
 	@Column(name = "fecha_revision_vigencia")
 	private LocalDate fechaRevisionVigencia;
 
+	/** Depende del contexto de un examen (supuesto, tabla): no sale en la práctica aleatoria. */
+	@Column(name = "solo_en_examen", nullable = false)
+	private boolean soloEnExamen;
+
 	@ManyToMany
 	@JoinTable(name = "pregunta_categoria", joinColumns = @JoinColumn(name = "pregunta_id"),
 			inverseJoinColumns = @JoinColumn(name = "categoria_id"))

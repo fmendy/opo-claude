@@ -8,6 +8,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import org.springframework.data.domain.Pageable;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,6 +57,7 @@ public class ServicioPregunta {
 	private final PreguntaMapper mapper;
 	private final EntityManager em;
 	private final Clock reloj;
+	private final ApplicationEventPublisher eventos;
 
 	/**
 	 * @param preguntas  repositorio de preguntas
@@ -66,10 +68,11 @@ public class ServicioPregunta {
 	 * @param mapper     conversor a DTO
 	 * @param em         gestor de entidades
 	 * @param reloj      reloj UTC
+	 * @param eventos    publicador de eventos (vetos de borrado)
 	 */
 	public ServicioPregunta(PreguntaRepositorio preguntas, PreguntaVersionRepositorio versiones,
 			CategoriaRepositorio categorias, TemaRepositorio temas, ServicioNorma normas, PreguntaMapper mapper,
-			EntityManager em, Clock reloj) {
+			EntityManager em, Clock reloj, ApplicationEventPublisher eventos) {
 		this.preguntas = preguntas;
 		this.versiones = versiones;
 		this.categorias = categorias;
@@ -78,6 +81,7 @@ public class ServicioPregunta {
 		this.mapper = mapper;
 		this.em = em;
 		this.reloj = reloj;
+		this.eventos = eventos;
 	}
 
 	/** Contenido versionado tal y como llega en la petición, ya validado y normalizado. */
@@ -245,6 +249,7 @@ public class ServicioPregunta {
 		if (version != null) {
 			p.comprobarVersion(version);
 		}
+		eventos.publishEvent(new EventosPregunta.PreguntaAEliminar(id));
 		p.marcarEliminada(reloj.instant());
 		preguntas.delete(p);
 	}
@@ -290,6 +295,9 @@ public class ServicioPregunta {
 	}
 
 	private void aplicarMetadatos(Pregunta p, PreguntaPeticion peticion) {
+		if (peticion.soloEnExamen() != null) {
+			p.setSoloEnExamen(peticion.soloEnExamen());
+		}
 		p.setDetalleOrigen(TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen"));
 		List<Categoria> cats = categoriasDe(peticion);
 		List<Tema> ts = temasDe(peticion);

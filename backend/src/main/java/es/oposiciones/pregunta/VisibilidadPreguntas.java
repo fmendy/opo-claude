@@ -41,6 +41,17 @@ public final class VisibilidadPreguntas {
 	}
 
 	/**
+	 * Excluye las preguntas que solo tienen sentido dentro de su examen (dependen del
+	 * enunciado de un supuesto o de una tabla).
+	 *
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas sueltas() {
+		condiciones.add("p.solo_en_examen = 0");
+		return this;
+	}
+
+	/**
 	 * @param incluirDesarrollo si se incluyen las preguntas de desarrollo
 	 * @return la propia especificación
 	 */

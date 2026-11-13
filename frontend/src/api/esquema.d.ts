@@ -79,6 +79,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/examenes-oficiales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de un examen oficial */
+        get: operations["adminObtenerExamenOficial"];
+        /** Modifica un examen oficial */
+        put: operations["adminModificarExamenOficial"];
+        post?: never;
+        /** Borrado lógico de un examen oficial */
+        delete: operations["adminEliminarExamenOficial"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/examenes-oficiales/{id}/preguntas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas de un examen oficial */
+        get: operations["adminPreguntasExamenOficial"];
+        /** Sustituye las preguntas de un examen oficial */
+        put: operations["adminAsignarPreguntasExamenOficial"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/convocatorias/{id}": {
         parameters: {
             query?: never;
@@ -428,6 +465,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/examenes-oficiales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Todos los exámenes oficiales */
+        get: operations["adminListarExamenesOficiales"];
+        put?: never;
+        /** Crea un examen oficial */
+        post: operations["adminCrearExamenOficial"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/convocatorias": {
         parameters: {
             query?: never;
@@ -624,6 +679,40 @@ export interface paths {
         };
         /** Plantilla CSV para importar preguntas */
         get: operations["plantillaImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exámenes oficiales publicados */
+        get: operations["listarExamenesOficiales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Configuración y secciones de un examen oficial */
+        get: operations["obtenerExamenOficial"];
         put?: never;
         post?: never;
         delete?: never;
@@ -983,6 +1072,7 @@ export interface components {
             publicar?: boolean;
             /** Format: int64 */
             version?: number;
+            soloEnExamen?: boolean;
         };
         FundamentoDto: {
             /** Format: int64 */
@@ -1022,6 +1112,7 @@ export interface components {
             /** Format: int64 */
             version?: number;
             avisos?: string[];
+            soloEnExamen?: boolean;
         };
         Referencia: {
             /** Format: int64 */
@@ -1098,6 +1189,104 @@ export interface components {
             fechaUltimaRevision?: string;
             /** Format: int64 */
             version?: number;
+        };
+        ExamenOficialPeticion: {
+            /** Format: int64 */
+            convocatoriaId?: number;
+            titulo: string;
+            descripcion?: string;
+            tipo?: string;
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            puntosAcierto: number;
+            puntosFallo: number;
+            puntosBlanco: number;
+            /** Format: int32 */
+            supuestosAResolver?: number;
+            barajarOpciones?: boolean;
+            enlaceCuestionario?: string;
+            enlacePlantilla?: string;
+            publicado?: boolean;
+            secciones?: components["schemas"]["SeccionPeticion"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        SeccionPeticion: {
+            titulo: string;
+            enunciado?: string;
+            tipo?: string;
+            obligatorio?: boolean;
+        };
+        ExamenOficialDto: {
+            resumen?: components["schemas"]["ExamenOficialResumen"];
+            descripcion?: string;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: int32 */
+            supuestosAResolver?: number;
+            barajarOpciones?: boolean;
+            enlaceCuestionario?: string;
+            enlacePlantilla?: string;
+            secciones?: components["schemas"]["SeccionDto"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        ExamenOficialResumen: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            /** Format: int64 */
+            convocatoriaId?: number;
+            convocatoriaTitulo?: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            oposicionTitulo?: string;
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            duracionMinutos?: number;
+            /** Format: int32 */
+            numPreguntas?: number;
+            tipo?: string;
+            publicado?: boolean;
+        };
+        SeccionDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            numero?: number;
+            titulo?: string;
+            enunciado?: string;
+            tipo?: string;
+            obligatorio?: boolean;
+            /** Format: int32 */
+            numPreguntas?: number;
+        };
+        AsignacionPreguntas: {
+            preguntas: components["schemas"]["PreguntaAsignada"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        PreguntaAsignada: {
+            /** Format: int64 */
+            preguntaId: number;
+            /** Format: int32 */
+            seccion?: number;
+            numeroOriginal?: string;
+        };
+        PreguntaDeExamen: {
+            /** Format: int32 */
+            numeroOrden?: number;
+            numeroOriginal?: string;
+            /** Format: int32 */
+            seccion?: number;
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            estado?: string;
         };
         ConvocatoriaPeticion: {
             /** Format: int64 */
@@ -1803,6 +1992,124 @@ export interface operations {
             };
         };
     };
+    adminObtenerExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
+    adminModificarExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenOficialPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
+    adminEliminarExamenOficial: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminPreguntasExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDeExamen"][];
+                };
+            };
+        };
+    };
+    adminAsignarPreguntasExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AsignacionPreguntas"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDeExamen"][];
+                };
+            };
+        };
+    };
     adminObtenerConvocatoria: {
         parameters: {
             query?: never;
@@ -2505,6 +2812,52 @@ export interface operations {
             };
         };
     };
+    adminListarExamenesOficiales: {
+        parameters: {
+            query?: {
+                convocatoriaId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialResumen"][];
+                };
+            };
+        };
+    };
+    adminCrearExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenOficialPeticion"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
     adminCrearConvocatoria: {
         parameters: {
             query?: never;
@@ -2776,6 +3129,50 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+        };
+    };
+    listarExamenesOficiales: {
+        parameters: {
+            query?: {
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialResumen"][];
+                };
+            };
+        };
+    };
+    obtenerExamenOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExamenOficialDto"];
                 };
             };
         };

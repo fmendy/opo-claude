@@ -88,6 +88,7 @@ public class ServicioPreguntaAleatoria {
 
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
 		VisibilidadPreguntas filtro = VisibilidadPreguntas.publicas()
+				.sueltas()
 				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
 				.enCategorias(peticion.categoriaIds())
 				.enTemas(peticion.temaIds())

@@ -123,6 +123,13 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente (crea solo lo que falta, también sobre una base con datos) | Poder enseñar y probar con volumen real sin borrar la base local |
 | Enlace del fundamento | — | Si la pregunta no trae enlace al artículo, la corrección enlaza a la norma completa | Que el usuario siempre pueda comprobar la respuesta en la fuente |
 | Búsqueda de normas | solo administración | `GET /api/v1/normas` es público (crear y modificar siguen siendo de administración) | Los opositores citan normas como fundamento en el editor de preguntas |
+| Partes y supuestos de un examen oficial | `examen_oficial_supuesto` | La tabla modela cualquier sección (parte, supuesto, tabla de datos) con `obligatorio`; `examen_oficial.supuestos_a_resolver` dice cuántas optativas se eligen | Los ejercicios reales mezclan partes obligatorias y supuestos a elegir (el Administrativo: 1 de 2) |
+| Orden de las opciones en un examen oficial | se barajan | Por defecto se conserva el del cuestionario (`barajar_opciones = false`); plantillas y exámenes aleatorios barajan una vez por intento y guardan el orden | Reproducir el examen tal como se hizo y poder comparar con la plantilla oficial |
+| Preguntas anuladas | — | Se sustituyen por las de reserva en orden, como en la corrección real; las reservas no usadas van al banco como preguntas sueltas | La plantilla definitiva del INAP anula preguntas y declara cuáles entran |
+| `pregunta.solo_en_examen` | — | Columna nueva (V11): la pregunta no sale en la práctica aleatoria | Las preguntas de un supuesto o de una tabla no se entienden sin su enunciado |
+| Tablas en el enunciado de una sección | — | Tabla Markdown (`\| a \| b \|`) | Los psicotécnicos del Auxiliar se responden sobre tablas; el texto del PDF desordena las columnas |
+| `intento_examen` | auditoría en todas las tablas | Sin Envers (como `respuesta_usuario`) | Datos de uso de gran volumen; la configuración se copia al intento al empezar |
+| Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
 
 ## Estado
 
@@ -141,6 +148,16 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 5 | Reportes con regla de 3 y cola de revisión; pantalla `/admin/revision` | Hecho |
 | 6 | Límites de peticiones (Bucket4j) e importación por CSV con informe de errores; pantalla `/importar` | Hecho |
 | 7 | Acceso por Telegram (bot `@oposiciones_web_bot`) y avisos al autor de una pregunta reportada | Hecho |
+
+**Fase 2 (Exámenes)** — en la rama `fase-2`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Exámenes oficiales: secciones obligatorias y optativas, preguntas en orden con su número original, catálogo público y gestión; ejercicios reales del INAP en los datos de demostración | Hecho (backend) |
+| 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Pendiente |
+| 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Pendiente |
+| 4 | PDF: examen, hoja de respuestas y soluciones | Pendiente |
+| 5 | Pantallas: catálogo, examen con cronómetro, revisión de resultados, editores | Pendiente |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,
