@@ -224,7 +224,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 5 | Importación desde Excel, Aiken y GIFT, y exportación en los cuatro formatos (`/importar`) | Hecho |
 | 6 | Gamificación ligera: racha, objetivo diario, medallas por hitos y progreso por oposición, activable por usuario (`/progreso` y tarjeta en el inicio) | Hecho |
 
-**Fase 4 (Empresas y grupos)** — terminada en la rama `fase-4`, pendiente de fusionar (criterio de terminado cumplido: `EstadisticasGrupoTest` y `AislamientoEmpresasTest`), en bloques:
+**Fase 4 (Empresas y grupos)** — terminada y fusionada en `main` (criterio de terminado cumplido: `EstadisticasGrupoTest` y `AislamientoEmpresasTest`), en bloques:
 
 | Bloque | Contenido | Estado |
 |---|---|---|

@@ -105,7 +105,7 @@ Modular monolith, package per module under `es.oposiciones`: `comun` (shared inf
 
 ## Status
 
-Per-block progress lives in the README («Estado»); keep it and this paragraph in sync. Phases 0–3 are merged into `main`; phase 4 (companies and groups) is complete on branch `fase-4`, pending merge — the plan's done-criterion is data isolation between companies verified by tests, so every question query must go through `VisibilidadPreguntas`. Then phase 5 (security review, performance; the plan also asks for Playwright E2E tests, not set up yet).
+Per-block progress lives in the README («Estado»); keep it and this paragraph in sync. Phases 0–4 are merged into `main` — the plan's done-criterion is data isolation between companies verified by tests, so every question query must go through `VisibilidadPreguntas`. Then phase 5 (security review, performance; the plan also asks for Playwright E2E tests, not set up yet).
 
 Main routes: `/practicar`, `/repaso` (+ `/repaso/guardadas`), `/examenes` (+ `/examenes/crear`, `/examenes/intentos/:id`, `/examenes/sin-sesion/:tipo/:id`), `/estadisticas`, `/progreso`, `/mis-preguntas`, `/importar`, `/entrar` (+ `/acceso`, which redeems one-time login links), `/cuenta`, `/empresa` (+ `/empresa/:empresaId/preguntas`, `/grupos/:id`), `/mis-grupos`, and `/admin` (review queue `/admin/revision`, `/admin/empresas`, oposiciones, questions, categorías, normas, `/admin/examenes`, `/admin/dificultad`).
 
