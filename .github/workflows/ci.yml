@@ -54,7 +54,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       # El cliente tipado debe coincidir con el contrato que publica el backend.
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: contrato-openapi
           path: backend/target/openapi
