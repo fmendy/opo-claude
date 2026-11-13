@@ -212,15 +212,15 @@
     "guardarYResolver": "Guardar versión nueva y resolver"
   },
   "importar": {
-    "titulo": "Importar preguntas",
-    "paso1": "Descarga la plantilla y, si vas a asignar temas, categorías o normas, el CSV de referencias con sus ids.",
-    "paso2": "Rellena una fila por pregunta y sube el fichero: se valida sin crear nada.",
+    "titulo": "Importar y exportar preguntas",
+    "paso1": "Para CSV o Excel, descarga la plantilla y, si vas a asignar temas, categorías o normas, el CSV de referencias con sus ids. También puedes subir preguntas de Moodle en Aiken o GIFT.",
+    "paso2": "Sube el fichero (una fila o pregunta por pregunta): se valida sin crear nada.",
     "paso3": "Revisa los errores y avisos, y confirma para crear las preguntas válidas.",
     "plantilla": "Plantilla CSV",
     "referencias": "Ids de temas y categorías",
-    "elegir": "Subir fichero CSV",
+    "elegir": "Subir fichero",
     "validando": "Validando…",
-    "limites": "CSV en UTF-8, separado por ; o por comas, con un máximo de 5000 filas y 5 MB.",
+    "limites": "CSV en UTF-8 (separado por ; o por comas), Excel .xlsx (primera hoja, cabecera en la primera fila), Aiken o GIFT. Máximo 5000 preguntas y 5 MB.",
     "historial": "Mis importaciones",
     "estados": {
       "VALIDADA": "Pendiente de confirmar",
@@ -243,7 +243,25 @@
     "omitidas": "Y {{n}} incidencias más: descarga el informe para verlas todas.",
     "confirmar_one": "Importar {{count}} pregunta",
     "confirmar_other": "Importar {{count}} preguntas",
-    "descargarErrores": "Descargar filas rechazadas"
+    "descargarErrores": "Descargar filas rechazadas",
+    "formato": "Formato",
+    "formatoAutomatico": "Según la extensión (.csv, .xlsx, .gift)",
+    "ayudaFormato": "Los ficheros Aiken suelen ser .txt: elige «Aiken» para subirlos.",
+    "formatos": {
+      "CSV": "CSV",
+      "EXCEL": "Excel (.xlsx)",
+      "AIKEN": "Aiken (Moodle)",
+      "GIFT": "GIFT (Moodle)"
+    },
+    "comunes": "Temas y categorías para todas las preguntas",
+    "ayudaComunes": "Se asignan a las preguntas que no indican los suyos. Aiken y GIFT no los tienen, así que en esos formatos elige al menos un tema.",
+    "pregunta": "Pregunta",
+    "exportarTitulo": "Exportar mis preguntas",
+    "exportarTexto": "El CSV y el Excel usan las columnas de la plantilla, con los ids de temas, categorías y norma, y se pueden volver a importar. GIFT conserva la explicación.",
+    "exportarTodas": "Todas las preguntas, no solo las mías",
+    "exportar": "Exportar",
+    "notaAiken": "Aiken solo admite preguntas test y no lleva explicación: las de desarrollo no se exportan.",
+    "formatoExportacion": "Formato de exportación"
   },
   "metadatos": {
     "etiqueta": "Clasificación de la pregunta",

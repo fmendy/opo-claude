@@ -18,7 +18,7 @@ public class ConfiguracionAuditoriaImportacion {
 	@Bean
 	RegistroAuditable<ImportacionLote> historialImportacion() {
 		return new RegistroAuditable<>("importacion", ImportacionLote.class, l -> new Lote(l.getId(),
-				l.getNombreFichero(), l.getEstado().name(), l.getFilasTotales(), l.getFilasCorrectas(),
+				l.getNombreFichero(), l.getFormato().name(), l.getEstado().name(), l.getFilasTotales(), l.getFilasCorrectas(),
 				l.getFilasErroneas(), l.getFilasImportadas(), l.getFechaCreacion(), l.getFechaConfirmacion()));
 	}
 }

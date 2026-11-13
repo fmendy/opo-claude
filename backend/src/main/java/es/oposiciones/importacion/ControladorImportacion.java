@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -38,12 +39,33 @@ public class ControladorImportacion {
 	private static final long MAXIMO_BYTES = 5L * 1024 * 1024;
 
 	private final ServicioImportacion servicio;
+	private final ServicioExportacion exportacion;
 
 	/**
-	 * @param servicio servicio de importación
+	 * @param servicio    servicio de importación
+	 * @param exportacion servicio de exportación
 	 */
-	public ControladorImportacion(ServicioImportacion servicio) {
+	public ControladorImportacion(ServicioImportacion servicio, ServicioExportacion exportacion) {
 		this.servicio = servicio;
+		this.exportacion = exportacion;
+	}
+
+	/**
+	 * @param formato CSV, EXCEL, AIKEN o GIFT
+	 * @param todas   todas las preguntas (solo administradores); si no, las propias
+	 * @return fichero; la cabecera {@code X-Preguntas-Omitidas} cuenta las que el formato no admite
+	 */
+	@GetMapping("/exportar")
+	@Operation(operationId = "exportarPreguntas", summary = "Exporta mis preguntas (o todas, si eres administrador) en CSV, Excel, Aiken o GIFT")
+	public ResponseEntity<byte[]> exportar(@RequestParam(defaultValue = "CSV") String formato,
+			@RequestParam(defaultValue = "false") boolean todas) {
+		ServicioExportacion.Exportacion e = exportacion.exportar(formato, todas);
+		return ResponseEntity.ok()
+				.contentType(MediaType.parseMediaType(e.tipo()))
+				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(e.nombre()).build().toString())
+				.header("X-Preguntas-Exportadas", String.valueOf(e.preguntas()))
+				.header("X-Preguntas-Omitidas", String.valueOf(e.omitidas()))
+				.body(e.contenido());
 	}
 
 	/**
@@ -74,19 +96,25 @@ public class ControladorImportacion {
 	}
 
 	/**
-	 * @param fichero CSV en UTF-8 (máximo 5 MB y 5000 filas)
+	 * @param fichero      CSV en UTF-8, Excel (.xlsx), Aiken o GIFT (máximo 5 MB y 5000 filas)
+	 * @param formato      CSV, EXCEL, AIKEN o GIFT (por defecto, según la extensión)
+	 * @param temaIds      temas para las preguntas que no los indican
+	 * @param categoriaIds categorías para las preguntas que no las indican
 	 * @return vista previa: nada se crea hasta confirmar
 	 * @throws IOException si no se puede leer el fichero subido
 	 */
 	@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	@Operation(operationId = "subirImportacion", summary = "Sube un CSV y lo valida sin crear preguntas")
-	public ResponseEntity<VistaPrevia> subir(@RequestPart("fichero") MultipartFile fichero) throws IOException {
+	@Operation(operationId = "subirImportacion", summary = "Sube un CSV, Excel, Aiken o GIFT y lo valida sin crear preguntas")
+	public ResponseEntity<VistaPrevia> subir(@RequestPart("fichero") MultipartFile fichero,
+			@RequestParam(required = false) String formato, @RequestParam(required = false) List<Long> temaIds,
+			@RequestParam(required = false) List<Long> categoriaIds) throws IOException {
 		// Tomcat ya corta en spring.servlet.multipart.max-file-size; esto cubre cualquier otro contenedor
 		if (fichero.getSize() > MAXIMO_BYTES) {
 			throw new ErrorNegocio(HttpStatus.PAYLOAD_TOO_LARGE, "fichero-demasiado-grande",
 					"El fichero supera los 5 MB. Divídelo en varios.");
 		}
-		VistaPrevia v = servicio.subir(fichero.getOriginalFilename(), fichero.getBytes());
+		VistaPrevia v = servicio.subir(fichero.getOriginalFilename(), fichero.getBytes(), formato, temaIds,
+				categoriaIds);
 		return ResponseEntity.created(URI.create("/api/v1/importaciones/" + v.lote().id())).body(v);
 	}
 

@@ -139,7 +139,7 @@ final class LectorCsv {
 		Set<String> vistas = new TreeSet<>();
 		for (String c : cabecera) {
 			String nombre = c.strip().toLowerCase(Locale.ROOT);
-			if (!COLUMNAS.contains(nombre)) {
+			if (!COLUMNAS.contains(nombre) && !nombre.equals(FormatosImportacion.ERROR_FORMATO)) {
 				desconocidas.add(c);
 			}
 			vistas.add(nombre);

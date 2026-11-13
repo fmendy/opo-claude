@@ -27,6 +27,7 @@ public final class ImportacionDtos {
 	/**
 	 * @param id                lote
 	 * @param nombreFichero     fichero subido
+	 * @param formato           CSV, EXCEL, AIKEN o GIFT
 	 * @param estado            VALIDADA, IMPORTANDO o IMPORTADA
 	 * @param filasTotales      filas de datos
 	 * @param filasCorrectas    filas que se importarán (o se importaron)
@@ -35,7 +36,7 @@ public final class ImportacionDtos {
 	 * @param fecha             subida
 	 * @param fechaConfirmacion confirmación
 	 */
-	public record Lote(Long id, String nombreFichero, String estado, int filasTotales, int filasCorrectas,
+	public record Lote(Long id, String nombreFichero, String formato, String estado, int filasTotales, int filasCorrectas,
 			int filasErroneas, int filasImportadas, Instant fecha, Instant fechaConfirmacion) {
 	}
 

@@ -546,7 +546,7 @@ export interface paths {
         /** Mis importaciones recientes */
         get: operations["listarImportaciones"];
         put?: never;
-        /** Sube un CSV y lo valida sin crear preguntas */
+        /** Sube un CSV, Excel, Aiken o GIFT y lo valida sin crear preguntas */
         post: operations["subirImportacion"];
         delete?: never;
         options?: never;
@@ -1110,6 +1110,23 @@ export interface paths {
         };
         /** Plantilla CSV para importar preguntas */
         get: operations["plantillaImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/exportar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exporta mis preguntas (o todas, si eres administrador) en CSV, Excel, Aiken o GIFT */
+        get: operations["exportarPreguntas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2218,6 +2235,7 @@ export interface components {
             /** Format: int64 */
             id?: number;
             nombreFichero?: string;
+            formato?: string;
             estado?: string;
             /** Format: int32 */
             filasTotales?: number;
@@ -3934,7 +3952,11 @@ export interface operations {
     };
     subirImportacion: {
         parameters: {
-            query?: never;
+            query?: {
+                formato?: string;
+                temaIds?: number[];
+                categoriaIds?: number[];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -4802,6 +4824,29 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+        };
+    };
+    exportarPreguntas: {
+        parameters: {
+            query?: {
+                formato?: string;
+                todas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };

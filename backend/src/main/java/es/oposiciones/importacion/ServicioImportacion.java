@@ -35,6 +35,7 @@ import es.oposiciones.importacion.ImportacionDtos.Incidencia;
 import es.oposiciones.importacion.ImportacionDtos.Lote;
 import es.oposiciones.importacion.ImportacionDtos.VistaPrevia;
 import es.oposiciones.importacion.ImportacionLote.EstadoImportacion;
+import es.oposiciones.importacion.ImportacionLote.FormatoImportacion;
 import es.oposiciones.importacion.LectorCsv.Fichero;
 import es.oposiciones.importacion.LectorCsv.Fila;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaPeticion;
@@ -164,21 +165,31 @@ public class ServicioImportacion {
 	 * propia transacción de lectura (un error de negocio no debe anular las demás); solo se
 	 * guarda el lote al final.
 	 *
+	 * Excel, Aiken y GIFT se traducen antes al CSV canónico, que es lo que se guarda.
+	 *
 	 * @param nombreFichero nombre original
 	 * @param contenido     bytes del fichero
+	 * @param formato       CSV, EXCEL, AIKEN o GIFT ({@code null}: según la extensión)
+	 * @param temaIds       temas para las filas que no los indican (Aiken y GIFT no los tienen)
+	 * @param categoriaIds  categorías para las filas que no las indican
 	 * @return vista previa
 	 */
 	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
-	public VistaPrevia subir(String nombreFichero, byte[] contenido) {
+	public VistaPrevia subir(String nombreFichero, byte[] contenido, String formato, List<Long> temaIds,
+			List<Long> categoriaIds) {
 		long usuario = UsuarioActual.id();
-		String texto = LectorCsv.decodificar(contenido);
+		FormatoImportacion f = FormatosImportacion.detectar(nombreFichero, formato);
+		FormatosImportacion.Comunes comunes = new FormatosImportacion.Comunes(ids(temaIds), ids(categoriaIds));
+		String texto = f == FormatoImportacion.CSV && comunes.equals(FormatosImportacion.Comunes.NINGUNO)
+				? LectorCsv.decodificar(contenido)
+				: FormatosImportacion.aCsv(f, contenido, comunes);
 		Fichero fichero = LectorCsv.leer(texto);
 		if (fichero.filas().isEmpty()) {
 			throw ErrorNegocio.reglaIncumplida("sin-filas", "El fichero solo tiene la cabecera.");
 		}
 		List<Analisis> analisis = analizar(fichero, usuario);
 		return transaccion.execute(s -> {
-			ImportacionLote lote = new ImportacionLote(usuario, nombreLimpio(nombreFichero), fichero.separador());
+			ImportacionLote lote = new ImportacionLote(f, usuario, nombreLimpio(nombreFichero), fichero.separador());
 			lote.fijarRecuento(analisis.size(), (int) analisis.stream().filter(a -> a.peticion() != null).count());
 			lotes.saveAndFlush(lote);
 			jdbc.sql("INSERT INTO importacion_fichero (lote_id, contenido) VALUES (?, ?)").params(lote.getId(), texto)
@@ -285,12 +296,20 @@ public class ServicioImportacion {
 						(f.get("columna") == null ? "" : f.get("columna") + ": ") + f.get("mensaje"),
 						(x, y) -> x + " | " + y));
 		Fichero fichero = LectorCsv.leer(contenido(id));
+		// La columna interna de los formatos traducidos no se devuelve: su motivo va en «errores»
+		int interna = fichero.cabecera().indexOf(FormatosImportacion.ERROR_FORMATO);
 		List<String> cabecera = new ArrayList<>(fichero.cabecera());
+		if (interna >= 0) {
+			cabecera.remove(interna);
+		}
 		cabecera.add("errores");
 		List<List<String>> filas = fichero.filas().stream().filter(f -> mensajes.containsKey(f.numero())).map(f -> {
 			List<String> valores = new ArrayList<>(f.originales());
 			while (valores.size() < fichero.cabecera().size()) {
 				valores.add("");
+			}
+			if (interna >= 0) {
+				valores.remove(interna);
 			}
 			valores.add(mensajes.get(f.numero()));
 			return (List<String>) valores;
@@ -391,7 +410,7 @@ public class ServicioImportacion {
 	}
 
 	private static Lote aDto(ImportacionLote l) {
-		return new Lote(l.getId(), l.getNombreFichero(), l.getEstado().name(), l.getFilasTotales(),
+		return new Lote(l.getId(), l.getNombreFichero(), l.getFormato().name(), l.getEstado().name(), l.getFilasTotales(),
 				l.getFilasCorrectas(), l.getFilasErroneas(), l.getFilasImportadas(), l.getFechaCreacion(),
 				l.getFechaConfirmacion());
 	}
@@ -402,6 +421,10 @@ public class ServicioImportacion {
 			return "importacion.csv";
 		}
 		return limpio.length() > 255 ? limpio.substring(0, 255) : limpio;
+	}
+
+	private static String ids(List<Long> ids) {
+		return ids == null ? "" : String.join("|", ids.stream().distinct().map(String::valueOf).toList());
 	}
 
 	private static String texto(Object valor) {

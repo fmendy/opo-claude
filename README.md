@@ -162,6 +162,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Portada | — | Con sesión es el panel del usuario: exámenes recientes o en curso, progreso por oposición y, de cada oposición, su convocatoria más reciente (plazas y plazo de solicitud) | La convocatoria guarda el plazo como texto; marcar «abierta» exigirá fechas estructuradas |
 | Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
 | Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
+| Excel, Aiken y GIFT | importadores por formato | Cada formato se traduce al CSV canónico de la plantilla y sigue el mismo camino (vista previa, confirmación, informe de errores); lo intraducible va en una columna interna `error_formato` | Una sola validación y un solo informe para los cuatro formatos |
+| GIFT | todos los tipos de Moodle | Opción múltiple con una correcta, verdadero/falso y ensayo (como desarrollo); numéricas, emparejamiento, respuesta corta y varias correctas se rechazan por pregunta | Son los tipos que existen en la aplicación |
+| Temas en Aiken y GIFT | — | Al subir se pueden elegir temas y categorías comunes, que se aplican a las filas que no traen los suyos | Esos formatos no tienen campo para el temario |
+| Exportación | — | `GET /importaciones/exportar?formato=&todas=` con las preguntas propias (todas, solo administradores) en CSV, Excel, Aiken o GIFT; CSV y Excel con ids, reimportables; no se exportan las de `solo_en_examen` | Copia de seguridad y paso a Moodle; las de supuesto no tienen sentido sueltas |
 
 ## Estado
 
@@ -199,7 +203,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 2 | Marcadores y notas personales por pregunta: en la práctica y el repaso, modo «Mis marcadas» y pantalla `/repaso/guardadas` | Hecho |
 | 3 | Dificultad automática (tarea diaria y «Recalcular ahora», rangos editables en `/admin/dificultad`), ficha de respuestas en el editor de preguntas y dificultad visible al practicar | Hecho |
 | 4 | Vigencia de normas (marcar modificada o derogar → preguntas a revisión, filtro y aviso) y detección de duplicados al escribir una pregunta | Hecho |
-| 5 | Importación desde Excel, Aiken y GIFT, y exportación | Pendiente |
+| 5 | Importación desde Excel, Aiken y GIFT, y exportación en los cuatro formatos (`/importar`) | Hecho |
 | 6 | Gamificación ligera: racha, objetivo diario, medallas | Pendiente |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y

@@ -25,7 +25,7 @@ function pintar() {
 describe('Importar', () => {
   beforeEach(() => {
     vi.spyOn(cliente.api, 'GET').mockImplementation((async (ruta: string) => ({
-      data: ruta === '/api/v1/importaciones' ? [] : vista,
+      data: ruta === '/api/v1/importaciones/{id}' ? vista : [],
       response: new Response(null, { status: 200 }),
     })) as never)
   })
@@ -40,8 +40,8 @@ describe('Importar', () => {
     pintar()
 
     const fichero = new File(['enunciado;opcion_1\n'], 'preguntas.csv', { type: 'text/csv' })
-    await userEvent.upload(screen.getByLabelText('Subir fichero CSV', { selector: 'input' }), fichero)
-    expect(subir).toHaveBeenCalledWith('/api/v1/importaciones', 'fichero', fichero)
+    await userEvent.upload(screen.getByLabelText('Subir fichero', { selector: 'input' }), fichero)
+    expect(subir).toHaveBeenCalledWith('/api/v1/importaciones', 'fichero', fichero, { formato: '', temaIds: [], categoriaIds: [] })
 
     const tabla = await screen.findByRole('table')
     const filas = within(tabla).getAllByRole('row')
@@ -54,5 +54,25 @@ describe('Importar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Importar 1 pregunta' }))
     expect(post).toHaveBeenCalledWith('/api/v1/importaciones/{id}/confirmar', { params: { path: { id: 5 } } })
     expect(await screen.findByText(/Importando en segundo plano \(1 filas válidas\)/)).toBeInTheDocument()
+  })
+
+  it('en Aiken y GIFT cuenta por preguntas y envía el formato elegido', async () => {
+    const aiken = { ...vista, lote: { ...vista.lote, formato: 'AIKEN' } }
+    const subir = vi.spyOn(cliente, 'subirFichero').mockResolvedValue(aiken)
+    vi.spyOn(cliente.api, 'GET').mockImplementation((async (ruta: string) => ({
+      data: ruta === '/api/v1/importaciones/{id}' ? aiken : [],
+      response: new Response(null, { status: 200 }),
+    })) as never)
+    pintar()
+
+    await userEvent.selectOptions(screen.getByLabelText('Formato', { selector: 'select' }), 'AIKEN')
+    const fichero = new File(['Pregunta\nA. Uno\nB. Dos\nANSWER: A\n'], 'moodle.txt', { type: 'text/plain' })
+    await userEvent.upload(screen.getByLabelText('Subir fichero', { selector: 'input' }), fichero)
+    expect(subir).toHaveBeenCalledWith('/api/v1/importaciones', 'fichero', fichero, { formato: 'AIKEN', temaIds: [], categoriaIds: [] })
+
+    const tabla = await screen.findByRole('table')
+    expect(within(tabla).getByRole('columnheader', { name: 'Pregunta' })).toBeInTheDocument()
+    // La fila 2 del CSV canónico es la pregunta 1
+    expect(within(tabla).getAllByRole('row')[1]).toHaveTextContent(String(vista.incidencias[0]!.fila - 1))
   })
 })

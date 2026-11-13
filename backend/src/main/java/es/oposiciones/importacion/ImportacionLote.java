@@ -118,12 +118,13 @@ public class ImportacionLote extends EntidadAuditable {
 	private Instant fechaConfirmacion;
 
 	/**
+	 * @param formato       formato del fichero subido
 	 * @param usuarioId     quien importa
 	 * @param nombreFichero nombre del fichero
-	 * @param separador     separador detectado
+	 * @param separador     separador detectado (del CSV canónico si se tradujo de otro formato)
 	 */
-	ImportacionLote(Long usuarioId, String nombreFichero, char separador) {
-		this.formato = FormatoImportacion.CSV;
+	ImportacionLote(FormatoImportacion formato, Long usuarioId, String nombreFichero, char separador) {
+		this.formato = formato;
 		this.usuarioId = usuarioId;
 		this.nombreFichero = nombreFichero;
 		this.separador = String.valueOf(separador);
