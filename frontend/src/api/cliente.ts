@@ -26,7 +26,7 @@ export class ErrorApi extends Error {
 let refrescoEnCurso: Promise<boolean> | null = null
 
 /** Rota el token de refresco una sola vez aunque fallen varias peticiones a la vez. */
-async function refrescarSesion(): Promise<boolean> {
+export async function refrescarSesion(): Promise<boolean> {
   const { tokenRefresco, iniciar, cerrar } = useSesion.getState()
   if (!tokenRefresco) return false
   refrescoEnCurso ??= (async () => {

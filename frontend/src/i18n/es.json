@@ -16,7 +16,8 @@
     "importar": "Importar preguntas",
     "misPreguntas": "Mis preguntas",
     "admin": "Administración",
-    "repaso": "Repaso"
+    "repaso": "Repaso",
+    "empresa": "Mi empresa"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -421,6 +422,10 @@
       "dificultad": {
         "titulo": "Dificultad",
         "texto": "Rangos de acierto y recálculo de la dificultad."
+      },
+      "empresas": {
+        "titulo": "Empresas",
+        "texto": "Verificar, rechazar o suspender academias y preparadores."
       }
     },
     "oposiciones": "Oposiciones",
@@ -511,7 +516,9 @@
     "confirmarModificada": "Sí, sus preguntas a revisión",
     "preguntasARevisar_one": "{{count}} pregunta pasa a revisión de vigencia.",
     "preguntasARevisar_other": "{{count}} preguntas pasan a revisión de vigencia.",
-    "modificadaEl": "Modificada el {{fecha}}"
+    "modificadaEl": "Modificada el {{fecha}}",
+    "pendientesEmpresas_one": "{{count}} pendiente de verificar",
+    "pendientesEmpresas_other": "{{count}} pendientes de verificar"
   },
   "seleccion": {
     "todos": "Todos",
@@ -834,5 +841,57 @@
         "descripcion": "Lleva 100 preguntas a la última caja del repaso."
       }
     }
+  },
+  "empresa": {
+    "titulo": "Mi empresa",
+    "explicacion": "Si eres una academia o un preparador, registra tu empresa. La revisaremos y, cuando esté verificada, podrás crear grupos, invitar a tus alumnos y preparar preguntas y exámenes solo para ellos.",
+    "enlaceCuenta": "Mi empresa (academias y preparadores)",
+    "registrar": "Registrar mi empresa",
+    "registrarOtra": "Registrar otra empresa",
+    "enviarSolicitud": "Enviar solicitud",
+    "nombre": "Nombre comercial",
+    "nif": "NIF o CIF",
+    "ayudaNif": "De la empresa o, si eres autónomo, tu NIF. Solo lo verá el equipo de administración.",
+    "ayudaNifFijo": "No se puede cambiar en una empresa verificada.",
+    "descripcion": "Descripción",
+    "ayudaDescripcion": "Opcional: qué oposiciones preparáis, web, ciudad… Nos ayuda a verificarla.",
+    "solicitada": "solicitada el {{fecha}}",
+    "motivo": "Motivo",
+    "editar": "Editar datos",
+    "corregir": "Corregir y reenviar",
+    "miembros": "Miembros",
+    "nickGestor": "Nick del nuevo gestor",
+    "ayudaGestor": "Debe tener ya cuenta en la aplicación. Podrá gestionar grupos, preguntas y plantillas de la empresa.",
+    "anadirGestor": "Añadir gestor",
+    "salir": "Salir de la empresa",
+    "estados": {
+      "PENDIENTE_VERIFICACION": "Pendiente de verificación",
+      "VERIFICADA": "Verificada",
+      "RECHAZADA": "Rechazada",
+      "SUSPENDIDA": "Suspendida"
+    },
+    "textoEstado": {
+      "PENDIENTE_VERIFICACION": "Estamos revisando la solicitud. Te avisaremos cuando esté verificada.",
+      "VERIFICADA": "La empresa está verificada: ya puedes usar las funciones de empresa.",
+      "RECHAZADA": "No hemos podido verificarla. Corrige los datos según el motivo y vuelve a enviarla.",
+      "SUSPENDIDA": "La empresa está suspendida y sus funciones no están disponibles. Escríbenos si crees que es un error."
+    },
+    "roles": {
+      "PROPIETARIO": "propietario",
+      "GESTOR": "gestor"
+    }
+  },
+  "adminEmpresas": {
+    "titulo": "Empresas",
+    "explicacion": "Comprueba que cada academia o preparador existe antes de verificarla. Al verificarla, sus miembros reciben el rol de empresa; al suspenderla, lo pierden.",
+    "filtro": "Estado",
+    "vacia": "No hay empresas en este estado.",
+    "propietario": "propietario: {{nick}}",
+    "verificar": "Verificar",
+    "reactivar": "Reactivar",
+    "rechazar": "Rechazar",
+    "suspender": "Suspender",
+    "motivo": "Motivo",
+    "ayudaMotivo": "Lo verá el propietario de la empresa."
   }
 }

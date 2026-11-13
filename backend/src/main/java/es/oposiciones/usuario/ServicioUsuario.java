@@ -2,6 +2,8 @@ package es.oposiciones.usuario;
 
 import java.time.Clock;
 import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,6 +62,46 @@ public class ServicioUsuario {
 	@Transactional(readOnly = true)
 	public Usuario obtener(long id) {
 		return usuarios.findById(id).orElseThrow(() -> ErrorNegocio.noEncontrado("usuario", id));
+	}
+
+	/**
+	 * @param nick nick exacto
+	 * @return usuario con ese nick
+	 * @throws ErrorNegocio 404 si no existe
+	 */
+	@Transactional(readOnly = true)
+	public Usuario obtenerPorNick(String nick) {
+		return usuarios.findByNick(nick.strip()).orElseThrow(() -> ErrorNegocio.noEncontrado("usuario", nick));
+	}
+
+	/**
+	 * @param ids ids de usuario
+	 * @return nick de cada uno
+	 */
+	@Transactional(readOnly = true)
+	public Map<Long, String> nicks(Collection<Long> ids) {
+		Map<Long, String> resultado = new HashMap<>();
+		usuarios.findAllById(ids).forEach(u -> resultado.put(u.getId(), u.getNick()));
+		return resultado;
+	}
+
+	/**
+	 * Da o quita un rol (cambio auditado en el historial del usuario). No hace nada si ya
+	 * estaba así.
+	 *
+	 * @param usuarioId usuario
+	 * @param rol       rol
+	 * @param tener     si debe tenerlo
+	 */
+	@Transactional
+	public void cambiarRol(long usuarioId, CodigoRol rol, boolean tener) {
+		Usuario u = obtener(usuarioId);
+		boolean tiene = u.getRoles().stream().anyMatch(r -> r.getId() == rol.id());
+		if (tener && !tiene) {
+			u.getRoles().add(roles.getReferenceById(rol.id()));
+		} else if (!tener && tiene) {
+			u.getRoles().removeIf(r -> r.getId() == rol.id());
+		}
 	}
 
 	/**

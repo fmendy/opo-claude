@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookMarked, FileUp } from 'lucide-react'
+import { BookMarked, Building2, FileUp } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { api, exigir } from '@/api/cliente'
@@ -47,6 +47,12 @@ export function Cuenta() {
         className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
       >
         <FileUp aria-hidden className="size-5 text-marca" /> {t('nav.importar')}
+      </Link>
+      <Link
+        to="/empresa"
+        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
+      >
+        <Building2 aria-hidden className="size-5 text-marca" /> {t('empresa.enlaceCuenta')}
       </Link>
     </div>
   )

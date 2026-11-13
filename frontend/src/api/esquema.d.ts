@@ -112,6 +112,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/empresas/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detalle de una empresa de la que soy miembro */
+        get: operations["obtenerEmpresa"];
+        /** El propietario corrige los datos (si estaba rechazada, se reenvía) */
+        put: operations["modificarEmpresa"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/temas/{id}": {
         parameters: {
             query?: never;
@@ -623,6 +641,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/empresas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Solicita el alta de una empresa (queda pendiente de verificación) */
+        post: operations["solicitarEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{id}/gestores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** El propietario añade un gestor por su nick */
+        post: operations["anadirGestorEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/telegram/iniciar": {
         parameters: {
             query?: never;
@@ -824,6 +876,57 @@ export interface paths {
         put?: never;
         /** Crea un examen oficial */
         post: operations["adminCrearExamenOficial"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/empresas/{id}/verificar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verifica una empresa pendiente o reactiva una suspendida */
+        post: operations["adminVerificarEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/empresas/{id}/suspender": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suspende una empresa verificada con un motivo */
+        post: operations["adminSuspenderEmpresa"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/empresas/{id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechaza una empresa pendiente con un motivo */
+        post: operations["adminRechazarEmpresa"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1340,6 +1443,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/empresas/mias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Empresas a las que pertenezco, con mi rol */
+        get: operations["misEmpresas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cuenta": {
         parameters: {
             query?: never;
@@ -1561,6 +1681,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/empresas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Empresas, filtrables por estado (las más antiguas primero) */
+        get: operations["adminListarEmpresas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/auditoria": {
         parameters: {
             query?: never;
@@ -1590,6 +1727,23 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/empresas/{id}/miembros/{usuarioId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Quita un gestor (el propietario o el propio gestor) */
+        delete: operations["quitarMiembroEmpresa"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1785,6 +1939,38 @@ export interface components {
             total?: number;
             /** Format: date-time */
             guardado?: string;
+        };
+        PeticionEmpresa: {
+            nombre: string;
+            identificadorFiscal: string;
+            descripcion?: string;
+            /** Format: int64 */
+            version?: number;
+        };
+        EmpresaDto: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            identificadorFiscal?: string;
+            descripcion?: string;
+            estado?: string;
+            motivoEstado?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: date-time */
+            fechaVerificacion?: string;
+            miRol?: string;
+            miembros?: components["schemas"]["Miembro"][];
+            /** Format: int64 */
+            version?: number;
+        };
+        Miembro: {
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            rol?: string;
+            /** Format: date-time */
+            desde?: string;
         };
         TemaPeticion: {
             /** Format: int64 */
@@ -2325,6 +2511,9 @@ export interface components {
             guardarComoPlantilla?: boolean;
             visibilidad?: string;
         };
+        PeticionGestor: {
+            nick: string;
+        };
         InicioTelegram: {
             token?: string;
             enlace?: string;
@@ -2383,6 +2572,9 @@ export interface components {
             norma?: components["schemas"]["NormaDto"];
             /** Format: int32 */
             afectadas?: number;
+        };
+        PeticionMotivo: {
+            motivo: string;
         };
         DiaRepaso: {
             /** Format: date */
@@ -2745,6 +2937,17 @@ export interface components {
             /** Format: int64 */
             otrasVersiones?: number;
         };
+        PaginaEmpresaDto: {
+            contenido?: components["schemas"]["EmpresaDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
         EntradaHistorial: {
             /** Format: int64 */
             revision?: number;
@@ -3044,6 +3247,54 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EstadoGuardado"];
+                };
+            };
+        };
+    };
+    obtenerEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    modificarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEmpresa"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
                 };
             };
         };
@@ -4184,6 +4435,56 @@ export interface operations {
             };
         };
     };
+    solicitarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEmpresa"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    anadirGestorEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionGestor"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
     iniciarTelegram: {
         parameters: {
             query?: never;
@@ -4543,6 +4844,80 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ExamenOficialDto"];
+                };
+            };
+        };
+    };
+    adminVerificarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    adminSuspenderEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMotivo"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
+                };
+            };
+        };
+    };
+    adminRechazarEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMotivo"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"];
                 };
             };
         };
@@ -5239,6 +5614,26 @@ export interface operations {
             };
         };
     };
+    misEmpresas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmpresaDto"][];
+                };
+            };
+        };
+    };
     miCuenta: {
         parameters: {
             query?: never;
@@ -5534,6 +5929,34 @@ export interface operations {
             };
         };
     };
+    adminListarEmpresas: {
+        parameters: {
+            query?: {
+                estado?: "PENDIENTE_VERIFICACION" | "VERIFICADA" | "RECHAZADA" | "SUSPENDIDA";
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaEmpresaDto"];
+                };
+            };
+        };
+    };
     entidades: {
         parameters: {
             query?: never;
@@ -5574,6 +5997,27 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["EntradaHistorial"][];
                 };
+            };
+        };
+    };
+    quitarMiembroEmpresa: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                usuarioId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

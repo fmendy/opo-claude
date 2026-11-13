@@ -168,6 +168,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Exportación | — | `GET /importaciones/exportar?formato=&todas=` con las preguntas propias (todas, solo administradores) en CSV, Excel, Aiken o GIFT; CSV y Excel con ids, reimportables; no se exportan las de `solo_en_examen` | Copia de seguridad y paso a Moodle; las de supuesto no tienen sentido sueltas |
 | Racha, objetivo y medallas | — | Se calculan al consultar `GET /api/v1/progreso` a partir de `respuesta_usuario`, `intento_examen` y `repaso_pregunta`; solo se guardan las preferencias (`preferencia_progreso`) y las medallas conseguidas (`medalla_usuario`), sin Envers. La racha cuenta días con alguna respuesta y sigue viva hasta que acaba el día | No hace falta un proceso aparte ni tocar el registro de respuestas; datos personales de uso |
 | Progreso por oposición | barra de progreso | Preguntas visibles sueltas de test de la oposición acertadas al menos una vez, sobre el total | Distinto del porcentaje de acierto de las estadísticas: mide cuánto del banco se ha cubierto |
+| Alta de empresas | registro por la web pendiente de verificación | Cualquier usuario registrado solicita el alta (`POST /api/v1/empresas`) y queda como propietario; NIF, NIE o CIF validado con su carácter de control y reservado mientras la empresa no esté rechazada; una sola solicitud pendiente por usuario. El administrador verifica, rechaza con motivo (el propietario corrige y se reenvía) o suspende (y reactiva) | Sin registro por email, la cuenta ya existe por Telegram; el identificador evita duplicados y suplantaciones |
+| Rol EMPRESA | rol del usuario | Se sincroniza solo: lo tiene quien pertenece a alguna empresa verificada (cambio auditado en `usuario_rol`). Los permisos de empresa se comprueban contra la pertenencia guardada, no contra el token; la web renueva el token al detectar el cambio | El JWT dura 15 minutos y un rol retirado no debe seguir valiendo |
+| Gestores | `empresa_usuario` (propietario, gestor) | El propietario añade gestores por nick (solo con la empresa verificada) y los quita; un gestor puede salir; el propietario no. Catálogo `cat_rol_empresa`, con Envers | Varias personas de una academia sin compartir cuenta |
+| Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 
 ## Estado
 
@@ -207,6 +211,16 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 4 | Vigencia de normas (marcar modificada o derogar → preguntas a revisión, filtro y aviso) y detección de duplicados al escribir una pregunta | Hecho |
 | 5 | Importación desde Excel, Aiken y GIFT, y exportación en los cuatro formatos (`/importar`) | Hecho |
 | 6 | Gamificación ligera: racha, objetivo diario, medallas por hitos y progreso por oposición, activable por usuario (`/progreso` y tarjeta en el inicio) | Hecho |
+
+**Fase 4 (Empresas y grupos)** — en la rama `fase-4`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Registro y verificación de empresas, gestores y rol EMPRESA (`/empresa`, `/admin/empresas`); prueba de que toda la administración es solo para administradores | Hecho |
+| 2 | Grupos e invitaciones | Pendiente |
+| 3 | Preguntas y categorías privadas de empresa, publicar y despublicar | Pendiente |
+| 4 | Categorías favoritas y plantillas asignadas a grupos | Pendiente |
+| 5 | Panel de estadísticas por grupo y alumno | Pendiente |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,
