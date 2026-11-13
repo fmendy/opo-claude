@@ -4,6 +4,24 @@
  */
 
 export interface paths {
+    "/api/v1/progreso/preferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preferencias de motivación */
+        get: operations["preferenciasProgreso"];
+        /** Activa o desactiva la motivación y fija el objetivo diario */
+        put: operations["cambiarPreferenciasProgreso"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}": {
         parameters: {
             query?: never;
@@ -863,6 +881,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/progreso": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Racha, objetivo diario, medallas y progreso por oposición */
+        get: operations["miProgreso"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}/versiones": {
         parameters: {
             query?: never;
@@ -1564,6 +1599,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        PeticionPreferencias: {
+            activa: boolean;
+            /** Format: int32 */
+            objetivoDiario: number;
+        };
+        Preferencias: {
+            activa?: boolean;
+            /** Format: int32 */
+            objetivoDiario?: number;
+        };
         FundamentoPeticion: {
             /** Format: int64 */
             normaId: number;
@@ -2357,6 +2402,48 @@ export interface components {
             cajas?: number[];
             proximosDias?: components["schemas"]["DiaRepaso"][];
         };
+        Dia: {
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            respuestas?: number;
+            objetivoCumplido?: boolean;
+        };
+        Medalla: {
+            codigo?: string;
+            /** Format: int64 */
+            umbral?: number;
+            /** Format: int64 */
+            valor?: number;
+            /** Format: date-time */
+            fecha?: string;
+            nueva?: boolean;
+        };
+        Progreso: {
+            preferencias?: components["schemas"]["Preferencias"];
+            zona?: string;
+            /** Format: int32 */
+            hoy?: number;
+            /** Format: int32 */
+            racha?: number;
+            rachaEnRiesgo?: boolean;
+            /** Format: int32 */
+            mejorRacha?: number;
+            semana?: components["schemas"]["Dia"][];
+            medallas?: components["schemas"]["Medalla"][];
+            oposiciones?: components["schemas"]["ProgresoOposicion"][];
+        };
+        ProgresoOposicion: {
+            /** Format: int64 */
+            oposicionId?: number;
+            titulo?: string;
+            /** Format: int64 */
+            acertadas?: number;
+            /** Format: int64 */
+            total?: number;
+            /** Format: double */
+            porcentaje?: number;
+        };
         PaginaPreguntaResumen: {
             contenido?: components["schemas"]["PreguntaResumen"][];
             /** Format: int32 */
@@ -2681,6 +2768,50 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    preferenciasProgreso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Preferencias"];
+                };
+            };
+        };
+    };
+    cambiarPreferenciasProgreso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionPreferencias"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Preferencias"];
+                };
+            };
+        };
+    };
     obtenerPregunta: {
         parameters: {
             query?: never;
@@ -4482,6 +4613,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ResumenRepaso"];
+                };
+            };
+        };
+    };
+    miProgreso: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Progreso"];
                 };
             };
         };

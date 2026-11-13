@@ -11,6 +11,8 @@ import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { formatear } from '@/lib/formato'
 import { zonaUsuario } from '@/lib/repaso'
 import { MisIntentos } from '@/componentes/examen/MisIntentos'
+import { TarjetaRacha } from '@/componentes/Motivacion'
+import { useProgreso } from '@/lib/progreso'
 
 type Oposicion = components['schemas']['OposicionDto']
 
@@ -158,9 +160,11 @@ function Panel() {
   const cifras = resumen.data?.cifras
   const grupos = (porOposicion.data ?? []).filter((g) => (g.cifras?.respuestas ?? 0) > 0)
   const pendientes = repaso.data?.pendientesHoy ?? 0
+  const progreso = useProgreso()
 
   return (
     <div className="space-y-6">
+      {progreso.data && <TarjetaRacha progreso={progreso.data} enlace />}
       {(repaso.data?.total ?? 0) > 0 && (
         <Tarjeta className="flex flex-wrap items-center gap-4">
           <Repeat aria-hidden className="size-8 shrink-0 text-marca" />

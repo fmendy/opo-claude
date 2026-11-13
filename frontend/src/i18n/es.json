@@ -739,5 +739,100 @@
     "ultimoCalculo": "Último recálculo: {{fecha}}.",
     "nuncaCalculada_one": "Aún no se ha recalculado: hace falta {{count}} respuesta.",
     "nuncaCalculada_other": "Aún no se ha recalculado: hacen falta {{count}} respuestas."
+  },
+  "progreso": {
+    "titulo": "Racha y medallas",
+    "racha_one": "{{count}} día de racha",
+    "racha_other": "{{count}} días de racha",
+    "sinRacha": "Empieza hoy tu racha",
+    "enRiesgo": "Responde hoy alguna pregunta para no perder la racha.",
+    "mejorRacha_one": "Tu mejor racha: {{count}} día",
+    "mejorRacha_other": "Tu mejor racha: {{count}} días",
+    "verMedallas": "Medallas y progreso",
+    "objetivoHoy": "Objetivo de hoy",
+    "deObjetivo": "{{hoy}} de {{objetivo}} preguntas",
+    "objetivoCumplido": "¡Cumplido! {{hoy}} de {{objetivo}}",
+    "ultimosDias": "Últimos 7 días",
+    "diaCumplido": "objetivo cumplido",
+    "diaEstudiado": "estudiaste",
+    "diaSinEstudiar": "sin estudiar",
+    "respuestas_one": "{{count}} respuesta",
+    "respuestas_other": "{{count}} respuestas",
+    "nuevas_one": "¡Nueva medalla: {{nombres}}!",
+    "nuevas_other": "¡{{count}} medallas nuevas: {{nombres}}!",
+    "nueva": "¡Nueva!",
+    "tituloMedallas": "Medallas",
+    "conseguidas": "{{n}} de {{total}} conseguidas",
+    "conseguidaEl": "Conseguida el {{fecha}}",
+    "avanceDe": "Avance hacia {{nombre}}",
+    "tituloOposiciones": "Progreso por oposición",
+    "explicacionOposiciones": "Preguntas del banco de cada oposición que has acertado al menos una vez.",
+    "sinOposiciones": "Aún no has acertado preguntas de ninguna oposición.",
+    "practicar": "Practica ahora",
+    "acertadasEn": "Preguntas acertadas en {{nombre}}",
+    "acertadasDe": "{{acertadas}} de {{total}} preguntas",
+    "preferencias": "Preferencias",
+    "activar": "Mostrar racha, objetivo diario y medallas",
+    "objetivoDiario": "Objetivo diario (preguntas)",
+    "ayudaObjetivo": "Entre 1 y 500. Cuenta cualquier respuesta: práctica, repaso o exámenes.",
+    "desactivada": "Tienes la racha y las medallas desactivadas. Puedes activarlas cuando quieras.",
+    "medallas": {
+      "PRIMERA_RESPUESTA": {
+        "nombre": "Primer paso",
+        "descripcion": "Responde tu primera pregunta."
+      },
+      "RESPUESTAS_100": {
+        "nombre": "Cien respuestas",
+        "descripcion": "Responde 100 preguntas."
+      },
+      "RESPUESTAS_1000": {
+        "nombre": "Mil respuestas",
+        "descripcion": "Responde 1000 preguntas."
+      },
+      "RESPUESTAS_5000": {
+        "nombre": "Cinco mil respuestas",
+        "descripcion": "Responde 5000 preguntas."
+      },
+      "RACHA_3": {
+        "nombre": "Constancia",
+        "descripcion": "Estudia 3 días seguidos."
+      },
+      "RACHA_7": {
+        "nombre": "Una semana",
+        "descripcion": "Estudia 7 días seguidos."
+      },
+      "RACHA_30": {
+        "nombre": "Un mes",
+        "descripcion": "Estudia 30 días seguidos."
+      },
+      "RACHA_100": {
+        "nombre": "Cien días",
+        "descripcion": "Estudia 100 días seguidos."
+      },
+      "OBJETIVO_1": {
+        "nombre": "Objetivo cumplido",
+        "descripcion": "Cumple tu objetivo diario."
+      },
+      "OBJETIVO_30": {
+        "nombre": "Treinta objetivos",
+        "descripcion": "Cumple tu objetivo diario 30 días."
+      },
+      "EXAMEN_1": {
+        "nombre": "Primer examen",
+        "descripcion": "Termina tu primer examen."
+      },
+      "EXAMEN_10": {
+        "nombre": "Diez exámenes",
+        "descripcion": "Termina 10 exámenes."
+      },
+      "DOMINADAS_10": {
+        "nombre": "Diez dominadas",
+        "descripcion": "Lleva 10 preguntas a la última caja del repaso."
+      },
+      "DOMINADAS_100": {
+        "nombre": "Cien dominadas",
+        "descripcion": "Lleva 100 preguntas a la última caja del repaso."
+      }
+    }
   }
 }

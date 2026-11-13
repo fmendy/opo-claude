@@ -166,6 +166,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | GIFT | todos los tipos de Moodle | Opción múltiple con una correcta, verdadero/falso y ensayo (como desarrollo); numéricas, emparejamiento, respuesta corta y varias correctas se rechazan por pregunta | Son los tipos que existen en la aplicación |
 | Temas en Aiken y GIFT | — | Al subir se pueden elegir temas y categorías comunes, que se aplican a las filas que no traen los suyos | Esos formatos no tienen campo para el temario |
 | Exportación | — | `GET /importaciones/exportar?formato=&todas=` con las preguntas propias (todas, solo administradores) en CSV, Excel, Aiken o GIFT; CSV y Excel con ids, reimportables; no se exportan las de `solo_en_examen` | Copia de seguridad y paso a Moodle; las de supuesto no tienen sentido sueltas |
+| Racha, objetivo y medallas | — | Se calculan al consultar `GET /api/v1/progreso` a partir de `respuesta_usuario`, `intento_examen` y `repaso_pregunta`; solo se guardan las preferencias (`preferencia_progreso`) y las medallas conseguidas (`medalla_usuario`), sin Envers. La racha cuenta días con alguna respuesta y sigue viva hasta que acaba el día | No hace falta un proceso aparte ni tocar el registro de respuestas; datos personales de uso |
+| Progreso por oposición | barra de progreso | Preguntas visibles sueltas de test de la oposición acertadas al menos una vez, sobre el total | Distinto del porcentaje de acierto de las estadísticas: mide cuánto del banco se ha cubierto |
 
 ## Estado
 
@@ -204,7 +206,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 3 | Dificultad automática (tarea diaria y «Recalcular ahora», rangos editables en `/admin/dificultad`), ficha de respuestas en el editor de preguntas y dificultad visible al practicar | Hecho |
 | 4 | Vigencia de normas (marcar modificada o derogar → preguntas a revisión, filtro y aviso) y detección de duplicados al escribir una pregunta | Hecho |
 | 5 | Importación desde Excel, Aiken y GIFT, y exportación en los cuatro formatos (`/importar`) | Hecho |
-| 6 | Gamificación ligera: racha, objetivo diario, medallas | Pendiente |
+| 6 | Gamificación ligera: racha, objetivo diario, medallas por hitos y progreso por oposición, activable por usuario (`/progreso` y tarjeta en el inicio) | Hecho |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,
