@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ---- Compilación ----------------------------------------------------------
-FROM eclipse-temurin:21-jdk AS compilacion
+FROM eclipse-temurin:24-jdk AS compilacion
 WORKDIR /src
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
@@ -10,7 +10,7 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests \
     && java -Djarmode=tools -jar target/backend-*.jar extract --layers --launcher --destination target/capas
 
 # ---- Ejecución ------------------------------------------------------------
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:24-jre
 RUN groupadd --system app && useradd --system --gid app --home /app app
 WORKDIR /app
 COPY --from=compilacion /src/target/capas/dependencies/ ./
