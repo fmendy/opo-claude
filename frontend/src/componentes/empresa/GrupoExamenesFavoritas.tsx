@@ -75,7 +75,9 @@ export function ExamenesAsignados({ grupo }: { grupo: Grupo }) {
                     {t(`grupo.plazos.${a.plazo}`)}
                   </Etiqueta>
                   <span className="block text-xs text-texto-suave">
-                    {t('grupo.desdeHasta', { desde: fecha(a.apertura) || t('grupo.sinFecha'), hasta: fecha(a.cierre) || t('grupo.sinFecha') })}
+                    {!a.apertura && !a.cierre
+                      ? t('grupo.sinPlazo')
+                      : t('grupo.desdeHasta', { desde: fecha(a.apertura) || t('grupo.sinFecha'), hasta: fecha(a.cierre) || t('grupo.sinFecha') })}
                   </span>
                 </span>
                 <Boton tamano="sm" variante="fantasma" disabled={quitar.isPending} onClick={() => quitar.mutate(a.id!)}>
@@ -145,7 +147,7 @@ export function Favoritas({ grupo }: { grupo: Grupo }) {
       </h2>
       <Tarjeta className="space-y-3">
         <p className="text-sm text-texto-suave">{t('grupo.explicacionFavoritas')}</p>
-        <ListaSeleccion titulo={t('grupo.favoritas')} elementos={elementos} elegidos={elegidas} cambiar={setElegidas} />
+        <ListaSeleccion titulo={t('grupo.favoritas')} textoVacio={t('grupo.ningunaFavorita')} elementos={elementos} elegidos={elegidas} cambiar={setElegidas} />
         <div className="flex items-center gap-3">
           <Boton type="button" disabled={guardar.isPending} onClick={() => guardar.mutate()}>
             {t('grupo.guardarFavoritas')}

@@ -38,8 +38,10 @@ export function BuscadorPreguntas({
       exigir(await api.GET('/api/v1/preguntas/buscar', { params: { query: { texto: diferido, soloPublicas } } })),
   })
   const opciones = (resultados.data ?? []).filter((p) => !excluir.includes(p.id!))
+  // La lista muestra siempre una opción marcada: si no se ha elegido otra, es la primera
+  const actual = opciones.some((p) => String(p.id) === elegida) ? elegida : String(opciones[0]?.id ?? '')
 
-  const confirmar = (id = elegida) => {
+  const confirmar = (id = actual) => {
     const p = opciones.find((x) => String(x.id) === id)
     if (!p) return
     anadir({ id: p.id!, enunciado: p.enunciado ?? '' })
@@ -61,7 +63,7 @@ export function BuscadorPreguntas({
             id={idLista}
             aria-label={t('examenes.resultadosBusqueda')}
             size={Math.min(8, Math.max(2, opciones.length))}
-            value={elegida}
+            value={actual}
             onChange={(e) => setElegida(e.target.value)}
             onDoubleClick={(e) => confirmar((e.target as HTMLOptionElement).value)}
             onKeyDown={(e) => {
@@ -78,7 +80,7 @@ export function BuscadorPreguntas({
               </option>
             ))}
           </select>
-          <Boton type="button" variante="secundario" tamano="sm" disabled={!elegida} onClick={() => confirmar()}>
+          <Boton type="button" variante="secundario" tamano="sm" disabled={!actual} onClick={() => confirmar()}>
             <Plus /> {t('examenes.anadirElegida')}
           </Boton>
         </div>

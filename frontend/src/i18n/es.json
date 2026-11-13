@@ -974,7 +974,9 @@
     "sinFecha": "sin fecha",
     "favoritas": "Categorías favoritas",
     "explicacionFavoritas": "Tus alumnos podrán practicarlas de una vez desde «Mis grupos». Si las cambias, se aplica al momento.",
-    "guardarFavoritas": "Guardar favoritas"
+    "guardarFavoritas": "Guardar favoritas",
+    "ningunaFavorita": "Ninguna",
+    "sinPlazo": "Sin plazo: abierto siempre"
   },
   "misGrupos": {
     "titulo": "Mis grupos",
