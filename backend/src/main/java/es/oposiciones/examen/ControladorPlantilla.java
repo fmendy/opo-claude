@@ -42,14 +42,27 @@ public class ControladorPlantilla {
 
 	private final ServicioPlantilla servicio;
 	private final ServicioIntento intentos;
+	private final ServicioPdfExamen pdf;
 
 	/**
 	 * @param servicio plantillas
 	 * @param intentos realización de exámenes
+	 * @param pdf      paquete PDF
 	 */
-	public ControladorPlantilla(ServicioPlantilla servicio, ServicioIntento intentos) {
+	public ControladorPlantilla(ServicioPlantilla servicio, ServicioIntento intentos, ServicioPdfExamen pdf) {
 		this.servicio = servicio;
 		this.intentos = intentos;
+		this.pdf = pdf;
+	}
+
+	/**
+	 * @param id plantilla pública o propia
+	 * @return ZIP con el examen, la hoja de respuestas y las soluciones (si es aleatoria, sorteo nuevo)
+	 */
+	@GetMapping(value = "/plantillas/{id}/pdf", produces = "application/zip")
+	@Operation(operationId = "pdfPlantilla", summary = "Examen, hoja de respuestas y soluciones en PDF (ZIP)")
+	public ResponseEntity<byte[]> pdf(@PathVariable long id) {
+		return ControladoresExamenOficial.zip(pdf.plantilla(id), "plantilla-" + id + ".zip");
 	}
 
 	/**

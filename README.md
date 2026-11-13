@@ -140,6 +140,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Exámenes aleatorios | reglas por categoría, tema u oposición | Cada regla tiene un solo ámbito; se sortea con `SecureRandom` sin repetir entre reglas, solo preguntas de test públicas y sueltas; sin bastantes preguntas, 422 con la regla que falla | Examen predecible y sin preguntas que no se pueden responder |
 | Guardar como plantilla | el examen aleatorio | Al generarlo (`guardarComoPlantilla`: guarda las reglas) o después desde el intento (`POST /intentos/{id}/plantilla`: guarda esas preguntas fijas) | Repetir el mismo tipo de examen o exactamente las mismas preguntas |
 | `plantilla_examen_pregunta_aud` | — | V12 añade `orden` a la clave primaria | Envers registra cada pregunta con su posición: al reordenar, la misma pregunta se da de baja y de alta en la misma revisión |
+| PDF de un examen | tres documentos en un paquete | ZIP con `1-examen.pdf`, `2-hoja-de-respuestas.pdf` y `3-soluciones.pdf` (OpenPDF 3); `GET /examenes/oficiales/{id}/pdf` y `GET /plantillas/{id}/pdf`, también sin sesión y con el mismo límite por hora que las preguntas de un examen | Las soluciones ya se obtienen corrigiendo sin sesión; el límite evita el volcado del banco |
+| Numeración y opciones en el PDF | — | Numeración correlativa de todo el examen (la del cuestionario oficial se reinicia por partes); los oficiales conservan el orden de las opciones y las plantillas lo barajan una vez por paquete, compartido por los tres documentos | Que examen, hoja y soluciones casen sin ambigüedad |
+| Explicaciones en las soluciones | — | La explicación que comparten al menos la mitad de las preguntas se imprime una vez («Salvo que se indique otra cosa…») | En los exámenes oficiales todas dicen «respuesta oficial según la plantilla» |
+| Fuentes del PDF | — | Fuentes estándar (Helvetica, WinAnsi) sin incrustar; los caracteres que no cubren se sustituyen por «?» | Cubren todo el español y € « » “ ”; el PDF ocupa unas decenas de KB |
 | Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
 | Exámenes oficiales en los datos de demostración | — | Cuestionarios del INAP (23/05/2026, modelo A, Auxiliar y Administrativo) con la plantilla definitiva | Los cuestionarios de procesos selectivos son actos administrativos publicados; se cita la fuente y se enlaza el PDF. **Pendiente de confirmar** antes de producción que su reutilización está amparada (art. 13 LPI) |
 
@@ -168,7 +172,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 1 | Exámenes oficiales: secciones obligatorias y optativas, preguntas en orden con su número original, catálogo público y gestión; ejercicios reales del INAP en los datos de demostración | Hecho (backend) |
 | 2 | Intentos: modos estudio y simulacro, autoguardado, elección de supuestos, corrección con clave de idempotencia y modo anónimo | Hecho (backend) |
 | 3 | Plantillas de examen (fijas o por reglas) y exámenes aleatorios | Hecho (backend) |
-| 4 | PDF: examen, hoja de respuestas y soluciones | Pendiente |
+| 4 | PDF: examen, hoja de respuestas y soluciones | Hecho (backend) |
 | 5 | Pantallas: catálogo, examen con cronómetro, revisión de resultados, editores | Pendiente |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y

@@ -75,7 +75,8 @@ public class FiltroLimitePeticiones extends OncePerRequestFilter {
 				new Regla("estado-telegram", HttpMethod.POST, List.of("/api/v1/auth/telegram/estado"),
 						p.estadoTelegram(), p.estadoTelegram(), true, MINUTO),
 				// Cada examen completo es un volcado de 100 preguntas: límite por hora
-				new Regla("examenes", HttpMethod.GET, List.of("/api/v1/examenes/oficiales/*/preguntas", "/api/v1/plantillas/*/preguntas"),
+				new Regla("examenes", HttpMethod.GET, List.of("/api/v1/examenes/oficiales/*/preguntas", "/api/v1/plantillas/*/preguntas",
+						"/api/v1/examenes/oficiales/*/pdf", "/api/v1/plantillas/*/pdf"),
 						p.examenesAnonimo(), p.examenesUsuario(), false, HORA),
 				new Regla("intentos", HttpMethod.POST, List.of("/api/v1/intentos", "/api/v1/examenes/aleatorio"),
 						0, p.examenesUsuario(), false, HORA),

@@ -3,7 +3,10 @@ package es.oposiciones.examen;
 import java.net.URI;
 import java.util.List;
 
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +40,18 @@ public final class ControladoresExamenOficial {
 	}
 
 	/**
+	 * @param datos  ZIP
+	 * @param nombre nombre del fichero
+	 * @return descarga
+	 */
+	static ResponseEntity<byte[]> zip(byte[] datos, String nombre) {
+		return ResponseEntity.ok()
+				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(nombre).build().toString())
+				.contentType(MediaType.parseMediaType("application/zip"))
+				.body(datos);
+	}
+
+	/**
 	 * Catálogo público de exámenes oficiales publicados.
 	 */
 	@RestController
@@ -46,14 +61,27 @@ public final class ControladoresExamenOficial {
 
 		private final ServicioExamenOficial servicio;
 		private final ServicioIntento intentos;
+		private final ServicioPdfExamen pdf;
 
 		/**
 		 * @param servicio servicio de exámenes oficiales
 		 * @param intentos realización de exámenes
+		 * @param pdf      paquete PDF
 		 */
-		public Publico(ServicioExamenOficial servicio, ServicioIntento intentos) {
+		public Publico(ServicioExamenOficial servicio, ServicioIntento intentos, ServicioPdfExamen pdf) {
 			this.servicio = servicio;
 			this.intentos = intentos;
+			this.pdf = pdf;
+		}
+
+		/**
+		 * @param id examen
+		 * @return ZIP con el examen, la hoja de respuestas y las soluciones (mismo orden de opciones)
+		 */
+		@GetMapping(value = "/{id}/pdf", produces = "application/zip")
+		@Operation(operationId = "pdfExamenOficial", summary = "Examen, hoja de respuestas y soluciones en PDF (ZIP)")
+		public ResponseEntity<byte[]> pdf(@PathVariable long id) {
+			return ControladoresExamenOficial.zip(pdf.oficial(id), "examen-oficial-" + id + ".zip");
 		}
 
 		/**

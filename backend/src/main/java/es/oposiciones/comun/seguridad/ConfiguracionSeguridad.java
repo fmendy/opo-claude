@@ -72,7 +72,7 @@ public class ConfiguracionSeguridad {
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalogos/**", "/api/v1/oposiciones/**",
 								"/api/v1/convocatorias/**", "/api/v1/categorias/**", "/api/v1/normas",
 								"/api/v1/examenes/oficiales/**", "/api/v1/plantillas", "/api/v1/plantillas/*",
-								"/api/v1/plantillas/*/preguntas").permitAll()
+								"/api/v1/plantillas/*/preguntas", "/api/v1/plantillas/*/pdf").permitAll()
 						// Práctica: anónimos sin guardar nada; con JWT se guardan las respuestas.
 						.requestMatchers(HttpMethod.POST, "/api/v1/preguntas/aleatoria", "/api/v1/preguntas/*/corregir")
 								.permitAll()
