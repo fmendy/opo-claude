@@ -72,7 +72,12 @@
     "pasoConfirmar": "Pulsa «Sí, soy yo»: esta página seguirá sola.",
     "esperandoBot": "Esperando a que abras el bot…",
     "esperandoConfirmacion": "Ya te hemos reconocido: pulsa «Sí, soy yo» en Telegram.",
-    "entrando": "¡Hecho! Entrando…"
+    "entrando": "¡Hecho! Entrando…",
+    "usuariosPrueba": "Usuarios de prueba",
+    "entrarAdmin": "Entrar como administrador",
+    "entrarEmpresa": "Entrar como empresa",
+    "entrarOpositor": "Entrar como opositor",
+    "otroUsuario": "O con cualquier otro usuario:"
   },
   "pregunta": {
     "corregir": "Corregir",
@@ -879,7 +884,16 @@
     "roles": {
       "PROPIETARIO": "propietario",
       "GESTOR": "gestor"
-    }
+    },
+    "grupos": "Grupos",
+    "sinGrupos": "Aún no hay grupos. Crea uno e invita a tus alumnos.",
+    "alumnos_one": "{{count}} alumno",
+    "alumnos_other": "{{count}} alumnos",
+    "invitacionesPendientes_one": "{{count}} invitación pendiente",
+    "invitacionesPendientes_other": "{{count}} invitaciones pendientes",
+    "grupoInactivo": "inactivo",
+    "nuevoGrupo": "Nombre del nuevo grupo",
+    "crearGrupo": "Crear grupo"
   },
   "adminEmpresas": {
     "titulo": "Empresas",
@@ -893,5 +907,48 @@
     "suspender": "Suspender",
     "motivo": "Motivo",
     "ayudaMotivo": "Lo verá el propietario de la empresa."
+  },
+  "grupo": {
+    "volver": "Mi empresa",
+    "alumnos_one": "{{count}} alumno",
+    "alumnos_other": "{{count}} alumnos",
+    "sinAlumnos": "Todavía no hay alumnos. Invítalos por su nick: entrarán cuando acepten.",
+    "desde": "desde el {{fecha}}",
+    "invitaciones": "Invitaciones",
+    "nickInvitado": "Nick del opositor",
+    "ayudaInvitar": "El opositor verá la invitación al entrar y decidirá si acepta. Hasta entonces no compartirá nada con la empresa.",
+    "invitar": "Invitar",
+    "inactivoSinInvitar": "El grupo está inactivo: actívalo para enviar invitaciones.",
+    "cancelarInvitacion": "Retirar",
+    "estadosInvitacion": {
+      "PENDIENTE": "Pendiente",
+      "ACEPTADA": "Aceptada",
+      "RECHAZADA": "Rechazada",
+      "CANCELADA": "Retirada"
+    },
+    "datos": "Datos del grupo",
+    "titulo": "Nombre",
+    "oposicion": "Oposición que prepara",
+    "sinOposicion": "Sin indicar",
+    "descripcion": "Descripción",
+    "activo": "Activo (admite invitaciones)",
+    "ayudaEliminar": "Al borrar el grupo sus alumnos salen de él y se retiran las invitaciones pendientes."
+  },
+  "misGrupos": {
+    "titulo": "Mis grupos",
+    "invitaciones": "Invitaciones",
+    "teInvita": "{{empresa}} te invita al grupo «{{grupo}}».",
+    "alAceptar": "Si aceptas, {{empresa}} podrá ver tus resultados en las preguntas y exámenes relacionados con ella. Puedes salir cuando quieras.",
+    "aceptar": "Aceptar",
+    "rechazar": "Rechazar",
+    "grupos": "Grupos en los que estás",
+    "privacidad": "Cada empresa solo ve tus resultados relacionados con ella, y deja de verlos en cuanto sales del grupo.",
+    "ninguno": "No estás en ningún grupo.",
+    "desde": "desde el {{fecha}}",
+    "salir": "Salir del grupo",
+    "confirmarSalir": "Sí, salir",
+    "avisoInicio_one": "Tienes {{count}} invitación a un grupo",
+    "avisoInicio_other": "Tienes {{count}} invitaciones a grupos",
+    "verInvitaciones": "Ver invitaciones"
   }
 }

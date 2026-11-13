@@ -171,6 +171,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Alta de empresas | registro por la web pendiente de verificación | Cualquier usuario registrado solicita el alta (`POST /api/v1/empresas`) y queda como propietario; NIF, NIE o CIF validado con su carácter de control y reservado mientras la empresa no esté rechazada; una sola solicitud pendiente por usuario. El administrador verifica, rechaza con motivo (el propietario corrige y se reenvía) o suspende (y reactiva) | Sin registro por email, la cuenta ya existe por Telegram; el identificador evita duplicados y suplantaciones |
 | Rol EMPRESA | rol del usuario | Se sincroniza solo: lo tiene quien pertenece a alguna empresa verificada (cambio auditado en `usuario_rol`). Los permisos de empresa se comprueban contra la pertenencia guardada, no contra el token; la web renueva el token al detectar el cambio | El JWT dura 15 minutos y un rol retirado no debe seguir valiendo |
 | Gestores | `empresa_usuario` (propietario, gestor) | El propietario añade gestores por nick (solo con la empresa verificada) y los quita; un gestor puede salir; el propietario no. Catálogo `cat_rol_empresa`, con Envers | Varias personas de una academia sin compartir cuenta |
+| Grupos | `grupo` con `oposicion_id`, `activo` | Los gestiona cualquier miembro (propietario o gestor) de una empresa verificada; para el resto el grupo no existe (404). Borrarlo saca a sus alumnos y retira las invitaciones pendientes. Con Envers | — |
+| Invitaciones | `invitacion_grupo`; el opositor acepta antes de entrar | Por nick (el opositor ya tiene cuenta por Telegram); una pendiente por opositor y grupo; la empresa puede retirarla; no caducan. Un grupo inactivo no admite invitaciones y no se puede aceptar la de una empresa suspendida. Altas, bajas e invitaciones con Envers | Sin email no hay otro modo de localizar al alumno; el historial prueba cuándo hubo consentimiento |
+| «Con qué empresas comparto datos» | el opositor lo ve | `/mis-grupos`: invitaciones pendientes (también avisadas en el inicio) y grupos con su empresa; salir es inmediato | — |
+| Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 
 ## Estado
@@ -217,7 +221,7 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | Bloque | Contenido | Estado |
 |---|---|---|
 | 1 | Registro y verificación de empresas, gestores y rol EMPRESA (`/empresa`, `/admin/empresas`); prueba de que toda la administración es solo para administradores | Hecho |
-| 2 | Grupos e invitaciones | Pendiente |
+| 2 | Grupos e invitaciones: la empresa crea grupos e invita por nick; el opositor acepta, rechaza o sale (`/grupos/:id`, `/mis-grupos`); usuarios de prueba con botón en `/entrar` | Hecho |
 | 3 | Preguntas y categorías privadas de empresa, publicar y despublicar | Pendiente |
 | 4 | Categorías favoritas y plantillas asignadas a grupos | Pendiente |
 | 5 | Panel de estadísticas por grupo y alumno | Pendiente |

@@ -30,6 +30,9 @@ class DatosDemostracionTest extends PruebaIntegracion {
 	@Autowired
 	private DatosDemostracion datos;
 
+	@Autowired
+	private UsuariosDemostracion usuariosDemo;
+
 	@Test
 	void carga_oposiciones_temarios_convocatorias_y_preguntas_una_sola_vez() throws Exception {
 		long oposiciones = contar("SELECT COUNT(*) FROM oposicion WHERE titulo LIKE 'Cuerpo%Administración%Estado'");
@@ -92,6 +95,24 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		mvc.perform(get("/api/v1/oposiciones/{id}/convocatorias", auxiliar))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].plazasConvocadas").value(1700));
+	}
+
+	@Test
+	void crea_los_usuarios_de_prueba_y_la_empresa_verificada_una_sola_vez() throws Exception {
+		usuariosDemo.run(null);
+		assertThat(contar("""
+				SELECT COUNT(*) FROM empresa e JOIN empresa_usuario m ON m.empresa_id = e.id
+				  JOIN usuario u ON u.id = m.usuario_id
+				 WHERE u.nick = 'demo-empresa' AND e.estado_id = 2 AND m.rol_id = 1""")).isEqualTo(1);
+		assertThat(rolesDe(UsuariosDemostracion.EMPRESA)).contains("EMPRESA");
+		assertThat(rolesDe(UsuariosDemostracion.ADMIN)).contains("ADMINISTRADOR");
+		assertThat(rolesDe(UsuariosDemostracion.OPOSITOR)).containsExactly("OPOSITOR");
+	}
+
+	private java.util.List<String> rolesDe(String nick) {
+		return jdbc.sql("""
+				SELECT r.codigo FROM usuario u JOIN usuario_rol ur ON ur.usuario_id = u.id
+				  JOIN cat_rol r ON r.id = ur.rol_id WHERE u.nick = ?""").param(nick).query(String.class).list();
 	}
 
 	private long contar(String sql) {

@@ -5,7 +5,8 @@ import jakarta.persistence.Converter;
 
 /**
  * Catálogos de empresa que interpreta el código. Los ids coinciden con la siembra de
- * {@code cat_estado_empresa} (V1) y {@code cat_rol_empresa} (V17).
+ * {@code cat_estado_empresa} (V1) y {@code cat_rol_empresa} (V17) y
+ * {@code cat_estado_invitacion} (V18).
  */
 public final class CatalogosEmpresa {
 
@@ -51,6 +52,38 @@ public final class CatalogosEmpresa {
 		@Override
 		public long id() {
 			return id;
+		}
+	}
+
+	/** Estado de una invitación a un grupo ({@code cat_estado_invitacion}, V18). */
+	public enum EstadoInvitacion implements ValorFijo {
+		/** Enviada; el opositor aún no ha respondido. */
+		PENDIENTE(1),
+		/** Aceptada: el opositor entró en el grupo. */
+		ACEPTADA(2),
+		/** Rechazada por el opositor. */
+		RECHAZADA(3),
+		/** Retirada por la empresa o por borrarse el grupo. */
+		CANCELADA(4);
+
+		private final long id;
+
+		EstadoInvitacion(long id) {
+			this.id = id;
+		}
+
+		@Override
+		public long id() {
+			return id;
+		}
+	}
+
+	/** Conversor de {@link EstadoInvitacion}. */
+	@Converter(autoApply = true)
+	public static class ConversorEstadoInvitacion extends ValorFijo.Conversor<EstadoInvitacion> {
+		/** Constructor. */
+		public ConversorEstadoInvitacion() {
+			super(EstadoInvitacion.class);
 		}
 	}
 

@@ -1,13 +1,15 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Building2, LogOut, Pencil, UserPlus } from 'lucide-react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Building2, ChevronRight, LogOut, Pencil, Plus, UserPlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { api, exigir, refrescarSesion } from '@/api/cliente'
 import { tieneRol, useSesion } from '@/auth/sesion'
 import { Boton } from '@/componentes/ui/boton'
 import { AreaTexto, BotonEliminar, Campo, Entrada, ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { CLAVE_MIS_EMPRESAS, COLOR_ESTADO, type Empresa, type EstadoEmpresa, useMisEmpresas } from '@/lib/empresas'
+import { claveGruposEmpresa } from '@/lib/grupos'
 import { cn } from '@/lib/utils'
 
 const fecha = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('es-ES', { dateStyle: 'medium' }) : '')
@@ -90,8 +92,71 @@ function TarjetaEmpresa({ empresa, usuarioId }: { empresa: Empresa; usuarioId: n
         )
       )}
 
+      {estado === 'VERIFICADA' && <GruposEmpresa empresaId={empresa.id!} />}
       <Miembros empresa={empresa} usuarioId={usuarioId} />
     </Tarjeta>
+  )
+}
+
+function GruposEmpresa({ empresaId }: { empresaId: number }) {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const [titulo, setTitulo] = useState('')
+  const grupos = useQuery({
+    queryKey: claveGruposEmpresa(empresaId),
+    queryFn: async () => exigir(await api.GET('/api/v1/empresas/{empresaId}/grupos', { params: { path: { empresaId } } })),
+  })
+  const crear = useMutation({
+    mutationFn: async () =>
+      exigir(await api.POST('/api/v1/empresas/{empresaId}/grupos', { params: { path: { empresaId } }, body: { titulo: titulo.trim() } })),
+    onSuccess: () => {
+      setTitulo('')
+      void cliente.invalidateQueries({ queryKey: claveGruposEmpresa(empresaId) })
+    },
+  })
+  const lista = grupos.data ?? []
+  return (
+    <section aria-labelledby={`grupos-${empresaId}`} className="space-y-3 border-t border-borde pt-4">
+      <h3 id={`grupos-${empresaId}`} className="font-bold">
+        {t('empresa.grupos')}
+      </h3>
+      {lista.length === 0 && !grupos.isPending && <p className="text-sm text-texto-suave">{t('empresa.sinGrupos')}</p>}
+      <ul className="space-y-2">
+        {lista.map((g) => (
+          <li key={g.id}>
+            <Link
+              to={`/grupos/${g.id}`}
+              className="flex items-center justify-between gap-2 rounded-xl border border-borde px-3 py-2 hover:border-marca/50"
+            >
+              <span className="min-w-0">
+                <span className="block truncate font-semibold">{g.titulo}</span>
+                <span className="block text-xs text-texto-suave">
+                  {t('empresa.alumnos', { count: g.miembros ?? 0 })}
+                  {(g.invitacionesPendientes ?? 0) > 0 && <> · {t('empresa.invitacionesPendientes', { count: g.invitacionesPendientes })}</>}
+                  {!g.activo && <> · {t('empresa.grupoInactivo')}</>}
+                </span>
+              </span>
+              <ChevronRight aria-hidden className="size-4 shrink-0 text-texto-suave" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <form
+        className="flex flex-wrap items-end gap-2"
+        onSubmit={(e) => {
+          e.preventDefault()
+          crear.mutate()
+        }}
+      >
+        <Campo etiqueta={t('empresa.nuevoGrupo')} className="min-w-0 flex-1">
+          <Entrada required maxLength={200} value={titulo} onChange={(e) => setTitulo(e.target.value)} />
+        </Campo>
+        <Boton type="submit" disabled={crear.isPending || !titulo.trim()}>
+          <Plus /> {t('empresa.crearGrupo')}
+        </Boton>
+      </form>
+      <ErrorOperacion error={crear.error ?? grupos.error} />
+    </section>
   )
 }
 

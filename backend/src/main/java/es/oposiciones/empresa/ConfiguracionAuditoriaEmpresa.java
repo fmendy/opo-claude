@@ -25,4 +25,16 @@ public class ConfiguracionAuditoriaEmpresa {
 				"estado", e.getEstado().name(),
 				"motivoEstado", e.getMotivoEstado() == null ? "" : e.getMotivoEstado()));
 	}
+
+	/**
+	 * @return registro de grupo para el historial
+	 */
+	@Bean
+	RegistroAuditable<Grupo> historialGrupo() {
+		return new RegistroAuditable<>("grupo", Grupo.class, g -> Map.of(
+				"id", g.getId(),
+				"empresaId", g.getEmpresaId(),
+				"titulo", g.getTitulo(),
+				"activo", g.isActivo()));
+	}
 }

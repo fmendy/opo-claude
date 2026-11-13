@@ -12,6 +12,7 @@ import { formatear } from '@/lib/formato'
 import { zonaUsuario } from '@/lib/repaso'
 import { MisIntentos } from '@/componentes/examen/MisIntentos'
 import { TarjetaRacha } from '@/componentes/Motivacion'
+import { useMisInvitaciones } from '@/lib/grupos'
 import { useProgreso } from '@/lib/progreso'
 
 type Oposicion = components['schemas']['OposicionDto']
@@ -161,9 +162,20 @@ function Panel() {
   const grupos = (porOposicion.data ?? []).filter((g) => (g.cifras?.respuestas ?? 0) > 0)
   const pendientes = repaso.data?.pendientesHoy ?? 0
   const progreso = useProgreso()
+  const invitaciones = useMisInvitaciones()
+  const nInvitaciones = invitaciones.data?.length ?? 0
 
   return (
     <div className="space-y-6">
+      {nInvitaciones > 0 && (
+        <Tarjeta className="flex flex-wrap items-center gap-4">
+          <Users aria-hidden className="size-8 shrink-0 text-marca" />
+          <p className="min-w-0 flex-1 font-bold">{t('misGrupos.avisoInicio', { count: nInvitaciones })}</p>
+          <Boton variante="acento" comoHijo>
+            <Link to="/mis-grupos">{t('misGrupos.verInvitaciones')}</Link>
+          </Boton>
+        </Tarjeta>
+      )}
       {progreso.data && <TarjetaRacha progreso={progreso.data} enlace />}
       {(repaso.data?.total ?? 0) > 0 && (
         <Tarjeta className="flex flex-wrap items-center gap-4">
