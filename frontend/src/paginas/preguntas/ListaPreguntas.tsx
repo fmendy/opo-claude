@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
-import { Entrada, Paginador, SelectorCatalogo } from '@/componentes/ui/formulario'
+import { Casilla, Entrada, Paginador, SelectorCatalogo } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { cn } from '@/lib/utils'
 
@@ -18,16 +18,17 @@ const TAMANO = 20
 export function ListaPreguntas({ modo }: { modo: 'mias' | 'admin' }) {
   const { t } = useTranslation()
   const [estado, setEstado] = useState('')
+  const [vigencia, setVigencia] = useState(false)
   const [texto, setTexto] = useState('')
   const [pagina, setPagina] = useState(0)
   const busqueda = useDeferredValue(texto.trim())
   const base = modo === 'admin' ? '/admin/preguntas' : '/mis-preguntas'
 
   const lista = useQuery({
-    queryKey: [modo === 'admin' ? 'admin-preguntas' : 'mis-preguntas', estado, busqueda, pagina],
+    queryKey: [modo === 'admin' ? 'admin-preguntas' : 'mis-preguntas', estado, busqueda, vigencia, pagina],
     placeholderData: (anterior) => anterior,
     queryFn: async () => {
-      const query = { estado: estado || undefined, pagina, tamano: TAMANO }
+      const query = { estado: estado || undefined, vigencia, pagina, tamano: TAMANO }
       return modo === 'admin'
         ? exigir(await api.GET('/api/v1/admin/preguntas', { params: { query: { ...query, texto: busqueda || undefined } } }))
         : exigir(await api.GET('/api/v1/preguntas', { params: { query } }))
@@ -82,6 +83,14 @@ export function ListaPreguntas({ modo }: { modo: 'mias' | 'admin' }) {
             setPagina(0)
           }}
         />
+        <Casilla
+          etiqueta={t('editor.soloVigencia')}
+          checked={vigencia}
+          onChange={(e) => {
+            setVigencia(e.target.checked)
+            setPagina(0)
+          }}
+        />
       </div>
 
       {lista.isPending ? (
@@ -102,6 +111,7 @@ export function ListaPreguntas({ modo }: { modo: 'mias' | 'admin' }) {
                   <Etiqueta className={cn(p.estado === 'EN_REVISION' && 'bg-fallo-suave', p.estado === 'BORRADOR' && 'bg-superficie-2')}>
                     {t(`editor.estados.${p.estado}`, { defaultValue: p.estado })}
                   </Etiqueta>
+                  {p.revisionVigencia && <Etiqueta className="bg-acento/25">{t('editor.revisarVigencia')}</Etiqueta>}
                   <span className="text-texto-suave">
                     {t(`editor.tipos.${p.tipo}`)} · {t('editor.version', { n: p.numeroVersion })}
                     {p.fechaModificacion && ` · ${new Date(p.fechaModificacion).toLocaleDateString('es-ES')}`}

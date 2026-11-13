@@ -15,7 +15,8 @@
     "revision": "Revisión",
     "importar": "Importar preguntas",
     "misPreguntas": "Mis preguntas",
-    "admin": "Administración"
+    "admin": "Administración",
+    "repaso": "Repaso"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -41,7 +42,14 @@
     "plazo": "Solicitudes: {{plazo}}",
     "practicar": "Practicar",
     "examenesOficiales_one": "{{count}} examen oficial",
-    "examenesOficiales_other": "{{count}} exámenes oficiales"
+    "examenesOficiales_other": "{{count}} exámenes oficiales",
+    "repasoPendiente_one": "Hoy te toca repasar {{count}} pregunta",
+    "repasoPendiente_other": "Hoy te toca repasar {{count}} preguntas",
+    "repasoAlDia": "Estás al día con el repaso",
+    "repasoFalladas_one": "{{count}} pregunta fallada pendiente",
+    "repasoFalladas_other": "{{count}} preguntas falladas pendientes",
+    "repasarAhora": "Repasar ahora",
+    "verRepaso": "Ver repaso"
   },
   "acceso": {
     "titulo": "Entrar",
@@ -94,7 +102,8 @@
     "reintentar": "Reintentar",
     "aplicar": "Aplicar",
     "limpiar": "Quitar filtros",
-    "conDesarrollo": "Con desarrollo"
+    "conDesarrollo": "Con desarrollo",
+    "avisoVigencia": "Puede estar desactualizada: ha cambiado una norma en la que se basa y está pendiente de revisión."
   },
   "comun": {
     "proximamente": "Próximamente",
@@ -203,15 +212,15 @@
     "guardarYResolver": "Guardar versión nueva y resolver"
   },
   "importar": {
-    "titulo": "Importar preguntas",
-    "paso1": "Descarga la plantilla y, si vas a asignar temas, categorías o normas, el CSV de referencias con sus ids.",
-    "paso2": "Rellena una fila por pregunta y sube el fichero: se valida sin crear nada.",
+    "titulo": "Importar y exportar preguntas",
+    "paso1": "Para CSV o Excel, descarga la plantilla y, si vas a asignar temas, categorías o normas, el CSV de referencias con sus ids. También puedes subir preguntas de Moodle en Aiken o GIFT.",
+    "paso2": "Sube el fichero (una fila o pregunta por pregunta): se valida sin crear nada.",
     "paso3": "Revisa los errores y avisos, y confirma para crear las preguntas válidas.",
     "plantilla": "Plantilla CSV",
     "referencias": "Ids de temas y categorías",
-    "elegir": "Subir fichero CSV",
+    "elegir": "Subir fichero",
     "validando": "Validando…",
-    "limites": "CSV en UTF-8, separado por ; o por comas, con un máximo de 5000 filas y 5 MB.",
+    "limites": "CSV en UTF-8 (separado por ; o por comas), Excel .xlsx (primera hoja, cabecera en la primera fila), Aiken o GIFT. Máximo 5000 preguntas y 5 MB.",
     "historial": "Mis importaciones",
     "estados": {
       "VALIDADA": "Pendiente de confirmar",
@@ -234,7 +243,25 @@
     "omitidas": "Y {{n}} incidencias más: descarga el informe para verlas todas.",
     "confirmar_one": "Importar {{count}} pregunta",
     "confirmar_other": "Importar {{count}} preguntas",
-    "descargarErrores": "Descargar filas rechazadas"
+    "descargarErrores": "Descargar filas rechazadas",
+    "formato": "Formato",
+    "formatoAutomatico": "Según la extensión (.csv, .xlsx, .gift)",
+    "ayudaFormato": "Los ficheros Aiken suelen ser .txt: elige «Aiken» para subirlos.",
+    "formatos": {
+      "CSV": "CSV",
+      "EXCEL": "Excel (.xlsx)",
+      "AIKEN": "Aiken (Moodle)",
+      "GIFT": "GIFT (Moodle)"
+    },
+    "comunes": "Temas y categorías para todas las preguntas",
+    "ayudaComunes": "Se asignan a las preguntas que no indican los suyos. Aiken y GIFT no los tienen, así que en esos formatos elige al menos un tema.",
+    "pregunta": "Pregunta",
+    "exportarTitulo": "Exportar mis preguntas",
+    "exportarTexto": "El CSV y el Excel usan las columnas de la plantilla, con los ids de temas, categorías y norma, y se pueden volver a importar. GIFT conserva la explicación.",
+    "exportarTodas": "Todas las preguntas, no solo las mías",
+    "exportar": "Exportar",
+    "notaAiken": "Aiken solo admite preguntas test y no lleva explicación: las de desarrollo no se exportan.",
+    "formatoExportacion": "Formato de exportación"
   },
   "metadatos": {
     "etiqueta": "Clasificación de la pregunta",
@@ -243,7 +270,8 @@
     "temas_one": "{{count}} tema",
     "temas_other": "{{count}} temas",
     "categorias_one": "{{count}} categoría",
-    "categorias_other": "{{count}} categorías"
+    "categorias_other": "{{count}} categorías",
+    "dificultad": "Dificultad: {{nivel}}"
   },
   "formulario": {
     "versionObsoleta": "Otra persona ha cambiado este registro mientras lo editabas. Recarga la página para ver los cambios.",
@@ -343,7 +371,16 @@
     "todosEstados": "Todos los estados",
     "sinResultados": "No hay preguntas con estos filtros.",
     "sinPreguntas": "Aún no has creado preguntas. Crea la primera o impórtalas desde un CSV.",
-    "sinOposicion": "Sin oposición"
+    "sinOposicion": "Sin oposición",
+    "vigenciaTitulo": "Revisa esta pregunta: ha cambiado una norma que cita",
+    "vigenciaTexto": "Si actualizas el contenido se dará por revisada. Si sigue siendo correcta tal cual, confírmalo.",
+    "confirmarVigencia": "Sigue vigente",
+    "soloVigencia": "Solo pendientes de revisar vigencia",
+    "revisarVigencia": "Revisar vigencia",
+    "similaresTitulo_one": "Ya existe una pregunta igual o parecida:",
+    "similaresTitulo_other": "Ya existen {{count}} preguntas iguales o parecidas:",
+    "identica": "Idéntica:",
+    "parecida": "Parecida ({{parecido}} %):"
   },
   "admin": {
     "panel": "Administración",
@@ -380,6 +417,10 @@
       "examenes": {
         "titulo": "Exámenes oficiales",
         "texto": "Partes, supuestos y preguntas de cada ejercicio."
+      },
+      "dificultad": {
+        "titulo": "Dificultad",
+        "texto": "Rangos de acierto y recálculo de la dificultad."
       }
     },
     "oposiciones": "Oposiciones",
@@ -464,7 +505,13 @@
       "preguntasAyuda": "En el orden del examen. El número original es el del cuestionario oficial (p. ej. «R1 (anulada la 13)» para una reserva).",
       "numeroOriginal": "Número original",
       "guardarPreguntas": "Guardar preguntas"
-    }
+    },
+    "marcarModificada": "Marcar modificada",
+    "marcarModificadaDe": "Marcar modificada: {{nombre}}",
+    "confirmarModificada": "Sí, sus preguntas a revisión",
+    "preguntasARevisar_one": "{{count}} pregunta pasa a revisión de vigencia.",
+    "preguntasARevisar_other": "{{count}} preguntas pasan a revisión de vigencia.",
+    "modificadaEl": "Modificada el {{fecha}}"
   },
   "seleccion": {
     "todos": "Todos",
@@ -612,5 +659,180 @@
     "anadirPorNumero": "Añadir pregunta por número",
     "anadir": "Añadir",
     "preguntaNumero": "Pregunta {{id}}"
+  },
+  "repaso": {
+    "titulo": "Repaso",
+    "subtitulo": "Repetición espaciada: cada pregunta vuelve justo cuando empiezas a olvidarla.",
+    "vacio": "Aún no hay nada que repasar. Cada pregunta que respondas practicando o en un examen entra en tu repaso: si la fallas vuelve mañana; si la aciertas, cada vez más tarde.",
+    "hoyToca": "Hoy toca repasar",
+    "empezar": "Empezar el repaso",
+    "alDia": "Estás al día",
+    "misFalladas": "Mis falladas",
+    "repasarFalladas": "Repasar las falladas",
+    "cajas": "Tus preguntas por caja",
+    "cajasAyuda": "Un acierto sube la pregunta de caja y la aleja en el tiempo; un fallo la devuelve a la caja 1.",
+    "caja": "Caja {{n}}",
+    "cadaDias_one": "cada día",
+    "cadaDias_other": "cada {{count}} días",
+    "proximosDias": "Próximos 7 días",
+    "volver": "Volver al resumen",
+    "progreso": "{{hechas}} respondidas · {{aciertos}} aciertos",
+    "quedan_one": "Queda {{count}} (con esta)",
+    "quedan_other": "Quedan {{count}} (con esta)",
+    "resumenSesion": "Has respondido {{hechas}} y acertado {{aciertos}}.",
+    "vuelve_one": "Caja {{caja}}: vuelve a tu repaso mañana.",
+    "vuelve_other": "Caja {{caja}}: vuelve a tu repaso dentro de {{count}} días.",
+    "terminado_HOY": "¡Repaso de hoy terminado!",
+    "terminado_FALLADAS": "¡No te quedan falladas!",
+    "terminado_MARCADAS": "¡Has repasado todas tus marcadas!",
+    "misMarcadas": "Mis marcadas",
+    "repasarMarcadas": "Repasar las marcadas",
+    "verGuardadas": "Ver mis marcadas y notas"
+  },
+  "personal": {
+    "marcar": "Marcar",
+    "marcada": "Marcada",
+    "anadirNota": "Añadir nota",
+    "editarNota": "Editar nota",
+    "tuNota": "Tu nota",
+    "ejemploNota": "Por ejemplo: «ojo, es el artículo 57 y no el 56»",
+    "borrarNota": "Borrar la nota",
+    "titulo": "Mis marcadas y notas",
+    "volverRepaso": "Volver al repaso",
+    "filtro_TODAS": "Todas",
+    "filtro_MARCADAS": "Marcadas",
+    "filtro_NOTAS": "Con nota",
+    "buscar": "Buscar en el enunciado o en tus notas",
+    "vacio": "Aún no has marcado ni anotado ninguna pregunta. Hazlo desde la práctica o el repaso.",
+    "sinResultados": "Nada coincide con esa búsqueda.",
+    "noDisponible": "Ya no disponible"
+  },
+  "dificultad": {
+    "titulo": "Dificultad automática",
+    "explicacion": "Toda pregunta nace con dificultad media. Cada madrugada (y cuando pulsas «Recalcular ahora») se reclasifican las que tienen respuestas suficientes según su porcentaje de aciertos. Los cambios quedan en el historial de cada pregunta.",
+    "niveles": {
+      "MUY_FACIL": "Muy fácil",
+      "FACIL": "Fácil",
+      "MEDIA": "Media",
+      "DIFICIL": "Difícil",
+      "MUY_DIFICIL": "Muy difícil"
+    },
+    "recalcular": "Recálculo",
+    "recalcularAhora": "Recalcular ahora",
+    "resultado": "{{evaluadas}} preguntas evaluadas; {{cambiadas}} han cambiado de nivel.",
+    "sinDatos_one": "{{count}} pregunta tiene respuestas pero menos de {{minimo}}: se queda como está.",
+    "sinDatos_other": "{{count}} preguntas tienen respuestas pero menos de {{minimo}}: se quedan como están.",
+    "rangos": "Rangos de acierto",
+    "rangosAyuda": "Porcentaje de aciertos de cada nivel, de 100 a 0 sin huecos: cada nivel empieza 0,01 por encima de donde acaba el siguiente.",
+    "nivel": "Nivel",
+    "desde": "Desde (%)",
+    "hasta": "Hasta (%)",
+    "desdeDe": "Desde, {{nivel}}",
+    "hastaDe": "Hasta, {{nivel}}",
+    "respuestas": "Respuestas de los usuarios",
+    "sinRespuestas": "Nadie ha respondido todavía a esta pregunta.",
+    "resumenRespuestas_one": "{{count}} respuesta, {{porcentaje}} % de aciertos ({{aciertos}} aciertos, {{fallos}} fallos, {{blancos}} en blanco).",
+    "resumenRespuestas_other": "{{count}} respuestas, {{porcentaje}} % de aciertos ({{aciertos}} aciertos, {{fallos}} fallos, {{blancos}} en blanco).",
+    "masElegida": "La más elegida",
+    "otrasVersiones_one": "{{count}} respuesta corresponde a versiones anteriores (cuenta en el total, no en las opciones).",
+    "otrasVersiones_other": "{{count}} respuestas corresponden a versiones anteriores (cuentan en el total, no en las opciones).",
+    "ultimoCalculo": "Último recálculo: {{fecha}}.",
+    "nuncaCalculada_one": "Aún no se ha recalculado: hace falta {{count}} respuesta.",
+    "nuncaCalculada_other": "Aún no se ha recalculado: hacen falta {{count}} respuestas."
+  },
+  "progreso": {
+    "titulo": "Racha y medallas",
+    "racha_one": "{{count}} día de racha",
+    "racha_other": "{{count}} días de racha",
+    "sinRacha": "Empieza hoy tu racha",
+    "enRiesgo": "Responde hoy alguna pregunta para no perder la racha.",
+    "mejorRacha_one": "Tu mejor racha: {{count}} día",
+    "mejorRacha_other": "Tu mejor racha: {{count}} días",
+    "verMedallas": "Medallas y progreso",
+    "objetivoHoy": "Objetivo de hoy",
+    "deObjetivo": "{{hoy}} de {{objetivo}} preguntas",
+    "objetivoCumplido": "¡Cumplido! {{hoy}} de {{objetivo}}",
+    "ultimosDias": "Últimos 7 días",
+    "diaCumplido": "objetivo cumplido",
+    "diaEstudiado": "estudiaste",
+    "diaSinEstudiar": "sin estudiar",
+    "respuestas_one": "{{count}} respuesta",
+    "respuestas_other": "{{count}} respuestas",
+    "nuevas_one": "¡Nueva medalla: {{nombres}}!",
+    "nuevas_other": "¡{{count}} medallas nuevas: {{nombres}}!",
+    "nueva": "¡Nueva!",
+    "tituloMedallas": "Medallas",
+    "conseguidas": "{{n}} de {{total}} conseguidas",
+    "conseguidaEl": "Conseguida el {{fecha}}",
+    "avanceDe": "Avance hacia {{nombre}}",
+    "tituloOposiciones": "Progreso por oposición",
+    "explicacionOposiciones": "Preguntas del banco de cada oposición que has acertado al menos una vez.",
+    "sinOposiciones": "Aún no has acertado preguntas de ninguna oposición.",
+    "practicar": "Practica ahora",
+    "acertadasEn": "Preguntas acertadas en {{nombre}}",
+    "acertadasDe": "{{acertadas}} de {{total}} preguntas",
+    "preferencias": "Preferencias",
+    "activar": "Mostrar racha, objetivo diario y medallas",
+    "objetivoDiario": "Objetivo diario (preguntas)",
+    "ayudaObjetivo": "Entre 1 y 500. Cuenta cualquier respuesta: práctica, repaso o exámenes.",
+    "desactivada": "Tienes la racha y las medallas desactivadas. Puedes activarlas cuando quieras.",
+    "medallas": {
+      "PRIMERA_RESPUESTA": {
+        "nombre": "Primer paso",
+        "descripcion": "Responde tu primera pregunta."
+      },
+      "RESPUESTAS_100": {
+        "nombre": "Cien respuestas",
+        "descripcion": "Responde 100 preguntas."
+      },
+      "RESPUESTAS_1000": {
+        "nombre": "Mil respuestas",
+        "descripcion": "Responde 1000 preguntas."
+      },
+      "RESPUESTAS_5000": {
+        "nombre": "Cinco mil respuestas",
+        "descripcion": "Responde 5000 preguntas."
+      },
+      "RACHA_3": {
+        "nombre": "Constancia",
+        "descripcion": "Estudia 3 días seguidos."
+      },
+      "RACHA_7": {
+        "nombre": "Una semana",
+        "descripcion": "Estudia 7 días seguidos."
+      },
+      "RACHA_30": {
+        "nombre": "Un mes",
+        "descripcion": "Estudia 30 días seguidos."
+      },
+      "RACHA_100": {
+        "nombre": "Cien días",
+        "descripcion": "Estudia 100 días seguidos."
+      },
+      "OBJETIVO_1": {
+        "nombre": "Objetivo cumplido",
+        "descripcion": "Cumple tu objetivo diario."
+      },
+      "OBJETIVO_30": {
+        "nombre": "Treinta objetivos",
+        "descripcion": "Cumple tu objetivo diario 30 días."
+      },
+      "EXAMEN_1": {
+        "nombre": "Primer examen",
+        "descripcion": "Termina tu primer examen."
+      },
+      "EXAMEN_10": {
+        "nombre": "Diez exámenes",
+        "descripcion": "Termina 10 exámenes."
+      },
+      "DOMINADAS_10": {
+        "nombre": "Diez dominadas",
+        "descripcion": "Lleva 10 preguntas a la última caja del repaso."
+      },
+      "DOMINADAS_100": {
+        "nombre": "Cien dominadas",
+        "descripcion": "Lleva 100 preguntas a la última caja del repaso."
+      }
+    }
   }
 }

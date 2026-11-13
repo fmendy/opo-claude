@@ -88,11 +88,13 @@ public final class PreguntaDtos {
 	 * @param version       versión de la pregunta para concurrencia optimista
 	 * @param avisos        advertencias para el editor (no impiden guardar)
 	 * @param soloEnExamen  depende del contexto de un examen y no sale en la práctica aleatoria
+	 * @param revisionVigencia pendiente de revisar porque cambió una norma que cita
 	 */
 	public record PreguntaDetalle(Long id, String tipo, String estado, String visibilidad, String origen,
 			String detalleOrigen, Long autorId, String dificultad, int numeroVersion, String enunciado,
 			String explicacion, List<OpcionDetalle> opciones, List<FundamentoDto> fundamentos,
-			List<Referencia> categorias, List<TemaReferencia> temas, Long version, List<String> avisos, boolean soloEnExamen) {
+			List<Referencia> categorias, List<TemaReferencia> temas, Long version, List<String> avisos, boolean soloEnExamen,
+			boolean revisionVigencia) {
 	}
 
 	/**
@@ -149,9 +151,10 @@ public final class PreguntaDtos {
 	 * @param numeroVersion     versión actual
 	 * @param dificultad        dificultad
 	 * @param fechaModificacion última modificación (o creación)
+	 * @param revisionVigencia  pendiente de revisar por un cambio normativo
 	 */
 	public record PreguntaResumen(Long id, String tipo, String estado, String enunciado, int numeroVersion,
-			String dificultad, Instant fechaModificacion) {
+			String dificultad, Instant fechaModificacion, boolean revisionVigencia) {
 	}
 
 	/**

@@ -6,11 +6,13 @@ import { Link, useSearchParams } from 'react-router'
 import { api, exigir, ErrorApi } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
+import { AccionesPersonales } from '@/componentes/AccionesPersonales'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
 import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
+import { aCorreccion } from '@/lib/repaso'
 
 type PreguntaPractica = components['schemas']['PreguntaPractica']
 
@@ -90,20 +92,12 @@ export function Practicar() {
         body: { versionId: pregunta!.versionId!, opcionId: opcionId ?? undefined, tiempoMs },
       }),
     )
-    const fundamentos = (c.fundamentos ?? []).map((f) => ({
-      texto: [f.normaTitulo, f.articulo].filter(Boolean).join(', '),
-      url: f.url,
-    }))
-    return {
-      opcionCorrectaId: c.opcionCorrectaId ?? null,
-      explicacion: c.explicacion,
-      fundamentos,
-      nota: c.guardada ? null : t('practicar.sinGuardar'),
-    }
+    return aCorreccion(c, t)
   }
 
   const sinPreguntas = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'sin-preguntas'
   const metadatos = {
+    dificultad: pregunta?.dificultad ? t(`dificultad.niveles.${pregunta.dificultad}`) : undefined,
     oposiciones: (pregunta?.oposiciones ?? []).map((o) => o.nombre!),
     temas: (pregunta?.temas ?? []).map((tm) => tm.titulo!),
     categorias: (pregunta?.categorias ?? []).map((c) => c.nombre!),
@@ -162,9 +156,11 @@ export function Practicar() {
             opciones={(pregunta.opciones ?? []).map((o) => ({ id: o.id!, texto: o.texto! }))}
             tipo={pregunta.tipo === 'DESARROLLO' ? 'DESARROLLO' : 'TEST'}
             metadatos={metadatos}
+            aviso={pregunta.revisionVigencia ? t('practicar.avisoVigencia') : undefined}
             corregir={corregir}
             alSiguiente={siguiente}
           />
+          {usuario && <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
         </>
       ) : (

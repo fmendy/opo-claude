@@ -97,3 +97,9 @@ opo:
   moderacion:
     # Reportes sin resolver que mandan una pregunta a revisión (plan §2)
     reportes-para-revision: 3
+  dificultad:
+    # Respuestas necesarias para reclasificar una pregunta (plan §7.5)
+    minimo-respuestas: 30
+    # Recálculo diario de madrugada, hora de Madrid; «-» lo desactiva
+    cron: "0 30 3 * * *"
+

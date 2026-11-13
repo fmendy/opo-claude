@@ -4,6 +4,24 @@
  */
 
 export interface paths {
+    "/api/v1/progreso/preferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preferencias de motivación */
+        get: operations["preferenciasProgreso"];
+        /** Activa o desactiva la motivación y fija el objetivo diario */
+        put: operations["cambiarPreferenciasProgreso"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}": {
         parameters: {
             query?: never;
@@ -18,6 +36,41 @@ export interface paths {
         post?: never;
         /** Borrado lógico de una pregunta */
         delete: operations["eliminarPregunta"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/nota": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Guarda (o borra, si va vacía) la nota personal */
+        put: operations["guardarNotaPregunta"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/marcador": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Marca una pregunta (idempotente) */
+        put: operations["marcarPregunta"];
+        post?: never;
+        /** Quita el marcador de una pregunta */
+        delete: operations["desmarcarPregunta"];
         options?: never;
         head?: never;
         patch?: never;
@@ -72,6 +125,24 @@ export interface paths {
         post?: never;
         /** Borrado lógico de un tema */
         delete: operations["adminEliminarTema"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/preguntas/dificultad/rangos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rangos de acierto de cada nivel de dificultad */
+        get: operations["rangosDificultad"];
+        /** Cambia los rangos de acierto de cada nivel */
+        put: operations["cambiarRangosDificultad"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -207,6 +278,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/repaso/siguiente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Siguiente pregunta que toca repasar */
+        post: operations["siguienteRepaso"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas": {
         parameters: {
             query?: never;
@@ -219,6 +307,23 @@ export interface paths {
         put?: never;
         /** Crea una pregunta (en borrador o publicada) */
         post: operations["crearPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/vigencia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirma que la pregunta sigue vigente tras un cambio normativo */
+        post: operations["confirmarVigenciaPregunta"];
         delete?: never;
         options?: never;
         head?: never;
@@ -288,6 +393,23 @@ export interface paths {
         put?: never;
         /** Corrige una respuesta y la guarda si hay sesión */
         post: operations["corregirPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/similares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preguntas idénticas o parecidas que ya existen */
+        post: operations["preguntasSimilares"];
         delete?: never;
         options?: never;
         head?: never;
@@ -442,7 +564,7 @@ export interface paths {
         /** Mis importaciones recientes */
         get: operations["listarImportaciones"];
         put?: never;
-        /** Sube un CSV y lo valida sin crear preguntas */
+        /** Sube un CSV, Excel, Aiken o GIFT y lo valida sin crear preguntas */
         post: operations["subirImportacion"];
         delete?: never;
         options?: never;
@@ -620,6 +742,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/preguntas/dificultad/recalcular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recalcula ahora la dificultad de todas las preguntas */
+        post: operations["recalcularDificultad"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones": {
         parameters: {
             query?: never;
@@ -650,6 +789,23 @@ export interface paths {
         put?: never;
         /** Crea una norma */
         post: operations["adminCrearNorma"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/normas/{id}/modificada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Registra una modificación de la norma: sus preguntas pasan a revisión de vigencia */
+        post: operations["adminMarcarNormaModificada"];
         delete?: never;
         options?: never;
         head?: never;
@@ -708,6 +864,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/repaso/hoy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lo que toca repasar hoy y la previsión de la semana */
+        get: operations["resumenRepaso"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progreso": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Racha, objetivo diario, medallas y progreso por oposición */
+        get: operations["miProgreso"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}/versiones": {
         parameters: {
             query?: never;
@@ -717,6 +907,23 @@ export interface paths {
         };
         /** Versiones del contenido de una pregunta */
         get: operations["listarVersionesPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/personal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Marcador y nota del usuario sobre una pregunta */
+        get: operations["estadoPersonalPregunta"];
         put?: never;
         post?: never;
         delete?: never;
@@ -938,6 +1145,40 @@ export interface paths {
         };
         /** Plantilla CSV para importar preguntas */
         get: operations["plantillaImportacion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/importaciones/exportar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exporta mis preguntas (o todas, si eres administrador) en CSV, Excel, Aiken o GIFT */
+        get: operations["exportarPreguntas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guardadas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis preguntas marcadas y con nota */
+        get: operations["listarGuardadas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1269,6 +1510,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/preguntas/{id}/respuestas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Respuestas registradas de una pregunta */
+        get: operations["respuestasPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones/{id}/temas": {
         parameters: {
             query?: never;
@@ -1341,6 +1599,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        PeticionPreferencias: {
+            activa: boolean;
+            /** Format: int32 */
+            objetivoDiario: number;
+        };
+        Preferencias: {
+            activa?: boolean;
+            /** Format: int32 */
+            objetivoDiario?: number;
+        };
         FundamentoPeticion: {
             /** Format: int64 */
             normaId: number;
@@ -1406,6 +1674,7 @@ export interface components {
             version?: number;
             avisos?: string[];
             soloEnExamen?: boolean;
+            revisionVigencia?: boolean;
         };
         Referencia: {
             /** Format: int64 */
@@ -1419,6 +1688,15 @@ export interface components {
             /** Format: int64 */
             oposicionId?: number;
             oposicionTitulo?: string;
+        };
+        PeticionNota: {
+            texto?: string;
+        };
+        EstadoPersonal: {
+            marcada?: boolean;
+            nota?: string;
+            /** Format: date-time */
+            notaModificada?: string;
         };
         PlantillaPeticion: {
             titulo: string;
@@ -1530,6 +1808,15 @@ export interface components {
             /** Format: int64 */
             version?: number;
         };
+        PeticionRangos: {
+            rangos: components["schemas"]["Rango"][];
+        };
+        Rango: {
+            codigo: string;
+            nombre?: string;
+            aciertoMinimo: number;
+            aciertoMaximo: number;
+        };
         OposicionPeticion: {
             titulo: string;
             descripcion?: string;
@@ -1568,6 +1855,8 @@ export interface components {
             vigente?: boolean;
             /** Format: date */
             fechaUltimaRevision?: string;
+            /** Format: date */
+            fechaUltimaModificacion?: string;
             /** Format: int64 */
             version?: number;
         };
@@ -1758,44 +2047,12 @@ export interface components {
             /** Format: int64 */
             version?: number;
         };
-        PeticionReporte: {
-            motivo: string;
-            comentario?: string;
-            /** Format: int64 */
-            versionId?: number;
-        };
-        ReporteCreado: {
-            /** Format: int64 */
-            id?: number;
-            motivo?: string;
-            /** Format: date-time */
-            fecha?: string;
-        };
-        PeticionCorreccion: {
-            /** Format: int64 */
-            versionId: number;
-            /** Format: int64 */
-            opcionId?: number;
-            /** Format: int32 */
-            tiempoMs?: number;
-        };
-        Correccion: {
-            correcta?: boolean;
-            /** Format: int64 */
-            opcionCorrectaId?: number;
-            /** Format: int64 */
-            opcionElegidaId?: number;
-            explicacion?: string;
-            fundamentos?: components["schemas"]["FundamentoDto"][];
-            guardada?: boolean;
-        };
-        PeticionAleatoria: {
-            categoriaIds?: number[];
-            temaIds?: number[];
+        PeticionRepaso: {
+            modo?: string;
             /** Format: int64 */
             oposicionId?: number;
-            incluirDesarrollo?: boolean;
             excluirIds?: number[];
+            zona?: string;
         };
         AparicionExamen: {
             /** Format: int64 */
@@ -1824,6 +2081,77 @@ export interface components {
             dificultad?: string;
             origen?: string;
             detalleOrigen?: string;
+            revisionVigencia?: boolean;
+        };
+        PreguntaRepaso: {
+            pregunta?: components["schemas"]["PreguntaPractica"];
+            /** Format: int32 */
+            caja?: number;
+            /** Format: int64 */
+            pendientes?: number;
+        };
+        PeticionReporte: {
+            motivo: string;
+            comentario?: string;
+            /** Format: int64 */
+            versionId?: number;
+        };
+        ReporteCreado: {
+            /** Format: int64 */
+            id?: number;
+            motivo?: string;
+            /** Format: date-time */
+            fecha?: string;
+        };
+        PeticionCorreccion: {
+            /** Format: int64 */
+            versionId: number;
+            /** Format: int64 */
+            opcionId?: number;
+            /** Format: int32 */
+            tiempoMs?: number;
+            origen?: string;
+        };
+        Correccion: {
+            correcta?: boolean;
+            /** Format: int64 */
+            opcionCorrectaId?: number;
+            /** Format: int64 */
+            opcionElegidaId?: number;
+            explicacion?: string;
+            fundamentos?: components["schemas"]["FundamentoDto"][];
+            guardada?: boolean;
+            repaso?: components["schemas"]["EstadoRepaso"];
+        };
+        EstadoRepaso: {
+            /** Format: int32 */
+            caja?: number;
+            /** Format: int32 */
+            intervaloDias?: number;
+            /** Format: date-time */
+            proximaRevision?: string;
+        };
+        PeticionSimilares: {
+            enunciado: string;
+            opciones?: string[];
+            /** Format: int64 */
+            excluirId?: number;
+        };
+        Similar: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            identica?: boolean;
+            /** Format: int32 */
+            parecido?: number;
+        };
+        PeticionAleatoria: {
+            categoriaIds?: number[];
+            temaIds?: number[];
+            /** Format: int64 */
+            oposicionId?: number;
+            incluirDesarrollo?: boolean;
+            excluirIds?: number[];
         };
         CorreccionPlantilla: {
             respuestas: components["schemas"]["RespuestaLibre"][];
@@ -1952,6 +2280,7 @@ export interface components {
             /** Format: int64 */
             id?: number;
             nombreFichero?: string;
+            formato?: string;
             estado?: string;
             /** Format: int32 */
             filasTotales?: number;
@@ -2035,6 +2364,86 @@ export interface components {
             /** Format: int32 */
             reportesResueltos?: number;
         };
+        ResultadoRecalculo: {
+            /** Format: int32 */
+            evaluadas?: number;
+            /** Format: int32 */
+            cambiadas?: number;
+            /** Format: int32 */
+            sinDatos?: number;
+            /** Format: int32 */
+            minimoRespuestas?: number;
+            porNivel?: {
+                [key: string]: number;
+            };
+            /** Format: date-time */
+            fecha?: string;
+        };
+        NormaModificadaDto: {
+            norma?: components["schemas"]["NormaDto"];
+            /** Format: int32 */
+            afectadas?: number;
+        };
+        DiaRepaso: {
+            /** Format: date */
+            fecha?: string;
+            /** Format: int64 */
+            preguntas?: number;
+        };
+        ResumenRepaso: {
+            /** Format: int64 */
+            pendientesHoy?: number;
+            /** Format: int64 */
+            falladas?: number;
+            /** Format: int64 */
+            marcadas?: number;
+            /** Format: int64 */
+            total?: number;
+            cajas?: number[];
+            proximosDias?: components["schemas"]["DiaRepaso"][];
+        };
+        Dia: {
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            respuestas?: number;
+            objetivoCumplido?: boolean;
+        };
+        Medalla: {
+            codigo?: string;
+            /** Format: int64 */
+            umbral?: number;
+            /** Format: int64 */
+            valor?: number;
+            /** Format: date-time */
+            fecha?: string;
+            nueva?: boolean;
+        };
+        Progreso: {
+            preferencias?: components["schemas"]["Preferencias"];
+            zona?: string;
+            /** Format: int32 */
+            hoy?: number;
+            /** Format: int32 */
+            racha?: number;
+            rachaEnRiesgo?: boolean;
+            /** Format: int32 */
+            mejorRacha?: number;
+            semana?: components["schemas"]["Dia"][];
+            medallas?: components["schemas"]["Medalla"][];
+            oposiciones?: components["schemas"]["ProgresoOposicion"][];
+        };
+        ProgresoOposicion: {
+            /** Format: int64 */
+            oposicionId?: number;
+            titulo?: string;
+            /** Format: int64 */
+            acertadas?: number;
+            /** Format: int64 */
+            total?: number;
+            /** Format: double */
+            porcentaje?: number;
+        };
         PaginaPreguntaResumen: {
             contenido?: components["schemas"]["PreguntaResumen"][];
             /** Format: int32 */
@@ -2057,6 +2466,7 @@ export interface components {
             dificultad?: string;
             /** Format: date-time */
             fechaModificacion?: string;
+            revisionVigencia?: boolean;
         };
         VersionDto: {
             /** Format: int32 */
@@ -2166,6 +2576,28 @@ export interface components {
             totalElementos?: number;
             /** Format: int32 */
             totalPaginas?: number;
+        };
+        PaginaPreguntaGuardada: {
+            contenido?: components["schemas"]["PreguntaGuardada"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        PreguntaGuardada: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            tipo?: string;
+            marcada?: boolean;
+            nota?: string;
+            /** Format: date-time */
+            fecha?: string;
+            visible?: boolean;
         };
         ExamenParaHacer: {
             examen?: components["schemas"]["ExamenOficialDto"];
@@ -2284,6 +2716,35 @@ export interface components {
             /** Format: date-time */
             fechaResolucion?: string;
         };
+        OpcionElegida: {
+            /** Format: int64 */
+            opcionId?: number;
+            texto?: string;
+            correcta?: boolean;
+            /** Format: int64 */
+            elegida?: number;
+        };
+        RespuestasPregunta: {
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: int64 */
+            blancos?: number;
+            porcentajeAcierto?: number;
+            dificultad?: string;
+            /** Format: date-time */
+            fechaCalculo?: string;
+            /** Format: int32 */
+            minimoRespuestas?: number;
+            opciones?: components["schemas"]["OpcionElegida"][];
+            /** Format: int64 */
+            masElegidaId?: number;
+            /** Format: int64 */
+            otrasVersiones?: number;
+        };
         EntradaHistorial: {
             /** Format: int64 */
             revision?: number;
@@ -2307,6 +2768,50 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    preferenciasProgreso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Preferencias"];
+                };
+            };
+        };
+    };
+    cambiarPreferenciasProgreso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionPreferencias"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Preferencias"];
+                };
+            };
+        };
+    };
     obtenerPregunta: {
         parameters: {
             query?: never;
@@ -2374,6 +2879,76 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    guardarNotaPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionNota"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    marcarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    desmarcarPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
+                };
             };
         };
     };
@@ -2518,6 +3093,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    rangosDificultad: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Rango"][];
+                };
+            };
+        };
+    };
+    cambiarRangosDificultad: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionRangos"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Rango"][];
+                };
             };
         };
     };
@@ -2945,10 +3564,35 @@ export interface operations {
             };
         };
     };
+    siguienteRepaso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionRepaso"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaRepaso"];
+                };
+            };
+        };
+    };
     listarMisPreguntas: {
         parameters: {
             query?: {
                 estado?: string;
+                vigencia?: boolean;
                 /** @description Zero-based page index (0..N) */
                 pagina?: number;
                 /** @description The size of the page to be returned */
@@ -2985,6 +3629,28 @@ export interface operations {
                 "application/json": components["schemas"]["PreguntaPeticion"];
             };
         };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    confirmarVigenciaPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -3111,6 +3777,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Correccion"];
+                };
+            };
+        };
+    };
+    preguntasSimilares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionSimilares"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Similar"][];
                 };
             };
         };
@@ -3393,7 +4083,11 @@ export interface operations {
     };
     subirImportacion: {
         parameters: {
-            query?: never;
+            query?: {
+                formato?: string;
+                temaIds?: number[];
+                categoriaIds?: number[];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3660,6 +4354,26 @@ export interface operations {
             };
         };
     };
+    recalcularDificultad: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResultadoRecalculo"];
+                };
+            };
+        };
+    };
     adminListarOposiciones: {
         parameters: {
             query?: {
@@ -3763,6 +4477,30 @@ export interface operations {
             };
         };
     };
+    adminMarcarNormaModificada: {
+        parameters: {
+            query?: {
+                fecha?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaModificadaDto"];
+                };
+            };
+        };
+    };
     adminListarExamenesOficiales: {
         parameters: {
             query?: {
@@ -3857,6 +4595,50 @@ export interface operations {
             };
         };
     };
+    resumenRepaso: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumenRepaso"];
+                };
+            };
+        };
+    };
+    miProgreso: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Progreso"];
+                };
+            };
+        };
+    };
     listarVersionesPregunta: {
         parameters: {
             query?: never;
@@ -3875,6 +4657,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["VersionDto"][];
+                };
+            };
+        };
+    };
+    estadoPersonalPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EstadoPersonal"];
                 };
             };
         };
@@ -4173,6 +4977,54 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+        };
+    };
+    exportarPreguntas: {
+        parameters: {
+            query?: {
+                formato?: string;
+                todas?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    listarGuardadas: {
+        parameters: {
+            query?: {
+                filtro?: string;
+                texto?: string;
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaPreguntaGuardada"];
                 };
             };
         };
@@ -4591,6 +5443,7 @@ export interface operations {
             query?: {
                 estado?: string;
                 texto?: string;
+                vigencia?: boolean;
                 /** @description Zero-based page index (0..N) */
                 pagina?: number;
                 /** @description The size of the page to be returned */
@@ -4611,6 +5464,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PaginaPreguntaResumen"];
+                };
+            };
+        };
+    };
+    respuestasPregunta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RespuestasPregunta"];
                 };
             };
         };

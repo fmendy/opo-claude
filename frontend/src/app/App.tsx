@@ -109,6 +109,27 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'repaso',
+        lazy: async () => {
+          const { Repaso } = await import('@/paginas/Repaso')
+          return { element: <RutaProtegida><Repaso /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'progreso',
+        lazy: async () => {
+          const { Progreso } = await import('@/paginas/Progreso')
+          return { element: <RutaProtegida><Progreso /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'repaso/guardadas',
+        lazy: async () => {
+          const { Guardadas } = await import('@/paginas/Guardadas')
+          return { element: <RutaProtegida><Guardadas /></RutaProtegida> }
+        },
+      },
+      {
         path: 'mis-preguntas',
         lazy: async () => {
           const { ListaPreguntas } = await import('@/paginas/preguntas/ListaPreguntas')
@@ -169,6 +190,13 @@ const enrutador = createBrowserRouter([
         lazy: async () => {
           const { EditorPregunta } = await import('@/paginas/preguntas/EditorPregunta')
           return { element: <RutaProtegida rol="ADMINISTRADOR"><EditorPregunta /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'admin/dificultad',
+        lazy: async () => {
+          const { AdminDificultad } = await import('@/paginas/admin/Dificultad')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminDificultad /></RutaProtegida> }
         },
       },
       {

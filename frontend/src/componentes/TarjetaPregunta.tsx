@@ -1,4 +1,4 @@
-import { Check, ExternalLink, X } from 'lucide-react'
+import { AlertTriangle, Check, ExternalLink, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -38,6 +38,8 @@ export interface PropsTarjetaPregunta {
   tipo?: 'TEST' | 'DESARROLLO'
   /** Oposiciones, temas y categorías: se muestran compactos bajo las respuestas. */
   metadatos?: Metadatos
+  /** Aviso sobre la pregunta (p. ej. pendiente de revisar por un cambio normativo). */
+  aviso?: string
   /** opcionId null = en blanco (o desarrollo). */
   corregir: (opcionId: number | null) => Promise<Correccion>
   alSiguiente?: () => void
@@ -55,6 +57,7 @@ export function TarjetaPregunta({
   opciones,
   tipo = 'TEST',
   metadatos = {},
+  aviso,
   corregir,
   alSiguiente,
 }: PropsTarjetaPregunta) {
@@ -104,6 +107,11 @@ export function TarjetaPregunta({
 
   return (
     <Tarjeta className="relative overflow-hidden">
+      {aviso && (
+        <p role="note" className="mb-3 flex gap-2 rounded-xl bg-acento/10 px-3 py-2 text-sm">
+          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-acento" /> {aviso}
+        </p>
+      )}
 
       <h2 id={`${id}-enunciado`} className="whitespace-pre-line text-xl font-semibold leading-snug sm:text-2xl">
         {enunciado}
@@ -254,7 +262,7 @@ export function TarjetaPregunta({
         </AnimatePresence>
       </div>
 
-      {[metadatos.oposiciones, metadatos.temas, metadatos.categorias].some((l) => (l?.length ?? 0) > 0) && (
+      {(!!metadatos.dificultad || [metadatos.oposiciones, metadatos.temas, metadatos.categorias].some((l) => (l?.length ?? 0) > 0)) && (
         <div className="mt-5 border-t border-borde pt-3">
           <MetadatosPregunta metadatos={metadatos} />
         </div>

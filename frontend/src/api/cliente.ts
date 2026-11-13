@@ -102,9 +102,19 @@ async function problemaDe(r: Response): Promise<Problema> {
  * Sube un fichero (multipart) con la sesión. Va aparte del cliente tipado para que el
  * navegador ponga la cabecera multipart con su separador.
  */
-export async function subirFichero<T>(ruta: string, campo: string, fichero: File): Promise<T> {
+export async function subirFichero<T>(
+  ruta: string,
+  campo: string,
+  fichero: File,
+  /** Otros campos del formulario; las listas se envían repitiendo el campo. */
+  campos: Record<string, string | number | number[] | undefined> = {},
+): Promise<T> {
   const datos = new FormData()
   datos.append(campo, fichero)
+  for (const [nombre, valor] of Object.entries(campos)) {
+    const valores = Array.isArray(valor) ? valor : valor === undefined || valor === '' ? [] : [valor]
+    for (const v of valores) datos.append(nombre, String(v))
+  }
   const r = await fetchConSesion(new Request(new URL(ruta, window.location.origin), { method: 'POST', body: datos }))
   if (!r.ok) throw new ErrorApi(r.status, await problemaDe(r))
   return (await r.json()) as T

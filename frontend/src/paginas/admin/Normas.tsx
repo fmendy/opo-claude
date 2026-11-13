@@ -62,6 +62,9 @@ export function AdminNormas() {
                   <p className="flex flex-wrap items-center gap-2 text-xs text-texto-suave">
                     {n.identificadorBoe}
                     {!n.vigente && <Etiqueta className="bg-fallo-suave">{t('admin.noVigente')}</Etiqueta>}
+                    {n.fechaUltimaModificacion && (
+                      <span>{t('admin.modificadaEl', { fecha: new Date(`${n.fechaUltimaModificacion}T12:00:00`).toLocaleDateString('es-ES') })}</span>
+                    )}
                     {n.url && (
                       <a href={n.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-marca underline">
                         {t('admin.textoConsolidado')} <ExternalLink className="size-3" />
@@ -69,6 +72,7 @@ export function AdminNormas() {
                     )}
                   </p>
                 </div>
+                <MarcarModificada normaId={n.id!} titulo={n.titulo!} />
                 <button
                   type="button"
                   onClick={() => setEditando(n.id!)}
@@ -160,5 +164,44 @@ function FormularioNorma({ norma, cerrar }: { norma?: Norma; cerrar: () => void 
         </div>
       </form>
     </Tarjeta>
+  )
+}
+
+/**
+ * Registra que la norma ha cambiado: las preguntas que la citan pasan a revisión de
+ * vigencia. Pide confirmación en el propio botón.
+ */
+function MarcarModificada({ normaId, titulo }: { normaId: number; titulo: string }) {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const [confirmar, setConfirmar] = useState(false)
+  const marcar = useMutation({
+    mutationFn: async () =>
+      exigir(await api.POST('/api/v1/admin/normas/{id}/modificada', { params: { path: { id: normaId } } })),
+    onSuccess: () => {
+      setConfirmar(false)
+      void cliente.invalidateQueries({ queryKey: ['admin-normas'] })
+      void cliente.invalidateQueries({ queryKey: ['admin-preguntas'] })
+    },
+  })
+  return (
+    <div className="flex flex-col items-end gap-1 text-xs">
+      {confirmar ? (
+        <span className="flex gap-1">
+          <Boton tamano="sm" variante="acento" onClick={() => marcar.mutate()} disabled={marcar.isPending}>
+            {t('admin.confirmarModificada')}
+          </Boton>
+          <Boton tamano="sm" variante="fantasma" onClick={() => setConfirmar(false)}>
+            {t('formulario.cancelar')}
+          </Boton>
+        </span>
+      ) : (
+        <Boton tamano="sm" variante="secundario" onClick={() => setConfirmar(true)} aria-label={t('admin.marcarModificadaDe', { nombre: titulo })}>
+          {t('admin.marcarModificada')}
+        </Boton>
+      )}
+      {marcar.data && <span role="status">{t('admin.preguntasARevisar', { count: marcar.data.afectadas })}</span>}
+      {marcar.error && <span role="alert" className="text-fallo">{marcar.error.message}</span>}
+    </div>
   )
 }

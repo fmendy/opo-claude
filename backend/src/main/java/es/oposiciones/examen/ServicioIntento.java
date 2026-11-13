@@ -21,7 +21,7 @@ import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.comun.web.Pagina;
 import es.oposiciones.estudio.RespuestaUsuario;
-import es.oposiciones.estudio.RespuestaUsuarioRepositorio;
+import es.oposiciones.estudio.ServicioRespuestas;
 import es.oposiciones.examen.Calificador.Calificacion;
 import es.oposiciones.examen.Calificador.Item;
 import es.oposiciones.examen.CatalogosExamen.EstadoIntento;
@@ -67,7 +67,7 @@ public class ServicioIntento {
 	private final IntentoExamenRepositorio intentos;
 	private final ServicioExamenOficial examenes;
 	private final PreguntaVersionRepositorio versiones;
-	private final RespuestaUsuarioRepositorio respuestas;
+	private final ServicioRespuestas respuestas;
 	private final ServicioPlantilla plantillas;
 	private final ServicioPreguntaAleatoria sorteo;
 	private final Clock reloj;
@@ -82,7 +82,7 @@ public class ServicioIntento {
 	 * @param reloj      reloj UTC
 	 */
 	public ServicioIntento(IntentoExamenRepositorio intentos, ServicioExamenOficial examenes,
-			PreguntaVersionRepositorio versiones, RespuestaUsuarioRepositorio respuestas, ServicioPlantilla plantillas,
+			PreguntaVersionRepositorio versiones, ServicioRespuestas respuestas, ServicioPlantilla plantillas,
 			ServicioPreguntaAleatoria sorteo, Clock reloj) {
 		this.intentos = intentos;
 		this.examenes = examenes;
@@ -318,8 +318,8 @@ public class ServicioIntento {
 			p.setComprobada(true);
 			Boolean acierto = acierto(p.getVersion(), p.getOpcionElegidaId());
 			if (p.getOpcionElegidaId() != null && acierto != null) {
-				respuestas.save(RespuestaUsuario.deExamen(i.getUsuarioId(), p.getVersion().getId(), p.getOpcionElegidaId(),
-						acierto, i.getId(), reloj.instant()));
+				respuestas.registrar(RespuestaUsuario.deExamen(i.getUsuarioId(), p.getVersion().getId(), p.getOpcionElegidaId(),
+						acierto, i.getId(), reloj.instant()), p.getVersion().getPregunta().getId());
 			}
 		}
 		return pregunta(p, numeros(i.getExamenOficial()), true, acierto(p.getVersion(), p.getOpcionElegidaId()));
@@ -354,8 +354,8 @@ public class ServicioIntento {
 			Boolean acierto = c.aciertos().get(n);
 			p.setAcierto(acierto);
 			if (acierto != null && p.getOpcionElegidaId() != null && !p.isComprobada()) {
-				respuestas.save(RespuestaUsuario.deExamen(i.getUsuarioId(), p.getVersion().getId(), p.getOpcionElegidaId(),
-						acierto, i.getId(), ahora));
+				respuestas.registrar(RespuestaUsuario.deExamen(i.getUsuarioId(), p.getVersion().getId(), p.getOpcionElegidaId(),
+						acierto, i.getId(), ahora), p.getVersion().getPregunta().getId());
 			}
 		}
 		i.elegir(c.evaluadas());

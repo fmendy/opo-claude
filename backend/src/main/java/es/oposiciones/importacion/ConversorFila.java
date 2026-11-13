@@ -54,6 +54,12 @@ final class ConversorFila {
 					+ "Revisa que los textos con «;» o saltos de línea vayan entre comillas dobles."));
 			return new Conversion(null, errores);
 		}
+		// Excel, Aiken o GIFT que no se pudo traducir (tipo de pregunta no admitido...)
+		String errorFormato = fila.valor(FormatosImportacion.ERROR_FORMATO);
+		if (!errorFormato.isEmpty()) {
+			errores.add(error(n, null, errorFormato));
+			return new Conversion(null, errores);
+		}
 
 		String tipo = fila.valor("tipo").toUpperCase(Locale.ROOT);
 		if (tipo.isEmpty()) {

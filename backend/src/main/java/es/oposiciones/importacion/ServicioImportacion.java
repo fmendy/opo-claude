@@ -7,15 +7,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
@@ -39,10 +35,11 @@ import es.oposiciones.importacion.ImportacionDtos.Incidencia;
 import es.oposiciones.importacion.ImportacionDtos.Lote;
 import es.oposiciones.importacion.ImportacionDtos.VistaPrevia;
 import es.oposiciones.importacion.ImportacionLote.EstadoImportacion;
+import es.oposiciones.importacion.ImportacionLote.FormatoImportacion;
 import es.oposiciones.importacion.LectorCsv.Fichero;
 import es.oposiciones.importacion.LectorCsv.Fila;
-import es.oposiciones.pregunta.NormalizadorPregunta;
 import es.oposiciones.pregunta.PreguntaDtos.PreguntaPeticion;
+import es.oposiciones.pregunta.ServicioDuplicados;
 import es.oposiciones.pregunta.ServicioPregunta;
 
 /**
@@ -66,8 +63,6 @@ public class ServicioImportacion {
 	/** Incidencias que se devuelven en la vista previa; el resto, en el CSV de errores. */
 	static final int MAXIMO_INCIDENCIAS = 500;
 
-	/** Parecido mínimo (palabras en común) para avisar de una pregunta similar. */
-	private static final double PARECIDO_MINIMO = 0.7;
 
 	private static final Logger LOG = LoggerFactory.getLogger(ServicioImportacion.class);
 
@@ -86,6 +81,7 @@ public class ServicioImportacion {
 
 	private final ImportacionLoteRepositorio lotes;
 	private final ServicioPregunta preguntas;
+	private final ServicioDuplicados duplicados;
 	private final JdbcClient jdbc;
 	private final JdbcTemplate plantillaJdbc;
 	private final TransactionTemplate transaccion;
@@ -95,17 +91,20 @@ public class ServicioImportacion {
 	/**
 	 * @param lotes         repositorio de lotes
 	 * @param preguntas     alta y validación de preguntas
+	 * @param duplicados    detección de preguntas parecidas
 	 * @param jdbc          consultas
 	 * @param plantillaJdbc inserciones por lotes
 	 * @param transaccion   transacciones explícitas al confirmar
 	 * @param reloj         reloj UTC
 	 * @param ejecutor      hilos (virtuales) para importar en segundo plano
 	 */
-	public ServicioImportacion(ImportacionLoteRepositorio lotes, ServicioPregunta preguntas, JdbcClient jdbc,
+	public ServicioImportacion(ImportacionLoteRepositorio lotes, ServicioPregunta preguntas,
+			ServicioDuplicados duplicados, JdbcClient jdbc,
 			JdbcTemplate plantillaJdbc, TransactionTemplate transaccion, Clock reloj,
 			@Qualifier("applicationTaskExecutor") TaskExecutor ejecutor) {
 		this.lotes = lotes;
 		this.preguntas = preguntas;
+		this.duplicados = duplicados;
 		this.jdbc = jdbc;
 		this.plantillaJdbc = plantillaJdbc;
 		this.transaccion = transaccion;
@@ -166,21 +165,31 @@ public class ServicioImportacion {
 	 * propia transacción de lectura (un error de negocio no debe anular las demás); solo se
 	 * guarda el lote al final.
 	 *
+	 * Excel, Aiken y GIFT se traducen antes al CSV canónico, que es lo que se guarda.
+	 *
 	 * @param nombreFichero nombre original
 	 * @param contenido     bytes del fichero
+	 * @param formato       CSV, EXCEL, AIKEN o GIFT ({@code null}: según la extensión)
+	 * @param temaIds       temas para las filas que no los indican (Aiken y GIFT no los tienen)
+	 * @param categoriaIds  categorías para las filas que no las indican
 	 * @return vista previa
 	 */
 	@PreAuthorize("hasAnyRole('OPOSITOR','ADMINISTRADOR')")
-	public VistaPrevia subir(String nombreFichero, byte[] contenido) {
+	public VistaPrevia subir(String nombreFichero, byte[] contenido, String formato, List<Long> temaIds,
+			List<Long> categoriaIds) {
 		long usuario = UsuarioActual.id();
-		String texto = LectorCsv.decodificar(contenido);
+		FormatoImportacion f = FormatosImportacion.detectar(nombreFichero, formato);
+		FormatosImportacion.Comunes comunes = new FormatosImportacion.Comunes(ids(temaIds), ids(categoriaIds));
+		String texto = f == FormatoImportacion.CSV && comunes.equals(FormatosImportacion.Comunes.NINGUNO)
+				? LectorCsv.decodificar(contenido)
+				: FormatosImportacion.aCsv(f, contenido, comunes);
 		Fichero fichero = LectorCsv.leer(texto);
 		if (fichero.filas().isEmpty()) {
 			throw ErrorNegocio.reglaIncumplida("sin-filas", "El fichero solo tiene la cabecera.");
 		}
 		List<Analisis> analisis = analizar(fichero, usuario);
 		return transaccion.execute(s -> {
-			ImportacionLote lote = new ImportacionLote(usuario, nombreLimpio(nombreFichero), fichero.separador());
+			ImportacionLote lote = new ImportacionLote(f, usuario, nombreLimpio(nombreFichero), fichero.separador());
 			lote.fijarRecuento(analisis.size(), (int) analisis.stream().filter(a -> a.peticion() != null).count());
 			lotes.saveAndFlush(lote);
 			jdbc.sql("INSERT INTO importacion_fichero (lote_id, contenido) VALUES (?, ?)").params(lote.getId(), texto)
@@ -287,12 +296,20 @@ public class ServicioImportacion {
 						(f.get("columna") == null ? "" : f.get("columna") + ": ") + f.get("mensaje"),
 						(x, y) -> x + " | " + y));
 		Fichero fichero = LectorCsv.leer(contenido(id));
+		// La columna interna de los formatos traducidos no se devuelve: su motivo va en «errores»
+		int interna = fichero.cabecera().indexOf(FormatosImportacion.ERROR_FORMATO);
 		List<String> cabecera = new ArrayList<>(fichero.cabecera());
+		if (interna >= 0) {
+			cabecera.remove(interna);
+		}
 		cabecera.add("errores");
 		List<List<String>> filas = fichero.filas().stream().filter(f -> mensajes.containsKey(f.numero())).map(f -> {
 			List<String> valores = new ArrayList<>(f.originales());
 			while (valores.size() < fichero.cabecera().size()) {
 				valores.add("");
+			}
+			if (interna >= 0) {
+				valores.remove(interna);
 			}
 			valores.add(mensajes.get(f.numero()));
 			return (List<String>) valores;
@@ -330,7 +347,7 @@ public class ServicioImportacion {
 						"Ya existe una pregunta idéntica (id " + igual + "): no se importará.", true, igual))));
 				continue;
 			}
-			Long parecida = parecida(c.peticion().enunciado(), usuario);
+			Long parecida = duplicados.parecida(c.peticion().enunciado(), usuario);
 			resultado.add(new Analisis(fila, c.peticion(), parecida == null ? List.of()
 					: List.of(new Incidencia(n, "enunciado", "Se parece a la pregunta " + parecida
 							+ ". Revisa que no sea la misma; si lo es, quítala del fichero.", false, parecida))));
@@ -346,36 +363,6 @@ public class ServicioImportacion {
 				   AND (p.autor_id = :usuario OR (p.estado_id = 3 AND p.visibilidad_id = 3))
 				 ORDER BY p.id LIMIT 1""").param("hash", hash).param("usuario", usuario)
 				.query(Long.class).optional().orElse(null);
-	}
-
-	/**
-	 * Pregunta con el enunciado muy parecido: el índice de texto completo propone
-	 * candidatas y se confirma con el porcentaje de palabras en común.
-	 */
-	private Long parecida(String enunciado, long usuario) {
-		List<Map<String, Object>> candidatas = jdbc.sql("""
-				SELECT p.id, v.enunciado FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id
-				 WHERE MATCH (v.enunciado) AGAINST (:texto IN NATURAL LANGUAGE MODE) AND p.eliminado = 0
-				   AND (p.autor_id = :usuario OR (p.estado_id = 3 AND p.visibilidad_id = 3))
-				 ORDER BY MATCH (v.enunciado) AGAINST (:texto IN NATURAL LANGUAGE MODE) DESC LIMIT 3""")
-				.param("texto", enunciado).param("usuario", usuario).query().listOfRows();
-		Set<String> palabras = palabras(enunciado);
-		for (Map<String, Object> c : candidatas) {
-			Set<String> otras = palabras((String) c.get("enunciado"));
-			Set<String> comunes = new HashSet<>(palabras);
-			comunes.retainAll(otras);
-			Set<String> todas = new HashSet<>(palabras);
-			todas.addAll(otras);
-			if (!todas.isEmpty() && (double) comunes.size() / todas.size() >= PARECIDO_MINIMO) {
-				return ((Number) c.get("id")).longValue();
-			}
-		}
-		return null;
-	}
-
-	private static Set<String> palabras(String texto) {
-		return Arrays.stream(NormalizadorPregunta.normalizar(texto).split(" ")).filter(p -> p.length() >= 3)
-				.collect(Collectors.toSet());
 	}
 
 	private static Analisis conError(Analisis a, Incidencia error) {
@@ -423,7 +410,7 @@ public class ServicioImportacion {
 	}
 
 	private static Lote aDto(ImportacionLote l) {
-		return new Lote(l.getId(), l.getNombreFichero(), l.getEstado().name(), l.getFilasTotales(),
+		return new Lote(l.getId(), l.getNombreFichero(), l.getFormato().name(), l.getEstado().name(), l.getFilasTotales(),
 				l.getFilasCorrectas(), l.getFilasErroneas(), l.getFilasImportadas(), l.getFechaCreacion(),
 				l.getFechaConfirmacion());
 	}
@@ -434,6 +421,10 @@ public class ServicioImportacion {
 			return "importacion.csv";
 		}
 		return limpio.length() > 255 ? limpio.substring(0, 255) : limpio;
+	}
+
+	private static String ids(List<Long> ids) {
+		return ids == null ? "" : String.join("|", ids.stream().distinct().map(String::valueOf).toList());
 	}
 
 	private static String texto(Object valor) {
