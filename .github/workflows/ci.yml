@@ -28,12 +28,12 @@ jobs:
           cache: maven
       # verify = pruebas (Testcontainers usa el Docker del runner) + cobertura mínima del 80 % en servicios.
       - run: ./mvnw -B verify
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: informe-cobertura
           path: backend/target/site/jacoco/
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: contrato-openapi
           path: backend/target/openapi/openapi.json
@@ -93,7 +93,7 @@ jobs:
           exit 1
       - run: npm run e2e
         working-directory: frontend
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: informe-playwright
