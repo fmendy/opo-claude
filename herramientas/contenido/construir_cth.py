@@ -2,9 +2,14 @@
 normas citadas, las preguntas verificadas (cth/verificadas.json), su primer ejercicio oficial con
 la plantilla definitiva y plantillas públicas de simulacro (también para las oposiciones del INAP).
 Se puede repetir: antes de añadir, quita lo que generó la ejecución anterior (la oposición CTH, las
-preguntas con temas suyos, sus exámenes y todas las plantillas); esos apartados se editan aquí, no en el JSON."""
+preguntas con clave CTH-…, los temas CTH añadidos a otras preguntas, sus exámenes y todas las
+plantillas); esos apartados se editan aquí, no en el JSON. Cada pregunta lleva su clave estable
+(«c» en las fuentes; CTH-TL2026-NNN y CTH-PI2026-NNN en los exámenes): con ella el cargador
+actualiza la misma pregunta al corregirla. Si una pregunta repite el contenido de otra ya presente,
+no se duplica: se le añaden sus temas (y, entre exámenes, sus categorías) y se usa esa misma."""
 import json
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -16,7 +21,9 @@ preguntas = json.load(open(S / 'preguntas' / 'verificadas.json', encoding='utf-8
 examen = json.load(open(S / 'fuentes' / 'cth_examen.json', encoding='utf-8'))
 
 # --- Quita lo generado por la ejecución anterior ---
-datos['preguntas'] = [p for p in datos['preguntas'] if not any(t[0] == 'CTH' for t in p['temas'])]
+datos['preguntas'] = [p for p in datos['preguntas'] if not p.get('clave', 'CTH-').startswith('CTH-')]
+for p in datos['preguntas']:
+    p['temas'] = [t for t in p['temas'] if t[0] != 'CTH']
 for c in datos['categorias']:
     c['temas'] = [t for t in c['temas'] if t[0] != 'CTH']
 datos['plantillas'] = []
@@ -54,6 +61,28 @@ for clave, (titulo, boe, _) in NORMAS.items():
     if clave not in ya:
         datos['normas'].append({'clave': clave, 'titulo': titulo, 'boe': boe,
                                 'url': f'https://www.boe.es/buscar/act.php?id={boe}'})
+
+
+
+
+def huella(p):
+    """Igual que NormalizadorPregunta.hash del backend: sin tildes, minúsculas, sin puntuación
+    blanda, espacios unidos y opciones en cualquier orden."""
+    def normal(texto):
+        texto = ''.join(c for c in unicodedata.normalize('NFD', texto) if not unicodedata.category(c).startswith('M'))
+        texto = re.sub(r"""[.,;:¡!¿?"'«»“”‘’()\[\]{}…·]+""", ' ', texto.lower())
+        return re.sub(r'\s+', ' ', texto).strip()
+    return normal(p['enunciado']) + '\0' + '\0'.join(sorted(normal(o) for o in p['opciones']))
+
+
+def fusionar(destino, otra, categorias=False):
+    for t in otra['temas']:
+        if t not in destino['temas']:
+            destino['temas'].append(t)
+    if categorias:
+        for c in otra['categorias']:
+            if c not in destino['categorias']:
+                destino['categorias'].append(c)
 
 
 # --- Oposición y temario ---
@@ -154,6 +183,7 @@ for (b, n), nombre in categoria_de_tema.items():
 
 # --- Preguntas propias verificadas ---
 DETALLE = 'Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda'
+previas = {huella(p): p for p in datos['preguntas']}
 for p in preguntas:
     if 't' in p:
         b, n = 0, p['t']
@@ -163,7 +193,7 @@ for p in preguntas:
         b, n = 2, p['t3']
     else:
         b, n = 3, p['t4']
-    q = {'tipo': 'TEST', 'enunciado': p['e'], 'opciones': p['o'], 'origen': 'PROPIA', 'detalleOrigen': DETALLE,
+    q = {'clave': p['c'], 'tipo': 'TEST', 'enunciado': p['e'], 'opciones': p['o'], 'origen': 'PROPIA', 'detalleOrigen': DETALLE,
          'categorias': [categoria_de_tema[(b, n)]], 'temas': [tema(b, n)]}
     if 'l' in p:
         _, boe, de = NORMAS[p['l']]
@@ -172,6 +202,9 @@ for p in preguntas:
                   'norma': p['l'], 'articulo': f'art. {a}', 'url': f'https://www.boe.es/buscar/act.php?id={boe}#{p["an"]}'})
     else:
         q['explicacion'] = p['x']
+    if huella(q) in previas:
+        fusionar(previas[huella(q)], q)
+        continue
     datos['preguntas'].append(q)
 
 # --- Primer ejercicio oficial 2025 (modelo A, plantilla definitiva) ---
@@ -207,6 +240,7 @@ datos['examenes'].append({
     'enlaceCuestionario': PDF + 'Enunciados_1er_ej_Libre_A.pdf', 'enlacePlantilla': PDF + 'Plan_def_1ej_TL.pdf',
     'secciones': [{'titulo': 'Cuestionario', 'enunciado': None, 'obligatorio': True, 'preguntas': [
         {'numeroOriginal': str(q['numero']), 'pregunta': {
+            'clave': f"CTH-TL2026-{q['numero']:03d}",
             'tipo': 'TEST', 'enunciado': q['enunciado'], 'opciones': q['opciones'], 'correcta': q['correcta'],
             'explicacion': 'Respuesta oficial según la plantilla definitiva de respuestas publicada por la Agencia Tributaria (tipo A).',
             'origen': 'OFICIAL', 'detalleOrigen': 'Cuerpo Técnico de Hacienda, primer ejercicio de 11 de abril de 2026 (tipo A)',
@@ -233,6 +267,24 @@ for i, n in zip(range(75, 101), [19, 20, 20, 21, 22, 22, 23, 23, 24, 24, 25, 25,
 assert sorted(TEMA_PI) == list(range(1, 101))
 PDF_PI = 'https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Agencia_tributaria/Trabajar_AEAT/NoIx/OEP_2025/A2/CTH/PI/1Ej/'
 validas_pi = [q for q in pi if not q['anulada']]
+del_libre = {huella(pn['pregunta']): pn['pregunta'] for pn in datos['examenes'][-1]['secciones'][0]['preguntas']}
+
+
+def pregunta_pi(q):
+    """La pregunta de promoción interna o, si el turno libre tuvo la misma, esa (con los temas de ambas)."""
+    nueva = {
+        'clave': f"CTH-PI2026-{q['numero']:03d}",
+        'tipo': 'TEST', 'enunciado': q['enunciado'], 'opciones': q['opciones'], 'correcta': q['correcta'],
+        'explicacion': 'Respuesta oficial según la plantilla definitiva de la Agencia Tributaria (promoción interna, acceso R).',
+        'origen': 'OFICIAL', 'detalleOrigen': 'Cuerpo Técnico de Hacienda, primer ejercicio de promoción interna de 11 de abril de 2026 (acceso R)',
+        'categorias': [categoria_de_tema[TEMA_PI[q['numero']]]], 'temas': [tema(*TEMA_PI[q['numero']])]}
+    libre = del_libre.get(huella(nueva))
+    if libre is None:
+        return nueva
+    assert libre['opciones'][libre['correcta']] == nueva['opciones'][nueva['correcta']], q['numero']
+    fusionar(libre, nueva, categorias=True)
+    return libre
+
 anuladas_pi = [str(q['numero']) for q in pi if q['anulada']]
 datos['examenes'].append({
     'oposicion': 'CTH', 'titulo': 'Primer ejercicio de promoción interna del 11 de abril de 2026 (acceso R, tipo A)',
@@ -243,12 +295,7 @@ datos['examenes'].append({
     'puntosBlanco': 0, 'supuestosAResolver': None,
     'enlaceCuestionario': PDF_PI + 'Enunciados_1er_ej_Interna_R.pdf', 'enlacePlantilla': PDF_PI + 'Plan_def_1ej_PI.pdf',
     'secciones': [{'titulo': 'Cuestionario', 'enunciado': None, 'obligatorio': True, 'preguntas': [
-        {'numeroOriginal': str(q['numero']), 'pregunta': {
-            'tipo': 'TEST', 'enunciado': q['enunciado'], 'opciones': q['opciones'], 'correcta': q['correcta'],
-            'explicacion': 'Respuesta oficial según la plantilla definitiva de la Agencia Tributaria (promoción interna, acceso R).',
-            'origen': 'OFICIAL', 'detalleOrigen': 'Cuerpo Técnico de Hacienda, primer ejercicio de promoción interna de 11 de abril de 2026 (acceso R)',
-            'categorias': [categoria_de_tema[TEMA_PI[q['numero']]]], 'temas': [tema(*TEMA_PI[q['numero']])]}}
-        for q in validas_pi]}],
+        {'numeroOriginal': str(q['numero']), 'pregunta': pregunta_pi(q)} for q in validas_pi]}],
     'reservas': [],
 })
 
@@ -294,7 +341,7 @@ datos['plantillas'] = [
               [regla(oposicion='ADVOLI', n=40)], 40, fallo=0.3333),
 ]
 
-json.dump(datos, open(DESTINO, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+DESTINO.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 # --- Resumen y comprobaciones ---
 cats = Counter(c for p in datos['preguntas'] for c in p['categorias'])

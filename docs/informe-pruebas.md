@@ -7,7 +7,7 @@ Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de 
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 117 pruebas en 38 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 93,6 % de líneas (95,3 % en servicios) y 78,5 % de ramas |
+| Integración del backend | 119 pruebas en 38 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 93,6 % de líneas (95,3 % en servicios) y 78,5 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
 | Unitarias del frontend | 52 pruebas en 22 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge). Encontraron 2 fallos, ya corregidos |
@@ -37,7 +37,7 @@ falso.
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
 | Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
 | Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
-| Contenido inicial | `DatosDemostracionTest` (2) | Las seis oposiciones con sus temarios, las 932 preguntas, los cuatro exámenes oficiales y las doce plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan |
+| Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios, las 930 preguntas, los cuatro exámenes oficiales y las doce plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
 | Contrato | `ContratoOpenApiTest` (1) | Exportación del contrato OpenAPI |
 
 ### Cobertura (JaCoCo)

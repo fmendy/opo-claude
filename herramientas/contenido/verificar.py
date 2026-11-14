@@ -1,7 +1,7 @@
 """Comprueba las preguntas de preguntas/cth/*.json contra el texto vigente del BOE (descargas/preceptos.json):
 la cita «ev» debe estar literalmente en el artículo «a» de la ley «l»; cuatro opciones distintas;
-enunciado y opciones con longitudes admitidas. Escribe cth/verificadas.json con el ancla de cada
-artículo en preguntas/verificadas.json. Las preguntas sin «l» (economía, contabilidad) se aceptan sin cita.
+enunciado y opciones con longitudes admitidas; clave «c» única (la asigna claves.py). Escribe
+preguntas/verificadas.json con el ancla de cada artículo. Las preguntas sin «l» (economía, contabilidad) se aceptan sin cita.
 Sale con código 1 si hay errores o repetidas."""
 import glob
 import json
@@ -27,9 +27,15 @@ indices = {clave: indice(preceptos, clave) for clave in LEYES}
 
 errores, buenas = [], []
 enunciados = Counter()
+claves = set()
 for fichero in sorted(glob.glob(str(base / 'preguntas' / 'cth' / '*.json'))):
     for i, p in enumerate(json.load(open(fichero, encoding='utf-8'))):
         donde = f'{Path(fichero).name}#{i + 1}'
+        if not p.get('c'):
+            errores.append(f'{donde}: sin clave (ejecuta claves.py)')
+        elif p['c'] in claves:
+            errores.append(f"{donde}: clave repetida {p['c']}")
+        claves.add(p.get('c'))
         o = p['o']
         if len(o) != 4 or len({normal(x) for x in o}) != 4:
             errores.append(f'{donde}: opciones {len(o)} o repetidas')

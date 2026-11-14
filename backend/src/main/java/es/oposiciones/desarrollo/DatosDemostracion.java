@@ -52,6 +52,8 @@ import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
 import es.oposiciones.oposicion.OposicionPeticion;
 import es.oposiciones.oposicion.ServicioConvocatoria;
 import es.oposiciones.oposicion.ServicioOposicion;
+import es.oposiciones.comun.seguridad.Tokens;
+import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.NormalizadorPregunta;
 import es.oposiciones.pregunta.PreguntaDtos.FundamentoPeticion;
 import es.oposiciones.pregunta.PreguntaDtos.OpcionPeticion;
@@ -69,12 +71,15 @@ import tools.jackson.databind.json.JsonMapper;
  * respuestas: anuladas sustituidas por las de reserva y opciones en el orden del cuestionario.
  *
  * <p>Es idempotente: crea solo lo que falte (oposiciones por título, normas por su
- * identificador del BOE, categorías por nombre y preguntas por su contenido normalizado), así
- * que también completa una base de datos que ya tenga datos; los exámenes, por convocatoria y título. Usa los servicios normales: pasa
- * por todas las validaciones y queda auditado con origen SISTEMA.</p>
+ * identificador del BOE, categorías por nombre, exámenes por convocatoria y título y plantillas
+ * por título), así que también completa una base de datos que ya tenga datos. Cada pregunta
+ * lleva una clave estable ({@code clave_contenido}): si su entrada del fichero cambia, se
+ * modifica la misma pregunta (versión nueva si cambia el contenido) en lugar de crear otra, y si
+ * no cambia no se toca. Usa los servicios normales: pasa por todas las validaciones y queda
+ * auditado con origen SISTEMA.</p>
  *
  * <p>Incluye también la oposición al Cuerpo Técnico de Hacienda (convocatoria de la AEAT de 2025,
- * BOE-A-2025-27149) con su programa completo, 756 preguntas propias de Derecho civil, mercantil,
+ * BOE-A-2025-27149) con su programa completo, sus preguntas propias de Derecho civil, mercantil,
  * constitucional, administrativo, tributario (general y especial), Economía y Contabilidad comprobadas contra el texto consolidado del
  * BOE, sus primeros ejercicios de 11 de abril de 2026 (libre y promoción interna) con la plantilla definitiva, y plantillas públicas de
  * simulacro.</p>
@@ -125,9 +130,13 @@ public class DatosDemostracion implements ApplicationRunner {
 	 * Pregunta: en las de test la correcta es la de índice {@code correcta} (la primera si falta). Las
 	 * del banco se barajan al mostrarlas; las de examen oficial conservan el orden del cuestionario.
 	 */
-	record Pregunta(String tipo, String enunciado, List<String> opciones, Integer correcta, String explicacion,
-			String norma, String articulo, String url, String origen, String detalleOrigen, List<String> categorias,
-			List<List<Object>> temas, Boolean soloEnExamen) {
+	record Pregunta(String clave, String tipo, String enunciado, List<String> opciones, Integer correcta,
+			String explicacion, String norma, String articulo, String url, String origen, String detalleOrigen,
+			List<String> categorias, List<List<Object>> temas, Boolean soloEnExamen) {
+	}
+
+	/** Lo que hizo una carga: elementos creados y preguntas actualizadas por su clave. */
+	record Resumen(int creados, int actualizadas) {
 	}
 
 	/** Examen oficial de la convocatoria del fichero de su oposición; las reservas no usadas van al banco. */
@@ -183,27 +192,88 @@ public class DatosDemostracion implements ApplicationRunner {
 
 	@Override
 	public void run(ApplicationArguments args) {
-		Datos datos = leer();
-		int[] creadas = new int[1];
-		comoSistemaAdministrador(() -> ContextoAuditoria.ejecutar(OrigenCambio.SISTEMA, "Datos de demostración", () -> {
-			creadas[0] = cargar(datos);
-			return null;
-		}));
-		if (creadas[0] > 0) {
-			LOG.info("Datos de demostración: {} elementos nuevos ({} oposiciones y {} preguntas en el fichero)",
-					creadas[0], datos.oposiciones().size(), datos.preguntas().size());
-		}
+		aplicar(leer());
 	}
 
-	private Datos leer() {
+	/**
+	 * Carga el contenido como administrador del sistema, con origen SISTEMA.
+	 *
+	 * @param datos contenido (normalmente el fichero; las pruebas pasan variantes)
+	 * @return lo creado y lo actualizado
+	 */
+	Resumen aplicar(Datos datos) {
+		Recuento recuento = new Recuento();
+		comoSistemaAdministrador(() -> ContextoAuditoria.ejecutar(OrigenCambio.SISTEMA, "Datos de demostración", () -> {
+			cargar(datos, recuento);
+			return null;
+		}));
+		if (recuento.creados > 0 || recuento.actualizadas > 0) {
+			LOG.info("Datos de demostración: {} elementos nuevos y {} preguntas actualizadas ({} oposiciones y {}"
+					+ " preguntas en el fichero)", recuento.creados, recuento.actualizadas, datos.oposiciones().size(),
+					datos.preguntas().size());
+		}
+		return new Resumen(recuento.creados, recuento.actualizadas);
+	}
+
+	/** @return el fichero, con sus claves comprobadas */
+	Datos leer() {
+		Datos datos;
 		try (InputStream entrada = new ClassPathResource("demo/datos-demostracion.json").getInputStream()) {
-			return json.readValue(entrada, Datos.class);
+			datos = json.readValue(entrada, Datos.class);
 		} catch (IOException e) {
 			throw new UncheckedIOException("No se puede leer demo/datos-demostracion.json", e);
 		}
+		comprobarClaves(datos);
+		return datos;
 	}
 
-	private int cargar(Datos datos) {
+	/**
+	 * Cada pregunta (del banco, de un examen o de reserva) tiene clave; si una clave se repite, la
+	 * entrada es idéntica (es la misma pregunta usada en dos sitios), y dos claves distintas no
+	 * tienen el mismo contenido (serían la misma pregunta en la base de datos).
+	 */
+	static void comprobarClaves(Datos datos) {
+		Map<String, Pregunta> porClave = new HashMap<>();
+		Map<String, String> clavePorHash = new HashMap<>();
+		for (Pregunta p : todas(datos)) {
+			if (p.clave() == null || p.clave().isBlank()) {
+				throw new IllegalStateException("Pregunta sin clave en el contenido inicial: " + p.enunciado());
+			}
+			Pregunta anterior = porClave.putIfAbsent(p.clave(), p);
+			if (anterior != null && !anterior.equals(p)) {
+				throw new IllegalStateException("La clave " + p.clave() + " tiene dos preguntas distintas");
+			}
+			String otra = clavePorHash.putIfAbsent(NormalizadorPregunta.hash(p.enunciado(), p.opciones()), p.clave());
+			if (otra != null && !otra.equals(p.clave())) {
+				throw new IllegalStateException("Las claves " + otra + " y " + p.clave() + " tienen el mismo contenido");
+			}
+		}
+	}
+
+	private static List<Pregunta> todas(Datos datos) {
+		List<Pregunta> todas = new ArrayList<>(datos.preguntas());
+		for (Examen e : datos.examenes() == null ? List.<Examen>of() : datos.examenes()) {
+			e.secciones().forEach(s -> s.preguntas().forEach(pn -> todas.add(pn.pregunta())));
+			todas.addAll(e.reservas() == null ? List.of() : e.reservas());
+		}
+		return todas;
+	}
+
+	/** Contadores de una carga. */
+	private static final class Recuento {
+		private int creados;
+		private int actualizadas;
+
+		private void contar(Cambio cambio) {
+			if (cambio == Cambio.NUEVA) {
+				creados++;
+			} else if (cambio == Cambio.ACTUALIZADA) {
+				actualizadas++;
+			}
+		}
+	}
+
+	private void cargar(Datos datos, Recuento recuento) {
 		int creadas = 0;
 		Map<String, Long> idNorma = new HashMap<>();
 		for (Norma n : datos.normas()) {
@@ -254,15 +324,13 @@ public class DatosDemostracion implements ApplicationRunner {
 
 		Referencias refs = new Referencias(idNorma, idCategoria, idTema);
 		for (Pregunta p : datos.preguntas()) {
-			if (pregunta(p, refs).nueva()) {
-				creadas++;
-			}
+			recuento.contar(pregunta(p, refs).cambio());
 		}
 
 		Map<String, Oposicion> porClave = new HashMap<>();
 		datos.oposiciones().forEach(o -> porClave.put(o.clave(), o));
 		for (Examen e : datos.examenes() == null ? List.<Examen>of() : datos.examenes()) {
-			creadas += examen(e, porClave.get(e.oposicion()), refs);
+			creadas += examen(e, porClave.get(e.oposicion()), refs, recuento);
 		}
 
 		Map<String, Long> idOposicion = new HashMap<>();
@@ -271,24 +339,85 @@ public class DatosDemostracion implements ApplicationRunner {
 		for (Plantilla p : datos.plantillas() == null ? List.<Plantilla>of() : datos.plantillas()) {
 			creadas += plantilla(p, refs, idOposicion);
 		}
-		return creadas;
+		recuento.creados += creadas;
 	}
 
 	/** Ids de normas (por clave), categorías (por nombre) y temas ({@code clave#índice}). */
 	private record Referencias(Map<String, Long> normas, Map<String, Long> categorias, Map<String, Long> temas) {
 	}
 
-	private record Creada(long id, boolean nueva) {
+	/** Qué le pasó a una pregunta del fichero en esta carga. */
+	enum Cambio {
+		NUEVA, ACTUALIZADA, IGUAL
 	}
 
-	/** Busca la pregunta por su contenido normalizado y, si no está, la crea. */
-	private Creada pregunta(Pregunta p, Referencias refs) {
-		String hash = NormalizadorPregunta.hash(p.enunciado(), p.opciones());
-		Optional<Long> existente = id("SELECT p.id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
-				+ " WHERE v.hash_normalizado = ? AND p.eliminado = 0 LIMIT 1", hash);
-		if (existente.isPresent()) {
-			return new Creada(existente.get(), false);
+	private record Resultado(long id, Cambio cambio) {
+	}
+
+	private record Registro(long id, String huella) {
+	}
+
+	private record Estado(long version, long estadoId) {
+	}
+
+	/**
+	 * Aplica una pregunta del fichero por su clave estable:
+	 * <ul>
+	 * <li>clave conocida y entrada sin cambios (misma huella): nada;</li>
+	 * <li>clave conocida y entrada cambiada: se modifica la misma pregunta con el servicio normal
+	 * (versión nueva si cambia el contenido, metadatos si no; auditado). Las eliminadas y las
+	 * retiradas por moderación no se tocan;</li>
+	 * <li>clave nueva: se adopta la pregunta del sistema con el mismo contenido que aún no tenga
+	 * clave (las cargadas antes de existir las claves) o, si no hay, se crea.</li>
+	 * </ul>
+	 */
+	private Resultado pregunta(Pregunta p, Referencias refs) {
+		String huella = Tokens.hash(json.writeValueAsString(p));
+		Optional<Registro> registro = jdbc.sql("SELECT entidad_id, huella FROM clave_contenido WHERE tipo = 'PREGUNTA'"
+				+ " AND clave = ?").param(p.clave())
+				.query((rs, n) -> new Registro(rs.getLong(1), rs.getString(2))).optional();
+		if (registro.isEmpty()) {
+			Optional<Long> adoptable = id("""
+					SELECT p.id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id
+					 WHERE v.hash_normalizado = ? AND p.eliminado = 0 AND p.autor_id = 1
+					   AND NOT EXISTS (SELECT 1 FROM clave_contenido k WHERE k.tipo = 'PREGUNTA' AND k.entidad_id = p.id)
+					 ORDER BY p.id LIMIT 1""", NormalizadorPregunta.hash(p.enunciado(), p.opciones()));
+			if (adoptable.isEmpty()) {
+				long id = preguntas.crear(peticion(p, refs, null)).id();
+				guardarClave(p.clave(), id, huella);
+				return new Resultado(id, Cambio.NUEVA);
+			}
+			// Huella vacía: la pregunta adoptada se pone al día con el fichero a continuación
+			registro = Optional.of(new Registro(adoptable.get(), ""));
+			guardarClave(p.clave(), adoptable.get(), "");
 		}
+		long id = registro.get().id();
+		if (registro.get().huella().equals(huella)) {
+			return new Resultado(id, Cambio.IGUAL);
+		}
+		Optional<Estado> estado = jdbc.sql("SELECT version, estado_id FROM pregunta WHERE id = ? AND eliminado = 0")
+				.param(id).query((rs, n) -> new Estado(rs.getLong(1), rs.getLong(2))).optional();
+		if (estado.isEmpty() || estado.get().estadoId() == EstadoPregunta.RETIRADA.id()) {
+			LOG.info("Contenido inicial: la pregunta {} ({}) está eliminada o retirada; no se actualiza", id, p.clave());
+			guardarClave(p.clave(), id, huella);
+			return new Resultado(id, Cambio.IGUAL);
+		}
+		long version = preguntas.modificar(id, peticion(p, refs, estado.get().version())).version();
+		guardarClave(p.clave(), id, huella);
+		// El servicio no toca nada si la pregunta ya coincide con el fichero (p. ej. al adoptarla)
+		return new Resultado(id, version == estado.get().version() ? Cambio.IGUAL : Cambio.ACTUALIZADA);
+	}
+
+	private void guardarClave(String clave, long id, String huella) {
+		jdbc.sql("""
+				INSERT INTO clave_contenido (tipo, clave, entidad_id, huella, fecha_modificacion)
+				VALUES ('PREGUNTA', ?, ?, ?, UTC_TIMESTAMP(6)) AS n
+				ON DUPLICATE KEY UPDATE entidad_id = n.entidad_id, huella = n.huella,
+				                        fecha_modificacion = n.fecha_modificacion""")
+				.params(clave, id, huella).update();
+	}
+
+	private static PreguntaPeticion peticion(Pregunta p, Referencias refs, Long version) {
 		int correcta = p.correcta() == null ? 0 : p.correcta();
 		List<OpcionPeticion> opciones = IntStream.range(0, p.opciones().size())
 				.mapToObj(i -> new OpcionPeticion(p.opciones().get(i), i == correcta,
@@ -298,33 +427,38 @@ public class DatosDemostracion implements ApplicationRunner {
 				: List.of(new FundamentoPeticion(refs.normas().get(p.norma()), p.articulo(), p.url()));
 		Set<Long> cats = new LinkedHashSet<>();
 		p.categorias().forEach(n -> cats.add(refs.categorias().get(n)));
-		long id = preguntas.crear(new PreguntaPeticion(p.tipo(), p.enunciado(), p.explicacion(), opciones, cats,
+		return new PreguntaPeticion(p.tipo(), p.enunciado(), p.explicacion(), opciones, cats,
 				temasDe(p.temas(), refs.temas(), MAXIMO_TEMAS_POR_PREGUNTA), p.origen(), p.detalleOrigen(), fundamentos,
-				true, null, p.soloEnExamen(), null, null)).id();
-		return new Creada(id, true);
+				true, version, Boolean.TRUE.equals(p.soloEnExamen()), null, null);
 	}
 
-	/** Crea el examen (si no existe ya en la convocatoria del fichero) con sus preguntas en orden. */
-	private int examen(Examen e, Oposicion o, Referencias refs) {
+	/**
+	 * Aplica las preguntas del examen (también si el examen ya existe, para que lleguen sus
+	 * correcciones) y crea el examen si aún no está en la convocatoria del fichero.
+	 */
+	private int examen(Examen e, Oposicion o, Referencias refs, Recuento recuento) {
 		Optional<Long> conv = id("SELECT c.id FROM convocatoria c JOIN oposicion o ON o.id = c.oposicion_id"
 				+ " WHERE o.titulo = ? AND c.titulo = ? AND o.eliminado = 0 AND c.eliminado = 0 LIMIT 1",
 				o.titulo(), o.convocatoria().titulo());
-		if (conv.isEmpty() || id("SELECT id FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ?"
-				+ " AND eliminado = 0", conv.get(), e.titulo()).isPresent()) {
+		if (conv.isEmpty()) {
 			return 0;
 		}
-		int creadas = 1;
 		List<PreguntaAsignada> asignadas = new ArrayList<>();
 		for (int s = 0; s < e.secciones().size(); s++) {
 			for (PreguntaNumerada pn : e.secciones().get(s).preguntas()) {
-				Creada c = pregunta(pn.pregunta(), refs);
-				creadas += c.nueva() ? 1 : 0;
-				asignadas.add(new PreguntaAsignada(c.id(), s + 1, pn.numeroOriginal()));
+				Resultado r = pregunta(pn.pregunta(), refs);
+				recuento.contar(r.cambio());
+				asignadas.add(new PreguntaAsignada(r.id(), s + 1, pn.numeroOriginal()));
 			}
 		}
-		for (Pregunta r : e.reservas()) {
-			creadas += pregunta(r, refs).nueva() ? 1 : 0;
+		for (Pregunta r : e.reservas() == null ? List.<Pregunta>of() : e.reservas()) {
+			recuento.contar(pregunta(r, refs).cambio());
 		}
+		if (id("SELECT id FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ? AND eliminado = 0", conv.get(),
+				e.titulo()).isPresent()) {
+			return 0;
+		}
+		int creadas = 1;
 		List<SeccionPeticion> secciones = e.secciones().stream()
 				.map(s -> new SeccionPeticion(s.titulo(), s.enunciado(), "TEST", s.obligatorio())).toList();
 		ExamenOficialDto creado = examenes.crear(new ExamenOficialPeticion(conv.get(), e.titulo(), e.descripcion(),

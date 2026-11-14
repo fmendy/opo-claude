@@ -59,16 +59,26 @@ cargan, si faltan:
 - El **Cuerpo Técnico de Hacienda** (A2) con su programa completo (87 temas en cuatro bloques), la convocatoria de la
   AEAT de 2025 (BOE-A-2025-27149: 446 plazas de acceso libre) y los dos primeros ejercicios de 11 de abril de 2026,
   con la plantilla definitiva: turno libre (96 preguntas válidas) y promoción interna, acceso R (98).
-- 29 normas, 17 categorías y 932 preguntas propias: 176 de las oposiciones del INAP y 756 del Cuerpo Técnico de
-  Hacienda (238 de Derecho civil, 111 de Derecho mercantil, 87 de Derecho constitucional y administrativo, 212 de
+- 29 normas, 17 categorías y 930 preguntas en el banco: 176 de las oposiciones del INAP y 754 del Cuerpo Técnico de
+  Hacienda (238 de Derecho civil, 111 de Derecho mercantil, 85 de Derecho constitucional y administrativo, 212 de
   Derecho tributario —Ley General Tributaria, IRPF, IVA, Sociedades, Transmisiones, Sucesiones, Patrimonio, Ley
-  General Presupuestaria y tasas—, 90 de Economía y 18 de Contabilidad y matemática financiera). Cada pregunta con fundamento legal cita literalmente el artículo vigente que la
+  General Presupuestaria y tasas—, 90 de Economía y 18 de Contabilidad y matemática financiera; otras dos coinciden con preguntas del INAP y se
+  comparten). Cada pregunta con fundamento legal cita literalmente el artículo vigente que la
   respalda (comprobado contra el texto consolidado de la API de datos abiertos del BOE) y enlaza a él.
 - Doce plantillas públicas de simulacro que sortean preguntas en cada intento (por ejemplo, el primer ejercicio del
   Cuerpo Técnico de Hacienda con 100 preguntas, o tests de Constitución, Derecho administrativo y empleo público).
 
 Los usuarios de prueba (`demo-admin`…) solo se crean si además existe el acceso de desarrollo. Fuente:
 `backend/src/main/resources/demo/datos-demostracion.json`.
+
+Cada pregunta del fichero lleva una **clave estable** (`INAP-0001`, `CTH-irpf-01-007`, `CTH-TL2026-035`…) que no
+depende de su texto. Al arrancar, el cargador busca cada pregunta por su clave (tabla `clave_contenido`): si su
+entrada ha cambiado desde la última carga, modifica esa misma pregunta con el servicio normal (versión nueva si cambia
+el contenido, metadatos si no; queda auditado) en lugar de crear otra, y si no ha cambiado no la toca. Las preguntas
+cargadas antes de existir las claves se adoptan por su contenido; las eliminadas o retiradas por moderación no se
+modifican. Así, una corrección del fichero llega a una instalación existente con solo desplegar y reiniciar. Los
+exámenes y las plantillas se siguen creando una sola vez (por título), pero las correcciones de las preguntas de un
+examen sí se aplican.
 
 **Administrador:** los administradores solo se crean desde el backend. Con `OPO_ADMIN_NICK=admin` en `.env`,
 al arrancar se crea (si no existe) y el registro del backend muestra un enlace de acceso de un solo uso
@@ -141,6 +151,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `X-Forwarded-For` en Nginx | — | Nginx envía `$remote_addr`, no `$proxy_add_x_forwarded_for` | Nginx es el borde: así el cliente no puede falsear su IP para saltarse los límites ni ensuciar la IP de la auditoría |
 | `importacion_lote` | fichero e informe en el lote | El fichero va en `importacion_fichero` y el informe se genera desde `importacion_error`; nuevo catálogo `cat_estado_importacion` | El fichero (hasta 5 MB) no debe cargarse con el lote ni copiarse al historial Envers |
 | `importacion_error`, `importacion_fichero` | auditoría en todas las tablas | Sin Envers | Datos derivados del fichero, de solo inserción; el lote sí está auditado |
+| `clave_contenido` | auditoría en todas las tablas | Sin Envers | Índice de carga del contenido inicial (clave estable → pregunta y huella de la última entrada aplicada); los cambios en las propias preguntas sí quedan auditados |
 | Confirmar una importación | síncrono | En segundo plano: `POST /confirmar` responde 202 y el cliente consulta el lote hasta IMPORTADA | 1000 preguntas tardan ~35 s; 5000 superarían el tiempo de espera de Nginx. Si el backend se reinicia a medias, el lote queda en IMPORTANDO |
 | Duplicados al importar | se muestran en la vista previa | Los idénticos (mismo hash que una pregunta visible o que otra fila) no se importan; los parecidos (texto completo + 70 % de palabras en común) solo se avisan | Importar dos veces el mismo fichero no debe duplicar el banco |
 | Posición fija en CSV | — | Las opciones tipo «ninguna de las anteriores» se marcan solas con posición fija | La plantilla del plan no tiene esa columna y barajarlas rompería la pregunta |
@@ -149,7 +160,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `GET /auth/telegram/estado` | GET | `POST` con el token en el cuerpo | Que el token no quede en los registros de acceso de Nginx |
 | `token_acceso` | — | Columna `fecha_confirmacion` (V10) | Guarda cuándo confirmó el usuario en el bot |
 | Nick de los usuarios de Telegram | — | Se deriva del alias (minúsculas, sin símbolos), con sufijo si ya existe | El nick es obligatorio y único; el alias solo se guarda como dato informativo |
-| Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente (crea solo lo que falta, también sobre una base con datos) | Poder enseñar y probar con volumen real sin borrar la base local |
+| Datos de demostración | — | En el perfil `dev`, `demo/datos-demostracion.json` se carga al arrancar y es idempotente: crea lo que falta (también sobre una base con datos) y aplica a la misma pregunta, por su clave estable, las correcciones del fichero | Poder enseñar y probar con volumen real sin borrar la base local |
 | Enlace del fundamento | — | Si la pregunta no trae enlace al artículo, la corrección enlaza a la norma completa | Que el usuario siempre pueda comprobar la respuesta en la fuente |
 | Búsqueda de normas | solo administración | `GET /api/v1/normas` es público (crear y modificar siguen siendo de administración) | Los opositores citan normas como fundamento en el editor de preguntas |
 | Partes y supuestos de un examen oficial | `examen_oficial_supuesto` | La tabla modela cualquier sección (parte, supuesto, tabla de datos) con `obligatorio`; `examen_oficial.supuestos_a_resolver` dice cuántas optativas se eligen | Los ejercicios reales mezclan partes obligatorias y supuestos a elegir (el Administrativo: 1 de 2) |
