@@ -1,11 +1,14 @@
 package es.oposiciones.desarrollo;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -15,6 +18,8 @@ import org.springframework.test.context.TestPropertySource;
 import com.jayway.jsonpath.JsonPath;
 
 import es.oposiciones.PruebaIntegracion;
+import es.oposiciones.desarrollo.DatosDemostracion.Datos;
+import es.oposiciones.desarrollo.DatosDemostracion.Pregunta;
 
 /**
  * Los datos de demostración pasan todas las validaciones de los servicios, se cargan una
@@ -124,6 +129,80 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		assertThat(rolesDe(UsuariosDemostracion.EMPRESA)).contains("EMPRESA");
 		assertThat(rolesDe(UsuariosDemostracion.ADMIN)).contains("ADMINISTRADOR");
 		assertThat(rolesDe(UsuariosDemostracion.OPOSITOR)).containsExactly("OPOSITOR");
+	}
+
+	@Test
+	void una_pregunta_corregida_en_el_fichero_actualiza_la_misma_pregunta_sin_duplicarla() {
+		Datos original = datos.leer();
+		datos.aplicar(original);
+		Pregunta p = original.preguntas().stream().filter(x -> x.clave().startsWith("CTH-civil-")).findFirst().orElseThrow();
+		long id = idDeClave(p.clave());
+		long versiones = contar("SELECT COUNT(*) FROM pregunta_version WHERE pregunta_id = " + id);
+		long total = contar("SELECT COUNT(*) FROM pregunta");
+		List<String> opciones = new ArrayList<>(p.opciones());
+		opciones.set(1, opciones.get(1) + " (corregida)");
+		Pregunta corregida = new Pregunta(p.clave(), p.tipo(), p.enunciado(), opciones, p.correcta(),
+				p.explicacion() + " Revisada.", p.norma(), p.articulo(), p.url(), p.origen(), p.detalleOrigen(),
+				p.categorias(), p.temas(), p.soloEnExamen());
+		Datos cambiados = conPregunta(original, p, corregida);
+		try {
+			// Misma pregunta, versión nueva con el contenido corregido
+			assertThat(datos.aplicar(cambiados)).isEqualTo(new DatosDemostracion.Resumen(0, 1));
+			assertThat(idDeClave(p.clave())).isEqualTo(id);
+			assertThat(contar("SELECT COUNT(*) FROM pregunta")).isEqualTo(total);
+			assertThat(contar("SELECT COUNT(*) FROM pregunta_version WHERE pregunta_id = " + id)).isEqualTo(versiones + 1);
+			assertThat(jdbc.sql("""
+					SELECT v.explicacion FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id
+					 WHERE p.id = ?""").param(id).query(String.class).single()).endsWith("Revisada.");
+
+			// Sin cambios en el fichero, una nueva carga no toca nada
+			assertThat(datos.aplicar(cambiados)).isEqualTo(new DatosDemostracion.Resumen(0, 0));
+
+			// Una pregunta cargada antes de existir las claves se adopta por su contenido, sin duplicarla
+			jdbc.sql("DELETE FROM clave_contenido WHERE tipo = 'PREGUNTA' AND clave = ?").param(p.clave()).update();
+			assertThat(datos.aplicar(cambiados).creados()).isZero();
+			assertThat(idDeClave(p.clave())).isEqualTo(id);
+			assertThat(contar("SELECT COUNT(*) FROM pregunta_version WHERE pregunta_id = " + id)).isEqualTo(versiones + 1);
+		} finally {
+			datos.aplicar(original);
+		}
+		assertThat(contar("SELECT COUNT(*) FROM pregunta_version WHERE pregunta_id = " + id)).isEqualTo(versiones + 2);
+	}
+
+	@Test
+	void las_claves_del_fichero_son_coherentes() {
+		Pregunta a = new Pregunta("A-1", "TEST", "Enunciado de la primera pregunta", List.of("Uno", "Dos"), 0, null,
+				null, null, null, null, null, List.of(), List.of(), null);
+		Pregunta otraConLaMismaClave = new Pregunta("A-1", "TEST", "Enunciado de otra pregunta distinta",
+				List.of("Uno", "Dos"), 0, null, null, null, null, null, null, List.of(), List.of(), null);
+		Pregunta mismoContenidoOtraClave = new Pregunta("A-2", "TEST", "Enunciado de la primera pregunta",
+				List.of("Dos", "Uno"), 1, null, null, null, null, null, null, List.of(), List.of(), null);
+		Pregunta sinClave = new Pregunta(null, "TEST", "Enunciado sin clave", List.of("Uno", "Dos"), 0, null, null,
+				null, null, null, null, List.of(), List.of(), null);
+
+		DatosDemostracion.comprobarClaves(soloPreguntas(a, a));
+		assertThatThrownBy(() -> DatosDemostracion.comprobarClaves(soloPreguntas(a, otraConLaMismaClave)))
+				.hasMessageContaining("A-1");
+		assertThatThrownBy(() -> DatosDemostracion.comprobarClaves(soloPreguntas(a, mismoContenidoOtraClave)))
+				.hasMessageContaining("mismo contenido");
+		assertThatThrownBy(() -> DatosDemostracion.comprobarClaves(soloPreguntas(sinClave)))
+				.hasMessageContaining("sin clave");
+		// El fichero real cumple las reglas (leer() las comprueba)
+		datos.leer();
+	}
+
+	private static Datos soloPreguntas(Pregunta... preguntas) {
+		return new Datos(List.of(), List.of(), List.of(), List.of(preguntas), List.of(), List.of());
+	}
+
+	private static Datos conPregunta(Datos d, Pregunta vieja, Pregunta nueva) {
+		List<Pregunta> preguntas = d.preguntas().stream().map(x -> x == vieja ? nueva : x).toList();
+		return new Datos(d.normas(), d.categorias(), d.oposiciones(), preguntas, d.examenes(), d.plantillas());
+	}
+
+	private long idDeClave(String clave) {
+		return jdbc.sql("SELECT entidad_id FROM clave_contenido WHERE tipo = 'PREGUNTA' AND clave = ?").param(clave)
+				.query(Long.class).single();
 	}
 
 	private java.util.List<String> rolesDe(String nick) {

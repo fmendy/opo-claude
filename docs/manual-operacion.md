@@ -23,6 +23,11 @@ docker compose -f docker-compose.yml logs -f backend   # «Migrating schema … 
   desplegado.
 - Si cambian la política de privacidad o los términos, sube `OPO_VERSION_POLITICA` (por
   ejemplo, a la fecha del cambio): todos los usuarios tendrán que aceptarlos de nuevo.
+- Con `OPO_DATOS_DEMO=true`, el arranque aplica el contenido inicial de la versión desplegada:
+  crea las preguntas nuevas y corrige las existentes por su clave estable (versión nueva, con su
+  historial). El registro lo resume: «Datos de demostración: N elementos nuevos y M preguntas
+  actualizadas». No toca las preguntas eliminadas ni las retiradas por moderación, ni las que
+  la administración haya cambiado si su entrada del fichero no ha cambiado.
 
 ## 2. Copias de seguridad
 

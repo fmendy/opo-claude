@@ -429,10 +429,20 @@ public class ServicioPregunta {
 		p.setDetalleOrigen(TextoSeguro.exigir(Textos.limpiar(peticion.detalleOrigen()), "detalleOrigen"));
 		List<Categoria> cats = categoriasDe(peticion, p.getVisibilidad() == Visibilidad.EMPRESA ? p.getEmpresaId() : null);
 		List<Tema> ts = temasDe(peticion);
-		p.getCategorias().clear();
-		p.getCategorias().addAll(cats);
-		p.getTemas().clear();
-		p.getTemas().addAll(ts);
+		// Solo se tocan las colecciones si cambian: vaciarlas y rellenarlas igual las marca como
+		// modificadas, sube la versión y deja una revisión de auditoría vacía
+		if (!ids(p.getCategorias(), Categoria::getId).equals(ids(cats, Categoria::getId))) {
+			p.getCategorias().clear();
+			p.getCategorias().addAll(cats);
+		}
+		if (!ids(p.getTemas(), Tema::getId).equals(ids(ts, Tema::getId))) {
+			p.getTemas().clear();
+			p.getTemas().addAll(ts);
+		}
+	}
+
+	private static <T> Set<Long> ids(java.util.Collection<T> elementos, java.util.function.Function<T, Long> id) {
+		return elementos.stream().map(id).collect(java.util.stream.Collectors.toSet());
 	}
 
 	/** Categorías globales o, en una pregunta de empresa, también las de esa empresa (plan §7.7). */

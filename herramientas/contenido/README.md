@@ -12,8 +12,9 @@ Necesitan Python 3.10 o superior, sin dependencias, y `curl`. Se ejecutan desde 
 ```bash
 python extraer_api.py descargas descargas/preceptos.json BOE-A-1889-4763 BOE-A-2003-23186 ...   # 1. texto vigente del BOE
 python ver.py LIRPF 7 96 --max 2000      # 2. leer los artículos al redactar
-python verificar.py                      # 3. comprobar las preguntas (sale con 1 si hay errores)
-python construir_cth.py                  # 4. reescribir datos-demostracion.json
+python claves.py                         # 3. dar clave estable a las preguntas nuevas
+python verificar.py                      # 4. comprobar las preguntas (sale con 1 si hay errores)
+python construir_cth.py                  # 5. reescribir datos-demostracion.json
 ```
 
 1. **`extraer_api.py`** descarga el texto consolidado de cada norma con la API de datos abiertos del BOE
@@ -23,14 +24,20 @@ python construir_cth.py                  # 4. reescribir datos-demostracion.json
    usadas, pasa todos los identificadores del diccionario `LEYES` de `normas.py`. La carpeta `descargas/`
    no se sube al repositorio (unos 10 MB); repite la descarga antes de redactar para trabajar con el texto vigente.
 2. **`ver.py`** muestra artículos vigentes por clave de ley y número (`CC 1301-1303`, `LSC 37 quater`).
-3. **`verificar.py`** lee `preguntas/cth/*.json` y exige que la cita `ev` aparezca literalmente (ignorando
+3. **`claves.py`** da a cada pregunta sin clave una clave estable `c` (`CTH-<fichero>-<número>`). La clave
+   identifica la pregunta en la base de datos: al corregir una pregunta se edita en su sitio y **nunca se cambia
+   ni se reutiliza su clave**; el cargador actualiza entonces esa misma pregunta (versión nueva) en lugar de crear
+   otra. Para retirar una pregunta, hazlo en la aplicación; borrarla del fichero no la quita de las instalaciones.
+4. **`verificar.py`** lee `preguntas/cth/*.json` y exige que la cita `ev` aparezca literalmente (ignorando
    comillas, espacios y mayúsculas) en el artículo `a` de la ley `l`, cuatro opciones distintas, longitudes
-   admitidas y que no haya preguntas repetidas. Escribe `preguntas/verificadas.json` (no versionado) con el
+   admitidas, clave única y que no haya preguntas repetidas. Escribe `preguntas/verificadas.json` (no versionado) con el
    ancla de cada artículo.
-4. **`construir_cth.py`** quita del JSON lo que generó la ejecución anterior (oposición `CTH`, preguntas con
-   temas suyos, sus exámenes y todas las plantillas) y lo vuelve a añadir desde `fuentes/` y
+5. **`construir_cth.py`** quita del JSON lo que generó la ejecución anterior (oposición `CTH`, preguntas con
+   clave `CTH-…`, los temas `CTH` añadidos a otras preguntas, sus exámenes y todas las plantillas) y lo vuelve a añadir desde `fuentes/` y
    `preguntas/verificadas.json`. Por eso esos apartados se editan aquí y no a mano en el JSON. Con las mismas
-   entradas el resultado es idéntico. Imprime el recuento por categoría y avisa si una plantilla pide más
+   entradas el resultado es idéntico. Las preguntas de examen reciben `CTH-TL2026-NNN` y `CTH-PI2026-NNN`. Si una
+   pregunta repite el contenido de otra ya presente (del INAP o del otro examen), no se duplica: se usa la misma
+   entrada y se le añaden los temas (y, entre exámenes, las categorías). Imprime el recuento por categoría y avisa si una plantilla pide más
    preguntas de las que hay.
 
 Después: `./mvnw test -Dtest=DatosDemostracionTest` en `backend/` y, para verlo en local,
@@ -42,7 +49,7 @@ Un array por fichero, agrupados por materia y tanda. La opción correcta va **si
 baraja las opciones al servirlas).
 
 ```json
-{"l": "LIRPF", "a": "96", "t4": 19,
+{"c": "CTH-irpf-01-019", "l": "LIRPF", "a": "96", "t4": 19,
  "ev": "Rendimientos íntegros del trabajo, con el límite de 22.000 euros anuales",
  "e": "Enunciado…", "o": ["Correcta", "Incorrecta", "Incorrecta", "Incorrecta"]}
 ```
