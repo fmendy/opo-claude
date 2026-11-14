@@ -42,7 +42,10 @@ import es.oposiciones.examen.ExamenDtos.ExamenOficialDto;
 import es.oposiciones.examen.ExamenDtos.ExamenOficialPeticion;
 import es.oposiciones.examen.ExamenDtos.PreguntaAsignada;
 import es.oposiciones.examen.ExamenDtos.SeccionPeticion;
+import es.oposiciones.examen.PlantillaDtos.PlantillaPeticion;
+import es.oposiciones.examen.PlantillaDtos.ReglaPeticion;
 import es.oposiciones.examen.ServicioExamenOficial;
+import es.oposiciones.examen.ServicioPlantilla;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
@@ -70,7 +73,15 @@ import tools.jackson.databind.json.JsonMapper;
  * que también completa una base de datos que ya tenga datos; los exámenes, por convocatoria y título. Usa los servicios normales: pasa
  * por todas las validaciones y queda auditado con origen SISTEMA.</p>
  *
- * <p>Se activa con {@code opo.datos-demo.habilitado=true} (perfil {@code dev}).</p>
+ * <p>Incluye también la oposición al Cuerpo Técnico de Hacienda (convocatoria de la AEAT de 2025,
+ * BOE-A-2025-27149) con su programa completo, 557 preguntas propias de Derecho civil, mercantil,
+ * constitucional, administrativo, tributario y Economía comprobadas contra el texto consolidado del
+ * BOE, sus primeros ejercicios de 11 de abril de 2026 (libre y promoción interna) con la plantilla definitiva, y plantillas públicas de
+ * simulacro.</p>
+ *
+ * <p>Se activa con {@code opo.datos-demo.habilitado=true}: siempre en el perfil {@code dev} y, con
+ * {@code OPO_DATOS_DEMO=true}, en preproducción o para cargar el contenido inicial en
+ * producción.</p>
  */
 @Component
 @ConditionalOnBooleanProperty("opo.datos-demo.habilitado")
@@ -81,7 +92,16 @@ public class DatosDemostracion implements ApplicationRunner {
 
 	/** Estructura del fichero. */
 	record Datos(List<Norma> normas, List<Categoria> categorias, List<Oposicion> oposiciones, List<Pregunta> preguntas,
-			List<Examen> examenes) {
+			List<Examen> examenes, List<Plantilla> plantillas) {
+	}
+
+	/** Plantilla pública aleatoria: cada intento sortea sus preguntas según las reglas. */
+	record Plantilla(String titulo, String descripcion, Integer duracionMinutos, BigDecimal puntosAcierto,
+			BigDecimal puntosFallo, BigDecimal puntosBlanco, List<Regla> reglas) {
+	}
+
+	/** Exactamente uno de categoría (por nombre), tema ({@code [clave, índice]}) u oposición (por clave). */
+	record Regla(String categoria, List<Object> tema, String oposicion, int numPreguntas) {
 	}
 
 	record Norma(String clave, String titulo, String boe, String url) {
@@ -132,6 +152,7 @@ public class DatosDemostracion implements ApplicationRunner {
 	private final ServicioNorma normas;
 	private final ServicioPregunta preguntas;
 	private final ServicioExamenOficial examenes;
+	private final ServicioPlantilla plantillas;
 
 	/**
 	 * @param jdbc          consultas para saber qué existe ya
@@ -143,10 +164,11 @@ public class DatosDemostracion implements ApplicationRunner {
 	 * @param normas        servicio de normas
 	 * @param preguntas     servicio de preguntas
 	 * @param examenes      servicio de exámenes oficiales
+	 * @param plantillas    servicio de plantillas de examen
 	 */
 	public DatosDemostracion(JdbcClient jdbc, JsonMapper json, ServicioOposicion oposiciones,
 			ServicioConvocatoria convocatorias, ServicioTema temas, ServicioCategoria categorias, ServicioNorma normas,
-			ServicioPregunta preguntas, ServicioExamenOficial examenes) {
+			ServicioPregunta preguntas, ServicioExamenOficial examenes, ServicioPlantilla plantillas) {
 		this.jdbc = jdbc;
 		this.json = json;
 		this.oposiciones = oposiciones;
@@ -156,6 +178,7 @@ public class DatosDemostracion implements ApplicationRunner {
 		this.normas = normas;
 		this.preguntas = preguntas;
 		this.examenes = examenes;
+		this.plantillas = plantillas;
 	}
 
 	@Override
@@ -241,6 +264,13 @@ public class DatosDemostracion implements ApplicationRunner {
 		for (Examen e : datos.examenes() == null ? List.<Examen>of() : datos.examenes()) {
 			creadas += examen(e, porClave.get(e.oposicion()), refs);
 		}
+
+		Map<String, Long> idOposicion = new HashMap<>();
+		datos.oposiciones().forEach(o -> idOposicion.put(o.clave(),
+				id("SELECT id FROM oposicion WHERE titulo = ? AND eliminado = 0", o.titulo()).orElseThrow()));
+		for (Plantilla p : datos.plantillas() == null ? List.<Plantilla>of() : datos.plantillas()) {
+			creadas += plantilla(p, refs, idOposicion);
+		}
 		return creadas;
 	}
 
@@ -302,6 +332,21 @@ public class DatosDemostracion implements ApplicationRunner {
 				e.supuestosAResolver(), false, e.enlaceCuestionario(), e.enlacePlantilla(), true, secciones, null));
 		examenes.asignarPreguntas(creado.resumen().id(), new AsignacionPreguntas(asignadas, creado.version()));
 		return creadas;
+	}
+
+	/** Crea la plantilla pública (si no hay ya una del usuario sistema con ese título). */
+	private int plantilla(Plantilla p, Referencias refs, Map<String, Long> idOposicion) {
+		if (id("SELECT id FROM plantilla_examen WHERE titulo = ? AND autor_id = 1 AND eliminado = 0", p.titulo()).isPresent()) {
+			return 0;
+		}
+		List<ReglaPeticion> reglas = p.reglas().stream().map(r -> new ReglaPeticion(
+				r.categoria() == null ? null : refs.categorias().get(r.categoria()),
+				r.tema() == null ? null : refs.temas().get(r.tema().get(0) + "#" + ((Number) r.tema().get(1)).intValue()),
+				r.oposicion() == null ? null : idOposicion.get(r.oposicion()),
+				r.numPreguntas())).toList();
+		plantillas.crear(new PlantillaPeticion(p.titulo(), p.descripcion(), "PUBLICA", true, null, reglas,
+				p.duracionMinutos(), p.puntosAcierto(), p.puntosFallo(), p.puntosBlanco(), null, null));
+		return 1;
 	}
 
 	/** Referencias {@code [claveOposicion, índiceDelTema]} del fichero a ids de tema. */

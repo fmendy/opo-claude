@@ -8,7 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -30,11 +30,13 @@ import es.oposiciones.usuario.ServicioUsuario;
  * «{@value #NOMBRE_EMPRESA}») y {@value #OPOSITOR}. Es idempotente y usa los servicios
  * normales, así que todo queda auditado con origen SISTEMA.
  *
- * <p>Se activa con {@code opo.datos-demo.habilitado=true} (perfil {@code dev}).</p>
+ * <p>Se activa con {@code opo.datos-demo.habilitado=true} y el acceso de desarrollo habilitado
+ * (perfil {@code dev}): sin ese acceso no se podría entrar con ellos, así que cargar el contenido
+ * inicial en preproducción o producción no crea estos usuarios.</p>
  */
 @Component
 @Order(2)
-@ConditionalOnBooleanProperty("opo.datos-demo.habilitado")
+@ConditionalOnExpression("${opo.datos-demo.habilitado:false} and ${opo.seguridad.acceso-desarrollo-habilitado:false}")
 public class UsuariosDemostracion implements ApplicationRunner {
 
 	/** Nick del administrador de prueba. */
