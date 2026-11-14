@@ -1109,6 +1109,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/paquetes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paquetes de contenido subidos, del más reciente al más antiguo */
+        get: operations["listarPaquetes"];
+        put?: never;
+        /** Sube un paquete de contenido y muestra lo que crearía y cambiaría, sin aplicarlo */
+        post: operations["subirPaquete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/paquetes/{id}/descartar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Descarta un paquete analizado sin aplicarlo */
+        post: operations["descartarPaquete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/paquetes/{id}/aplicar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aplica un paquete analizado en segundo plano */
+        post: operations["aplicarPaquete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/oposiciones": {
         parameters: {
             query?: never;
@@ -2263,6 +2315,40 @@ export interface paths {
         };
         /** Respuestas registradas de una pregunta */
         get: operations["respuestasPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/paquetes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Paquete de contenido con su vista previa y, si se aplicó, su resultado */
+        get: operations["obtenerPaquete"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/paquetes/exportar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exporta el contenido institucional como paquete de contenido */
+        get: operations["exportarPaquete"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3483,6 +3569,89 @@ export interface components {
             };
             /** Format: date-time */
             fecha?: string;
+        };
+        CambioCampoPaquete: {
+            campo?: string;
+            antes?: string;
+            despues?: string;
+        };
+        CambioPreguntaPaquete: {
+            clave?: string;
+            accion?: string;
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            campos?: components["schemas"]["CambioCampoPaquete"][];
+            motivo?: string;
+        };
+        DiferenciasPaquete: {
+            resumen?: components["schemas"]["ResumenPaquete"];
+            normasNuevas?: string[];
+            oposicionesNuevas?: string[];
+            categoriasNuevas?: string[];
+            examenesNuevos?: string[];
+            plantillasNuevas?: string[];
+            preguntas?: components["schemas"]["CambioPreguntaPaquete"][];
+            errores?: components["schemas"]["IncidenciaPaquete"][];
+            avisos?: components["schemas"]["IncidenciaPaquete"][];
+        };
+        IncidenciaPaquete: {
+            elemento?: string;
+            mensaje?: string;
+        };
+        PaqueteDetalle: {
+            paquete?: components["schemas"]["PaqueteResumen"];
+            diferencias?: components["schemas"]["DiferenciasPaquete"];
+            resultado?: components["schemas"]["ResultadoPaquete"];
+        };
+        PaqueteResumen: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            estado?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            creadoPor?: string;
+            /** Format: date-time */
+            fechaAplicacion?: string;
+            aplicadoPor?: string;
+            resumen?: components["schemas"]["ResumenPaquete"];
+        };
+        ResultadoPaquete: {
+            /** Format: int32 */
+            creados?: number;
+            /** Format: int32 */
+            actualizadas?: number;
+            errores?: components["schemas"]["IncidenciaPaquete"][];
+            error?: string;
+        };
+        ResumenPaquete: {
+            /** Format: int32 */
+            normasNuevas?: number;
+            /** Format: int32 */
+            oposicionesNuevas?: number;
+            /** Format: int32 */
+            temasNuevos?: number;
+            /** Format: int32 */
+            categoriasNuevas?: number;
+            /** Format: int32 */
+            preguntasNuevas?: number;
+            /** Format: int32 */
+            preguntasModificadas?: number;
+            /** Format: int32 */
+            preguntasAdoptadas?: number;
+            /** Format: int32 */
+            preguntasSinCambios?: number;
+            /** Format: int32 */
+            preguntasOmitidas?: number;
+            /** Format: int32 */
+            examenesNuevos?: number;
+            /** Format: int32 */
+            plantillasNuevas?: number;
+            /** Format: int32 */
+            errores?: number;
+            /** Format: int32 */
+            avisos?: number;
         };
         NormaModificadaDto: {
             norma?: components["schemas"]["NormaDto"];
@@ -6390,6 +6559,97 @@ export interface operations {
             };
         };
     };
+    listarPaquetes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaqueteResumen"][];
+                };
+            };
+        };
+    };
+    subirPaquete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    fichero: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaqueteDetalle"];
+                };
+            };
+        };
+    };
+    descartarPaquete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaqueteDetalle"];
+                };
+            };
+        };
+    };
+    aplicarPaquete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaqueteDetalle"];
+                };
+            };
+        };
+    };
     adminListarOposiciones: {
         parameters: {
             query?: {
@@ -8099,6 +8359,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["RespuestasPregunta"];
+                };
+            };
+        };
+    };
+    obtenerPaquete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaqueteDetalle"];
+                };
+            };
+        };
+    };
+    exportarPaquete: {
+        parameters: {
+            query?: {
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };

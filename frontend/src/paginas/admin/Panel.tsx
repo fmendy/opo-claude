@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookMarked, Briefcase, Building2, ClipboardList, Copyright, Gauge, FileQuestion, Link2, Mail, Scale, ShieldCheck, Tags } from 'lucide-react'
+import { BookMarked, Briefcase, Building2, ClipboardList, Copyright, Gauge, FileQuestion, Link2, Mail, Package, Scale, ShieldCheck, Tags } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -42,6 +42,7 @@ export function PanelAdmin() {
     { a: '/admin/categorias', icono: Tags, clave: 'categorias' },
     { a: '/admin/normas', icono: Scale, clave: 'normas' },
     { a: '/admin/enlaces', icono: Link2, clave: 'enlaces' },
+    { a: '/admin/paquetes', icono: Package, clave: 'paquetes' },
     { a: '/mis-preguntas', icono: BookMarked, clave: 'misPreguntas' },
   ]
   return (

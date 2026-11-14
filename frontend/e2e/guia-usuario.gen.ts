@@ -283,6 +283,11 @@ const GUIA: Seccion[] = [
               'Cuando cambia una ley, **Registrar modificación** en la norma pone en revisión las preguntas que la citan. En el editor de cada pregunta se corrige, se confirma que sigue vigente o se **marca como obsoleta**: deja de salir en la práctica, el repaso y las plantillas, y en su examen oficial sale con el aviso de normativa no vigente. Se puede deshacer.',
           },
           { captura: '24-editor', pie: 'Editor de una pregunta, con la opción de marcarla como obsoleta.' },
+          {
+            texto:
+              'En **Paquetes de contenido** se importa contenido preparado fuera de la aplicación (oposiciones, temarios, normas, categorías, preguntas, exámenes oficiales y plantillas) y se exporta el actual, completo o de una oposición. Al subir un paquete se ve qué crearía y qué cambiaría, pregunta a pregunta y campo a campo, sin modificar nada; después se **aplica** o se **descarta**. Cada pregunta lleva una clave estable, así que una corrección actualiza la misma pregunta con una versión nueva en lugar de duplicarla.',
+          },
+          { captura: '25-paquetes', pie: 'Paquetes de contenido: importación con vista previa y exportación.' },
         ],
       },
     ],
@@ -297,7 +302,7 @@ const GUIA: Seccion[] = [
             texto:
               'En el móvil la navegación pasa a una barra inferior. Desde el menú del navegador, «Añadir a pantalla de inicio» (o «Instalar aplicación») la deja como una aplicación más. Las oposiciones, el contacto y la guía están en el pie.',
           },
-          { captura: '25-movil', pie: 'Practicar en el móvil.' },
+          { captura: '26-movil', pie: 'Practicar en el móvil.' },
         ],
       },
     ],
@@ -406,12 +411,15 @@ test('genera la guía de usuario', async ({ browser, request }) => {
   await admin.goto(pregunta!)
   await expect(admin.getByRole('button', { name: /Marcar como obsoleta/ })).toBeVisible()
   await capturar(admin, '24-editor')
+  await admin.goto('/admin/paquetes')
+  await expect(admin.getByRole('heading', { name: 'Paquetes de contenido' })).toBeVisible()
+  await capturar(admin, '25-paquetes')
 
   // Móvil
   const movil = await (await browser.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-ES' })).newPage()
   await movil.goto('/practicar')
   await expect(movil.getByRole('radiogroup')).toBeVisible()
-  await capturar(movil, '25-movil')
+  await capturar(movil, '26-movil')
 
   // Documentos
   writeFileSync(join(DOCS, 'guia-usuario.md'), markdown())
@@ -474,7 +482,7 @@ function html() {
               if (b.texto) t += `<p>${negritas(b.texto)}</p>`
               if (b.puntos) t += `<ul>${b.puntos.map((p) => `<li>${negritas(p)}</li>`).join('')}</ul>`
               if (b.captura)
-                t += `<figure class="${b.captura === '25-movil' ? 'movil' : ''}"><img src="${imagen(b.captura)}" alt=""><figcaption>${negritas(b.pie ?? '')}</figcaption></figure>`
+                t += `<figure class="${b.captura === '26-movil' ? 'movil' : ''}"><img src="${imagen(b.captura)}" alt=""><figcaption>${negritas(b.pie ?? '')}</figcaption></figure>`
               return t
             })(sub),
         )

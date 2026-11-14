@@ -190,12 +190,17 @@ Cuando cambia una ley, **Registrar modificación** en la norma pone en revisión
 ![Editor de una pregunta, con la opción de marcarla como obsoleta.](capturas/24-editor.jpg)
 *Editor de una pregunta, con la opción de marcarla como obsoleta.*
 
+En **Paquetes de contenido** se importa contenido preparado fuera de la aplicación (oposiciones, temarios, normas, categorías, preguntas, exámenes oficiales y plantillas) y se exporta el actual, completo o de una oposición. Al subir un paquete se ve qué crearía y qué cambiaría, pregunta a pregunta y campo a campo, sin modificar nada; después se **aplica** o se **descarta**. Cada pregunta lleva una clave estable, así que una corrección actualiza la misma pregunta con una versión nueva en lugar de duplicarla.
+
+![Paquetes de contenido: importación con vista previa y exportación.](capturas/25-paquetes.jpg)
+*Paquetes de contenido: importación con vista previa y exportación.*
+
 ## En el móvil
 
 ### Aplicación instalable
 
 En el móvil la navegación pasa a una barra inferior. Desde el menú del navegador, «Añadir a pantalla de inicio» (o «Instalar aplicación») la deja como una aplicación más. Las oposiciones, el contacto y la guía están en el pie.
 
-![Practicar en el móvil.](capturas/25-movil.jpg)
+![Practicar en el móvil.](capturas/26-movil.jpg)
 *Practicar en el móvil.*
 

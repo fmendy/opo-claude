@@ -94,6 +94,14 @@ Desde `/admin` (el panel marca lo pendiente):
   salir fuera de su examen oficial, donde sale con un aviso).
 - **Contenido oficial:** oposiciones, temario, convocatorias (con sus datos y enlaces, que se ven
   en la ficha pública), categorías, exámenes oficiales y enlaces de interés del pie.
+- **Paquetes de contenido:** para cargar contenido preparado fuera (por ejemplo, preguntas nuevas
+  generadas con `herramientas/contenido`) sin desplegar, súbelo en «Paquetes de contenido»: la vista
+  previa dice qué crearía y qué cambiaría sin tocar nada; revisa los errores y los cambios campo a
+  campo y aplícalo o descártalo. Solo se aplica uno a la vez; si el servidor se reinicia a medias,
+  queda como «Interrumpido» y basta con volver a subirlo (lo ya aplicado aparece sin cambios).
+  Antes de una carga grande, haz una copia de seguridad. «Descargar paquete» exporta el contenido
+  actual, completo o de una oposición, con las correcciones hechas en la aplicación: sirve para
+  llevarlo a otra instalación o devolverlo al repositorio.
 
 ## 7. Secretos e incidentes
 
