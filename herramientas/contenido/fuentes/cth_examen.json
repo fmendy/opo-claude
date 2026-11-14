@@ -1,0 +1,1202 @@
+[
+ {
+  "numero": 1,
+  "enunciado": "Señale cuál de las siguientes afirmaciones es cierta:",
+  "opciones": [
+   "Los extranjeros adoptados por un español no obtienen la nacionalidad española hasta que cumplen los 18 años.",
+   "El extranjero menor de dieciocho años adoptado por un español adquiere, desde la adopción, la nacionalidad española de origen.",
+   "Los extranjeros adoptados por un español no obtienen la nacionalidad española hasta que no lleven residiendo en España un periodo de 5 años.",
+   "Los extranjeros adoptados por un español no adquieren la nacionalidad española, mantienen su nacionalidad de origen hasta que cumplan la mayoría de edad y decidan."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 2,
+  "enunciado": "Señale cuál de los siguientes bienes de un matrimonio casado en gananciales NO tiene carácter ganancial:",
+  "opciones": [
+   "Los obtenidos por un premio de lotería de la empresa del marido.",
+   "Los adquiridos a título oneroso a costa del caudal común, bien se haga la adquisición para la comunidad, bien para uno sólo de los esposos.",
+   "El derecho de usufructo o de pensión, perteneciente a uno de los cónyuges.",
+   "Las ganancias obtenidas por cualquiera de los cónyuges en el juego."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 3,
+  "enunciado": "El Tesoro oculto encontrado:",
+  "opciones": [
+   "Pertenece al dueño del terreno donde se encontró, aunque lo encontrase por casualidad un tercero.",
+   "Pertenece al Estado, por su interés histórico y artístico.",
+   "Pertenece al que lo encontrase.",
+   "Pertenece la mitad a quien lo encuentre y la otra mitad al propietario del terreno, si se encuentra en terreno ajeno y por casualidad."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 4,
+  "enunciado": "De acuerdo con la Ley y el Reglamento Hipotecario NO pueden inscribirse en el Registro de la Propiedad:",
+  "opciones": [
+   "Los contratos de arrendamiento de bienes inmuebles, así como los subarriendos, cesiones y subrogaciones de los mismos.",
+   "La posesión, por disposición expresa del artículo 5 de la Ley Hipotecaria.",
+   "Los títulos en los que se reconozcan los derechos de uso y habitación.",
+   "Los títulos de adquisición de bienes inmuebles que pertenezcan al Estado."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 5,
+  "enunciado": "De acuerdo con los artículos 107 y 108 del Decreto de 8 de febrero de 1946 por el que se aprueba la nueva redacción oficial de la Ley Hipotecaria, NO podrán hipotecarse:",
+  "opciones": [
+   "Los derechos de superficie y pastos.",
+   "Los bienes litigiosos.",
+   "El uso y la habitación.",
+   "Las concesiones administrativas."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 6,
+  "enunciado": "El acreedor pignoraticio en la prenda puede:",
+  "opciones": [
+   "Usar la cosa dada en prenda, aun sin autorización del dueño.",
+   "Apropiarse de las cosas dadas en prenda.",
+   "Enajenar la prenda en cualquier momento.",
+   "Ejercer acciones para reclamar o defender la cosa."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 7,
+  "enunciado": "¿Qué derecho real de garantía permite al acreedor percibir los frutos del bien?",
+  "opciones": [
+   "La hipoteca.",
+   "La prenda.",
+   "La anticresis.",
+   "La hipoteca mobiliaria."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 8,
+  "enunciado": "En relación con la regulación de las obligaciones mancomunadas y de las solidarias en el Código Civil, indique la respuesta INCORRECTA:",
+  "opciones": [
+   "La solidaridad podrá existir, aunque los acreedores y deudores no estén ligados del propio modo y por unos mismos plazos y condiciones.",
+   "Cada uno de los acreedores solidarios puede hacer lo que sea útil a los demás, pero no lo que les sea perjudicial.",
+   "El deudor puede pagar la deuda a cualquiera de los acreedores solidarios, aunque hubiere sido judicialmente demandado por alguno.",
+   "El acreedor puede dirigirse contra cualquiera de los deudores solidarios o contra todos ellos simultáneamente."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 9,
+  "enunciado": "En relación con la regulación del momento en el que la fecha de un documento privado empezará a contar frente a terceros recogida en el artículo 1.227 del Código Civil, señale la respuesta INCORRECTA.",
+  "opciones": [
+   "La fecha de un documento privado se contará respecto de terceros desde el día en que hubiese sido incorporado o inscrito en un registro público.",
+   "La fecha de un documento privado se contará respecto de terceros desde la muerte de cualquiera de los que lo firmaron.",
+   "La fecha de un documento privado se contará respecto de terceros desde el día en que se entregase a un funcionario público por razón de su oficio.",
+   "La fecha de un documento privado se contará respecto de terceros desde el día de su emisión."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 10,
+  "enunciado": "El artículo 1.301 del Código Civil indica que la acción de nulidad caducará a los cuatro años. Ese tiempo empezará a correr:",
+  "opciones": [
+   "Cuando la acción se refiera a los contratos celebrados por personas con discapacidad prescindiendo de las medidas de apoyo previstas cuando fueran precisas, desde la celebración del contrato.",
+   "En los de error, o dolo, o falsedad de la causa, desde el inicio del contrato.",
+   "Cuando la acción se refiera a los contratos celebrados por los menores, mientras continúa la patria potestad o la tutela.",
+   "En los casos de intimidación o violencia, desde el día en que estas hubiesen comenzado."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 11,
+  "enunciado": "De acuerdo con lo regulado sobre la rescisión de los contratos en el Código Civil, indique la respuesta INCORRECTA.",
+  "opciones": [
+   "Son rescindibles los pagos hechos en estado de insolvencia por cuenta de obligaciones a cuyo cumplimiento no podía ser compelido el deudor al tiempo de hacerlos.",
+   "Son rescindibles los contratos que se refieran a cosas litigiosas, cuando hubiesen sido celebrados por el demandado con conocimiento y aprobación de las partes litigantes o de la Autoridad judicial competente.",
+   "Son rescindibles los contratos celebrados en fraude de acreedores, cuando éstos no puedan de otro modo cobrar lo que se les deba.",
+   "Son rescindibles cualesquiera contratos en que especialmente lo determine la Ley."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 12,
+  "enunciado": "En relación con la regulación de la renta de los arrendamientos de vivienda en la Ley 29/1994, de 24 de noviembre, de Arrendamientos Urbanos, indique la respuesta INCORRECTA:",
+  "opciones": [
+   "La renta será la que libremente estipulen las partes.",
+   "Los gastos por servicios con que cuente la finca arrendada que se individualicen mediante aparatos contadores serán en todo caso de cuenta del arrendatario.",
+   "La renta actualizada será exigible al arrendatario a partir del mes siguiente a aquel en que la parte interesada lo notifique a la otra parte por escrito.",
+   "Los gastos de gestión inmobiliaria y los de formalización del contrato serán a cargo del arrendatario."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 13,
+  "enunciado": "¿Qué plazo de prescripción tiene la acción de revocación de la donación por superveniencia o supervivencia de hijos, establecida en el Artículo 646 del Código Civil?",
+  "opciones": [
+   "5 años, siendo un derecho renunciable y que se trasmite por muerte del donante a los hijos y sus descendientes.",
+   "5 años, siendo un derecho irrenunciable y que se trasmite por muerte del donante a los hijos y sus descendientes.",
+   "5 años, siendo un derecho irrenunciable y que no se trasmite por muerte del donante a los hijos y sus descendientes.",
+   "5 años, siendo un derecho renunciable y que no se trasmite por muerte del donante a los hijos y sus descendientes."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 14,
+  "enunciado": "El Artículo 655 del Código Civil establece quién puede solicitar la reducción de una donación inoficiosa. Estas personas son:",
+  "opciones": [
+   "Las que tengan derecho a legítima o a una parte alícuota de la herencia y sus herederos o causahabientes, y los acreedores del difunto.",
+   "Los donatarios, los legatarios que no lo sean de parte alícuota y los acreedores del difunto.",
+   "Las que tengan derecho a legítima o a una parte alícuota de la herencia y sus herederos o causahabientes.",
+   "Las que tengan derecho a legítima y legatarios y sus herederos o causahabientes, así como los donatarios y los acreedores del difunto."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 15,
+  "enunciado": "¿Cuál de las siguientes afirmaciones acerca de la aceptación y repudia de la herencia establecidas en el Código Civil es INCORRECTA?",
+  "opciones": [
+   "Los establecimientos públicos oficiales podrán aceptar o repudiar herencia sin necesitar la aprobación del Gobierno.",
+   "La aceptación y repudiación de la herencia son actos enteramente voluntarios y libres.",
+   "Los efectos de la aceptación y de la repudiación se retrotraen siempre al momento de la muerte de la persona a quien se hereda.",
+   "Pueden aceptar o repudiar una herencia todos los que tienen la libre disposición de sus bienes."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 16,
+  "enunciado": "La donación puede ser revocada por ingratitud si el donatario:",
+  "opciones": [
+   "Tiene hijos después de haber recibido la donación, aunque estos sean póstumos.",
+   "Incumple cualquiera de las cargas impuestas en la escritura de donación.",
+   "Comete algún delito contra la persona, el honor o los bienes del donante.",
+   "Cae en situación de insolvencia y no puede pagar las deudas de la herencia."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 17,
+  "enunciado": "El cónyuge viudo, si concurre a la herencia con hijos o descendientes, tiene derecho al usufructo de:",
+  "opciones": [
+   "El tercio destinado a mejora.",
+   "La mitad de la herencia.",
+   "El tercio de libre disposición.",
+   "Los dos tercios de la legítima."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 18,
+  "enunciado": "Una de las siguientes afirmaciones sobre los requisitos de los libros contables es INCORRECTA, ¿cuál es?",
+  "opciones": [
+   "Los libros y documentos contables deben llevarse con claridad y por orden de fechas, cualquiera que sea el procedimiento utilizado.",
+   "No pueden utilizarse abreviaturas o símbolos cuyo significado no sea preciso conforme a la ley, el reglamento o la práctica mercantil general.",
+   "Los errores y omisiones en las anotaciones contables deben corregirse cuando finalice el ejercicio económico.",
+   "No pueden dejarse espacios en blanco, interpolaciones, tachaduras o raspaduras en los libros contables."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 19,
+  "enunciado": "¿Cuál de las siguientes afirmaciones es cierta en relación con la inscripción en el Registro Mercantil de las sociedades?",
+  "opciones": [
+   "Se practicará en el Registro correspondiente al lugar donde se realicen la mayor parte de las operaciones de comercio.",
+   "Es obligatoria, ya que sin ella carecen de personalidad jurídica.",
+   "El Registro encargado de la legalización de los libros es aquél que corresponda al establecimiento que conserva la contabilidad.",
+   "Una vez registrado, si el comerciante se traslada a una provincia distinta no tiene que hacer trámite alguno en el Registro de la misma."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 20,
+  "enunciado": "En relación a la obligatoriedad de inscripción en el Registro Mercantil de los empresarios individuales, regulada en el artículo 19 del Código de Comercio, señale la opción correcta:",
+  "opciones": [
+   "La inscripción es obligatoria para todos los empresarios desde el momento en que inician su actividad.",
+   "La inscripción es obligatoria si el empresario tiene contratados a más de 10 trabajadores.",
+   "La inscripción es obligatoria únicamente si desarrolla actividades económicas.",
+   "La inscripción es voluntaria para los empresarios individuales, salvo para el naviero."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 21,
+  "enunciado": "En relación con la constitución de las compañías mercantiles, cuya regulación se halla en la Sección Primera del Título Primero del Libro Segundo del Código de Comercio, ¿cuál de las siguientes opciones es la correcta?",
+  "opciones": [
+   "Una vez constituida la compañía mercantil, tendrá personalidad jurídica en todos sus actos y contratos desde el momento de su inscripción en el Registro mercantil.",
+   "Toda compañía de comercio puede dar principio a sus operaciones desde el momento en que quede constituida con los requisitos esenciales del Derecho.",
+   "El contrato de compañía mercantil celebrado con los requisitos esenciales del Derecho será válido y obligatorio entre los que lo celebren y oponible frente a terceros.",
+   "Los socios de toda compañía de comercio no podrán hacer pactos reservados, sino que todos deberán constar en la escritura social."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 22,
+  "enunciado": "En relación con las compañías colectivas, cuya regulación se halla en la Sección Segunda del Título Primero del Libro Segundo del Código de Comercio, señale la opción correcta:",
+  "opciones": [
+   "Todos los socios que formen la compañía colectiva, sean o no gestores de la misma, estarán obligados personal y solidariamente, con todos sus bienes, a las resultas de las operaciones que se hagan a nombre y por cuenta de la compañía, bajo la firma de ésta y por persona autorizada para usarla.",
+   "Los socios gestores de la compañía colectiva estarán obligados personal y solidariamente, con todos sus bienes, a las resultas de las operaciones que se hagan a nombre y por cuenta de la compañía, bajo la firma de ésta y por persona autorizada para usarla.",
+   "Todos los socios que formen la compañía colectiva, sean o no gestores de la misma, estarán obligados personal y solidariamente, hasta el límite del capital comprometido a aportar, a las resultas de las operaciones que se hagan a nombre y por cuenta de la compañía, bajo la firma de ésta y por persona autorizada para usarla.",
+   "Todos los socios que formen la compañía colectiva, sean o no gestores de la misma, estarán obligados personal y subsidiariamente, hasta el límite del capital comprometido a aportar, a las resultas de las operaciones que se hagan a nombre y por cuenta de la compañía, bajo la firma de ésta y por persona autorizada para usarla."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 23,
+  "enunciado": "¿Cuál de las siguientes afirmaciones, según el artículo 1 del Texto Refundido de la Ley de Sociedades de Capital, aprobado por el Real Decreto Legislativo 1/2010, de 2 de julio, es correcta?",
+  "opciones": [
+   "Son sociedades de capital la sociedad de responsabilidad limitada, la sociedad anónima, la sociedad comanditaria por acciones y la sociedad cooperativa.",
+   "En las sociedades anónimas, el capital, está dividido en participaciones sociales, se integrará por las aportaciones de todos los socios, quienes responderán personalmente de las deudas sociales.",
+   "En la sociedad comanditaria por acciones, el capital, que estará dividido en acciones, se integrará por las aportaciones de todos los socios, los cuales responderán personalmente de las deudas sociales como socios colectivos.",
+   "En la sociedad comanditaria por acciones, el capital, que estará dividido en acciones, se integrará por las aportaciones de todos los socios, uno de los cuales, al menos, responderá personalmente de las deudas sociales como socio colectivo."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 24,
+  "enunciado": "Al regularse la tutela de los acreedores con respecto a la reducción del capital de las sociedades de responsabilidad limitada, ¿cuál de las siguientes opciones es correcta?",
+  "opciones": [
+   "En las sociedades de responsabilidad limitada, los estatutos podrán establecer que ningún acuerdo de reducción del capital que implique restitución de sus aportaciones a los socios pueda llevarse a efecto sin que transcurra un plazo de tres meses a contar desde la fecha en que se haya notificado a los acreedores.",
+   "La devolución de capital, como consecuencia de reducción del capital en las sociedades de responsabilidad limitada, habrá de hacerse a prorrata de las respectivas participaciones sociales.",
+   "Será nula toda restitución que se realice antes de transcurrir el plazo de tres meses o a pesar de la oposición entablada, en tiempo y forma, por cualquier acreedor, salvo disposición en contrario de los estatutos sociales.",
+   "Hasta que no transcurra el plazo de tres meses a contar desde la fecha en que se haya notificado a los acreedores la reducción de capital, estos acreedores ordinarios no podrán oponerse a la ejecución del acuerdo de reducción, si sus créditos no son satisfechos o la sociedad no presta garantía."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 25,
+  "enunciado": "¿Cuál de las siguientes opciones, en relación con la liquidación y división de las sociedades personalistas regulada en los artículos 227 y siguientes del Código de Comercio, no es correcta?",
+  "opciones": [
+   "En las sociedades colectivas o en comandita, si no hay oposición por la mayoría de los socios, los que fueran administradores pasarán a ser liquidadores.",
+   "Los liquidadores deberán formar inventario del haber social, con el balance de las cuentas de la sociedad en liquidación, según los libros de su contabilidad y comunicarlo a los socios en el plazo de 30 días, así como comunicar a los socios todos los meses el estado de la liquidación.",
+   "Desde el momento en que la sociedad se declare en liquidación, los administradores actuando en calidad de liquidadores quedan facultados para percibir los créditos de la compañía, extinguir las obligaciones contraídas de antemano y realizar las operaciones pendientes.",
+   "Mientras no se hallen extinguidas todas las deudas y obligaciones de la compañía, o no se halle depositado su importe, si la entrega no se pudiere verificar de presente, ningún socio podrá exigir la entrega del haber que le corresponda en la división de la masa social."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 26,
+  "enunciado": "En materia de las denominadas modificaciones estructurales de las sociedades mercantiles regulas por el Real Decreto-Ley 5/2023 de 28 de junio, ¿cuál de las siguientes afirmaciones es correcta?",
+  "opciones": [
+   "Al menos 15 días antes de la fecha de celebración de la junta general que apruebe la operación, los administradores de la sociedad o sociedades participantes pondrán el informe o informes de modificación estructural a disposición de los socios y de los representantes de los trabajadores de la sociedad o, cuando no existan tales representantes, de los propios trabajadores, junto con el proyecto de modificación estructural, de estar disponible.",
+   "La sección del informe de modificación estructural destinado a los socios no será exigible cuando así lo hayan acordado al menos la mayoría de los socios con derecho a voto de la sociedad o sociedades participantes.",
+   "El informe del experto independiente designado por el Registrador mercantil se pronunciará, a petición de los administradores, sin ninguna excepción sobre la suficiencia del capital aportado.",
+   "El informe del experto independiente designado por el Registrador mercantil deberá, entre otras cosas, exponer los métodos seguidos por los administradores para determinar la compensación en efectivo propuesta o el tipo de canje fijado."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 27,
+  "enunciado": "¿Cuál es el plazo máximo de duración del cargo de administrador en una sociedad anónima si los estatutos sociales no dicen nada?",
+  "opciones": [
+   "1 año, renovable.",
+   "4 años, renovable.",
+   "6 años, renovable.",
+   "Indefinido."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 28,
+  "enunciado": "De acuerdo con lo establecido en el artículo 6 de la Ley 19/1985, de 16 de julio, Cambiaria y del Cheque, en una letra de cambio pagadera a la vista o a un plazo desde la vista:",
+  "opciones": [
+   "El librador podrá disponer que la cantidad correspondiente devengue intereses.",
+   "Se podrá disponer que devengue intereses, sólo en el caso de no ser aceptada y haya sido protestada en tiempo y forma.",
+   "En ningún caso puede devengar intereses.",
+   "Se podrá disponer el devengo de intereses, tanto por el librador como por el librado o en primer endosatario."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 29,
+  "enunciado": "La letra de cambio contiene una obligación de pago en moneda:",
+  "opciones": [
+   "No obstante, el librador podrá establecer una obligación en especie, por una cuantía cierta.",
+   "Cuando haya discrepancia entre el importe en letra y en números, será válida la cantidad escrita en letra.",
+   "Cuando haya discrepancia entre el importe en letra y en números, será válida la cantidad escrita en números.",
+   "La cantidad a pagar deberá estar determinada y expresada sólo en euros, si se emite en España."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 30,
+  "enunciado": "En los contratos mercantiles que tuvieran un día señalado para su cumplimiento, los efectos de la morosidad, comenzarán:",
+  "opciones": [
+   "Al día siguiente del vencimiento.",
+   "Desde el día en el que el acreedor interpelare judicialmente al deudor o le intimare la protesta ante un Juez.",
+   "Desde el día en el que el deudor haya tenido conocimiento de la reclamación judicial.",
+   "Desde el día que fije el Juez en su resolución."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 31,
+  "enunciado": "El plazo de prescripción de la responsabilidad de los intérpretes de buques, en las obligaciones que intervengan por razón de su oficio, es de:",
+  "opciones": [
+   "6 meses.",
+   "5 años.",
+   "3 años.",
+   "4 años."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 32,
+  "enunciado": "La masa activa del concurso se integra por:",
+  "opciones": [
+   "Todos los bienes y derechos del concursado, a la fecha de solicitud del concurso, y por los que sean reintegrados o adquieran durante el mismo.",
+   "Todos los bienes y derechos del concursado, a la fecha de la declaración del concurso, y por los que sean reintegrados o adquieran durante el mismo, salvo los legalmente inembargables.",
+   "Todos los bienes y derechos del concursado, salvo aquéllos sobre los que recaiga una hipoteca.",
+   "Todos los bienes y derechos del concursado, a la fecha de la solicitud de concurso y por los que sean reintegrados o adquiera hasta la conclusión, salvo los legalmente inembargables."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 33,
+  "enunciado": "De acuerdo con lo establecido en el artículo 37quater del Texto Refundido de la Ley Concursal, aprobado por el Real Decreto Legislativo 1/2020, de 5 de mayo, en los casos de concurso sin masa, la retribución del administrador concursal corresponderá:",
+  "opciones": [
+   "A la masa activa del concurso, una vez abierta la liquidación.",
+   "A la cuenta de garantía arancelaria.",
+   "Al concursado, una vez concluido el concurso.",
+   "Al acreedor o acreedores que hubieran solicitado su nombramiento."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 34,
+  "enunciado": "Señale la respuesta CORRECTA, según el artículo 946 del Código de Comercio, prescribirán a los seis meses:",
+  "opciones": [
+   "Las acciones que asisten al socio contra la sociedad, o viceversa.",
+   "La responsabilidad de los agentes de Bolsa, corredores de comercio o intérpretes de buques, en las obligaciones que intervengan por razón de su oficio.",
+   "La acción contra los socios gerentes y administradores de las compañías o sociedades.",
+   "La acción real contra la fianza de los agentes mediadores."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 35,
+  "enunciado": "¿Qué mayoría exige la Constitución Española para aprobar una ley orgánica?",
+  "opciones": [
+   "Mayoría absoluta del Congreso de los Diputados y del Senado.",
+   "Mayoría absoluta del Congreso de los Diputados y mayoría simple del Senado.",
+   "Mayoría absoluta del Congreso de los Diputados.",
+   "Mayoría simple del Congreso de los Diputados."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 36,
+  "enunciado": "¿Quién designa al Defensor del Pueblo?",
+  "opciones": [
+   "El Rey.",
+   "El Congreso de los Diputados.",
+   "Las Cortes Generales.",
+   "El Gobierno."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 37,
+  "enunciado": "El artículo 95 del Estatuto Básico del Empleado Público requiere de la notoriedad para la consideración como falta muy grave de:",
+  "opciones": [
+   "Las actuaciones que suponga discriminación por razón de origen racial o étnico.",
+   "La adopción de acuerdos perjudiciales para el servicio.",
+   "La desobediencia abierta a las órdenes o instrucciones de un superior.",
+   "El incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 38,
+  "enunciado": "Si un procedimiento de revisión de los previstos en el artículo 106 de la ley 39/2015 del Procedimiento Administrativo Común de las Administraciones Públicas iniciado de oficio supera el plazo de seis meses desde su inicio sin dictarse resolución, ¿qué ocurre?",
+  "opciones": [
+   "Se entiende estimado por silencio administrativo.",
+   "Se entiende desestimado por silencio administrativo.",
+   "Se produce la prescripción de las acciones de la Administración.",
+   "Se produce la caducidad del procedimiento."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 39,
+  "enunciado": "Con carácter general y, salvo que en ellos se disponga otra cosa, ¿cuándo producen efectos los actos administrativos?",
+  "opciones": [
+   "Desde que se notifican al interesado.",
+   "Desde su publicación oficial.",
+   "Desde la fecha en que se dictan, salvo que el propio acto disponga otra cosa.",
+   "Desde que adquieren firmeza en vía administrativa."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 40,
+  "enunciado": "¿Qué órgano no forma parte del orden jurisdiccional contencioso-administrativo según la Ley 29/1998?",
+  "opciones": [
+   "Los Juzgados de lo Contencioso-Administrativo.",
+   "Los Juzgados Centrales de lo Contencioso-Administrativo.",
+   "Las Salas de lo Penal de los Tribunales Superiores de Justicia.",
+   "La Sala de lo Contencioso-Administrativo del Tribunal Supremo."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 41,
+  "enunciado": "¿Qué obligación tiene el órgano que tramite el procedimiento respecto de la representación?",
+  "opciones": [
+   "No debe exigir acreditación de la representación en ningún caso.",
+   "Debe incorporar al expediente la acreditación de la representación y de los poderes vigentes.",
+   "Sólo debe pedir la acreditación de la representación si existe controversia entre las partes.",
+   "La representación no puede acreditarse por medios electrónicos."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 42,
+  "enunciado": "¿Cuál es la regla general sobre la suspensión de la ejecución de un acto administrativo cuando se interpone un recurso administrativo?",
+  "opciones": [
+   "La interposición del recurso suspende automáticamente la ejecución del acto.",
+   "La interposición del recurso no suspende la ejecución del acto salvo que una disposición establezca lo contrario.",
+   "La ejecución del acto queda suspendida si el recurrente lo solicita.",
+   "La ejecución del acto queda suspendida si el recurso interpuesto es un recurso de reposición."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 43,
+  "enunciado": "¿Qué mayoría cualificada exige el Consejo de la Unión Europea para adoptar decisiones según el Tratado de Funcionamiento de la Unión Europea?",
+  "opciones": [
+   "El cincuenta y cinco por ciento de los Estados miembros, que representen al menos el sesenta y cinco por ciento de la población de la Unión Europea.",
+   "El setenta y cinco por ciento de los Estados miembros, que representen al menos el sesenta y cinco por ciento de la población de la Unión Europea.",
+   "El cincuenta por ciento de los Estados miembros, que representen al menos el sesenta y cinco por ciento de la población de la Unión Europea.",
+   "Una minoría de bloqueo formada por tres Estados miembros que representen al menos el treinta por ciento de la población de la Unión Europea."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 44,
+  "enunciado": "¿Qué Tratado introdujo la Iniciativa Ciudadana Europea?",
+  "opciones": [
+   "El Tratado de Lisboa.",
+   "El Tratado de Niza.",
+   "El Tratado de Ámsterdam.",
+   "El Tratado de Maastricht."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 45,
+  "enunciado": "¿Cuál es el plazo de prescripción de las infracciones graves según el Texto Refundido del Estatuto Básico del Empleado Público?",
+  "opciones": [
+   "Tres años.",
+   "Cuatro años.",
+   "Un año.",
+   "Dos años."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 46,
+  "enunciado": "¿Cuál es el plazo para interponer un recurso extraordinario de revisión cuando el acto firme incurrió en error de hecho que resulte de los documentos del expediente?",
+  "opciones": [
+   "Cuatro años desde la notificación.",
+   "Tres meses desde la notificación.",
+   "Un mes desde la notificación.",
+   "Un año desde la notificación."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 47,
+  "enunciado": "¿Qué derecho tienen los interesados respecto a la identificación del personal responsable del procedimiento administrativo?",
+  "opciones": [
+   "En el caso de procedimientos administrativos de naturaleza sancionadora, no tienen derecho a identificar al personal responsable.",
+   "Sólo pueden identificar al personal responsable en procedimientos sancionadores.",
+   "Tienen derecho a identificar a las autoridades y al personal al servicio de la Administración responsable de la tramitación.",
+   "Sólo pueden identificar al personal responsable si lo solicita el órgano instructor."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 48,
+  "enunciado": "¿Qué requisito formal exige el Tratado de Funcionamiento de la Unión Europea para que los actos no legislativos produzcan efectos jurídicos?",
+  "opciones": [
+   "La firma de los Presidentes del Parlamento Europeo y del Consejo y su publicación.",
+   "La firma del Presidente de la Comisión Europea y su publicación.",
+   "La notificación a todos los Estados miembros y su publicación.",
+   "La firma del Presidente de la institución que adopta el acto."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 49,
+  "enunciado": "¿Qué plazo tiene el Parlamento Europeo para pronunciarse en segunda lectura según el procedimiento legislativo ordinario?",
+  "opciones": [
+   "Seis meses.",
+   "Tres meses.",
+   "Dos meses.",
+   "Cuarenta días."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 50,
+  "enunciado": "¿Qué afirmaciones son correctas en relación con los efectos de la excedencia por cuidado de familiares según el Texto Refundido del Estatuto Básico del Empleado Público?",
+  "opciones": [
+   "Tiene como efecto la reserva del puesto de trabajo durante todo el periodo de excedencia.",
+   "Tendrá una duración máxima de tres años y la reserva del puesto de trabajo es aplicable durante los dos primeros años.",
+   "Su duración es indefinida mientras persista la causa.",
+   "Tendrá una duración máxima de tres años y la reserva del puesto de trabajo únicamente durante el primer año."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 51,
+  "enunciado": "¿Qué caracteriza a los Reglamentos de la Unión Europea?",
+  "opciones": [
+   "Tienen alcance general y son directamente aplicables en todos los Estados miembros.",
+   "Tienen alcance general y requieren publicación en los diarios oficiales nacionales.",
+   "Tienen alcance general, pero requieren desarrollo estatal para su aplicación.",
+   "No tienen alcance general."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 52,
+  "enunciado": "¿Cuál es una característica esencial de las Directivas de la Unión Europea?",
+  "opciones": [
+   "Pueden tener como destinatarios a particulares.",
+   "Son directamente aplicables en todos los Estados miembros.",
+   "Imponen una obligación de resultado que debe cumplirse en el plazo fijado.",
+   "Entran en vigor automáticamente a los treinta días de su publicación."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 53,
+  "enunciado": "¿Qué ocurre si la publicación de un acto administrativo es defectuosa pero el interesado realiza actuaciones que implican conocimiento del contenido y alcance del acto?",
+  "opciones": [
+   "El acto no produce efectos en ningún caso.",
+   "El acto produce efectos desde el momento en que el interesado realiza actuaciones que implican conocimiento del contenido y alcance del acto.",
+   "El acto sólo produce efectos tras la subsanación de la publicación.",
+   "El acto produce efectos desde la fecha de publicación, aunque sea defectuosa."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 54,
+  "enunciado": "¿Quién resuelve un recurso de alzada según la Ley 39/2015 del Procedimiento Administrativo Común de las Administraciones Públicas?",
+  "opciones": [
+   "El órgano que dictó el acto impugnado.",
+   "El órgano superior jerárquico del que dictó el acto.",
+   "Siempre el Ministro competente.",
+   "El Tribunal Administrativo Central de Recursos Contractuales."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 55,
+  "enunciado": "¿Puede iniciarse un procedimiento administrativo por denuncia?",
+  "opciones": [
+   "No, en ningún caso.",
+   "Sí, puede iniciarse por denuncia.",
+   "Sólo si el denunciante está legitimado.",
+   "Sólo si lo ordena un órgano superior."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 56,
+  "enunciado": "¿Qué órgano ejerce la función legislativa y presupuestaria junto con el Parlamento Europeo?",
+  "opciones": [
+   "El Consejo Europeo.",
+   "La Comisión Europea.",
+   "El Consejo de la Unión Europea.",
+   "El Tribunal de Justicia de la Unión Europea."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 57,
+  "enunciado": "¿Qué caracteriza a la hipoteca mobiliaria según la Ley de 16 de diciembre de 1954 sobre hipoteca mobiliaria y prenda sin desplazamiento de posesión?",
+  "opciones": [
+   "Requiere el desplazamiento posesorio del bien.",
+   "Se rige exclusivamente por el Código Civil.",
+   "Permite hipotecar determinados bienes muebles sin desplazamiento posesorio.",
+   "Sólo puede recaer sobre bienes inmuebles."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 58,
+  "enunciado": "¿Qué daños no son indemnizables según la Ley 40/2015 de Régimen Jurídico del Sector Público?",
+  "opciones": [
+   "Los daños que el particular tenga el deber jurídico de soportar.",
+   "Los daños derivados del funcionamiento normal del servicio público.",
+   "Los daños evaluables económicamente.",
+   "Los daños individuales."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 59,
+  "enunciado": "¿Cuál es el plazo para formalizar un contrato cuando no existe recurso especial en materia de contratación?",
+  "opciones": [
+   "Quince días hábiles.",
+   "Treinta días naturales.",
+   "Cinco días hábiles.",
+   "No requiere formalización."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 60,
+  "enunciado": "¿En qué casos permite la Ley 29/1998, reguladora de la Jurisdicción Contencioso-administrativa, la aplicación del procedimiento abreviado?",
+  "opciones": [
+   "En asuntos de cuantía inferior a sesenta mil euros.",
+   "Únicamente en cuestiones de personal.",
+   "En asuntos de personal, extranjería, asilo, dopaje y cuantías inferiores a treinta mil euros.",
+   "En recursos contra disposiciones generales."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 61,
+  "enunciado": "¿Qué determina el sentido del silencio administrativo en un procedimiento?",
+  "opciones": [
+   "El silencio administrativo siempre es estimatorio.",
+   "El silencio administrativo siempre es desestimatorio.",
+   "El sentido del silencio administrativo depende de la norma aplicable y del tipo de procedimiento.",
+   "El silencio administrativo no tiene efectos jurídicos."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 62,
+  "enunciado": "¿Quién preside las formaciones del Consejo de la Unión Europea, salvo la de Asuntos Exteriores?",
+  "opciones": [
+   "El Comisario competente.",
+   "El Presidente del Consejo Europeo.",
+   "La Presidencia rotatoria de los Estados miembros.",
+   "El Alto Representante de la Unión para Asuntos Exteriores y Política de Seguridad."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 63,
+  "enunciado": "¿Cuál de las siguientes afirmaciones sobre la representación en el procedimiento administrativo es correcta?",
+  "opciones": [
+   "Sólo puede actuarse mediante representante cuando lo prevea una norma específica.",
+   "Para actuar en nombre de otra persona es obligatorio acreditar la representación mediante escritura pública.",
+   "El órgano que tramite el procedimiento debe incorporar al expediente la acreditación de la representación y de los poderes vigentes.",
+   "La falta de acreditación de la representación impide actuar y no puede subsanarse."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 64,
+  "enunciado": "¿Qué distingue a los actos delegados de los actos de ejecución en la Unión Europea?",
+  "opciones": [
+   "Los actos delegados permiten modificar elementos esenciales de un acto legislativo.",
+   "Los actos delegados son competencia originaria de la Comisión Europea.",
+   "Los actos delegados permiten modificar elementos no esenciales, mientras que los actos de ejecución establecen condiciones uniformes de aplicación.",
+   "Los actos delegados están controlados por comités de los Estados miembros."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 65,
+  "enunciado": "¿Cuál es la duración del mandato de los miembros del Tribunal de Cuentas de la Unión Europea?",
+  "opciones": [
+   "Cuatro años.",
+   "Cinco años.",
+   "Seis años.",
+   "Tres años renovables."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 66,
+  "enunciado": "En los contratos del sector público, ¿debe incluir el presupuesto base de licitación el Impuesto sobre el Valor Añadido?",
+  "opciones": [
+   "No debe incluir el Impuesto sobre el Valor Añadido.",
+   "Sí debe incluir el Impuesto sobre el Valor Añadido.",
+   "Sólo debe incluir el Impuesto sobre el Valor Añadido en contratos sujetos a regulación armonizada.",
+   "Sólo debe incluir el Impuesto sobre el Valor Añadido si lo exige el órgano de contratación."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 67,
+  "enunciado": "¿Qué ocurre si el plazo máximo para resolver un recurso de alzada transcurre sin resolución expresa?",
+  "opciones": [
+   "El recurso se entiende estimado en todos los casos.",
+   "El recurso se entiende desestimado salvo excepciones legales.",
+   "El recurso se entiende estimado si afecta al medio ambiente.",
+   "El recurso se entiende estimado si transfiere facultades sobre el dominio público."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 68,
+  "enunciado": "¿Qué tipo de competencias pueden asumir las Comunidades Autónomas según el artículo 148 de la Constitución Española?",
+  "opciones": [
+   "Competencias exclusivas del Estado en todos los casos.",
+   "Competencias que sólo pueden ejercer si el Estado renuncia expresamente a ellas.",
+   "Competencias que la Constitución permite asumir progresivamente mediante sus Estatutos de Autonomía.",
+   "Competencias en materia de defensa y relaciones internacionales."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 69,
+  "enunciado": "¿Qué bien forma parte del patrimonio privado de las Administraciones Públicas según la Ley 33/2003 de 3 de noviembre, del Patrimonio de las Administraciones Públicas?",
+  "opciones": [
+   "Las carreteras estatales.",
+   "Los montes catalogados de utilidad pública.",
+   "Un edificio adquirido para oficinas administrativas.",
+   "Las playas marítimo-terrestres."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 70,
+  "enunciado": "¿Qué implica la afectación de un bien al dominio público según la Ley 33/2003?",
+  "opciones": [
+   "Que el bien pasa a ser de titularidad privada.",
+   "Que el bien queda destinado a un uso o servicio público.",
+   "Que el bien puede ser vendido sin restricciones.",
+   "Que el bien queda excluido de protección jurídica especial."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 71,
+  "enunciado": "¿Qué procedimiento de adjudicación se considera ordinario para los contratos del sector público según el artículo 131 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público?",
+  "opciones": [
+   "El procedimiento excepcional de emergencia.",
+   "El procedimiento negociado sin publicidad.",
+   "El procedimiento restringido sin concurrencia.",
+   "El procedimiento abierto."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 72,
+  "enunciado": "¿Qué implica la afectación de un bien al dominio público según la Ley 33/2003?",
+  "opciones": [
+   "Que el bien pasa a ser de titularidad privada.",
+   "Que el bien queda destinado a un uso o servicio público.",
+   "Que el bien puede ser vendido sin restricciones.",
+   "Que el bien queda excluido de protección jurídica especial."
+  ],
+  "correcta": null,
+  "anulada": true
+ },
+ {
+  "numero": 73,
+  "enunciado": "¿Cuál es la naturaleza jurídica de la Agencia Estatal de la Administración Tributaria?",
+  "opciones": [
+   "Es un organismo autónomo.",
+   "Es una entidad pública empresarial.",
+   "Es una entidad de derecho público con personalidad jurídica propia y autonomía funcional.",
+   "Es una sociedad mercantil estatal."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 74,
+  "enunciado": "¿Qué tipo de recursos gestiona la AEAT además de los tributos estatales?",
+  "opciones": [
+   "Los derechos de aduana de la Unión Europea.",
+   "Los tributos municipales, en todo caso.",
+   "Las tasas universitarias.",
+   "Los ingresos de las comunidades de propietarios."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 75,
+  "enunciado": "El valor añadido bruto (VAB) es:",
+  "opciones": [
+   "La diferencia entre la producción intermedia de bienes y servicios y el consumo intermedio por rama de actividad.",
+   "La diferencia entre la producción total de bienes y servicios y el consumo intermedio por rama de actividad.",
+   "La diferencia entre la producción total de bienes y servicios y el consumo total por rama de actividad.",
+   "La diferencia entre la producción intermedia de bienes y servicios y el consumo total por rama de actividad."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 76,
+  "enunciado": "Si las importaciones de un país aumentan, manteniendo todo lo demás constante, ¿qué ocurre con el PIB por el método del gasto?",
+  "opciones": [
+   "Aumenta el PIB.",
+   "Disminuye el PIB.",
+   "No afecta al PIB.",
+   "Solo afecta al consumo."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 77,
+  "enunciado": "En el marco del proceso de creación de dinero bancario, y asumiendo una base monetaria constante, el multiplicador monetario será mayor cuando:",
+  "opciones": [
+   "Aumenta el coeficiente de caja o de reservas.",
+   "Disminuye el coeficiente de caja o de reservas.",
+   "Aumentan los tipos de interés.",
+   "Disminuye la renta."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 78,
+  "enunciado": "Un mercado será más profundo cuando:",
+  "opciones": [
+   "Esté regulado por el Estado.",
+   "Exista menor volumen de operaciones.",
+   "Exista un único activo financiero.",
+   "Haya muchas órdenes de compra y venta."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 79,
+  "enunciado": "La autoridad monetaria de un país se ha fijado como objetivo a finales de año que la oferta monetaria disminuya. De acuerdo con este objetivo qué instrumento de política monetaria NO está utilizando CORRECTAMENTE:",
+  "opciones": [
+   "Vender títulos de deuda pública.",
+   "Aumentar la tasa de redescuento.",
+   "Disminuir el coeficiente de caja.",
+   "Disminuir los préstamos de regulación monetaria."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 80,
+  "enunciado": "En el modelo de Ricardo o modelo ricardiano, el comercio internacional será posible cuando la relación real de intercambio:",
+  "opciones": [
+   "Se sitúe entre los precios relativos de autarquía de los países.",
+   "Sea superior a ambos precios de autarquía.",
+   "Coincida exactamente con el coste de oportunidad del país exportador.",
+   "Sea inferior a ambos precios de autarquía."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 81,
+  "enunciado": "Entendiendo la balanza de pagos como el registro de compras y ventas de divisas de las transacciones exteriores, indique de las siguientes operaciones cuál supone una salida de divisas:",
+  "opciones": [
+   "Concesión de un préstamo por un banco extranjero.",
+   "Venta de acciones de una empresa extranjera a una persona nacional.",
+   "Envío de medicamentos a otro país como ayuda gratuita.",
+   "El pago de un seguro por una empresa extranjera a una nacional."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 82,
+  "enunciado": "Un bien Giffen se caracteriza porque:",
+  "opciones": [
+   "Tiene efecto renta negativo dominante.",
+   "Es inferior y el efecto renta domina al de sustitución.",
+   "Es normal y elástico.",
+   "Tiene elasticidad cruzada cero."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 83,
+  "enunciado": "Partiendo de una situación de equilibrio del consumidor, indique la respuesta INCORRECTA:",
+  "opciones": [
+   "Si disminuye la renta del consumidor, el nuevo punto de equilibrio se situará en una curva de indiferencia con un nivel de utilidad menor.",
+   "Si aumenta el precio del bien Y, el nuevo equilibrio del consumidor se situará en una curva de indiferencia más alejada del origen de coordenadas.",
+   "Si aumenta el precio del bien X, el nuevo equilibrio del consumidor estará en una curva de indiferencia más cerca del origen de coordenadas.",
+   "Si disminuye el precio del bien Y, el equilibrio del consumidor se situará en una curva de indiferencia con mayor nivel de utilidad."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 84,
+  "enunciado": "Un consumidor con una renta de 150 u.m adquiere dos bienes cuyos precios son precio X= 4 u.m y precio Y=6 um, ¿qué cantidad consumirá de ambos bienes sabiendo que son perfectamente complementarios y maximizando su utilidad?",
+  "opciones": [
+   "10 unidades del bien X y 15 unidades del bien Y.",
+   "30 unidades del bien X y 5 unidades del bien Y.",
+   "10 unidades de cada uno de los bienes.",
+   "15 unidades de cada uno de los bienes."
+  ],
+  "correcta": null,
+  "anulada": true
+ },
+ {
+  "numero": 85,
+  "enunciado": "El análisis de la producción a corto plazo distingue tres fases de producción en función de las curvas de productividad media y productividad marginal. Señale la respuesta CORRECTA",
+  "opciones": [
+   "En la Fase I, hasta el óptimo técnico, la PMe y la PMa siempre son ascendentes.",
+   "Cuando la PMe es ascendente, la PMa siempre es mayor.",
+   "En la fase II la PMe es decreciente y la PMa decreciente y positiva hasta el óptimo técnico, punto en el que se vuelve negativa.",
+   "La fase III se caracteriza por una PMe y una PMa siempre negativas."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 86,
+  "enunciado": "Sobre la relación marginal de sustitución técnica (RMST) indica cuál de las siguientes afirmaciones es INCORRECTA",
+  "opciones": [
+   "La RMST es el número de unidades de capital a las que puedo renunciar si aumento en una unidad el factor trabajo manteniendo el mismo nivel de producción.",
+   "La RMST es un punto de la isocuanta.",
+   "La RMST tiene signo positivo.",
+   "La RMST es decreciente lo que implica que a medida que el productor utiliza más unidades de un factor puede renunciar a menos unidades del otro."
+  ],
+  "correcta": null,
+  "anulada": true
+ },
+ {
+  "numero": 87,
+  "enunciado": "A corto plazo en un mercado de competencia perfecta el precio de mercado es 50 euros. En el nivel de producción actual de la empresa donde P = CMg su coste total medio (CTMe) es de 55 euros y el coste variable medio (CVMe) es de 40 euros. ¿qué debería hacer la empresa?",
+  "opciones": [
+   "Como tiene pérdidas debería cerrar.",
+   "Seguir produciendo la misma cantidad, aunque tenga pérdidas.",
+   "Producir más.",
+   "Producir menos."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 88,
+  "enunciado": "De las siguientes afirmaciones sobre la competencia monopolística, indica la INCORRECTA",
+  "opciones": [
+   "En competencia monopolística cada vendedor puede cargar por su producto un precio ligeramente diferente al de sus rivales.",
+   "La curva de demanda que tiene ante sí cada vendedor es inelástica en el tramo de precios significativos, lo que refleja la existencia de buenos y numerosos sustitutivos.",
+   "La empresa igualará el ingreso marginal y el coste marginal, y esto determinará el precio y la cantidad de equilibrio.",
+   "Como el precio no está dado para la empresa, la condición de maximización de beneficio implicará, al igual que en el caso del monopolio, que el precio es mayor que el ingreso marginal."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 89,
+  "enunciado": "El umbral de rentabilidad o punto muerto es:",
+  "opciones": [
+   "El beneficio mínimo de una empresa a partir del cual los accionistas reciben dividendos.",
+   "El volumen de inversiones de una empresa a partir del cual la empresa tiene pérdidas.",
+   "El volumen de ventas que permite cubrir los costes variables y los costes fijos.",
+   "El volumen de compras de factores de producción a partir del cual la empresa puede fabricar."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 90,
+  "enunciado": "En la contabilidad de gestión existen diversos métodos de determinación de costes. Atendiendo al método de costes variables evolucionado, se puede definir….",
+  "opciones": [
+   "El método del coste variable evolucionado consiste en añadir a los costes variables, aquella parte de los costes fijos que pueden asignarse a un determinado producto.",
+   "El método del coste variable evolucionado, según el cual el coste del producto está formado por la suma de los costes variables y de un porcentaje de costes fijos en función de la producción normal y de la producción real de la empresa.",
+   "El método del coste variable evolucionado defiende que los costes del producto únicamente contemplan los costes variables ya que los costes fijos no se consideran costes del producto sino costes del periodo.",
+   "El método del coste variable evolucionado sostiene que todos los costes en los que incurre la empresa deben incorporarse al coste final."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 91,
+  "enunciado": "¿Cuáles son factores económicos temporales de orden nacional?",
+  "opciones": [
+   "Situación de las balanzas de pagos, tipos de interés, grado de industrialización.",
+   "Situación de las balanzas de pagos, grado de industrialización, especialización laboral.",
+   "Situación de las balanzas de pagos, tipos de interés, nivel de actividad económica coyuntural.",
+   "Situación de las balanzas de pagos, nivel de actividad económica coyuntural, grado de industrialización."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 92,
+  "enunciado": "El enfoque negativo sobre la responsabilidad social de la empresa considera que el objetivo de la empresa:",
+  "opciones": [
+   "Consiste en asumir un mayor compromiso y responsabilidad con la sociedad para, de esta forma, incidir en un incremento de los beneficios a largo plazo e incluso también a corto plazo. Así, empresarios y accionistas, como parte de la sociedad, se benefician de este mayor compromiso de la empresa con la sociedad; y, por otro lado, este mayor compromiso ayuda a las empresas a mejorar su imagen, incrementando sus ventas.",
+   "Consiste en tratar de negociar para alcanzar un compromiso que maximice el bienestar de toda la comunidad que participa en la empresa; esto es, accionistas, directivos, trabajadores, clientes, proveedores, etc.",
+   "Consiste en levantar las barreras de entrada en el sector que dificulten el acceso de nuevos competidores al mismo disminuyendo la competitividad y beneficiando a quienes ya están en el mismo.",
+   "Consiste en la consecución de la máxima eficiencia en la producción dentro de las reglas del juego (libre competencia), con la menor intervención pública posible."
+  ],
+  "correcta": 3,
+  "anulada": false
+ },
+ {
+  "numero": 93,
+  "enunciado": "¿Cuál de las siguientes opciones describe CORRECTAMENTE el valor de liquidación de una empresa?",
+  "opciones": [
+   "Es la cantidad que se obtendría si la empresa cesara su actividad, vendiera todos sus activos al precio de mercado que pudiera conseguir en condiciones reales, pagara todas sus deudas exigibles y restara los gastos necesarios para llevar a cabo el proceso de liquidación, como honorarios profesionales, indemnizaciones por despido o pérdidas por ventas rápidas.",
+   "Representa el patrimonio neto que figura en el último balance oficial de la empresa, ajustado únicamente por las provisiones por insolvencia y deterioro de existencias.",
+   "Se calcula multiplicando la cotización actual de las acciones en bolsa por el número total de acciones emitidas y en circulación en el mercado.",
+   "Surge de descontar los flujos de caja futuros esperados de la empresa utilizando una tasa que refleja el coste medio del capital propio y ajeno."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 94,
+  "enunciado": "Indique cuál de las siguientes afirmaciones es INCORRECTA:",
+  "opciones": [
+   "El valor razonable de los activos y pasivos debe de determinarse como regla general, por referencia a un valor fiable de mercado como es el precio cotizado en un mercado activo.",
+   "Cuando el fondo de comercio es negativo la mejor opción desde el punto de vista económico es liquidar la empresa.",
+   "El fondo de comercio es el valor del patrimonio neto de la empresa",
+   "El valor global de la empresa es la suma de su valor sustancial y su fondo de comercio"
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 95,
+  "enunciado": "Indique qué se entiende por Valor Sustancial (VS) de la empresa:",
+  "opciones": [
+   "Es el valor resultante o que se espera obtener cuando la empresa va a desaparecer.",
+   "Es el coste que representaría adquirir una empresa con la misma capacidad de producción y de generación de beneficios que la empresa que está actualmente funcionando.",
+   "Es el “valor actual” de todos los bienes y derechos que componen la empresa, menos las deudas que ésta tiene con terceros utilizando para ambas magnitudes, valores actualizados a una tasa de descuento adecuada.",
+   "Es el valor actualizado de todos los beneficios esperados, sean distribuidos en forma de dividendos, o sean retenidos en forma de reservas."
+  ],
+  "correcta": 2,
+  "anulada": false
+ },
+ {
+  "numero": 96,
+  "enunciado": "¿Cuál de las siguientes afirmaciones refleja CORRECTAMENTE una ventaja y un posible inconveniente de la autofinanciación?",
+  "opciones": [
+   "Reduce la dependencia de financiación externa, pero puede disminuir la rentabilidad para los socios al no repartir dividendos.",
+   "Aumenta el endeudamiento de la empresa, pero mejora la liquidez inmediata.",
+   "Obliga a pagar más intereses, aunque incrementa el control externo sobre la gestión.",
+   "Garantiza mayores dividendos anuales sin afectar a la estructura financiera."
+  ],
+  "correcta": 0,
+  "anulada": false
+ },
+ {
+  "numero": 97,
+  "enunciado": "Para que se produzca el efecto expansivo formulado por Lohman y Ruchti se requiere, entre otras condiciones:",
+  "opciones": [
+   "Que exista inflación.",
+   "Ausencia de obsolescencia técnica.",
+   "Estabilidad en los niveles de producción y ventas.",
+   "Que los activos sean indivisibles."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 98,
+  "enunciado": "Cómo se explica la rentabilidad económica según el modelo de margen y rotación",
+  "opciones": [
+   "Como la suma del margen sobre ventas y la rotación del activo.",
+   "Como el producto del margen sobre ventas y la rotación del activo.",
+   "Como la diferencia entre el activo total y el pasivo exigible.",
+   "Como el cociente entre el beneficio neto y el patrimonio neto."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 99,
+  "enunciado": "Qué es el Periodo Medio de Maduración de una empresa",
+  "opciones": [
+   "El tiempo promedio que tarda la empresa en pagar a sus proveedores.",
+   "El tiempo que transcurre entre la salida y la recuperación del dinero que se ha utilizado para atender las necesidades de financiación propias del ciclo de explotación de la empresa.",
+   "Es el tiempo que permanecen almacenadas las materias primas adquiridas para la fabricación de productos.",
+   "Es el tiempo que trascurre entre las ventas a clientes y su cobro."
+  ],
+  "correcta": 1,
+  "anulada": false
+ },
+ {
+  "numero": 100,
+  "enunciado": "Una empresa que gestiona una tienda de alimentación rota sus existencias cada 30 días, cobra al contado a sus clientes y paga a sus proveedores a 90 días. Su periodo medio de maduración es de:",
+  "opciones": [
+   "120 días.",
+   "90 días.",
+   "30 días.",
+   "60 días."
+  ],
+  "correcta": null,
+  "anulada": true
+ }
+]
