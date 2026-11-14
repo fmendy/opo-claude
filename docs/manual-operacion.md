@@ -100,6 +100,5 @@ Desde `/admin` (el panel marca lo pendiente):
 | Petición de un usuario sobre sus datos (RGPD) | Lo hace él mismo en «Mi cuenta»: descargar sus datos y borrar la cuenta (se anonimiza). La conservación de las copias de seguridad debe constar en la política |
 | Filtración de datos personales | Notificar a la AEPD en 72 horas si procede (art. 33 RGPD) y documentarlo |
 
-Los textos legales (`/privacidad`, `/terminos`) son un **borrador pendiente de revisión
-jurídica**: hay que completarlos con el responsable del tratamiento y sus datos de contacto antes
-de abrir la aplicación al público.
+Los textos legales (`/privacidad`, `/terminos`) están aprobados por el propietario. Si cambian,
+sube `OPO_VERSION_POLITICA` para que todos los usuarios vuelvan a aceptarlos.

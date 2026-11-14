@@ -157,7 +157,6 @@ Recomendaciones:
   2 vCPU, 4 GB de RAM y 20 GB de disco (cifras medidas en `carga/README.md`).
 - Dominio con DNS apuntando al servidor y certificado TLS (Caddy o Traefik lo obtienen solos).
 - Un bot de Telegram (@BotFather) para entrar.
-- Textos legales revisados (`/privacidad`, `/terminos`) con los datos del responsable.
 
 ### 4.2 Variables (`.env`)
 
