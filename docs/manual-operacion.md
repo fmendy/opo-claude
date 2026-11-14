@@ -1,99 +1,16 @@
 # Manual de operación
 
-Cómo instalar, actualizar, vigilar y mantener la aplicación en un servidor. Para desarrollar en
-local, mira el [README](../README.md); para el uso diario de cada papel, la
-[guía de uso](guia-uso.md).
+Cómo mantener la aplicación una vez instalada: actualizar, copias de seguridad, vigilancia, tareas
+nocturnas, límites, trabajo de la administración, secretos e incidentes. La instalación (local,
+preproducción y producción) está en la [guía de instalación](guia-instalacion.md); el uso de cada
+papel, en la [guía de usuario](guia-usuario.md).
 
-## 1. Qué se despliega
+Todos los comandos son para producción: en preproducción añade `-p opo-pre --env-file .env.pre`.
 
-Tres contenedores definidos en `docker-compose.yml` (proyecto `opo`):
-
-| Servicio | Imagen | Qué hace | Puerto publicado |
-|---|---|---|---|
-| `bd` | `mysql:8.4` | Base de datos `oposiciones` (UTF-8, UTC). Datos en el volumen `opo_datos-bd` | Ninguno |
-| `backend` | `./backend` (Java 21, Spring Boot) | API REST en `/api/v1`. Aplica las migraciones de Flyway al arrancar | Ninguno |
-| `frontend` | `./frontend` (Nginx) | Sirve la web (PWA) con cabeceras de seguridad y reenvía `/api/` al backend | `OPO_PUERTO_WEB` (8000) |
-
-Solo Nginx está expuesto: el backend y MySQL no se publican.
-
-> **Importante:** en el servidor usa siempre `docker compose -f docker-compose.yml …`. Sin `-f`,
-> Docker añade `docker-compose.override.yml`, que es el de desarrollo: perfil `dev` (acceso sin
-> contraseña, usuarios y datos de demostración), puertos abiertos, Adminer y Mailpit.
-
-### HTTPS
-
-La imagen `frontend` escucha en HTTP (8080 dentro del contenedor) y ya envía HSTS, CSP y el
-resto de cabeceras. Pon delante un proxy que termine TLS (Caddy, Traefik, Nginx…) con el
-certificado del dominio.
-
-Ese proxy cambia algo: el Nginx del frontend escribe en `X-Forwarded-For` la IP que le llega
-(`$remote_addr`) para que nadie pueda falsearla, y con un proxy delante esa IP sería la del
-proxy. Todos los anónimos compartirían entonces los límites de peticiones. Añade en
-`frontend/nginx.conf`, dentro de `server`, la IP o red del proxy:
-
-```nginx
-set_real_ip_from 172.16.0.0/12;   # red o IP de tu proxy
-real_ip_header X-Forwarded-For;
-```
-
-## 2. Requisitos
-
-- Linux con Docker Engine y el plugin `docker compose` (v2).
-- Orientativo para unos cientos de usuarios: 2 vCPU, 4 GB de RAM y 20 GB de disco. La prueba
-  de carga (`carga/README.md`) da las cifras medidas.
-- Un dominio con su certificado y, si se quiere entrar con Telegram, un bot creado con
-  [@BotFather](https://t.me/BotFather).
-
-## 3. Primera instalación
+## 1. Actualizar
 
 ```bash
-git clone <repositorio> opo && cd opo
-cp .env.example .env
-openssl rand -base64 48    # para OPO_JWT_SECRETO
-openssl rand -base64 24    # para cada contraseña de la base de datos
-openssl rand -hex 32       # para OPO_TELEGRAM_SECRETO_WEBHOOK
-```
-
-Edita `.env` (no se sube al repositorio; déjalo con permisos `600`):
-
-| Variable | Valor en producción |
-|---|---|
-| `OPO_BD_PASSWORD`, `OPO_BD_ROOT_PASSWORD` | Contraseñas aleatorias distintas |
-| `OPO_JWT_SECRETO` | 32 caracteres aleatorios o más. Sin ella el backend no arranca |
-| `OPO_URL_FRONTEND` | `https://tu-dominio` (enlaces de acceso y CORS) |
-| `OPO_PUERTO_WEB` | Puerto local al que apunta el proxy TLS |
-| `OPO_ADMIN_NICK` | Nick del primer administrador (solo para el primer arranque) |
-| `OPO_TELEGRAM_TOKEN`, `OPO_TELEGRAM_BOT` | Token y nombre del bot (el token es secreto) |
-| `OPO_TELEGRAM_MODO` | `WEBHOOK` |
-| `OPO_TELEGRAM_URL_WEBHOOK` | `https://tu-dominio/api/v1/telegram/webhook` |
-| `OPO_TELEGRAM_SECRETO_WEBHOOK` | El valor hexadecimal generado |
-
-Arranca y crea el primer administrador:
-
-```bash
-docker compose -f docker-compose.yml up -d --build
-docker compose -f docker-compose.yml ps                 # los tres «healthy» (el backend tarda ~1 min)
-docker compose -f docker-compose.yml logs backend | grep -i "administrador"
-```
-
-El registro del backend muestra un enlace de acceso de un solo uso (válido 10 minutos) para
-`OPO_ADMIN_NICK`. Ábrelo, acepta la política de privacidad y, después, **borra
-`OPO_ADMIN_NICK` de `.env`** y vuelve a ejecutar `up -d`. Los demás administradores se crean
-igual: no hay forma de nombrarlos desde la web.
-
-Con `OPO_TELEGRAM_MODO=WEBHOOK`, el backend registra el webhook en Telegram al arrancar, con el
-secreto, y Telegram solo puede llamar a la URL pública. Sin token, «Entrar con Telegram»
-responde 503 y el resto funciona.
-
-Producción arranca **sin datos**. Las oposiciones, el temario, las convocatorias, las normas,
-las categorías y los exámenes oficiales se cargan desde la administración, y las preguntas
-desde el editor o con importaciones (CSV, Excel, Aiken, GIFT). Los datos de demostración solo
-existen en el perfil `dev`.
-
-## 4. Actualizar
-
-```bash
-# 1. Copia de seguridad (apartado 5)
+# 1. Copia de seguridad (apartado 2)
 git pull
 docker compose -f docker-compose.yml up -d --build
 docker compose -f docker-compose.yml logs -f backend   # «Migrating schema … to version N» y «Started»
@@ -107,7 +24,7 @@ docker compose -f docker-compose.yml logs -f backend   # «Migrating schema … 
 - Si cambian la política de privacidad o los términos, sube `OPO_VERSION_POLITICA` (por
   ejemplo, a la fecha del cambio): todos los usuarios tendrán que aceptarlos de nuevo.
 
-## 5. Copias de seguridad
+## 2. Copias de seguridad
 
 Todo el estado está en MySQL; el resto se reconstruye desde el repositorio y `.env`.
 
@@ -127,7 +44,7 @@ docker compose -f docker-compose.yml start backend
 Guarda copias fuera del servidor, cifradas: contienen datos personales. Bórralas pasado el
 plazo que fije la política de privacidad y **prueba a restaurar** de vez en cuando.
 
-## 6. Vigilancia
+## 3. Vigilancia
 
 | Qué | Cómo |
 |---|---|
@@ -140,7 +57,7 @@ Avisos que conviene vigilar en el registro: `ERROR`, `version-obsoleta` en ráfa
 ráfagas (scraping) y `Sondeo de Telegram` o `setWebhook` con fallos (Telegram caído o token
 revocado).
 
-## 7. Tareas programadas
+## 4. Tareas programadas
 
 | Tarea | Cuándo | Qué hace | Configuración |
 |---|---|---|---|
@@ -150,14 +67,14 @@ revocado).
 Las dos son idempotentes. Con una sola instancia del backend no hace falta coordinarlas; con
 varias, se ejecutarían en cada una (habría que añadir un bloqueo distribuido).
 
-## 8. Límites de peticiones
+## 5. Límites de peticiones
 
 Están en memoria del backend, por IP sin sesión y por usuario con sesión. Si hay que ajustarlos
 se usan variables de entorno, por ejemplo `OPO_LIMITES_CONTACTOS=10` o
 `OPO_LIMITES_EXAMENESANONIMO=20` (lista completa en `PropiedadesLimites.java`). Al superarlos,
 la API responde 429 con `Retry-After`.
 
-## 9. Trabajo habitual de la administración
+## 6. Trabajo habitual de la administración
 
 Desde `/admin` (el panel marca lo pendiente):
 
@@ -173,7 +90,7 @@ Desde `/admin` (el panel marca lo pendiente):
 - **Contenido oficial:** oposiciones, temario, convocatorias (con sus datos y enlaces, que se ven
   en la ficha pública), categorías, exámenes oficiales y enlaces de interés del pie.
 
-## 10. Secretos e incidentes
+## 7. Secretos e incidentes
 
 | Situación | Qué hacer |
 |---|---|
@@ -186,17 +103,3 @@ Desde `/admin` (el panel marca lo pendiente):
 Los textos legales (`/privacidad`, `/terminos`) son un **borrador pendiente de revisión
 jurídica**: hay que completarlos con el responsable del tratamiento y sus datos de contacto antes
 de abrir la aplicación al público.
-
-## 11. Comprobaciones antes de abrir
-
-```bash
-./mvnw verify                       # backend: pruebas con MySQL real y cobertura (Docker)
-cd frontend && npm test && npm run build
-docker compose up -d && npm run e2e # extremo a extremo contra la pila de desarrollo
-```
-
-Las pruebas de extremo a extremo (`frontend/e2e`, Playwright) recorren la práctica y los
-exámenes sin cuenta, el catálogo de oposiciones, el pie, un examen de un opositor, la empresa,
-el contacto con su bandeja, los enlaces de interés, el permiso de administración y la vista de
-móvil. Se ejecutan contra la pila de desarrollo porque usan los usuarios de prueba (perfil
-`dev`); en local con Edge y en CI con Chromium.

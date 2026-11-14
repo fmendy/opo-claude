@@ -1,0 +1,178 @@
+# Guía de desarrollo
+
+Cómo está hecha la aplicación y cómo añadir o cambiar algo sin romper sus reglas. Para preparar el
+entorno, mira la [guía de instalación](guia-instalacion.md#2-local). `CLAUDE.md` tiene el detalle
+técnico más fino (en inglés, pensado también para asistentes de código) y el README, las decisiones
+tomadas respecto al plan.
+
+## 1. Mapa del repositorio
+
+```
+backend/                         API REST (Java 21, Spring Boot 4.1, MySQL 8.4)
+  src/main/java/es/oposiciones/  un paquete por módulo (apartado 2)
+  src/main/resources/
+    db/migration/                migraciones Flyway V1…V24
+    demo/                        datos de demostración (perfil dev)
+    application*.yml             configuración común, dev y prod
+  src/test/java/…                pruebas de integración con MySQL real (Testcontainers)
+frontend/                        web (React 19, TypeScript, Vite, Tailwind 4, PWA)
+  src/api/                       cliente tipado y esquema generado del contrato OpenAPI
+  src/paginas/  src/componentes/ pantallas y piezas reutilizables
+  src/lib/  src/i18n/es.json     lógica sin interfaz y textos
+  e2e/                           Playwright: pruebas y generador de la guía de usuario
+  public/guia-usuario.pdf        guía descargable desde el pie (generada)
+docs/                            instalación, operación, desarrollo, pruebas y guía de usuario
+carga/                           prueba de carga (siembra SQL y script Python)
+.github/workflows/ci.yml         integración continua
+```
+
+## 2. Arquitectura del backend
+
+Monolito modular: un paquete por módulo bajo `es.oposiciones` y, dentro de cada uno, la capa
+controlador → `Servicio*` → repositorio. Las entidades nunca salen por la API: se convierten en
+DTO (`record`).
+
+| Módulo | Contenido |
+|---|---|
+| `comun` | Errores (RFC 9457), seguridad (JWT, límites), paginación, utilidades |
+| `auditoria` | Historial de cambios (Envers) y su consulta |
+| `catalogo` | Tablas `cat_*` |
+| `usuario` | Usuarios, acceso (enlaces de un solo uso, Telegram), consentimiento |
+| `oposicion`, `contenido` | Oposiciones, convocatorias, temario, categorías, normas |
+| `pregunta` | Preguntas con versiones, visibilidad, duplicados, vigencia |
+| `estudio` | Práctica, repaso, estadísticas, progreso, dificultad |
+| `examen` | Exámenes oficiales, plantillas, intentos, PDF |
+| `moderacion` | Reportes y solicitudes de retirada |
+| `importacion` | Importar y exportar (CSV, Excel, Aiken, GIFT) |
+| `empresa` | Empresas, grupos, invitaciones, estadísticas de grupo |
+| `privacidad` | Exportar datos, baja de cuenta, plazos de conservación |
+| `portal` | Catálogo público de oposiciones, enlaces de interés, contacto |
+| `telegram` | Bot y avisos |
+| `desarrollo` | Datos y usuarios de demostración (solo perfil `dev`) |
+
+**Dependencias entre módulos:** sin ciclos. Si un módulo necesita impedir un borrado en otro
+del que depende, el segundo publica un evento síncrono antes de borrar y el primero lo veta con
+`ErrorNegocio`. Las consultas de solo lectura entre módulos (estadísticas, recuentos) usan SQL con
+`JdbcClient`. El orden de dependencias está en `CLAUDE.md`.
+
+**Reglas que no se deben romper:**
+
+- **Visibilidad de preguntas:** todo lo que liste o sirva preguntas usa `VisibilidadPreguntas`
+  (`.sueltas()` fuera de un examen). Nunca filtres solo por «pública».
+- **Respuestas:** se guardan siempre con `ServicioRespuestas.registrar` (también actualiza el
+  repaso).
+- **Soluciones:** la respuesta correcta nunca llega al cliente antes de corregir.
+- **Recurso ajeno:** responde 404, no 403.
+- **Permisos de empresa:** se comprueban contra la pertenencia guardada, no contra el rol del
+  token, que puede tener 15 minutos de antigüedad.
+- **Concurrencia:** las modificaciones envían la `version` leída y una versión obsoleta da 409.
+
+## 3. Arquitectura del frontend
+
+- **Rutas:** en `src/app/App.tsx`. Todas salvo la de inicio se cargan bajo demanda (`lazy`), y
+  las de administración van envueltas en `RutaProtegida rol="ADMINISTRADOR"`.
+- **Datos:** TanStack Query sobre el cliente tipado `api` (`openapi-fetch`).
+  - `exigir(await api.GET(…))` devuelve los datos o lanza `ErrorApi`.
+  - Las respuestas 204 se comprueban con `if (r.error !== undefined) exigir(r)`.
+- **Formularios:** piezas comunes en `componentes/ui/formulario.tsx` (`Campo`, `ErrorOperacion`,
+  `BotonEliminar`…).
+- **Textos:** en `src/i18n/es.json`. Comprueba cada clave nueva: si falta, i18next muestra la
+  clave en pantalla sin avisar.
+- **Estilo:** tokens de color en `src/index.css` (tema claro y oscuro), componentes de
+  `componentes/ui`, fuentes alojadas en la propia web y gráficos con ECharts, siempre con su
+  tabla equivalente.
+- **Accesibilidad:** nombres accesibles en botones e iconos, foco visible y navegación por
+  teclado. Las pruebas buscan los elementos por rol y por nombre.
+
+## 4. Cómo añadir una funcionalidad
+
+1. **Base de datos:** una migración nueva `V<n>__descripcion.sql`, con `COMMENT` en la tabla y
+   en cada columna.
+   - Si la entidad se audita, crea su tabla `<tabla>_aud` en la misma migración. Si además la
+     migración siembra filas, insértalas también en `_aud` con `revision_id = 1`.
+   - Nunca edites una migración ya aplicada.
+2. **Entidad y repositorio:** `EntidadAuditable` o `EntidadBorrable` con `@Audited`. Los datos
+   de uso que no hace falta auditar van con SQL y se documentan en el README.
+3. **Servicio:**
+   - Permisos con `@PreAuthorize` y comprobación de propiedad.
+   - Errores con `ErrorNegocio` y un `codigo` estable.
+   - Texto del usuario pasado por `TextoSeguro.exigir`.
+4. **Controlador:** con `operationId` explícito, que será el nombre de la función en el frontend.
+   - Las rutas GET públicas van en `ConfiguracionSeguridad`.
+   - Si un anónimo puede abusar de ella, añade una regla en `FiltroLimitePeticiones`.
+5. **Datos personales:** si la tabla guarda datos de un usuario, añádela a
+   `ServicioDatosPersonales` (exportación) y a `ServicioBajaCuenta` (baja).
+6. **Pruebas del backend:** una clase que extienda `PruebaIntegracion` (apartado 5).
+7. **Contrato:** `./mvnw test`, después `npm run api:generar`, y sube el `esquema.d.ts`
+   regenerado.
+8. **Pantalla:** página, ruta, textos en `es.json` y prueba con Vitest. Si es un recorrido
+   importante, también con Playwright.
+9. **Documentación:**
+   - Fila en «Decisiones respecto al plan» del README si te desvías del plan.
+   - `CLAUDE.md` si cambia una regla.
+   - La guía de usuario, si cambia una pantalla: edita `e2e/guia-usuario.gen.ts` y ejecuta
+     `npm run guia`.
+
+## 5. Pruebas
+
+| Tipo | Dónde | Cómo se ejecuta |
+|---|---|---|
+| Integración del backend (HTTP real, MySQL real) | `backend/src/test` | `./mvnw verify` (incluye cobertura) o `./mvnw test -Dtest=Clase#metodo` |
+| Unitarias del frontend | `frontend/src/**/*.test.tsx` | `npm test` |
+| Extremo a extremo | `frontend/e2e/*.e2e.ts` | `npm run e2e`, con la pila arrancada |
+| Carga | `carga/` | ver `carga/README.md` |
+
+Pautas:
+
+- **Sesiones:** `iniciarSesion(nick, roles…)` crea el usuario y obtiene una sesión real. Los
+  usuarios se reutilizan entre pruebas, así que usa un sufijo único y no compruebes totales
+  globales.
+- **Errores:** se comprueban por `$.codigo`, no por el texto.
+- **Frontend:** se simula `api.GET` y `api.POST` con `vi.spyOn` y se busca por rol y nombre
+  accesible.
+- **Playwright:**
+  - Cada papel entra una sola vez por ejecución, por el límite de accesos.
+  - Lo que se crea lleva un nombre único (`unico()`) y se borra al final.
+- **Cobertura:** JaCoCo exige el 80 % de líneas en las clases `Servicio*`, o la compilación
+  falla.
+
+El análisis de lo que se ha probado está en el [informe de pruebas](informe-pruebas.md).
+
+## 6. Flujo de trabajo
+
+- **Ramas:** una por fase o por conjunto de cambios, a partir de `main`. Commits por bloque, con
+  mensajes en español.
+- **Fusión:** en `main` con `--no-ff` y un mensaje «Fusiona …».
+- **CI** (`.github/workflows/ci.yml`), en cada subida:
+  - backend: `verify` con MySQL real;
+  - frontend: contrato al día, tipos, lint, pruebas y compilación;
+  - Playwright sobre la pila de Docker;
+  - imágenes Docker.
+- **Versión:** la misma en `frontend/package.json` y en `backend/pom.xml`; sale en el pie.
+- **Dependencias:** Dependabot propone actualizaciones. Revisa `npm audit` y los avisos de
+  Maven antes de aceptarlas.
+
+## 7. Convenciones
+
+- Todo en español: código, tablas, columnas, Javadoc, mensajes y textos de la interfaz. Los
+  nombres técnicos van sin tildes ni eñe (`anio`).
+- Tablas en singular y `snake_case`, catálogos `cat_*`, clave `id` BIGINT, claves foráneas
+  `<tabla>_id`, booleanos `BOOLEAN`, fechas `DATETIME(6)` en UTC.
+- API bajo `/api/v1`, paginación `?pagina=&tamano=&orden=campo,asc` y errores
+  `application/problem+json`.
+- En los DTO de entrada, los opcionales usan tipos envoltorio (`Boolean`, `Integer`).
+- Frontend: utilidades y constantes fuera de los ficheros de componentes (`lib/`); el valor
+  derivado se calcula al pintar, no en un `useEffect`.
+
+## 8. Trampas conocidas
+
+| Trampa | Qué pasa | Cómo evitarla |
+|---|---|---|
+| `ErrorNegocio` dentro de otra transacción | La transacción externa queda marcada para deshacer: 500 | Validar fuera de la transacción (como la importación) |
+| Dos DTO con el mismo nombre simple | springdoc los mezcla en el contrato | Nombres únicos (`PeticionDecisionRetirada`) |
+| Repositorio declarado dentro de otra clase | Spring Data no lo encuentra | Un fichero por repositorio |
+| Concatenar bloques de texto (`"""`) en SQL | Se pierden espacios («fecha_creacionWHERE») | Concatenación normal o un espacio explícito |
+| `exigir` con 204 | Lanza error y `onSuccess` no se ejecuta | `if (r.error !== undefined) exigir(r)` |
+| Texto en elementos hermanos | El nombre accesible se junta sin espacio | `{' '}` entre ellos |
+| Variables de entorno frente a `application-*.yml` | El entorno gana (p. ej. `OPO_DATOSDEMO_HABILITADO`) | Fijarlas en el override de desarrollo si hace falta |
+| Muchos inicios de sesión seguidos | 429 (10 por minuto e IP) | Reutilizar sesiones en las pruebas |

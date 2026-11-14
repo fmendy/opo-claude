@@ -1,0 +1,186 @@
+# Informe de pruebas
+
+Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.6.0
+(14 de noviembre de 2026). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+
+## 1. Resumen
+
+| Tipo | Alcance | Resultado |
+|---|---|---|
+| Integración del backend | 117 pruebas en 38 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 93,6 % de líneas (95,3 % en servicios) y 78,5 % de ramas |
+| Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
+| Unitarias del frontend | 52 pruebas en 22 ficheros (Vitest y Testing Library) | Todas correctas |
+| Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge). Encontraron 2 fallos, ya corregidos |
+| Seguridad | Revisión según ASVS nivel 2, pruebas automáticas de permisos, aislamiento y límites, y auditoría de dependencias | 3 problemas corregidos; dependencias de producción sin vulnerabilidades conocidas |
+| Carga | 20 000 preguntas, 2 000 usuarios y 1 millón de respuestas; 50 y 200 usuarios simultáneos | Con 50: mediana de 6–40 ms y p95 por debajo de 70 ms, sin errores. Con 200: sin errores |
+| Revisión manual | Cada fase revisada en Edge (escritorio y móvil, tema claro y oscuro) | Ajustes de interfaz aplicados en cada fase |
+
+Lo que falta por probar (apartado 9): accesibilidad automática, otros navegadores, carga en un
+servidor de producción y una prueba de intrusión externa.
+
+## 2. Integración del backend
+
+Cada prueba arranca la aplicación completa (perfil `test`) contra un MySQL 8.4 real en
+Testcontainers, con las mismas migraciones Flyway que producción. Entra por HTTP con MockMvc y
+con sesiones reales: crea el usuario, emite un enlace de un solo uso y lo canjea, así que también
+pasa por la seguridad, la validación y la serialización. Telegram se sustituye por un cliente
+falso.
+
+| Área | Clases (pruebas) | Qué cubren |
+|---|---|---|
+| Acceso y seguridad | `AccesoTest` (3), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo» |
+| Contenido | `ContenidoOficialTest` (4), `PreguntasTest` (5), `VigenciaYDuplicadosTest` (2), `NormalizadorPreguntaTest` (4), `BarajadorOpcionesTest` (3) | Oposiciones, temario, convocatorias, permisos sobre preguntas, versiones, una sola opción correcta, vigencia tras cambiar una norma, duplicados, barajado |
+| Estudio | `PracticaTest` (6), `RepasoTest` (3), `LeitnerTest` (4), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática |
+| Exámenes | `ExamenOficialTest` (3), `IntentoTest` (4), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, plantillas fijas y aleatorias, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
+| Importación | `ImportacionTest` (3), `FormatosTest` (4), `FormatosImportacionTest` (7) | CSV de 1 000 filas con errores por fila, Excel, Aiken y GIFT, exportación de ida y vuelta |
+| Moderación | `ModeracionTest` (5), `SolicitudRetiradaTest` (1) | Reportes, cola de revisión con bloqueo de fila, retirada por derechos de autor |
+| Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
+| Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
+| Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
+| Otros | `DatosDemostracionTest` (2), `ContratoOpenApiTest` (1) | Carga idempotente de los datos de demostración y exportación del contrato |
+
+### Cobertura (JaCoCo)
+
+| Medida | Valor |
+|---|---|
+| Líneas, total | 93,6 % (5 877 de 6 279) |
+| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 95,3 % |
+| Ramas | 78,5 % |
+| Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioTema` 85 %, `ServicioConvocatoria` 86 %, `ServicioBot` 87 % |
+| Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
+
+La suite completa tarda unos 4 minutos. Lo más lento son las clases que arrancan una
+configuración propia de la aplicación o mueven volumen: `ContenidoOficialTest` (65 s),
+`DatosDemostracionTest` (57 s, carga todos los datos de demostración), `LimitesTest` (48 s, con los
+límites activados) e `ImportacionTest` (38 s, importa 1 000 preguntas).
+
+## 3. Contrato de la API
+
+`ContratoOpenApiTest` exporta el contrato OpenAPI del backend; el frontend genera de él sus tipos
+(`esquema.d.ts`) y la CI falla si el fichero subido no coincide con el regenerado. Así, un cambio
+en un DTO que rompa la web se detecta al compilar el frontend (`tsc`), no en producción.
+
+## 4. Unitarias del frontend
+
+Vitest con jsdom y Testing Library, con la API simulada. Se busca cada elemento por su rol y su
+nombre accesible, lo que de paso comprueba la accesibilidad básica.
+
+| Zona | Ficheros (pruebas) |
+|---|---|
+| Práctica y preguntas | `TarjetaPregunta` (6), `MetadatosPregunta` (3), `AccionesPersonales` (1), `FormularioReporte` (2), `ListaSeleccion` (1), `repaso` (2) |
+| Exámenes | `HojaExamen` (6), `BuscadorPreguntas` (1) |
+| Editor e importación | `EditorPregunta` (5), `Importar` (2) |
+| Cuenta y acceso | `EntrarConTelegram` (2), `Cuenta` (2), `Progreso` (2), `ListaGrupos` (2) |
+| Empresas | `Empresa` (2), `Grupo` (1), `MisGrupos` (2), `ResultadosGrupo` (1), `admin/Empresas` (1) |
+| Portal y legal | `Portal` (4), `SolicitudRetirada` (3) |
+| Rutas | `Rutas` (1): toda ruta `admin…` exige el rol de administrador |
+
+## 5. Extremo a extremo (Playwright)
+
+Navegador real contra la aplicación completa (backend, MySQL y web), con los usuarios de prueba
+del perfil `dev`:
+
+| Recorrido | Qué comprueba |
+|---|---|
+| Practicar sin cuenta | Pregunta, corrección y siguiente |
+| Catálogo de oposiciones | Filtro por nivel, ficha con convocatorias y temario, enlace a la práctica |
+| Pie | Enlaces de interés, versión, contacto |
+| Examen oficial sin cuenta | Responder, corregir y ver la nota |
+| Examen del opositor | Modo estudio, corrección, aparece en su inicio; no puede entrar en administración |
+| Empresa | Ve su academia |
+| Cabecera | Cabe entera a 1280 px con todas las secciones del administrador |
+| Contacto | El mensaje de un anónimo llega a la bandeja de administración y se atiende |
+| Enlaces de interés | El administrador crea una categoría y un enlace, aparecen en el pie y los borra |
+| Móvil | Barra inferior, oposiciones desde el pie y sin desbordamiento horizontal |
+
+**Fallos que encontró**, que las pruebas unitarias no veían porque simulan la API:
+
+1. Al atender un mensaje o borrar un enlace, el servidor respondía 204 y la pantalla no se
+   actualizaba: el cliente trataba la respuesta vacía como error.
+2. Con todas las secciones del administrador, la cabecera no cabía a 1280 px y el botón de
+   salir quedaba fuera.
+
+Se ejecutan en local con Edge y en la CI con Chromium, levantando la pila con Docker. La primera
+ejecución en GitHub está pendiente de comprobar.
+
+## 6. Seguridad
+
+### Revisión (OWASP ASVS nivel 2)
+
+| Área | Resultado |
+|---|---|
+| Autenticación | Sin contraseñas (Telegram y enlaces de un solo uso). Tokens de acceso JWT de 15 minutos; tokens de refresco opacos que rotan y se guardan como resumen SHA-256; reutilizar uno ya rotado revoca el dispositivo. El inicio por Telegram exige confirmar «Sí, soy yo» para que no se pueda robar la sesión compartiendo un enlace |
+| Autorización | Reglas por URL más `@PreAuthorize` y comprobación de propiedad. Un recurso ajeno responde 404. Prueba que recorre todos los endpoints de administración; aislamiento entre empresas probado |
+| Entrada | Validación de DTO; el texto de los usuarios rechaza etiquetas HTML (`TextoSeguro`); URLs solo `http(s)`; SQL siempre con parámetros |
+| Salida y navegador | CSP estricta sin scripts en línea, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`; fuentes alojadas en la propia web (sin Google Fonts) |
+| Abuso | Límites por IP y por usuario en el acceso, la práctica, los exámenes, los reportes, las importaciones, la exportación de datos, la retirada y el contacto. La IP real la fija Nginx, así que el cliente no puede falsearla |
+| Secretos | Solo por variables de entorno; el backend no arranca sin clave JWT; el secreto del webhook de Telegram se compara en tiempo constante; nunca se escriben en el registro excepciones que contengan el token del bot |
+| Datos personales | Consentimiento versionado, exportación y baja con anonimización, plazos de conservación, IP de auditoría borrada al año |
+
+**Problemas encontrados y corregidos:**
+
+1. Sin perfil indicado, el backend arrancaba en `dev`, con el acceso sin contraseña. Ahora no hay
+   perfil por defecto.
+2. En producción se publicaban el contrato OpenAPI y las métricas de actuator, visibles para
+   cualquier usuario con sesión. Ahora no se publican y actuator, salvo `health` e `info`, exige
+   ser administrador.
+3. El service worker se servía sin cabecera CSP. Ahora la tiene.
+
+**Dependencias:**
+
+- `npm audit`: 0 vulnerabilidades en las dependencias de producción. Hay 6 (2 bajas y 4
+  moderadas) en herramientas de compilación del PWA (`workbox-build` → `glob`/`minimatch`), que
+  no llegan a lo que se despliega.
+- Maven: sin análisis de vulnerabilidades (OWASP Dependency-Check necesita descargar su base de
+  datos). Dependabot avisa de actualizaciones en ambos.
+
+**Incidencia operativa:** el token del bot de Telegram se compartió durante el desarrollo
+(nunca se ha subido al repositorio). Hay que regenerarlo antes de publicar.
+
+## 7. Carga
+
+Se ejecutó en un portátil con todo en Docker: el generador de carga, MySQL y el backend en la
+misma máquina, así que las cifras son conservadoras. Datos: 20 000 preguntas, 2 000 usuarios y
+1 000 000 de respuestas. Cada usuario virtual mezcla práctica (55 %), estadísticas, evolución,
+progreso, repaso y sus exámenes. Detalle en `carga/README.md`.
+
+| Escenario | Peticiones/s | Errores | Mediana | p95 |
+|---|---:|---:|---:|---:|
+| 50 usuarios, antes de optimizar | 35 | 0 | 0,5–0,6 s (estadísticas 3,9 s) | hasta 5,4 s |
+| **50 usuarios, después** | **113** | **0** | **6–40 ms** | **< 70 ms** |
+| 200 usuarios, después | ~250 | 0 | ~200 ms | 1,5–1,9 s (máquina saturada) |
+
+**Problemas que encontró:**
+
+1. La media de todos los usuarios recorría el millón de respuestas en cada visita. Ahora se
+   guarda en caché 10 minutos.
+2. El progreso por oposición recorría todo el banco de preguntas. Ahora usa totales en caché y
+   aciertos por índice.
+3. Con 200 usuarios había interbloqueos al crear la fila de repaso. Ahora se crea con
+   `INSERT IGNORE` antes de bloquearla.
+
+## 8. Revisión manual
+
+- **En el navegador:** cada fase se revisó en Edge (escritorio y vista de móvil, tema claro y
+  oscuro) con los tres papeles de prueba. De ahí salieron correcciones de interfaz, por ejemplo:
+  - el buscador del editor de plantillas;
+  - los mensajes de error que ahora nombran la pregunta;
+  - el formulario de retirada con el enunciado en solo lectura;
+  - «Mis exámenes».
+- **PDF:** los exámenes en PDF se revisaron página a página (paso de página, tablas de los
+  supuestos y coherencia entre examen y soluciones).
+- **Datos de demostración:** las preguntas con fundamento legal se contrastaron con el artículo
+  que citan en el texto consolidado del BOE.
+
+## 9. Lo que no se ha probado y recomendaciones
+
+| Laguna | Riesgo | Recomendación |
+|---|---|---|
+| Accesibilidad automática (axe, Lighthouse) | Fallos de contraste o de ARIA que no detectan las pruebas por rol | Añadir `@axe-core/playwright` a los recorridos e2e; revisión con lector de pantalla |
+| Firefox y Safari | Diferencias de CSS o de PWA | Añadir proyectos `firefox` y `webkit` a Playwright |
+| Carga en un servidor real | Las cifras del portátil no son las de producción | Repetir `carga/` en preproducción con el tamaño esperado |
+| Prueba de intrusión externa y DAST | Fallos que no detecta una revisión interna | OWASP ZAP contra preproducción antes de abrir; auditoría externa si se manejan muchos datos |
+| Dependencias de Java | Vulnerabilidades sin detectar | OWASP Dependency-Check en la CI |
+| Telegram real | El cliente HTTP real no está en las pruebas automáticas | Prueba manual del inicio de sesión y los avisos en preproducción con un bot propio |
+| Restaurar una copia de seguridad | Copias que no se pueden restaurar | Simulacro de restauración periódico |
+| Primera ejecución del trabajo e2e en la CI | Diferencias entre el entorno de GitHub y el local | Revisar la pestaña Actions tras la próxima subida |

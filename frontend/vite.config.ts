@@ -33,7 +33,7 @@ export default defineConfig({
       },
       workbox: {
         // La API nunca se cachea en el service worker: los datos siempre vienen del servidor.
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /\.pdf$/],
       },
     }),
   ],

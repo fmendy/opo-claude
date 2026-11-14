@@ -12,6 +12,7 @@ services:
   backend:
     environment:
       SPRING_PROFILES_ACTIVE: dev
+      OPO_DATOSDEMO_HABILITADO: "true"
       OPO_URL_FRONTEND: http://localhost:5173
       OPO_CORS_ORIGENES: http://localhost:5173,http://localhost:8000
     ports:

@@ -1221,7 +1221,8 @@
     "enlacesInteres": "Enlaces de interés",
     "contacto": "Contacta con nosotros",
     "version": "Versión de la aplicación",
-    "versionN": "Versión {{version}}"
+    "versionN": "Versión {{version}}",
+    "guia": "Guía de usuario (PDF)"
   },
   "contacto": {
     "titulo": "Contacta con nosotros",

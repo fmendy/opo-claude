@@ -91,7 +91,7 @@ jobs:
           done
           docker compose logs --tail 200 backend frontend-dev
           exit 1
-      - run: npx playwright test
+      - run: npm run e2e
         working-directory: frontend
       - uses: actions/upload-artifact@v5
         if: failure()
