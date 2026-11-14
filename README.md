@@ -241,8 +241,6 @@ Pendiente antes de abrir al público, porque depende del propietario y no del c�
 
 - Revisión jurídica de la política de privacidad y los términos (`/privacidad`, `/terminos`, hoy un borrador) con los
   datos del responsable del tratamiento.
-- Confirmar los derechos de reutilización de los exámenes y plantillas del INAP que se publican (los de la Agencia
-  Tributaria del Cuerpo Técnico de Hacienda ya están confirmados por el propietario).
 - Fijar el tamaño esperado (usuarios, preguntas) y repetir la prueba de carga en un servidor parecido al de
   producción (`carga/README.md`).
 - Regenerar el token del bot de Telegram (`/revoke` en @BotFather) y configurar el webhook en el servidor.
