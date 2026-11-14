@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Web app to prepare Spanish public-service exams (*oposiciones*): question bank, exams, statistics, spaced repetition. The authoritative spec is `Plan de desarrollo – Aplicación de preparación de oposiciones-1.pdf` (6 phases; business rules in §2, data model in §4, permissions matrix in §5, features in §7, security in §10). `README.md` records every deliberate deviation from that plan in the "Decisiones respecto al plan" table — add a row there whenever you deviate — and tracks per-block progress in "Estado".
+Web app to prepare Spanish public-service exams (*oposiciones*): question bank, exams, statistics, spaced repetition. The authoritative spec is `docs/plan-de-desarrollo.pdf` (6 phases; business rules in §2, data model in §4, permissions matrix in §5, features in §7, security in §10). `README.md` records every deliberate deviation from that plan in the "Decisiones respecto al plan" table — add a row there whenever you deviate — and tracks per-block progress in "Estado".
 
 Monorepo: `backend/` (Java 21, Spring Boot 4.1, MySQL 8.4, Flyway, Hibernate Envers) and `frontend/` (React 19, TypeScript 7, Vite 8, Tailwind 4, TanStack Query, PWA). Everything (code identifiers, tables, columns, Javadoc, commit messages, UI text) is in **Spanish**, with no accents or ñ in technical names (`anio`, not `año`).
 

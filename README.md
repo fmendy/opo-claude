@@ -1,13 +1,13 @@
 # Aplicación de preparación de oposiciones
 
 Monorepo con el backend (API REST, Spring Boot) y el frontend (React, PWA). El plan completo está en
-`Plan de desarrollo – Aplicación de preparación de oposiciones-1.pdf`.
+[`docs/plan-de-desarrollo.pdf`](docs/plan-de-desarrollo.pdf).
 
 ```
 backend/    API REST · Java 21 · Spring Boot 4.1 · MySQL 8.4 · Flyway · Envers
 frontend/   React 19 · TypeScript · Vite · Tailwind 4 · TanStack Query · PWA
 frontend/e2e/                pruebas de extremo a extremo (Playwright)
-docs/                        manual de operación y guía de uso
+docs/                        plan, instalación, operación, desarrollo, pruebas y guía de usuario
 carga/                       prueba de carga
 docker-compose.yml           despliegue base (tipo producción)
 docker-compose.override.yml  añadidos de desarrollo (se aplica solo en local)
