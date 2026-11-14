@@ -23,6 +23,7 @@ frontend/                        web (React 19, TypeScript, Vite, Tailwind 4, PW
   public/guia-usuario.pdf        guía descargable desde el pie (generada)
 docs/                            instalación, operación, desarrollo, pruebas y guía de usuario
 carga/                           prueba de carga (siembra SQL y script Python)
+herramientas/contenido/          scripts del contenido del Cuerpo Técnico de Hacienda (verificación contra el BOE)
 .github/workflows/ci.yml         integración continua
 ```
 

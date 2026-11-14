@@ -1,0 +1,386 @@
+[
+ {
+  "bloque": "Anexo I.1.1 | Derecho Civil y Mercantil. Economía",
+  "temas": [
+   {
+    "numero": "1",
+    "titulo": "El concepto de persona. Clases de personas. Personas físicas: Nacimiento y extinción. Personas jurídicas: Concepto, naturaleza y clases. Constitución y extinción de las personas jurídicas. Capacidad jurídica y capacidad de obrar. Representación. Adquisición y pérdida de la nacionalidad española. El extranjero."
+   },
+   {
+    "numero": "2",
+    "titulo": "Organización económica de la sociedad conyugal. El sistema económico-matrimonial en el Código Civil. Las capitulaciones matrimoniales. La sociedad de gananciales. El régimen de participación en las ganancias. El régimen de separación de bienes."
+   },
+   {
+    "numero": "3",
+    "titulo": "Los derechos reales: Concepto y clases. Diferencias entre los derechos reales y los derechos de crédito. La propiedad. Modos de adquirir y perder la propiedad. El Registro de la Propiedad. Principios hipotecarios."
+   },
+   {
+    "numero": "4",
+    "titulo": "La posesión. El usufructo. La servidumbre. Comunidad de bienes."
+   },
+   {
+    "numero": "5",
+    "titulo": "Los derechos reales de garantía: Concepto y clasificación. Hipoteca. Prenda. Hipoteca mobiliaria y prenda sin desplazamiento. Anticresis."
+   },
+   {
+    "numero": "6",
+    "titulo": "Las obligaciones: Concepto y clases. Fuentes de las obligaciones. Prueba de las obligaciones. Concurrencia y prelación de créditos. Extinción de las obligaciones. Influencia del tiempo en las relaciones jurídicas."
+   },
+   {
+    "numero": "7",
+    "titulo": "El contrato: Concepto y clases. Elementos de los contratos. Generación, perfección y consumación de los contratos. Ineficacia de los contratos. Interpretación y forma de los contratos."
+   },
+   {
+    "numero": "8",
+    "titulo": "La compraventa: Concepto y elementos. Contenido de la compraventa. El contrato de arrendamiento: Concepto y clases. El arrendamiento de fincas urbanas. El arrendamiento de fincas rústicas."
+   },
+   {
+    "numero": "9",
+    "titulo": "La donación: Concepto y clases. Elementos de la donación. Efectos de la donación. Revocación y reducción de donaciones. La sucesión «mortis causa»: Concepto y clases. La herencia: Concepto y situaciones en que puede encontrarse la herencia."
+   },
+   {
+    "numero": "10",
+    "titulo": "Aceptación de la herencia. Heredero y legatario. Derecho de acrecer. Colación y partición de la herencia. La sucesión testamentaria: Concepto, caracteres y clases de testamentos. Sucesión forzosa. La sucesión intestada. Desheredación. Preterición."
+   },
+   {
+    "numero": "11",
+    "titulo": "La contabilidad mercantil. Contabilidad formal: Libros obligatorios. Requisitos de los libros. Eficacia probatoria. Comunicación y exhibición de los libros. Contabilidad material: Cuentas anuales. Verificación, auditoría y depósito de cuentas."
+   },
+   {
+    "numero": "12",
+    "titulo": "La empresa mercantil. El empresario individual: Capacidad y prohibiciones. Prueba, adquisición y pérdida de la cualidad de empresario. Ejercicio del comercio por persona casada. El empresario extranjero. El registro mercantil."
+   },
+   {
+    "numero": "13",
+    "titulo": "Las sociedades mercantiles: Concepto y clasificación. Requisitos de constitución de las sociedades mercantiles. La sociedad irregular. Nacionalidad de las sociedades. Las sociedades colectivas y comanditarias."
+   },
+   {
+    "numero": "14",
+    "titulo": "Las sociedades de capital: Concepto y régimen jurídico. Constitución: Escritura pública e inscripción. Los estatutos. Acciones y obligaciones. La junta general y la administración de la sociedad."
+   },
+   {
+    "numero": "15",
+    "titulo": "La disolución de las sociedades mercantiles. Liquidación y división. Transformación, fusión y escisión de las sociedades mercantiles."
+   },
+   {
+    "numero": "16",
+    "titulo": "Los títulos valores: Concepto y clasificación. Los títulos nominativos, a la orden, al portador y de tradición. La letra de cambio: Concepto y requisitos formales. El endoso. La aceptación. El pago de la letra. Las excepciones cambiarias."
+   },
+   {
+    "numero": "17",
+    "titulo": "Las obligaciones mercantiles: Características generales. Los contratos mercantiles: Concepto y clases. Perfección, forma y prueba de los contratos mercantiles. Influencia de la alteración de las circunstancias en los contratos mercantiles. La prescripción en el Derecho Mercantil."
+   },
+   {
+    "numero": "18",
+    "titulo": "El concurso: Presupuesto subjetivo y objetivo. El auto de declaración de concurso. Efectos sobre acreedores, créditos y contratos. Determinación de la masa activa, masa pasiva y los créditos contra la masa. El convenio: Contenido y sus efectos. Efectos de la apertura de la fase de liquidación. Las causas de conclusión del concurso. La calificación del concurso."
+   },
+   {
+    "numero": "19",
+    "titulo": "La actividad económica. Sistemas económicos. Tipos de organización de la actividad económica. Funciones de un sistema económico."
+   },
+   {
+    "numero": "20",
+    "titulo": "La renta nacional: Concepto y métodos de estimación. La contabilidad nacional. Naturaleza y fines. El análisis «input-output». Relaciones sectoriales."
+   },
+   {
+    "numero": "21",
+    "titulo": "El dinero: Concepto y funciones del dinero. Demanda y oferta de dinero. Formación del tipo de interés."
+   },
+   {
+    "numero": "22",
+    "titulo": "El sistema financiero. El Banco Central. Los bancos comerciales. Otros intermediarios financieros."
+   },
+   {
+    "numero": "23",
+    "titulo": "El comercio internacional. Formulaciones teóricas. La protección arancelaria. La balanza de pagos: Concepto y estructura. El tipo de cambio. El equilibrio de la balanza de pagos."
+   },
+   {
+    "numero": "24",
+    "titulo": "Teoría de la demanda. Concepto de utilidad. Curvas de indiferencia. El equilibrio del consumidor. Curvas de demanda."
+   },
+   {
+    "numero": "25",
+    "titulo": "Teoría de la producción. Funciones de producción. Productividad. Equilibrio de la producción. Los costes de producción. Concepto y clases. Funciones de costes. La curva de la oferta. El equilibrio de la empresa."
+   },
+   {
+    "numero": "26",
+    "titulo": "El mercado: Concepto y clases. Mercados de libre concurrencia y monopolísticos. Formación del precio. Análisis de otros mercados: La competencia monopolística y el oligopolio."
+   },
+   {
+    "numero": "27",
+    "titulo": "El proceso productivo. Los costes de producción: Su estructura. Los principales elementos determinantes del coste de la producción. El coste de los subproductos."
+   },
+   {
+    "numero": "28",
+    "titulo": "La empresa como organización. Marco institucional. Concepto. Realidad económica y entorno. Clases de empresas y criterios de clasificación. Los objetivos de la empresa. Sistemas de dirección y gestión."
+   },
+   {
+    "numero": "29",
+    "titulo": "El fondo de comercio: Significación económica. Técnica de su valoración. Valoración de la empresa en funcionamiento."
+   },
+   {
+    "numero": "30",
+    "titulo": "La financiación de la estructura fija de la empresa: La autofinanciación. La función financiera de los fondos de amortizaciones. Las llamadas amortizaciones financieras o de capital. Equilibrio entre amortizaciones técnicas y amortizaciones financieras."
+   },
+   {
+    "numero": "31",
+    "titulo": "Las variaciones de la renta de la empresa: Estudio de sus causas. La comparación entre la rentabilidad esperada y la real. La rentabilidad, su medida. La rentabilidad de la empresa y el interés del capital invertido en la misma."
+   },
+   {
+    "numero": "32",
+    "titulo": "El análisis financiero: La estructura de las fuentes de financiación. El equilibrio financiero. El control financiero."
+   }
+  ]
+ },
+ {
+  "bloque": "Anexo I.1.2 | Derecho Constitucional y Administrativo",
+  "temas": [
+   {
+    "numero": "1",
+    "titulo": "La Constitución Española de 1978: Características y estructura. La Corona. Las Cortes Generales. El Gobierno. El Poder Judicial. El Tribunal Constitucional. Derechos fundamentales y libertades públicas."
+   },
+   {
+    "numero": "2",
+    "titulo": "La organización territorial del Estado en la Constitución. Las Comunidades Autónomas: Estructura y competencias. Los Estatutos de Autonomía: Caracteres y contenido. Las Entidades Locales."
+   },
+   {
+    "numero": "3",
+    "titulo": "Políticas de igualdad y contra la violencia de género. Discapacidad y dependencia: régimen jurídico."
+   },
+   {
+    "numero": "4",
+    "titulo": "Las fuentes del Derecho Administrativo. La Constitución. La Ley. Disposiciones del Gobierno con fuerza de ley: Decretos-leyes y Decretos legislativos. El Reglamento: Concepto, caracteres y clases. Límites de los reglamentos. Reglamentos ilegales."
+   },
+   {
+    "numero": "5",
+    "titulo": "Concepto de Administración Pública. La organización administrativa estatal central y periférica. Creación y competencias de los órganos administrativos. Tipos de entes públicos. Formas de gestión de los servicios públicos. El principio de legalidad. La autotutela de la Administración. La Administración electrónica. Normativa reguladora. Instrumentos para el acceso electrónico a las Administraciones Públicas: sedes electrónicas, canales y punto de acceso, identificación y autenticación. El Gobierno abierto, la transparencia, el acceso a la información pública, la participación en la rendición de cuentas y el buen gobierno. Normativa reguladora de la protección de datos personales: principios, derechos de las personas y ejercicios de los derechos."
+   },
+   {
+    "numero": "6",
+    "titulo": "El acto administrativo: Concepto y caracteres. Diferentes clasificaciones de los actos administrativos Elementos del acto administrativo: Sujeto, objeto, fin y forma. Motivación de los actos administrativos. El silencio administrativo."
+   },
+   {
+    "numero": "7",
+    "titulo": "Eficacia del acto administrativo: Notificación y publicación. Ejecutoriedad de los actos administrativos. Validez e invalidez del acto administrativo. Revisión de oficio de los actos administrativos."
+   },
+   {
+    "numero": "8",
+    "titulo": "Los contratos del Sector Público: Tipos contractuales y régimen jurídico. Elementos de los contratos administrativos. La preparación de los contratos: el expediente de contratación. Procedimientos de adjudicación. Criterios de adjudicación. Efectos, cumplimiento y extinción de los contratos."
+   },
+   {
+    "numero": "9",
+    "titulo": "La responsabilidad patrimonial de la Administración Pública: Régimen vigente. Requisitos para que proceda la indemnización. Responsabilidad de las autoridades y funcionarios. Requisitos. Plazos de reclamación y procedimiento."
+   },
+   {
+    "numero": "10",
+    "titulo": "El procedimiento administrativo. Los interesados. Derechos de los ciudadanos en el procedimiento administrativo. Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas. Los recursos administrativos: Concepto y clases."
+   },
+   {
+    "numero": "11",
+    "titulo": "La jurisdicción contencioso-administrativa: Naturaleza, extensión y límites. Órganos de la jurisdicción contencioso-administrativa. Las partes en el proceso contencioso-administrativo: Capacidad, legitimación y defensa. Principales aspectos del proceso contencioso-administrativo. La sentencia. Recursos contra sentencias."
+   },
+   {
+    "numero": "12",
+    "titulo": "Los funcionarios públicos: Concepto y clases. El Estatuto Básico del Empleado Público.Situaciones de los funcionarios. Derechos y deberes. Régimen disciplinario de los funcionarios públicos. El régimen de incompatibilidades."
+   },
+   {
+    "numero": "13",
+    "titulo": "Instituciones de la Unión Europea: El Consejo, la Comisión, el Parlamento. El Tribunal de Justicia. El Tribunal de Cuentas. El ordenamiento jurídico de la Unión Europea y sus fuentes. Libre circulación de mercancías: la Unión Aduanera, la libre práctica, la cooperación aduanera y la prohibición de restricciones cuantitativas entre los Estados miembros. La aduana y las políticas de la Unión Europea. La Organización Mundial del Comercio. Organización Mundial de Aduanas."
+   },
+   {
+    "numero": "14",
+    "titulo": "El dominio público y el patrimonio de los Entes Públicos. La Agencia Estatal de Administración Tributaria."
+   }
+  ]
+ },
+ {
+  "bloque": "Anexo I.1.3 | Contabilidad y Matemática Financiera",
+  "temas": [
+   {
+    "numero": "1.3",
+    "titulo": "1 Contabilidad"
+   },
+   {
+    "numero": "1",
+    "titulo": "Plan General de Contabilidad y Normas Internacionales de Contabilidad. Operaciones del ejercicio, regularización y formulación de estados contables en empresas comerciales, sin o con sucursales, ventas al contado, a crédito, a plazos, detalles, comercio en comisión y en participación entre nacionales y con el extranjero."
+   },
+   {
+    "numero": "2",
+    "titulo": "Constitución, distribución de beneficios, aumento y reducción de capital, financiación, transformación, fusión, absorción, escisión y disolución de empresas individuales y sociedades. El procedimiento concursal."
+   },
+   {
+    "numero": "1.3",
+    "titulo": "2 Matemática Financiera"
+   },
+   {
+    "numero": "1",
+    "titulo": "Capitalización simple y compuesta. Rentas, préstamos y empréstitos. Operaciones con valores mobiliarios."
+   }
+  ]
+ },
+ {
+  "bloque": "Anexo I.1.4 | Derecho Financiero y Tributario Español",
+  "temas": [
+   {
+    "numero": "1.4",
+    "titulo": "1 Parte General y Procedimientos Tributarios"
+   },
+   {
+    "numero": "1",
+    "titulo": "El Derecho Financiero: Concepto y contenido. La Hacienda Pública en la Constitución Española."
+   },
+   {
+    "numero": "2",
+    "titulo": "El Derecho Presupuestario: Concepto y contenido. La Ley General Presupuestaria. La Hacienda Pública estatal. Los Presupuestos Generales del Estado. La ejecución del gasto público. El control de la gestión económico-financiera del sector público estatal."
+   },
+   {
+    "numero": "3",
+    "titulo": "El Derecho Tributario: Concepto y contenido. Fuentes. La Ley General Tributaria: Principios generales."
+   },
+   {
+    "numero": "4",
+    "titulo": "Los tributos: Concepto, fines y clases. La relación jurídico-tributaria. Hecho imponible. No sujeción y exención. Devengo. Prescripción. La aplicación de la norma tributaria. Interpretación, calificación e integración. La analogía. El conflicto en la aplicación de la norma tributaria. La simulación."
+   },
+   {
+    "numero": "5",
+    "titulo": "Las obligaciones tributarias: La obligación tributaria principal, la obligación tributaria de realizar pagos a cuenta, las obligaciones entre particulares, las obligaciones tributarias accesorias, las obligaciones tributarias formales y las obligaciones tributarias en el marco de la asistencia mutua. Las obligaciones y deberes de la Administración Tributaria. Los derechos y garantías de los obligados tributarios. Colaboración social en la aplicación de los tributos. Carácter reservado de los datos con trascendencia tributaria."
+   },
+   {
+    "numero": "6",
+    "titulo": "Los obligados tributarios. Sujetos pasivos: Contribuyente y sustituto del contribuyente. Sucesores. Responsables solidarios y subsidiarios. Otros obligados tributarios. La capacidad de obrar. Representación. Domicilio fiscal. La declaración censal. El deber de expedir y entregar facturas."
+   },
+   {
+    "numero": "7",
+    "titulo": "Elementos de cuantificación de la obligación tributaria principal y de la obligación de realizar pagos a cuenta. Base imponible: Concepto, métodos de determinación. Base liquidable. Tipo de gravamen. Cuota tributaria. Comprobación de valores. La deuda tributaria."
+   },
+   {
+    "numero": "8",
+    "titulo": "La aplicación de los tributos: Concepto y órganos competentes. La información y asistencia a los obligados tributarios. La consulta tributaria. El número de identificación fiscal. La asistencia mutua: concepto. Los procedimientos administrativos en materia tributaria: Prueba, notificaciones, obligación de resolución y plazo de resolución. Las liquidaciones tributarias."
+   },
+   {
+    "numero": "9",
+    "titulo": "Actuaciones y procedimientos de gestión tributaria. Iniciación. Declaraciones. Autoliquidaciones. Comunicaciones de datos. Procedimiento de devolución iniciado mediante autoliquidación, solicitud o comunicación de datos. Procedimiento iniciado mediante declaración. Procedimiento de verificación de datos. Procedimiento de comprobación de valores. Procedimiento de comprobación limitada."
+   },
+   {
+    "numero": "10",
+    "titulo": "La recaudación (I). La recaudación. Actuaciones y procedimientos. Órganos de recaudación. Extinción de las deudas: El pago, la prescripción y otras formas de extinción. Obligados al pago. Garantías de la deuda tributaria. Aplazamientos y fraccionamientos. Participación de las entidades de crédito en el procedimiento de recaudación."
+   },
+   {
+    "numero": "11",
+    "titulo": "La recaudación (II). La recaudación en período ejecutivo. Procedimiento de apremio. Carácter del procedimiento. Fases: Iniciación, embargo de bienes y derechos, enajenación y término del procedimiento. Tercerías. Procedimiento frente a responsables y sucesores. Gestión recaudatoria asociada a delitos contra la Hacienda Pública y de contrabando."
+   },
+   {
+    "numero": "12",
+    "titulo": "La inspección de los tributos. Órganos. Funciones. Facultades. Deberes. Distintas actuaciones en el procedimiento de inspección: Obtención de información, valoración, informe y asesoramiento."
+   },
+   {
+    "numero": "13",
+    "titulo": "El procedimiento de inspección. Actuaciones de comprobación e investigación. Iniciación y desarrollo del procedimiento. Plazo, lugar y horario de las actuaciones inspectoras. Actuaciones inspectoras mediante personación en el domicilio o locales del contribuyente. Características y clases de las medidas cautelares en el procedimiento inspector. Terminación del procedimiento. La documentación de las actuaciones inspectoras."
+   },
+   {
+    "numero": "14",
+    "titulo": "La potestad sancionadora en materia tributaria. Principios. Sujetos responsables. Concepto y clases de infracciones y sanciones tributarias. Cuantificación de las sanciones tributarias pecuniarias. Extinción de la responsabilidad derivada de las infracciones tributarias y extinción de las sanciones tributarias. Procedimiento sancionador en materia tributaria: Iniciación, instrucción y terminación."
+   },
+   {
+    "numero": "15",
+    "titulo": "Delitos contra la Hacienda Pública. Procedimiento de inspección y delitos contra la Hacienda Pública. Delito de contrabando: Definición, tipificación, comiso y enajenación de bienes. Las liquidaciones vinculadas a delitos contra la Hacienda Pública y de contrabando. Recuperación de ayudas de Estado que afecten al ámbito tributario."
+   },
+   {
+    "numero": "16",
+    "titulo": "La revisión de los actos de carácter tributario en vía administrativa: Procedimientos especiales de revisión. El recurso de reposición. Las reclamaciones económico-administrativas: Actos impugnables. Órganos de resolución. Procedimientos. Suspensión de actos impugnados."
+   },
+   {
+    "numero": "1.4",
+    "titulo": "2 Parte Especial"
+   },
+   {
+    "numero": "17",
+    "titulo": "El sistema tributario español. Armonización fiscal de la Unión Europea."
+   },
+   {
+    "numero": "18",
+    "titulo": "El Impuesto sobre la Renta de las Personas Físicas (I). Naturaleza, objeto y ámbito de aplicación. Sujeción al impuesto: Aspectos materiales, personales y temporales. Determinación de la capacidad económica sometida a gravamen: Rendimientos y ganancias y pérdidas patrimoniales."
+   },
+   {
+    "numero": "19",
+    "titulo": "El Impuesto sobre la Renta de las Personas Físicas (II): Clases de Renta. Integración y compensación de rentas en la base imponible general y en la base imponible del ahorro. Base liquidable general y del ahorro. Reducciones. Adecuación del impuesto a las circunstancias personales y familiares del contribuyente. Cálculo del impuesto estatal. Gravamen autonómico. Cuota diferencial. Tributación familiar. Regímenes especiales. Declaraciones, pagos a cuenta y obligaciones formales."
+   },
+   {
+    "numero": "20",
+    "titulo": "Impuesto sobre la Renta de no residentes. Ámbito de aplicación. Elementos personales. Sujeción al impuesto. Rentas obtenidas mediante establecimiento permanente y sin él. Gravamen Especial sobre bienes inmuebles de Entidades no residentes."
+   },
+   {
+    "numero": "21",
+    "titulo": "El Impuesto sobre el Patrimonio. Hecho imponible. Exenciones. Sujeto pasivo. Base imponible y liquidable. La deuda tributaria. Relación con otros tributos. Gestión del impuesto."
+   },
+   {
+    "numero": "22",
+    "titulo": "El Impuesto sobre Sociedades (I): Naturaleza y ámbito de aplicación. Hecho imponible. Contribuyentes. Exenciones subjetivas plenas y parciales. Base imponible. Concepto y regímenes de determinación. Imputación temporal de ingresos y gastos; limitación a la deducibilidad de gastos y gastos no deducibles; reglas de valoración. Exención para eliminar la doble imposición. Reducciones en la base imponible y compensación de bases imponibles negativas."
+   },
+   {
+    "numero": "23",
+    "titulo": "El Impuesto sobre Sociedades (II): Período impositivo y devengo del impuesto. Tipo de gravamen y cuota íntegra. Deducciones para evitar la doble imposición. Bonificaciones. Deducciones para incentivar la realización de determinadas actividades. Pago fraccionado. Regímenes tributarios especiales: Especial referencia a los incentivos fiscales para las empresas de reducida dimensión. Gestión del impuesto."
+   },
+   {
+    "numero": "24",
+    "titulo": "El Impuesto sobre el Valor Añadido (I): Concepto y naturaleza. Ámbito de aplicación. Hecho imponible y supuestos de no sujeción. Exenciones. Lugar de realización del hecho imponible. Sujeto pasivo."
+   },
+   {
+    "numero": "25",
+    "titulo": "El Impuesto sobre el Valor Añadido (II): Devengo. Base imponible. Tipos de gravamen. Deuda tributaria. Liquidación. Deducciones: Requisitos. Régimen de deducciones en sectores diferenciados. Regla de prorrata. Deducciones anteriores al comienzo de la actividad. Devoluciones."
+   },
+   {
+    "numero": "26",
+    "titulo": "El Impuesto sobre el Valor Añadido (III): Regímenes especiales. Gestión del impuesto."
+   },
+   {
+    "numero": "27",
+    "titulo": "El Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados. Hecho imponible, sujeto pasivo, base imponible, cuota tributaria y reglas especiales."
+   },
+   {
+    "numero": "28",
+    "titulo": "El Impuesto sobre Sucesiones y Donaciones. Hecho imponible. Sujeto pasivo. Base imponible. Deuda tributaria."
+   },
+   {
+    "numero": "29",
+    "titulo": "Impuestos Especiales (I). Los Impuestos Especiales de Fabricación. Naturaleza y elementos estructurales: Ámbito objetivo, hecho imponible y supuestos de no sujeción, devengo, sujetos pasivos y responsables, Supuestos generales de exención y devolución. Bases y tipos. La circulación en régimen suspensivo y fuera del régimen suspensivo. La importación y la exportación de productos objeto de los Impuestos Especiales de Fabricación."
+   },
+   {
+    "numero": "30",
+    "titulo": "Impuestos Especiales (II). Los impuestos especiales sobre el alcohol y las bebidas alcohólicas. Impuesto sobre la Cerveza. Impuesto sobre el vino y las bebidas fermentadas. Impuesto sobre productos intermedios. Impuesto sobre el alcohol y las bebidas derivadas. Impuesto sobre las labores del tabaco."
+   },
+   {
+    "numero": "31",
+    "titulo": "Impuestos Especiales (III). Impuesto sobre hidrocarburos. Impuesto especial sobre la Electricidad. Impuesto especial sobre el Carbón. Impuesto especial sobre determinados medios de transporte."
+   },
+   {
+    "numero": "32",
+    "titulo": "Los impuestos medioambientales. La imposición medioambiental en España. El impuesto sobre el valor de la producción de la energía eléctrica. Los impuestos sobre la producción de combustible nuclear gastado y residuos radiactivos resultantes de la generación de energía nucleoeléctrica y sobre el almacenamiento de combustible nuclear gastado y residuos radiactivos en instalaciones centralizadas. El impuesto sobre los gases fluorados de efecto invernadero. Impuesto sobre el valor de la extracción de gas, petróleo y condensados."
+   },
+   {
+    "numero": "33",
+    "titulo": "Tributación aduanera (I). La legislación aduanera: fuentes e integración con el Derecho nacional. El procedimiento para dictar decisiones aduaneras. La suspensión, anulación, revocación y modificación de las decisiones aduaneras favorables al interesado."
+   },
+   {
+    "numero": "34",
+    "titulo": "Tributación aduanera (II). El territorio aduanero de la Unión. Obligados tributarios. Deuda aduanera. Naturaleza y tributos que comprende. Lugar de nacimiento de la deuda aduanera. Garantía y recaudación de la deuda aduanera. Extinción de la deuda aduanera. Devolución y condonación de la deuda aduanera."
+   },
+   {
+    "numero": "35",
+    "titulo": "Tributación aduanera (III). Los elementos determinantes de la deuda aduanera: Arancel aduanero común. El origen de las mercancías. Valor en aduanas."
+   },
+   {
+    "numero": "36",
+    "titulo": "Tributación aduanera (IV). Introducción de mercancías en el territorio aduanero de la Unión: declaración sumaria de entrada. Presentación descarga y examen de las mercancías. Mercancías en depósito temporal. Despacho a libre práctica. Levante de las mercancías. Exportación. Regímenes especiales: de tránsito, de depósito, de destinos especiales y de perfeccionamiento. Abandono y destrucción de mercancías. El control a posteriori de las declaraciones aduaneras."
+   },
+   {
+    "numero": "37",
+    "titulo": "Las Tasas: Concepto y principios. Hecho imponible. Devengo. Sujeto pasivo y responsables. Gestión y liquidación. Los precios públicos."
+   },
+   {
+    "numero": "38",
+    "titulo": "La financiación de las Comunidades Autónomas. Elementos principales de los tributos propios. Los tributos cedidos. Órganos y formas de relación entre las Administraciones Tributarias del Estado y de las Comunidades Autónomas. La Ley Reguladora de las Haciendas Locales. El sistema tributario local. El Impuesto sobre Actividades Económicas."
+   }
+  ]
+ }
+]

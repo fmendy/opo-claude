@@ -1,0 +1,74 @@
+# Contenido del Cuerpo Técnico de Hacienda
+
+Scripts que generan, a partir de fuentes oficiales, la parte del Cuerpo Técnico de Hacienda (`CTH`) de
+`backend/src/main/resources/demo/datos-demostracion.json`: la oposición con su temario y convocatoria, las
+preguntas propias, los dos primeros ejercicios oficiales y todas las plantillas públicas. El contenido del
+INAP (Auxiliar, Administrativo…) se cargó antes y se edita directamente en el JSON; estos scripts no lo tocan.
+
+Necesitan Python 3.10 o superior, sin dependencias, y `curl`. Se ejecutan desde esta carpeta.
+
+## Flujo
+
+```bash
+python extraer_api.py descargas descargas/preceptos.json BOE-A-1889-4763 BOE-A-2003-23186 ...   # 1. texto vigente del BOE
+python ver.py LIRPF 7 96 --max 2000      # 2. leer los artículos al redactar
+python verificar.py                      # 3. comprobar las preguntas (sale con 1 si hay errores)
+python construir_cth.py                  # 4. reescribir datos-demostracion.json
+```
+
+1. **`extraer_api.py`** descarga el texto consolidado de cada norma con la API de datos abiertos del BOE
+   (`https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/<BOE-id>/texto`) y guarda, por norma,
+   la última versión de cada precepto: `{boe: {ancla: {titulo, texto}}}`. El ancla es la de
+   `https://www.boe.es/buscar/act.php?id=<BOE-id>#<ancla>` (no siempre `aN`). Para descargar todas las normas
+   usadas, pasa todos los identificadores del diccionario `LEYES` de `normas.py`. La carpeta `descargas/`
+   no se sube al repositorio (unos 10 MB); repite la descarga antes de redactar para trabajar con el texto vigente.
+2. **`ver.py`** muestra artículos vigentes por clave de ley y número (`CC 1301-1303`, `LSC 37 quater`).
+3. **`verificar.py`** lee `preguntas/cth/*.json` y exige que la cita `ev` aparezca literalmente (ignorando
+   comillas, espacios y mayúsculas) en el artículo `a` de la ley `l`, cuatro opciones distintas, longitudes
+   admitidas y que no haya preguntas repetidas. Escribe `preguntas/verificadas.json` (no versionado) con el
+   ancla de cada artículo.
+4. **`construir_cth.py`** quita del JSON lo que generó la ejecución anterior (oposición `CTH`, preguntas con
+   temas suyos, sus exámenes y todas las plantillas) y lo vuelve a añadir desde `fuentes/` y
+   `preguntas/verificadas.json`. Por eso esos apartados se editan aquí y no a mano en el JSON. Con las mismas
+   entradas el resultado es idéntico. Imprime el recuento por categoría y avisa si una plantilla pide más
+   preguntas de las que hay.
+
+Después: `./mvnw test -Dtest=DatosDemostracionTest` en `backend/` y, para verlo en local,
+`docker compose up -d --build backend` (la carga es idempotente: solo añade lo nuevo).
+
+## Formato de las preguntas (`preguntas/cth/*.json`)
+
+Un array por fichero, agrupados por materia y tanda. La opción correcta va **siempre primera** (el servicio
+baraja las opciones al servirlas).
+
+```json
+{"l": "LIRPF", "a": "96", "t4": 19,
+ "ev": "Rendimientos íntegros del trabajo, con el límite de 22.000 euros anuales",
+ "e": "Enunciado…", "o": ["Correcta", "Incorrecta", "Incorrecta", "Incorrecta"]}
+```
+
+- `l`: clave de ley de `LEYES` (`normas.py`) y de `NORMAS` (`construir_cth.py`, título y forma de citarla);
+  una ley nueva se añade en los dos. `a`: número de artículo tal como lo da `ver.py` (`"37 quater"`).
+- `ev`: cita literal del artículo; se convierte en la explicación («Lo establece el artículo X de …: «ev».»)
+  y la pregunta enlaza al artículo en el BOE.
+- Tema, exactamente uno: `t` = bloque 1 (Derecho civil y mercantil, Economía; temas 1–32), `t2` = Derecho
+  constitucional y administrativo (1–14), `t3` = bloque de Contabilidad y Matemática Financiera
+  (`"Contabilidad-1"`, `"Contabilidad-2"`, `"Matemática Financiera-1"`…), `t4` = Derecho financiero y tributario (1–38).
+  La categoría sale del tema (`categoria_de_tema` en `construir_cth.py`).
+- Sin ley (economía, contabilidad, matemática financiera): se omiten `l`, `a` y `ev` y se pone la
+  explicación en `x`.
+
+Antes de escribir una pregunta, lee el artículo con `ver.py` y comprueba la respuesta en el texto vigente.
+
+## Fuentes (`fuentes/`)
+
+Extraídas una vez de los PDF oficiales (con `Extraer.java`, que vuelca el texto de un PDF con OpenPDF, y
+revisión manual):
+
+- `cth_programa.json`: programa de la convocatoria BOE-A-2025-27149, `[{bloque, temas: [{numero, titulo}]}]`.
+- `cth_examen.json` y `pi25_examen.json`: primer ejercicio del 11 de abril de 2026, turno libre (tipo A) y
+  promoción interna (acceso R): `[{numero, enunciado, opciones, correcta, anulada}]`, con `correcta` según la
+  plantilla definitiva (índice en el orden original). Los temas de cada pregunta están en `TEMA_EXAMEN` y `TEMA_PI`.
+
+`Extraer.java` se ejecuta con el JAR de OpenPDF del repositorio Maven local:
+`java -cp <openpdf.jar> Extraer.java entrada.pdf salida.txt`.
