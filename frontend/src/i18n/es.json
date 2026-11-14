@@ -50,7 +50,8 @@
     "repasoFalladas_one": "{{count}} pregunta fallada pendiente",
     "repasoFalladas_other": "{{count}} preguntas falladas pendientes",
     "repasarAhora": "Repasar ahora",
-    "verRepaso": "Ver repaso"
+    "verRepaso": "Ver repaso",
+    "cuentaBorrada": "Tu cuenta se ha borrado. Gracias por haber estudiado con nosotros."
   },
   "acceso": {
     "titulo": "Entrar",
@@ -1039,5 +1040,75 @@
     "categoria": "Categoría",
     "categoriasDe": "Categorías de {{nick}}",
     "sinCategorias": "Aún no ha respondido preguntas con categoría."
+  },
+  "privacidad": {
+    "politica": "Política de privacidad",
+    "terminos": "Términos de uso",
+    "version": "versión {{version}}",
+    "tituloConsentimiento": "Antes de seguir",
+    "explicacionConsentimiento": "Para usar tu cuenta necesitamos que leas y aceptes la política de privacidad y los términos de uso. En resumen:",
+    "resumen1": "Guardamos lo mínimo: tu nick, tu cuenta de Telegram si la vinculas, y tus respuestas y estadísticas.",
+    "resumen2": "Una academia solo ve tus resultados en sus preguntas si aceptas entrar en uno de sus grupos, y deja de verlos al salir.",
+    "resumen3": "Puedes descargar todos tus datos o borrar tu cuenta cuando quieras desde «Mi cuenta».",
+    "heLeido": "He leído y acepto la política de privacidad y los términos de uso",
+    "aceptar": "Aceptar y continuar",
+    "misDatos": "Tus datos",
+    "explicacionMisDatos": "Descarga todo lo que guardamos sobre ti: cuenta, respuestas, exámenes, repaso, marcadores, notas, grupos y empresas.",
+    "descargarJson": "Descargar (JSON)",
+    "descargarCsv": "Descargar (CSV)",
+    "borrarCuenta": "Borrar mi cuenta",
+    "explicacionBorrar": "Se borran tu nick, tu Telegram, tu repaso, tus marcadores, tus notas y tu pertenencia a grupos y empresas. Tus respuestas y tus preguntas públicas se conservan sin ningún dato que te identifique, para no alterar las estadísticas. No se puede deshacer.",
+    "quieroBorrar": "Quiero borrar mi cuenta",
+    "escribeNick": "Escribe tu nick ({{nick}}) para confirmar",
+    "borrarDefinitivamente": "Borrar definitivamente"
+  },
+  "legal": {
+    "borrador": "Borrador pendiente de revisión legal antes de abrir la aplicación al público.",
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "secciones": [
+        {
+          "titulo": "Qué datos guardamos",
+          "texto": "Tu nick; si entras con Telegram, el identificador de tu chat y tu alias (solo informativo); y lo que haces en la aplicación: respuestas, exámenes, repaso, marcadores, notas, preguntas que escribes y reportes. Si usas la aplicación sin cuenta no guardamos nada."
+        },
+        {
+          "titulo": "Para qué",
+          "texto": "Para que puedas estudiar: corregir, calcular tus estadísticas, programar tu repaso y guardar tu progreso. También para la seguridad del servicio (registros de acceso y de cambios)."
+        },
+        {
+          "titulo": "Academias y grupos",
+          "texto": "Una academia solo ve tus resultados en sus propias preguntas, y solo si aceptas su invitación a un grupo. Deja de verlos en cuanto sales del grupo. En «Mis grupos» ves en todo momento con qué empresas compartes datos."
+        },
+        {
+          "titulo": "Cuánto tiempo",
+          "texto": "Mientras mantengas tu cuenta. Las sesiones caducan solas y los registros técnicos se conservan el tiempo necesario para la seguridad."
+        },
+        {
+          "titulo": "Tus derechos",
+          "texto": "Desde «Mi cuenta» puedes descargar todos tus datos (JSON o CSV) y borrar tu cuenta: queda anonimizada, se borran tus datos personales y lo que escribiste se conserva sin nada que te identifique. Para cualquier otra solicitud, escríbenos."
+        }
+      ]
+    },
+    "terminos": {
+      "titulo": "Términos de uso",
+      "secciones": [
+        {
+          "titulo": "El servicio",
+          "texto": "Una herramienta para preparar oposiciones: banco de preguntas, exámenes, repaso y estadísticas. Las preguntas se ofrecen como material de estudio; comprueba siempre la norma vigente."
+        },
+        {
+          "titulo": "Lo que publicas",
+          "texto": "Si publicas preguntas, garantizas que tienes derecho a hacerlo (son tuyas o puedes reutilizarlas) y que citan la fuente cuando procede. Cualquiera puede reportar una pregunta y la moderación puede retirarla."
+        },
+        {
+          "titulo": "Uso correcto",
+          "texto": "No está permitido descargar el banco de forma masiva, suplantar a otros usuarios ni intentar acceder a datos ajenos. Podemos limitar o suspender las cuentas que lo hagan."
+        },
+        {
+          "titulo": "Empresas",
+          "texto": "Las academias se verifican antes de poder actuar como tales y solo acceden a los datos de los alumnos que aceptan sus invitaciones, en los términos de la política de privacidad."
+        }
+      ]
+    }
   }
 }

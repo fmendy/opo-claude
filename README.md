@@ -182,6 +182,9 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Añadir preguntas a una plantilla fija | selector con filtros | Buscador por texto del enunciado (o número) que muestra una lista para elegir (`GET /preguntas/buscar`): en plantillas públicas solo preguntas públicas y activas; en privadas, también las de las empresas del usuario y las propias no retiradas; nunca las de `solo_en_examen` | Petición del cliente |
 | Categorías favoritas | «se aplican dinámicamente por consulta» | El equipo de la empresa elige las favoritas del grupo (globales o propias); el alumno practica con «Practicar sus favoritas» (`/practicar?grupo=`) y el servidor las lee en cada sorteo (`grupoId` en la petición), así que un cambio se nota al momento | — |
 | Plantillas de empresa y asignadas | `grupo_plantilla_examen` con apertura y cierre | Plantillas con visibilidad EMPRESA (las gestiona su equipo; se crean desde la ficha del grupo). Se asignan a un grupo con plazo opcional; sus alumnos las ven en «Mis grupos» y solo pueden empezarlas con el plazo abierto. El PDF (lleva las soluciones) de una plantilla de empresa solo lo descarga su equipo. Un intento ya empezado no se corta al cerrar el plazo | El simulacro con soluciones no debe llegar antes a los alumnos |
+| Consentimiento | aceptación versionada en el primer acceso | `opo.privacidad.version-politica` (por defecto la fecha del texto); mientras el usuario no acepte la vigente, la web solo muestra el aviso, la política y los términos (`/privacidad`, `/terminos`). Cambiar la versión hace que todos vuelvan a aceptarla. Los textos son un **borrador pendiente de revisión legal** | — |
+| Exportar mis datos | JSON y CSV | `GET /api/v1/cuenta/exportacion?formato=JSON|CSV`: un JSON por apartados o un ZIP con un CSV por apartado (cuenta, consentimientos, respuestas, exámenes, repaso, marcadores, notas, progreso, medallas, preguntas, plantillas, reportes, importaciones, empresas, grupos, invitaciones). Sin tokens (solo hay resúmenes). 10 por hora | — |
+| Borrar la cuenta | anonimizar; autor genérico en auditoría y preguntas | `DELETE /api/v1/cuenta` con el nick como confirmación: fila del usuario anonimizada (`anonimo-<id>`, estado ANONIMIZADO, sin roles); se borran tokens, repaso, marcadores, notas, preferencias, medallas, grupos, invitaciones y empresas; respuestas, exámenes, reportes, importaciones, preguntas y plantillas pasan al usuario genérico nº 2; en todas las tablas (también `_aud`) la autoría pasa al genérico, `revision_auditoria` pierde usuario e IP y el historial del usuario pierde nick, email, alias y `chat_id`. No pueden darse de baja así los administradores ni los propietarios de una empresa. El token de acceso ya emitido sigue valiendo hasta 15 minutos (la web cierra la sesión) | Mantener las estadísticas y la trazabilidad sin datos identificables |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 
@@ -233,6 +236,15 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 3 | Preguntas y categorías privadas de empresa, publicar y despublicar (`/empresa/:id/preguntas` y destino en el editor); aislamiento entre empresas probado | Hecho |
 | 4 | Categorías favoritas del grupo (práctica) y plantillas de empresa asignadas a grupos con plazo (`/grupos/:id`, `/mis-grupos`) | Hecho |
 | 5 | Panel de estadísticas por grupo y alumno (`/grupos/:id`) y ranking opcional (`/mis-grupos`); buscador de preguntas en el editor de plantillas fijas | Hecho |
+
+**Fase 5 (Cierre)** — en la rama `fase-5`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | RGPD: aceptación versionada de la política y los términos, exportar todos los datos (JSON y CSV) y borrar la cuenta anonimizándola | Hecho |
+| 2 | Avisos por Telegram (invitaciones, exámenes asignados) y solicitud de retirada por derechos de autor | Pendiente |
+| 3 | Revisión de seguridad, retención configurable y pruebas de carga | Pendiente |
+| 4 | Pruebas de extremo a extremo (Playwright), documentación y manual de operación | Pendiente |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,

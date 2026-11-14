@@ -1,17 +1,22 @@
-import { useQuery } from '@tanstack/react-query'
-import { BookMarked, Building2, FileUp, Users } from 'lucide-react'
+import { useMutation } from '@tanstack/react-query'
+import { BookMarked, Building2, Download, FileUp, Trash2, Users } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import { api, exigir } from '@/api/cliente'
+import { Link, useNavigate } from 'react-router'
+import { api, descargarFichero, exigir } from '@/api/cliente'
+import { useSesion } from '@/auth/sesion'
+import { Boton } from '@/componentes/ui/boton'
+import { Campo, Entrada, ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
+import { useCuenta } from '@/lib/cuenta'
 
-/** Datos de la cuenta (endpoint protegido). Exportar y borrar datos llegan en la fase 5. */
+const claseEnlace =
+  'flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50'
+
+/** Datos de la cuenta, accesos a lo propio y derechos RGPD: descargar los datos y borrar la cuenta. */
 export function Cuenta() {
   const { t } = useTranslation()
-  const cuenta = useQuery({
-    queryKey: ['cuenta'],
-    queryFn: async () => exigir(await api.GET('/api/v1/cuenta')),
-  })
+  const cuenta = useCuenta()
 
   return (
     <div className="mx-auto max-w-xl space-y-4">
@@ -36,30 +41,104 @@ export function Cuenta() {
           </dl>
         )}
       </Tarjeta>
-      <Link
-        to="/mis-preguntas"
-        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
-      >
+      <Link to="/mis-preguntas" className={claseEnlace}>
         <BookMarked aria-hidden className="size-5 text-marca" /> {t('nav.misPreguntas')}
       </Link>
-      <Link
-        to="/importar"
-        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
-      >
+      <Link to="/importar" className={claseEnlace}>
         <FileUp aria-hidden className="size-5 text-marca" /> {t('nav.importar')}
       </Link>
-      <Link
-        to="/mis-grupos"
-        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
-      >
+      <Link to="/mis-grupos" className={claseEnlace}>
         <Users aria-hidden className="size-5 text-marca" /> {t('misGrupos.titulo')}
       </Link>
-      <Link
-        to="/empresa"
-        className="flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50"
-      >
+      <Link to="/empresa" className={claseEnlace}>
         <Building2 aria-hidden className="size-5 text-marca" /> {t('empresa.enlaceCuenta')}
       </Link>
+      <MisDatos />
+      {cuenta.data && <BorrarCuenta nick={cuenta.data.nick ?? ''} />}
     </div>
+  )
+}
+
+function MisDatos() {
+  const { t } = useTranslation()
+  const descargar = useMutation({
+    mutationFn: async (formato: 'JSON' | 'CSV') => {
+      const fecha = new Date().toISOString().slice(0, 10)
+      await descargarFichero(`/api/v1/cuenta/exportacion?formato=${formato}`, `mis-datos-${fecha}.${formato === 'CSV' ? 'zip' : 'json'}`)
+    },
+  })
+  return (
+    <Tarjeta className="space-y-3">
+      <h2 className="text-lg font-bold">{t('privacidad.misDatos')}</h2>
+      <p className="text-sm text-texto-suave">{t('privacidad.explicacionMisDatos')}</p>
+      <div className="flex flex-wrap gap-2">
+        <Boton variante="secundario" tamano="sm" disabled={descargar.isPending} onClick={() => descargar.mutate('JSON')}>
+          <Download /> {t('privacidad.descargarJson')}
+        </Boton>
+        <Boton variante="secundario" tamano="sm" disabled={descargar.isPending} onClick={() => descargar.mutate('CSV')}>
+          <Download /> {t('privacidad.descargarCsv')}
+        </Boton>
+      </div>
+      <p className="text-xs text-texto-suave">
+        <Link to="/privacidad" className="underline">
+          {t('privacidad.politica')}
+        </Link>{' '}
+        ·{' '}
+        <Link to="/terminos" className="underline">
+          {t('privacidad.terminos')}
+        </Link>
+      </p>
+      <ErrorOperacion error={descargar.error} />
+    </Tarjeta>
+  )
+}
+
+function BorrarCuenta({ nick }: { nick: string }) {
+  const { t } = useTranslation()
+  const navegar = useNavigate()
+  const cerrar = useSesion((s) => s.cerrar)
+  const [abierto, setAbierto] = useState(false)
+  const [confirmacion, setConfirmacion] = useState('')
+  const borrar = useMutation({
+    mutationFn: async () => {
+      const r = await api.DELETE('/api/v1/cuenta', { body: { confirmacion } })
+      if (r.error !== undefined) exigir(r)
+    },
+    onSuccess: () => {
+      cerrar()
+      void navegar('/', { replace: true, state: { cuentaBorrada: true } })
+    },
+  })
+  return (
+    <Tarjeta className="space-y-3 border-fallo/40">
+      <h2 className="text-lg font-bold text-fallo">{t('privacidad.borrarCuenta')}</h2>
+      <p className="text-sm">{t('privacidad.explicacionBorrar')}</p>
+      {!abierto ? (
+        <Boton variante="secundario" tamano="sm" className="text-fallo" onClick={() => setAbierto(true)}>
+          <Trash2 /> {t('privacidad.quieroBorrar')}
+        </Boton>
+      ) : (
+        <form
+          className="space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault()
+            borrar.mutate()
+          }}
+        >
+          <Campo etiqueta={t('privacidad.escribeNick', { nick })}>
+            <Entrada value={confirmacion} autoComplete="off" onChange={(e) => setConfirmacion(e.target.value)} />
+          </Campo>
+          <div className="flex flex-wrap gap-2">
+            <Boton type="submit" variante="peligro" disabled={confirmacion !== nick || borrar.isPending}>
+              <Trash2 /> {t('privacidad.borrarDefinitivamente')}
+            </Boton>
+            <Boton type="button" variante="fantasma" onClick={() => setAbierto(false)}>
+              {t('formulario.cancelar')}
+            </Boton>
+          </div>
+          <ErrorOperacion error={borrar.error} />
+        </form>
+      )}
+    </Tarjeta>
   )
 }

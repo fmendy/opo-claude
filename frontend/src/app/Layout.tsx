@@ -1,10 +1,12 @@
 import { BarChart3, BookOpenCheck, Building2, Home, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { api } from '@/api/cliente'
 import { tieneRol, useSesion } from '@/auth/sesion'
+import { Consentimiento } from '@/componentes/Consentimiento'
 import { Boton } from '@/componentes/ui/boton'
+import { useCuenta } from '@/lib/cuenta'
 import { aplicarTema, useTema, type Tema } from '@/lib/tema'
 import { cn } from '@/lib/utils'
 
@@ -15,6 +17,11 @@ export function Layout() {
   const { t } = useTranslation()
   const usuario = useSesion((s) => s.usuario)
   const { tema, cambiar } = useTema()
+  const ubicacion = useLocation()
+  const cuenta = useCuenta()
+  // Con sesión, hasta aceptar la política vigente solo se ven esa política y los términos
+  const pedirConsentimiento =
+    usuario !== null && cuenta.data?.consentimientoPendiente === true && !['/privacidad', '/terminos'].includes(ubicacion.pathname)
 
   useEffect(() => {
     aplicarTema(tema)
@@ -97,11 +104,20 @@ export function Layout() {
         </div>
       </header>
 
-      <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 pt-6 md:pb-12">
-        <Outlet />
+      <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 md:pb-10">
+        {pedirConsentimiento ? <Consentimiento version={cuenta.data?.versionPolitica ?? ''} /> : <Outlet />}
         {/* Cada página nueva empieza arriba; volver atrás recupera la posición */}
         <ScrollRestoration />
       </main>
+
+      <footer className="mx-auto flex w-full max-w-5xl flex-wrap gap-x-4 gap-y-1 px-4 pb-28 text-xs text-texto-suave md:pb-6">
+        <Link to="/privacidad" className="hover:text-texto">
+          {t('privacidad.politica')}
+        </Link>
+        <Link to="/terminos" className="hover:text-texto">
+          {t('privacidad.terminos')}
+        </Link>
+      </footer>
 
       {/* Navegación inferior en móvil: pulgar primero. */}
       <nav aria-label="Principal móvil" className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">

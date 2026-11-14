@@ -72,6 +72,9 @@ logging:
     correlation: "[%X{idPeticion:-}] "
 
 opo:
+  privacidad:
+    # Versión vigente de la política de privacidad y los términos; al cambiarla, todos vuelven a aceptarla
+    version-politica: ${OPO_VERSION_POLITICA:2026-11-13}
   seguridad:
     jwt-secreto: ${OPO_JWT_SECRETO:}
     url-frontend: ${OPO_URL_FRONTEND:http://localhost:5173}

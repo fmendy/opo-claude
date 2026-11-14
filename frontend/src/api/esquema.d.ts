@@ -852,6 +852,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cuenta/consentimiento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acepto la política de privacidad y los términos vigentes */
+        post: operations["aceptarPolitica"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/telegram/iniciar": {
         parameters: {
             query?: never;
@@ -1816,6 +1833,24 @@ export interface paths {
         };
         /** Datos de mi cuenta */
         get: operations["miCuenta"];
+        put?: never;
+        post?: never;
+        /** Borra mi cuenta: queda anonimizada y no se puede deshacer */
+        delete: operations["borrarMiCuenta"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cuenta/exportacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Descarga todos mis datos (JSON o ZIP de CSV) */
+        get: operations["exportarMisDatos"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3038,6 +3073,9 @@ export interface components {
         PeticionGestor: {
             nick: string;
         };
+        PeticionConsentimiento: {
+            version: string;
+        };
         InicioTelegram: {
             token?: string;
             enlace?: string;
@@ -3441,6 +3479,8 @@ export interface components {
             nick?: string;
             roles?: string[];
             telegram?: boolean;
+            versionPolitica?: string;
+            consentimientoPendiente?: boolean;
         };
         ValorCatalogo: {
             /** Format: int64 */
@@ -3555,6 +3595,9 @@ export interface components {
             operacion?: string;
             motivo?: string;
             valores?: unknown;
+        };
+        PeticionBaja: {
+            confirmacion: string;
         };
     };
     responses: never;
@@ -5485,6 +5528,28 @@ export interface operations {
             };
         };
     };
+    aceptarPolitica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionConsentimiento"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     iniciarTelegram: {
         parameters: {
             query?: never;
@@ -6881,6 +6946,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CuentaDto"];
+                };
+            };
+        };
+    };
+    borrarMiCuenta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionBaja"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    exportarMisDatos: {
+        parameters: {
+            query?: {
+                formato?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };

@@ -255,6 +255,20 @@ const enrutador = createBrowserRouter([
           return { Component: Entrar }
         },
       },
+      {
+        path: 'privacidad',
+        lazy: async () => {
+          const { Legal } = await import('@/paginas/Legal')
+          return { element: <Legal documento="privacidad" /> }
+        },
+      },
+      {
+        path: 'terminos',
+        lazy: async () => {
+          const { Legal } = await import('@/paginas/Legal')
+          return { element: <Legal documento="terminos" /> }
+        },
+      },
       { path: 'acceso', element: <Acceso /> },
       { path: 'cuenta', element: <RutaProtegida><Cuenta /></RutaProtegida> },
       { path: '*', element: <NoEncontrada /> },
