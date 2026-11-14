@@ -49,6 +49,7 @@ DTO (`record`).
 | `privacidad` | Exportar datos, baja de cuenta, plazos de conservación |
 | `portal` | Catálogo público de oposiciones, enlaces de interés, contacto |
 | `telegram` | Bot y avisos |
+| `paquete` | Paquetes de contenido: formato, carga, vista previa e importación y exportación desde la administración |
 | `desarrollo` | Datos y usuarios de demostración (solo perfil `dev`) |
 
 **Dependencias entre módulos:** sin ciclos. Si un módulo necesita impedir un borrado en otro

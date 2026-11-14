@@ -7,9 +7,9 @@ Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de 
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 119 pruebas en 38 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 93,6 % de líneas (95,3 % en servicios) y 78,5 % de ramas |
+| Integración del backend | 122 pruebas en 39 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (94,9 % en servicios) y 76,9 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
-| Unitarias del frontend | 52 pruebas en 22 ficheros (Vitest y Testing Library) | Todas correctas |
+| Unitarias del frontend | 56 pruebas en 24 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge). Encontraron 2 fallos, ya corregidos |
 | Seguridad | Revisión según ASVS nivel 2, pruebas automáticas de permisos, aislamiento y límites, y auditoría de dependencias | 3 problemas corregidos; dependencias de producción sin vulnerabilidades conocidas |
 | Carga | 20 000 preguntas, 2 000 usuarios y 1 millón de respuestas; 50 y 200 usuarios simultáneos | Con 50: mediana de 6–40 ms y p95 por debajo de 70 ms, sin errores. Con 200: sin errores |
@@ -38,6 +38,7 @@ falso.
 | Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
 | Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
 | Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios, las 930 preguntas, los cuatro exámenes oficiales y las doce plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
+| Paquetes de contenido | `PaquetesTest` (3) | Exportar e importar en la misma instalación no cambia nada; la vista previa detecta la pregunta modificada campo a campo, la nueva y la errónea sin cambiar nada; al aplicar se actualiza la misma pregunta, la nueva queda a nombre del sistema y la revisión lleva el paquete y el administrador; rechazo de ficheros no válidos y solo para administradores |
 | Contrato | `ContratoOpenApiTest` (1) | Exportación del contrato OpenAPI |
 
 ### Cobertura (JaCoCo)

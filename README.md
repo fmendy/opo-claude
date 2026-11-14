@@ -80,6 +80,15 @@ modifican. Así, una corrección del fichero llega a una instalación existente 
 exámenes y las plantillas se siguen creando una sola vez (por título), pero las correcciones de las preguntas de un
 examen sí se aplican.
 
+**Paquetes de contenido** (`/admin/paquetes`): ese fichero es un *paquete de contenido*, y la administración puede
+subir otros sin desplegar. Al subirlo se analiza y se muestra qué crearía y qué cambiaría (pregunta a pregunta y campo
+a campo, con los errores de cada elemento) sin modificar nada; después se aplica en segundo plano o se descarta, y
+queda en el historial. Lo aplicado lo crea el usuario sistema, con el paquete y el administrador en el motivo de
+auditoría. La exportación genera un paquete con el contenido institucional actual (todo o una oposición, con las
+correcciones hechas en la aplicación); importarlo en la misma instalación no cambia nada. El formato y las reglas están
+en `es.oposiciones.paquete.FormatoPaquete`; los scripts de `herramientas/contenido` generan paquetes desde fuentes
+oficiales.
+
 **Administrador:** los administradores solo se crean desde el backend. Con `OPO_ADMIN_NICK=admin` en `.env`,
 al arrancar se crea (si no existe) y el registro del backend muestra un enlace de acceso de un solo uso
 que caduca en 10 minutos: `docker compose logs backend | grep "Enlace de acceso"`.
@@ -151,6 +160,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | `X-Forwarded-For` en Nginx | — | Nginx envía `$remote_addr`, no `$proxy_add_x_forwarded_for` | Nginx es el borde: así el cliente no puede falsear su IP para saltarse los límites ni ensuciar la IP de la auditoría |
 | `importacion_lote` | fichero e informe en el lote | El fichero va en `importacion_fichero` y el informe se genera desde `importacion_error`; nuevo catálogo `cat_estado_importacion` | El fichero (hasta 5 MB) no debe cargarse con el lote ni copiarse al historial Envers |
 | `importacion_error`, `importacion_fichero` | auditoría en todas las tablas | Sin Envers | Datos derivados del fichero, de solo inserción; el lote sí está auditado |
+| `paquete_contenido` | auditoría en todas las tablas | Sin Envers | Historial de paquetes subidos (fichero, vista previa y resultado), escrito con SQL; lo que aplica cada paquete sí queda auditado, con origen IMPORTACION |
 | `clave_contenido` | auditoría en todas las tablas | Sin Envers | Índice de carga del contenido inicial (clave estable → pregunta y huella de la última entrada aplicada); los cambios en las propias preguntas sí quedan auditados |
 | Confirmar una importación | síncrono | En segundo plano: `POST /confirmar` responde 202 y el cliente consulta el lote hasta IMPORTADA | 1000 preguntas tardan ~35 s; 5000 superarían el tiempo de espera de Nginx. Si el backend se reinicia a medias, el lote queda en IMPORTANDO |
 | Duplicados al importar | se muestran en la vista previa | Los idénticos (mismo hash que una pregunta visible o que otra fila) no se importan; los parecidos (texto completo + 70 % de palabras en común) solo se avisan | Importar dos veces el mismo fichero no debe duplicar el banco |
@@ -245,7 +255,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 ## Estado
 
 **Resumen:** las seis fases del plan (0–5) y las mejoras del portal están terminadas, fusionadas en `main` y
-publicadas en GitHub (versión 0.6.0). La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
+publicadas en GitHub (versión 0.6.0), junto con los paquetes de contenido (claves estables, importación con vista
+previa y exportación). La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
 pruebas del backend con MySQL real (cobertura mínima del 80 % en servicios), las del frontend y las de extremo a
 extremo con Playwright sobre la pila de Docker, y construye las imágenes.
 

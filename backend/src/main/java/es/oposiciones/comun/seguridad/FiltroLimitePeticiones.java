@@ -22,7 +22,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Límites de peticiones por IP (anónimos) o por usuario (con sesión), con Bucket4j en
  * memoria (plan §10): evita el volcado del banco de preguntas por anónimos y el abuso de
- * los enlaces de acceso, los reportes y las importaciones. Al superar el límite responde
+ * los enlaces de acceso, los reportes, las importaciones y los paquetes de contenido. Al superar el límite responde
  * 429 con {@code Retry-After}.
  *
  * <p>Va detrás del filtro del JWT para saber si hay usuario. La IP es la que deja el
@@ -85,6 +85,10 @@ public class FiltroLimitePeticiones extends OncePerRequestFilter {
 				new Regla("reportes", HttpMethod.POST, List.of("/api/v1/preguntas/*/reportes"),
 						0, p.reportes(), false, HORA),
 				new Regla("importaciones", HttpMethod.POST, List.of("/api/v1/importaciones"),
+						0, p.importaciones(), false, HORA),
+				new Regla("paquetes", HttpMethod.POST, List.of("/api/v1/admin/paquetes"),
+						0, p.importaciones(), false, HORA),
+				new Regla("exportacion-paquetes", HttpMethod.GET, List.of("/api/v1/admin/paquetes/exportar"),
 						0, p.importaciones(), false, HORA),
 				new Regla("exportacion-datos", HttpMethod.GET, List.of("/api/v1/cuenta/exportacion"),
 						0, p.exportaciones(), false, HORA),
