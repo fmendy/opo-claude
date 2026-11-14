@@ -1,22 +1,31 @@
 # Aplicación de preparación de oposiciones
 
 Monorepo con el backend (API REST, Spring Boot) y el frontend (React, PWA). El plan completo está en
-`Plan de desarrollo – Aplicación de preparación de oposiciones-1.pdf`.
+[`docs/plan-de-desarrollo.pdf`](docs/plan-de-desarrollo.pdf).
 
 ```
 backend/    API REST · Java 21 · Spring Boot 4.1 · MySQL 8.4 · Flyway · Envers
 frontend/   React 19 · TypeScript · Vite · Tailwind 4 · TanStack Query · PWA
 frontend/e2e/                pruebas de extremo a extremo (Playwright)
-docs/                        manual de operación y guía de uso
+docs/                        plan, instalación, operación, desarrollo, pruebas y guía de usuario
 carga/                       prueba de carga
 docker-compose.yml           despliegue base (tipo producción)
 docker-compose.override.yml  añadidos de desarrollo (se aplica solo en local)
 .github/workflows/ci.yml     integración continua
 ```
 
-Documentación: [manual de operación](docs/manual-operacion.md) (instalar en un servidor,
-actualizar, copias de seguridad, vigilancia, secretos e incidentes) y
-[guía de uso](docs/guia-uso.md) (qué puede hacer cada papel y dónde).
+## Documentación
+
+| Documento | Para quién | Contenido |
+|---|---|---|
+| [Guía de instalación](docs/guia-instalacion.md) | Quien instala | Local, preproducción y producción paso a paso, HTTPS, primer administrador, lista de comprobación |
+| [Manual de operación](docs/manual-operacion.md) | Quien mantiene el servidor | Actualizar, copias de seguridad, vigilancia, tareas nocturnas, límites, secretos e incidentes |
+| [Guía de desarrollo](docs/guia-desarrollo.md) | Quien programa | Arquitectura, reglas, cómo añadir una funcionalidad, pruebas, flujo de trabajo, trampas conocidas |
+| [Informe de pruebas](docs/informe-pruebas.md) | Quien decide la puesta en marcha | Pruebas de integración, unitarias, extremo a extremo, seguridad y carga, con resultados y lagunas |
+| [Guía de usuario](docs/guia-usuario.md) | Usuarios | Cada papel con capturas; también en PDF en el pie de la web (`frontend/public/guia-usuario.pdf`) |
+
+La guía de usuario y sus capturas se generan con `npm run guia` (en `frontend/`, con la pila de
+desarrollo arrancada); no se editan a mano.
 
 ## Arrancar en local
 
@@ -204,7 +213,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Fundamento en las soluciones | — | La hoja de soluciones del PDF, además de la tabla de letras, lista cada pregunta con su respuesta (letra y texto) y, a continuación, el fundamento legal (norma, artículo y enlace) si lo tiene | — |
 | Preguntas obsoletas | — | Marca `obsoleta` (con motivo) que pone el autor o un administrador desde el editor cuando la respuesta se basa en normativa no vigente (además de la revisión de vigencia automática, que solo avisa). Dejan de salir en la práctica, el repaso, las plantillas, los exámenes aleatorios y los recuentos, pero siguen en el examen oficial al que pertenecen con el aviso «Normativa no vigente» (web y PDF). Se puede deshacer | Los exámenes oficiales se conservan tal como fueron |
 | Pruebas de extremo a extremo | Playwright | `frontend/e2e` (`npm run e2e`) contra la pila de desarrollo (`docker compose up`): necesitan los usuarios de prueba del perfil `dev`. Recorren la práctica y un examen sin cuenta, el catálogo y la ficha de oposiciones, el pie, un examen en modo estudio de un opositor, la empresa, el contacto hasta la bandeja de administración, los enlaces de interés, el acceso denegado a administración, que la cabecera quepa y la vista de móvil. En local usan el Edge instalado (sin descargar navegadores); en CI, el trabajo `e2e` levanta la pila con Docker y usa Chromium. Cada papel entra una vez por ejecución por el límite de 10 accesos por minuto | No se ejecutan contra producción (no hay acceso sin Telegram) |
-| Documentación | manual de operación | `docs/manual-operacion.md` (despliegue con `-f docker-compose.yml`, HTTPS y IP real detrás de un proxy, primer administrador, Telegram por webhook, actualizaciones, copias con `mysqldump`, vigilancia, tareas nocturnas, límites, secretos e incidentes) y `docs/guia-uso.md` (por papel) | — |
+| Documentación | manual de operación | `docs/manual-operacion.md` (despliegue con `-f docker-compose.yml`, HTTPS y IP real detrás de un proxy, primer administrador, Telegram por webhook, actualizaciones, copias con `mysqldump`, vigilancia, tareas nocturnas, límites, secretos e incidentes) y `docs/guia-usuario.md`, guía por papel con capturas generada con Playwright (`npm run guia`), descargable en PDF desde el pie; además guía de instalación (local, preproducción, producción), guía de desarrollo e informe de pruebas. En preproducción, `OPO_DATOS_DEMO=true` carga el contenido de demostración con el perfil `prod` | Una sola fuente para la guía en Markdown y en PDF; capturas reales y repetibles |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 

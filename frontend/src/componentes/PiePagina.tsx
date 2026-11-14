@@ -38,6 +38,9 @@ export function PiePagina() {
         <Link to="/oposiciones" className="hover:text-texto">
           {t('nav.oposiciones')}
         </Link>
+        <a href="/guia-usuario.pdf" download="guia-usuario.pdf" className="hover:text-texto">
+          {t('pie.guia')}
+        </a>
         <Link to="/contacto" className="hover:text-texto">
           {t('pie.contacto')}
         </Link>

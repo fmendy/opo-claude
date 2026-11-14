@@ -27,7 +27,13 @@ export default defineConfig({
   projects: [
     {
       name: 'escritorio',
-      testIgnore: '**/movil.e2e.ts',
+      testIgnore: ['**/movil.e2e.ts', '**/*.gen.ts'],
+      use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'msedge' },
+    },
+    {
+      // No es una prueba: genera la guía de usuario con capturas (npm run guia)
+      name: 'guia',
+      testMatch: '**/*.gen.ts',
       use: { ...devices['Desktop Chrome'], channel: process.env.CI ? undefined : 'msedge' },
     },
     {

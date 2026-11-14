@@ -1,0 +1,204 @@
+# Guía de usuario
+
+Versión 0.6.0 · 14 de noviembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+
+1. [Primeros pasos](#primeros-pasos)
+2. [Sin cuenta](#sin-cuenta)
+3. [Opositor](#opositor)
+4. [Empresa (academia)](#empresa-academia)
+5. [Administración](#administracion)
+6. [En el móvil](#en-el-movil)
+
+## Primeros pasos
+
+### Qué es
+
+Una aplicación web para preparar oposiciones: un banco de preguntas con su explicación y su fundamento legal, exámenes oficiales y de práctica, repaso inteligente de lo que fallas y estadísticas de tu progreso. Funciona en el ordenador y en el móvil, donde se puede instalar como una aplicación más.
+
+Hay cuatro formas de usarla:
+
+- **Sin cuenta:** consultar las oposiciones, practicar y hacer exámenes. No se guarda nada.
+- **Opositor:** con cuenta, tus respuestas alimentan el repaso, las estadísticas y tu progreso.
+- **Empresa (academia):** gestiona grupos de alumnos, preguntas propias y exámenes con plazo.
+- **Administración:** mantiene el contenido oficial y atiende reportes, solicitudes y mensajes.
+
+![Página de inicio sin cuenta.](capturas/01-inicio.jpg)
+*Página de inicio sin cuenta.*
+
+### Entrar
+
+Se entra con **Telegram**, sin contraseñas: en «Entrar», pulsa «Entrar con Telegram», abre el bot, confirma con «Sí, soy yo» y la web entra sola. Si el ordenador no tiene Telegram, escanea el código QR con el móvil.
+
+![Pantalla de entrada.](capturas/02-entrar.jpg)
+*Pantalla de entrada.*
+
+La primera vez (y cada vez que cambien) hay que aceptar la **política de privacidad** y los **términos de uso**. Se pueden leer en todo momento desde el pie de página.
+
+## Sin cuenta
+
+### Oposiciones
+
+En el menú **Oposiciones** están todas las oposiciones de la aplicación. Busca por nombre y filtra por nivel (subgrupo A1, A2, C1…) o por categoría de preguntas. Cada tarjeta indica cuántas preguntas, convocatorias y exámenes oficiales tiene.
+
+![Catálogo de oposiciones filtrado por nivel.](capturas/03-oposiciones.jpg)
+*Catálogo de oposiciones filtrado por nivel.*
+
+La **ficha** de una oposición reúne sus convocatorias (fecha, plazas, requisitos, plazos y enlaces al BOE y al INAP), sus exámenes oficiales, el temario y las categorías. El número de preguntas de cada tema o categoría lleva a la práctica ya filtrada.
+
+![Ficha de una oposición con su convocatoria.](capturas/04-ficha.jpg)
+*Ficha de una oposición con su convocatoria.*
+
+### Practicar
+
+En **Practicar** salen preguntas al azar. Elige una respuesta (con el ratón o con las teclas 1–4 / A–D) y pulsa **Corregir**: verás si has acertado, la explicación y el fundamento legal con enlace al artículo del BOE. Con **Filtros** eliges oposición, temas y categorías.
+
+![Pregunta corregida, con su explicación y su fundamento legal.](capturas/05-practicar.jpg)
+*Pregunta corregida, con su explicación y su fundamento legal.*
+
+### Exámenes
+
+En **Exámenes** están los exámenes oficiales de convocatorias anteriores y las plantillas públicas. Desde cada examen puedes hacerlo en el navegador o **descargarlo en PDF**: el examen, una hoja de respuestas en blanco y las soluciones con el fundamento legal de cada respuesta.
+
+![Catálogo de exámenes.](capturas/06-examenes.jpg)
+*Catálogo de exámenes.*
+
+![Un examen oficial: modos, puntuación y descarga en PDF.](capturas/07-examen-oficial.jpg)
+*Un examen oficial: modos, puntuación y descarga en PDF.*
+
+Sin cuenta, las respuestas solo se guardan en tu navegador. Al corregir verás la nota y la solución de cada pregunta. Si una pregunta de un examen oficial se basa en una norma que ya no está vigente, aparece con el aviso **«Normativa no vigente»**: la respuesta es la que valía en la fecha del examen.
+
+![Haciendo un examen oficial.](capturas/08-hacer-examen.jpg)
+*Haciendo un examen oficial.*
+
+### Pie de página y contacto
+
+En el pie están los **enlaces de interés** (BOE, INAP, leyes básicas, recursos), esta **guía en PDF**, el formulario **Contacta con nosotros**, los textos legales, la solicitud de retirada por derechos de autor y el número de versión.
+
+![Pie de página.](capturas/09-pie.jpg)
+*Pie de página.*
+
+En **Contacta con nosotros** puedes enviar dudas, sugerencias o errores. Sin cuenta hay que indicar un email para poder responderte.
+
+![Formulario de contacto.](capturas/10-contacto.jpg)
+*Formulario de contacto.*
+
+## Opositor
+
+### Tu panel
+
+Con cuenta, el inicio es tu panel: la **racha** de días seguidos, el **objetivo diario** de preguntas, tus últimos exámenes y tu progreso por oposición.
+
+![Panel del opositor.](capturas/11-panel.jpg)
+*Panel del opositor.*
+
+Al practicar con cuenta, bajo cada pregunta puedes **marcarla**, escribir una **nota** personal, **reportar** un error (tres reportes la mandan a revisión) o pedir su **retirada** si reproduce una obra tuya.
+
+### Repaso
+
+El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas o las marcadas. En **Guardadas** están tus marcadas y tus notas.
+
+![Repaso de hoy.](capturas/12-repaso.jpg)
+*Repaso de hoy.*
+
+### Exámenes con cuenta
+
+Con cuenta, un examen se puede hacer en modo **estudio** (sin tiempo; compruebas cada pregunta al momento) o **simulacro** (con el tiempo oficial y sin ayudas; la nota sale al final). Se guarda solo mientras respondes, puedes salir y seguir después, y queda en **Mis exámenes**.
+
+En **Crear examen** generas uno al azar o una plantilla propia: fija (eliges las preguntas buscándolas por su texto) o aleatoria (por categorías, temas u oposición).
+
+![Crear un examen.](capturas/13-crear-examen.jpg)
+*Crear un examen.*
+
+### Estadísticas y progreso
+
+En **Estadísticas** ves tus aciertos por categoría, tema y oposición, su evolución en el tiempo y la comparación con la media de todos los usuarios. Desde cada fila se puede practicar justo eso.
+
+![Estadísticas.](capturas/14-estadisticas.jpg)
+*Estadísticas.*
+
+En **Progreso** están tu racha, tu objetivo diario (lo puedes cambiar o desactivar) y tus medallas.
+
+![Progreso y medallas.](capturas/15-progreso.jpg)
+*Progreso y medallas.*
+
+### Tus preguntas, tus grupos y tu cuenta
+
+En **Mis preguntas** puedes escribir preguntas propias (con opciones, explicación, temas, categorías y fundamento legal) o **importarlas** desde CSV, Excel, Aiken o GIFT. Mientras están en borrador solo las ves tú.
+
+![Mis preguntas.](capturas/16-mis-preguntas.jpg)
+*Mis preguntas.*
+
+En **Mis grupos** aceptas las invitaciones de tu academia, ves los exámenes que te ha asignado (con su plazo), practicas sus categorías favoritas y, si el grupo lo tiene activado, ves el ranking.
+
+![Mis grupos.](capturas/17-mis-grupos.jpg)
+*Mis grupos.*
+
+En **Mi cuenta** puedes descargar todos tus datos (JSON o CSV) y borrar la cuenta. Al borrarla se eliminan tus datos personales y se conservan, sin tu nombre, las respuestas que alimentan las estadísticas generales.
+
+![Mi cuenta: tus datos y borrar la cuenta.](capturas/18-cuenta.jpg)
+*Mi cuenta: tus datos y borrar la cuenta.*
+
+## Empresa (academia)
+
+### Tu empresa
+
+Cualquier usuario puede solicitar una empresa en **Mi cuenta → Empresa**, con su NIF o CIF. Cuando la administración la verifica, el propietario puede añadir **gestores** por nick y crear **grupos**.
+
+![Mi empresa: equipo y grupos.](capturas/19-empresa.jpg)
+*Mi empresa: equipo y grupos.*
+
+### Grupos
+
+En cada grupo:
+
+- Invitas alumnos por su nick; ellos aceptan desde «Mis grupos».
+- Eliges las **categorías favoritas** que los alumnos practicarán.
+- Asignas **exámenes** de la empresa con fecha de apertura y cierre (los alumnos con Telegram reciben un aviso).
+- Ves los **resultados** del grupo y de cada alumno, solo con las preguntas de tu empresa y desde que el alumno entró.
+- Activas, si quieres, un **ranking** para los alumnos.
+
+![Un grupo: alumnos, exámenes asignados y resultados.](capturas/20-grupo.jpg)
+*Un grupo: alumnos, exámenes asignados y resultados.*
+
+Las **preguntas y categorías propias** de la empresa se crean desde su página de preguntas: pueden ser solo para la empresa y sus alumnos o públicas para todos.
+
+## Administración
+
+### Panel
+
+El panel de **Administración** da acceso a cada sección y marca lo pendiente: preguntas en revisión, empresas por verificar, solicitudes de retirada y mensajes de contacto.
+
+![Panel de administración.](capturas/21-admin.jpg)
+*Panel de administración.*
+
+### Atender lo pendiente
+
+- **Revisión:** preguntas con varios reportes. Se descartan los reportes, se corrige la pregunta o se retira.
+- **Empresas:** verificar, rechazar con motivo o suspender.
+- **Derechos de autor:** aceptar la retirada (la pregunta deja de salir) o rechazarla con motivo.
+- **Contacto:** leer los mensajes, responder por email si lo dejaron y marcarlos como atendidos con una nota.
+
+![Cola de revisión.](capturas/22-revision.jpg)
+*Cola de revisión.*
+
+### Contenido
+
+La administración mantiene las oposiciones con su temario y sus convocatorias (sus datos y enlaces se ven en la ficha pública), los exámenes oficiales, las preguntas, las categorías, las normas y los **enlaces de interés** del pie, que se agrupan por categorías y se pueden ordenar u ocultar.
+
+![Enlaces de interés.](capturas/23-enlaces.jpg)
+*Enlaces de interés.*
+
+Cuando cambia una ley, **Registrar modificación** en la norma pone en revisión las preguntas que la citan. En el editor de cada pregunta se corrige, se confirma que sigue vigente o se **marca como obsoleta**: deja de salir en la práctica, el repaso y las plantillas, y en su examen oficial sale con el aviso de normativa no vigente. Se puede deshacer.
+
+![Editor de una pregunta, con la opción de marcarla como obsoleta.](capturas/24-editor.jpg)
+*Editor de una pregunta, con la opción de marcarla como obsoleta.*
+
+## En el móvil
+
+### Aplicación instalable
+
+En el móvil la navegación pasa a una barra inferior. Desde el menú del navegador, «Añadir a pantalla de inicio» (o «Instalar aplicación») la deja como una aplicación más. Las oposiciones, el contacto y la guía están en el pie.
+
+![Practicar en el móvil.](capturas/25-movil.jpg)
+*Practicar en el móvil.*
+

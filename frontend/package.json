@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test",
+    "e2e": "playwright test --project=escritorio --project=movil",
+    "guia": "playwright test --project=guia",
     "typecheck": "tsc -b",
     "api:generar": "npx --yes openapi-typescript@7.13.0 ../backend/target/openapi/openapi.json -o src/api/esquema.d.ts"
   },
