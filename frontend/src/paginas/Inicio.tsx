@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, BarChart3, BookOpenCheck, CalendarDays, FileText, Repeat, Shuffle, Users } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
@@ -24,6 +24,7 @@ type Oposicion = components['schemas']['OposicionDto']
 export function Inicio() {
   const { t } = useTranslation()
   const usuario = useSesion((s) => s.usuario)
+  const cuentaBorrada = (useLocation().state as { cuentaBorrada?: boolean } | null)?.cuentaBorrada === true
   const oposiciones = useQuery({
     queryKey: ['oposiciones'],
     queryFn: async () => exigir(await api.GET('/api/v1/oposiciones', { params: { query: { tamano: 50 } } })),
@@ -39,6 +40,11 @@ export function Inicio() {
 
   return (
     <div className="space-y-10">
+      {cuentaBorrada && (
+        <p role="status" className="rounded-xl bg-acierto-suave p-3 text-sm font-semibold">
+          {t('inicio.cuentaBorrada')}
+        </p>
+      )}
       <section className="relative overflow-hidden rounded-[2rem] bg-marca px-6 py-10 text-marca-contraste sm:px-10 sm:py-12">
         <div aria-hidden className="absolute -right-16 -top-16 size-64 rounded-full bg-acento/30 blur-2xl" />
         <div aria-hidden className="absolute -bottom-20 right-24 size-48 rounded-full bg-white/10 blur-xl" />

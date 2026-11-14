@@ -166,6 +166,18 @@ public final class ControladoresPregunta {
 		}
 
 		/**
+		 * @param id       pregunta propia (o cualquiera, para administración)
+		 * @param peticion si queda obsoleta y por qué
+		 * @return pregunta modificada
+		 */
+		@PostMapping("/{id}/obsoleta")
+		@Operation(operationId = "marcarPreguntaObsoleta", summary = "Marca (o desmarca) una pregunta basada en normativa no vigente")
+		public PreguntaDetalle marcarObsoleta(@PathVariable long id,
+				@jakarta.validation.Valid @RequestBody ServicioPregunta.PeticionObsoleta peticion) {
+			return servicio.marcarObsoleta(id, peticion);
+		}
+
+		/**
 		 * @param peticion enunciado y opciones de la pregunta que se escribe
 		 * @return preguntas idénticas o parecidas que ya existen
 		 */

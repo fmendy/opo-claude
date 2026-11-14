@@ -46,6 +46,7 @@ public class ServicioGrupo {
 	private final ServicioOposicion oposiciones;
 	private final Clock reloj;
 	private final org.springframework.jdbc.core.simple.JdbcClient jdbc;
+	private final org.springframework.context.ApplicationEventPublisher eventos;
 
 	/**
 	 * @param grupos              repositorio de grupos
@@ -57,10 +58,11 @@ public class ServicioGrupo {
 	 * @param oposiciones         servicio de oposiciones
 	 * @param reloj               reloj UTC
 	 * @param jdbc                consultas de solo lectura sobre categorías
+	 * @param eventos             avisos (invitación enviada)
 	 */
 	public ServicioGrupo(GrupoRepositorio grupos, MiembroGrupoRepositorio miembros, InvitacionGrupoRepositorio invitaciones,
 			ServicioEmpresa empresas, EmpresaRepositorio repositorioEmpresas, ServicioUsuario usuarios,
-			ServicioOposicion oposiciones, Clock reloj, org.springframework.jdbc.core.simple.JdbcClient jdbc) {
+			ServicioOposicion oposiciones, Clock reloj, org.springframework.jdbc.core.simple.JdbcClient jdbc, org.springframework.context.ApplicationEventPublisher eventos) {
 		this.grupos = grupos;
 		this.miembros = miembros;
 		this.invitaciones = invitaciones;
@@ -70,6 +72,7 @@ public class ServicioGrupo {
 		this.oposiciones = oposiciones;
 		this.reloj = reloj;
 		this.jdbc = jdbc;
+		this.eventos = eventos;
 	}
 
 	// --- Empresa ---
@@ -195,7 +198,9 @@ public class ServicioGrupo {
 			throw ErrorNegocio.reglaIncumplida("invitacion-pendiente", "Ese opositor ya tiene una invitación pendiente.");
 		}
 		InvitacionGrupo i = invitaciones.saveAndFlush(new InvitacionGrupo(id, u.getId()));
-		return aDto(i, g, Map.of(u.getId(), u.getNick()));
+		InvitacionDto dto = aDto(i, g, Map.of(u.getId(), u.getNick()));
+		eventos.publishEvent(new EventosEmpresa.InvitacionEnviada(u.getId(), dto.empresaNombre(), g.getTitulo()));
+		return dto;
 	}
 
 	/**

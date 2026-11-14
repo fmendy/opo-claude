@@ -166,6 +166,11 @@ export function Practicar() {
           />
           {usuario && <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
+          <p className="text-xs text-texto-suave">
+            <Link to={`/retirada?pregunta=${pregunta.id}`} className="underline hover:text-texto">
+              {t('retirada.enlacePregunta')}
+            </Link>
+          </p>
         </>
       ) : (
         <div aria-busy="true" aria-label={t('comun.cargando')} className="h-80 animate-pulse rounded-tarjeta bg-superficie-2" />

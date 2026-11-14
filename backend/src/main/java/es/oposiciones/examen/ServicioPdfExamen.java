@@ -117,7 +117,20 @@ public class ServicioPdfExamen {
 						+ (f.getUrl() == null ? "" : " (" + f.getUrl() + ")"))
 				.toList();
 		return new PreguntaCuaderno(numero, v.getPregunta().getTipo().name(), v.getEnunciado(),
-				opciones.stream().map(OpcionRespuesta::getTexto).toList(), correcta, v.getExplicacion(), fundamentos);
+				opciones.stream().map(OpcionRespuesta::getTexto).toList(), correcta, v.getExplicacion(), fundamentos,
+				avisoObsoleta(v.getPregunta()));
+	}
+
+	/**
+	 * @param p pregunta
+	 * @return aviso de normativa no vigente, o {@code null} si no está obsoleta
+	 */
+	static String avisoObsoleta(es.oposiciones.pregunta.Pregunta p) {
+		if (!p.isObsoleta()) {
+			return null;
+		}
+		return "Normativa no vigente: la respuesta corresponde a la normativa de la fecha del examen y hoy puede no ser válida."
+				+ (p.getMotivoObsoleta() == null ? "" : " " + p.getMotivoObsoleta());
 	}
 
 	private static String datos(String fecha, Integer minutos) {

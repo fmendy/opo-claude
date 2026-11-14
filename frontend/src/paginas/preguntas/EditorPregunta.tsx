@@ -136,6 +136,7 @@ function Formulario({ base, detalle, empresaInicial }: { base: string; detalle?:
       </div>
 
       {detalle?.revisionVigencia && <AvisoVigencia preguntaId={detalle.id!} />}
+      {detalle && <EstadoObsoleta preguntaId={detalle.id!} obsoleta={detalle.obsoleta === true} motivo={detalle.motivoObsoleta ?? null} />}
 
       {(detalle?.avisos?.length ?? 0) > 0 && (
         <Tarjeta className="space-y-1 border-acento bg-superficie-2 p-4 sm:p-4">
@@ -465,6 +466,79 @@ function Gestion({ detalle, base }: { detalle: Detalle; base: string }) {
         )}
       </Tarjeta>
     </>
+  )
+}
+
+/**
+ * Pregunta basada en normativa no vigente: deja de salir en la práctica, el repaso y las
+ * plantillas, y en su examen oficial sale con un aviso. Se puede deshacer.
+ */
+function EstadoObsoleta({ preguntaId, obsoleta, motivo }: { preguntaId: number; obsoleta: boolean; motivo: string | null }) {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const [abierto, setAbierto] = useState(false)
+  const [texto, setTexto] = useState('')
+  const marcar = useMutation({
+    mutationFn: async (valor: boolean) =>
+      exigir(
+        await api.POST('/api/v1/preguntas/{id}/obsoleta', {
+          params: { path: { id: preguntaId } },
+          body: { obsoleta: valor, motivo: valor ? texto.trim() || undefined : undefined },
+        }),
+      ),
+    onSuccess: (d) => {
+      cliente.setQueryData(['pregunta', preguntaId], d)
+      setAbierto(false)
+      void cliente.invalidateQueries({ queryKey: ['mis-preguntas'] })
+      void cliente.invalidateQueries({ queryKey: ['admin-preguntas'] })
+    },
+  })
+  if (obsoleta) {
+    return (
+      <Tarjeta role="status" className="space-y-2 border-fallo bg-fallo-suave/40 p-4 sm:p-4">
+        <p className="flex gap-2 text-sm font-semibold">
+          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-fallo" /> {t('editor.obsoletaTitulo')}
+        </p>
+        <p className="text-sm">
+          {t('editor.obsoletaTexto')}
+          {motivo && <> {t('editor.motivoObsoleta', { motivo })}</>}
+        </p>
+        <Boton variante="secundario" tamano="sm" onClick={() => marcar.mutate(false)} disabled={marcar.isPending}>
+          {t('editor.quitarObsoleta')}
+        </Boton>
+        <ErrorOperacion error={marcar.error} />
+      </Tarjeta>
+    )
+  }
+  if (!abierto) {
+    return (
+      <Boton variante="fantasma" tamano="sm" className="text-texto-suave" onClick={() => setAbierto(true)}>
+        <AlertTriangle /> {t('editor.marcarObsoleta')}
+      </Boton>
+    )
+  }
+  return (
+    <Tarjeta className="space-y-2 p-4 sm:p-4">
+      <p className="text-sm">{t('editor.marcarObsoletaExplicacion')}</p>
+      <form
+        className="flex flex-wrap items-end gap-2"
+        onSubmit={(ev) => {
+          ev.preventDefault()
+          marcar.mutate(true)
+        }}
+      >
+        <Campo etiqueta={t('editor.motivoObsoletaCampo')} className="min-w-0 flex-1">
+          <Entrada maxLength={500} value={texto} placeholder={t('editor.motivoObsoletaAyuda')} onChange={(ev) => setTexto(ev.target.value)} />
+        </Campo>
+        <Boton type="submit" variante="peligro" tamano="sm" className="mb-1" disabled={marcar.isPending}>
+          {t('editor.confirmarObsoleta')}
+        </Boton>
+        <Boton type="button" variante="fantasma" tamano="sm" className="mb-1" onClick={() => setAbierto(false)}>
+          {t('formulario.cancelar')}
+        </Boton>
+      </form>
+      <ErrorOperacion error={marcar.error} />
+    </Tarjeta>
   )
 }
 

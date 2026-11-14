@@ -148,7 +148,7 @@ public class ServicioPreguntaAleatoria {
 		parametros.put("ids", ids);
 		parametros.put("autor", autorId == null ? -1L : autorId);
 		parametros.put("retirada", EstadoPregunta.RETIRADA.id());
-		return new java.util.HashSet<>(jdbc.sql("SELECT p.id FROM pregunta p WHERE p.id IN (:ids) AND p.solo_en_examen = 0 AND ((" + filtro.where()
+		return new java.util.HashSet<>(jdbc.sql("SELECT p.id FROM pregunta p WHERE p.id IN (:ids) AND p.solo_en_examen = 0 AND p.obsoleta = 0 AND ((" + filtro.where()
 				+ ") OR (p.autor_id = :autor AND p.eliminado = 0 AND p.version_actual_id IS NOT NULL"
 				+ " AND p.estado_id <> :retirada))")
 				.params(parametros).query(Long.class).list());
@@ -180,7 +180,7 @@ public class ServicioPreguntaAleatoria {
 		parametros.put("patron", "%" + limpio.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%");
 		parametros.put("numero", numero ? Long.parseLong(limpio) : -1L);
 		return jdbc.sql("SELECT p.id, v.enunciado, p.estado_id FROM pregunta p JOIN pregunta_version v ON v.id = p.version_actual_id"
-				+ " WHERE p.solo_en_examen = 0 AND ((" + filtro.where() + ") OR (p.autor_id = :autor AND p.eliminado = 0"
+				+ " WHERE p.solo_en_examen = 0 AND p.obsoleta = 0 AND ((" + filtro.where() + ") OR (p.autor_id = :autor AND p.eliminado = 0"
 				+ " AND p.estado_id <> :retirada)) AND (v.enunciado LIKE :patron OR p.id = :numero)"
 				+ " ORDER BY p.id DESC LIMIT " + MAXIMO_BUSQUEDA)
 				.params(parametros)

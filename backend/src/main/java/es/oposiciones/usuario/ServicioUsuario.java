@@ -105,6 +105,30 @@ public class ServicioUsuario {
 	}
 
 	/**
+	 * Derecho de supresión: deja la cuenta anonimizada (no puede volver a entrar) sin borrar la
+	 * fila, a la que apuntan la auditoría y otros registros. El cambio queda en su historial;
+	 * {@code ServicioBajaCuenta} limpia después las revisiones anteriores.
+	 *
+	 * @param usuarioId usuario
+	 * @return nick anónimo asignado
+	 */
+	@Transactional
+	public String anonimizar(long usuarioId) {
+		Usuario u = obtener(usuarioId);
+		String anonimo = "anonimo-" + usuarioId;
+		u.setNick(anonimo);
+		u.setEmail(null);
+		u.setAliasTelegram(null);
+		u.setTelegramChatId(null);
+		u.setHashPassword(null);
+		u.setEmailVerificado(false);
+		u.setEstado(estados.getReferenceById(CodigoEstadoUsuario.ANONIMIZADO.id()));
+		u.getRoles().clear();
+		usuarios.saveAndFlush(u);
+		return anonimo;
+	}
+
+	/**
 	 * Registra el instante del último acceso (no genera revisión de auditoría).
 	 *
 	 * @param usuario usuario gestionado

@@ -295,6 +295,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/enlaces/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica un enlace de interés */
+        put: operations["adminModificarEnlace"];
+        post?: never;
+        /** Borra un enlace de interés */
+        delete: operations["adminEliminarEnlace"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/enlaces/categorias/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica una categoría de enlaces */
+        put: operations["adminModificarCategoriaEnlace"];
+        post?: never;
+        /** Borra una categoría de enlaces vacía */
+        delete: operations["adminEliminarCategoriaEnlace"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/convocatorias/{id}": {
         parameters: {
             query?: never;
@@ -345,6 +381,23 @@ export interface paths {
         post?: never;
         /** Borrado lógico de una categoría */
         delete: operations["adminEliminarCategoria"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes-retirada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pide retirar una pregunta que reproduce una obra protegida */
+        post: operations["solicitarRetirada"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -448,6 +501,23 @@ export interface paths {
         put?: never;
         /** Publica una pregunta en borrador */
         post: operations["publicarPregunta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/obsoleta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marca (o desmarca) una pregunta basada en normativa no vigente */
+        post: operations["marcarPreguntaObsoleta"];
         delete?: never;
         options?: never;
         head?: never;
@@ -852,6 +922,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cuenta/consentimiento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acepto la política de privacidad y los términos vigentes */
+        post: operations["aceptarPolitica"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía un mensaje a la administración */
+        post: operations["enviarContacto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/telegram/iniciar": {
         parameters: {
             query?: never;
@@ -948,6 +1052,23 @@ export interface paths {
         put?: never;
         /** Crea un tema del temario base */
         post: operations["adminCrearTema"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/solicitudes-retirada/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acepta (retira la pregunta) o rechaza con motivo una solicitud */
+        post: operations["adminResolverSolicitudRetirada"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1059,6 +1180,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/enlaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Todos los enlaces de interés */
+        get: operations["adminListarEnlaces"];
+        put?: never;
+        /** Crea un enlace de interés */
+        post: operations["adminCrearEnlace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/enlaces/categorias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categorías de enlaces */
+        get: operations["adminListarCategoriasEnlace"];
+        put?: never;
+        /** Crea una categoría de enlaces */
+        post: operations["adminCrearCategoriaEnlace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/empresas/{id}/verificar": {
         parameters: {
             query?: never;
@@ -1127,6 +1284,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/contacto/{id}/atender": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marca un mensaje como atendido */
+        post: operations["adminAtenderContacto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/categorias": {
         parameters: {
             query?: never;
@@ -1138,6 +1312,23 @@ export interface paths {
         put?: never;
         /** Crea una categoría global */
         post: operations["adminCrearCategoria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes-retirada/pregunta/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Enunciado de una pregunta pública para el formulario de retirada */
+        get: operations["preguntaReclamable"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1348,6 +1539,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/oposiciones/{id}/ficha": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ficha completa de una oposición */
+        get: operations["fichaOposicion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/oposiciones/{id}/convocatorias": {
         parameters: {
             query?: never;
@@ -1357,6 +1565,23 @@ export interface paths {
         };
         /** Convocatorias de una oposición */
         get: operations["listarConvocatorias"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/oposiciones/catalogo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catálogo de oposiciones con filtros */
+        get: operations["catalogoOposiciones"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1773,6 +1998,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/enlaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Enlaces de interés agrupados por categoría */
+        get: operations["enlacesInteres"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/empresas/{empresaId}/plantillas": {
         parameters: {
             query?: never;
@@ -1816,6 +2058,24 @@ export interface paths {
         };
         /** Datos de mi cuenta */
         get: operations["miCuenta"];
+        put?: never;
+        post?: never;
+        /** Borra mi cuenta: queda anonimizada y no se puede deshacer */
+        delete: operations["borrarMiCuenta"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cuenta/exportacion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Descarga todos mis datos (JSON o ZIP de CSV) */
+        get: operations["exportarMisDatos"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1918,6 +2178,23 @@ export interface paths {
         };
         /** Valores activos de un catálogo */
         get: operations["valores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/solicitudes-retirada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Solicitudes de retirada por estado */
+        get: operations["adminListarSolicitudesRetirada"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2037,6 +2314,23 @@ export interface paths {
         };
         /** Empresas, filtrables por estado (las más antiguas primero) */
         get: operations["adminListarEmpresas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/contacto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mensajes de contacto */
+        get: operations["adminListarContacto"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2249,6 +2543,8 @@ export interface components {
             revisionVigencia?: boolean;
             /** Format: int64 */
             empresaId?: number;
+            obsoleta?: boolean;
+            motivoObsoleta?: string;
         };
         Referencia: {
             /** Format: int64 */
@@ -2617,6 +2913,51 @@ export interface components {
             enunciado?: string;
             estado?: string;
         };
+        PeticionEnlaceInteres: {
+            /** Format: int64 */
+            categoriaId: number;
+            titulo: string;
+            url: string;
+            descripcion?: string;
+            /** Format: int32 */
+            orden?: number;
+            activo?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
+        EnlaceInteresDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            categoriaId?: number;
+            categoriaNombre?: string;
+            titulo?: string;
+            url?: string;
+            descripcion?: string;
+            /** Format: int32 */
+            orden?: number;
+            activo?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
+        PeticionCategoriaEnlace: {
+            nombre: string;
+            /** Format: int32 */
+            orden?: number;
+            /** Format: int64 */
+            version?: number;
+        };
+        CategoriaEnlaceDto: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            /** Format: int32 */
+            orden?: number;
+            /** Format: int32 */
+            enlaces?: number;
+            /** Format: int64 */
+            version?: number;
+        };
         ConvocatoriaPeticion: {
             /** Format: int64 */
             oposicionId?: number;
@@ -2690,6 +3031,18 @@ export interface components {
             temaId?: number;
             titulo?: string;
         };
+        PeticionSolicitud: {
+            /** Format: int64 */
+            preguntaId: number;
+            nombre: string;
+            /** Format: email */
+            email: string;
+            /** @enum {string} */
+            relacion: "TITULAR" | "REPRESENTANTE";
+            obra: string;
+            descripcion: string;
+            declaracion: boolean;
+        };
         PeticionRepaso: {
             modo?: string;
             /** Format: int64 */
@@ -2748,6 +3101,10 @@ export interface components {
             motivo?: string;
             /** Format: date-time */
             fecha?: string;
+        };
+        PeticionObsoleta: {
+            obsoleta: boolean;
+            motivo?: string;
         };
         PeticionCorreccion: {
             /** Format: int64 */
@@ -2831,6 +3188,8 @@ export interface components {
             opcionElegidaId?: number;
             comprobada?: boolean;
             solucion?: components["schemas"]["Solucion"];
+            obsoleta?: boolean;
+            motivoObsoleta?: string;
         };
         Resultado: {
             /** Format: int32 */
@@ -3038,6 +3397,16 @@ export interface components {
         PeticionGestor: {
             nick: string;
         };
+        PeticionConsentimiento: {
+            version: string;
+        };
+        PeticionContacto: {
+            nombre?: string;
+            /** Format: email */
+            email?: string;
+            asunto: string;
+            mensaje: string;
+        };
         InicioTelegram: {
             token?: string;
             enlace?: string;
@@ -3065,6 +3434,29 @@ export interface components {
         };
         PeticionCanje: {
             token: string;
+        };
+        PeticionDecisionRetirada: {
+            aceptar: boolean;
+            nota?: string;
+        };
+        SolicitudDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            estadoPregunta?: string;
+            nombre?: string;
+            email?: string;
+            relacion?: string;
+            obra?: string;
+            descripcion?: string;
+            estado?: string;
+            notaResolucion?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: date-time */
+            fechaResolucion?: string;
         };
         PeticionResolucion: {
             resolucion: string;
@@ -3099,6 +3491,14 @@ export interface components {
         };
         PeticionMotivo: {
             motivo: string;
+        };
+        PeticionAtencion: {
+            nota?: string;
+        };
+        PreguntaReclamable: {
+            /** Format: int64 */
+            id?: number;
+            enunciado?: string;
         };
         DiaRepaso: {
             /** Format: date */
@@ -3184,6 +3584,7 @@ export interface components {
             fechaModificacion?: string;
             revisionVigencia?: boolean;
             visibilidad?: string;
+            obsoleta?: boolean;
         };
         VersionDto: {
             /** Format: int32 */
@@ -3242,6 +3643,32 @@ export interface components {
             /** Format: int32 */
             totalPaginas?: number;
         };
+        CategoriaFicha: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            /** Format: int64 */
+            preguntas?: number;
+        };
+        FichaOposicion: {
+            oposicion?: components["schemas"]["OposicionDto"];
+            /** Format: int64 */
+            preguntas?: number;
+            convocatorias?: components["schemas"]["ConvocatoriaDto"][];
+            temas?: components["schemas"]["TemaFicha"][];
+            categorias?: components["schemas"]["CategoriaFicha"][];
+            examenes?: components["schemas"]["ExamenOficialResumen"][];
+        };
+        TemaFicha: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            orden?: number;
+            titulo?: string;
+            descripcion?: string;
+            /** Format: int64 */
+            preguntas?: number;
+        };
         ConvocatoriaResumen: {
             /** Format: int64 */
             id?: number;
@@ -3253,6 +3680,22 @@ export interface components {
             /** Format: int32 */
             plazasConvocadas?: number;
             promocionInterna?: boolean;
+        };
+        OposicionCatalogo: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            descripcion?: string;
+            nivel?: string;
+            nivelNombre?: string;
+            /** Format: int64 */
+            preguntas?: number;
+            /** Format: int32 */
+            convocatorias?: number;
+            /** Format: date */
+            ultimaConvocatoria?: string;
+            /** Format: int32 */
+            examenes?: number;
         };
         PaginaNormaDto: {
             contenido?: components["schemas"]["NormaDto"][];
@@ -3435,12 +3878,20 @@ export interface components {
             inicio?: string;
             cifras?: components["schemas"]["Cifras"];
         };
+        GrupoEnlacesInteres: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            enlaces?: components["schemas"]["EnlaceInteresDto"][];
+        };
         CuentaDto: {
             /** Format: int64 */
             id?: number;
             nick?: string;
             roles?: string[];
             telegram?: boolean;
+            versionPolitica?: string;
+            consentimientoPendiente?: boolean;
         };
         ValorCatalogo: {
             /** Format: int64 */
@@ -3450,6 +3901,17 @@ export interface components {
             descripcion?: string;
             /** Format: int32 */
             orden?: number;
+        };
+        PaginaSolicitudDto: {
+            contenido?: components["schemas"]["SolicitudDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
         };
         ElementoCola: {
             /** Format: int64 */
@@ -3542,6 +4004,34 @@ export interface components {
             /** Format: int32 */
             totalPaginas?: number;
         };
+        MensajeContactoDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            usuarioId?: number;
+            nick?: string;
+            nombre?: string;
+            email?: string;
+            asunto?: string;
+            mensaje?: string;
+            atendido?: boolean;
+            nota?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: date-time */
+            fechaAtencion?: string;
+        };
+        PaginaMensajeContactoDto: {
+            contenido?: components["schemas"]["MensajeContactoDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
         EntradaHistorial: {
             /** Format: int64 */
             revision?: number;
@@ -3555,6 +4045,9 @@ export interface components {
             operacion?: string;
             motivo?: string;
             valores?: unknown;
+        };
+        PeticionBaja: {
+            confirmacion: string;
         };
     };
     responses: never;
@@ -4389,6 +4882,102 @@ export interface operations {
             };
         };
     };
+    adminModificarEnlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEnlaceInteres"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EnlaceInteresDto"];
+                };
+            };
+        };
+    };
+    adminEliminarEnlace: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminModificarCategoriaEnlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionCategoriaEnlace"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaEnlaceDto"];
+                };
+            };
+        };
+    };
+    adminEliminarCategoriaEnlace: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     adminObtenerConvocatoria: {
         parameters: {
             query?: never;
@@ -4552,6 +5141,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    solicitarRetirada: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionSolicitud"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
             };
         };
     };
@@ -4738,6 +5353,32 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaDetalle"];
+                };
+            };
+        };
+    };
+    marcarPreguntaObsoleta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionObsoleta"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -5485,6 +6126,54 @@ export interface operations {
             };
         };
     };
+    aceptarPolitica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionConsentimiento"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    enviarContacto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionContacto"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
     iniciarTelegram: {
         parameters: {
             query?: never;
@@ -5625,6 +6314,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TemaDto"];
+                };
+            };
+        };
+    };
+    adminResolverSolicitudRetirada: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionDecisionRetirada"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SolicitudDto"];
                 };
             };
         };
@@ -5848,6 +6563,94 @@ export interface operations {
             };
         };
     };
+    adminListarEnlaces: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EnlaceInteresDto"][];
+                };
+            };
+        };
+    };
+    adminCrearEnlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionEnlaceInteres"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EnlaceInteresDto"];
+                };
+            };
+        };
+    };
+    adminListarCategoriasEnlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaEnlaceDto"][];
+                };
+            };
+        };
+    };
+    adminCrearCategoriaEnlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionCategoriaEnlace"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CategoriaEnlaceDto"];
+                };
+            };
+        };
+    };
     adminVerificarEmpresa: {
         parameters: {
             query?: never;
@@ -5946,6 +6749,30 @@ export interface operations {
             };
         };
     };
+    adminAtenderContacto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PeticionAtencion"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     adminCrearCategoria: {
         parameters: {
             query?: never;
@@ -5966,6 +6793,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
+    preguntaReclamable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaReclamable"];
                 };
             };
         };
@@ -6254,6 +7103,28 @@ export interface operations {
             };
         };
     };
+    fichaOposicion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FichaOposicion"];
+                };
+            };
+        };
+    };
     listarConvocatorias: {
         parameters: {
             query?: never;
@@ -6272,6 +7143,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ConvocatoriaResumen"][];
+                };
+            };
+        };
+    };
+    catalogoOposiciones: {
+        parameters: {
+            query?: {
+                texto?: string;
+                nivel?: string;
+                categoriaId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OposicionCatalogo"][];
                 };
             };
         };
@@ -6823,6 +7718,26 @@ export interface operations {
             };
         };
     };
+    enlacesInteres: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GrupoEnlacesInteres"][];
+                };
+            };
+        };
+    };
     plantillasDeEmpresa: {
         parameters: {
             query?: never;
@@ -6881,6 +7796,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CuentaDto"];
+                };
+            };
+        };
+    };
+    borrarMiCuenta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionBaja"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    exportarMisDatos: {
+        parameters: {
+            query?: {
+                formato?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };
@@ -7011,6 +7970,34 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    adminListarSolicitudesRetirada: {
+        parameters: {
+            query?: {
+                estado?: "PENDIENTE" | "ACEPTADA" | "RECHAZADA";
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaSolicitudDto"];
                 };
             };
         };
@@ -7184,6 +8171,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PaginaEmpresaDto"];
+                };
+            };
+        };
+    };
+    adminListarContacto: {
+        parameters: {
+            query?: {
+                atendidos?: boolean;
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaMensajeContactoDto"];
                 };
             };
         };

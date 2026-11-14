@@ -255,6 +255,69 @@ const enrutador = createBrowserRouter([
           return { Component: Entrar }
         },
       },
+      {
+        path: 'retirada',
+        lazy: async () => {
+          const { SolicitudRetirada } = await import('@/paginas/SolicitudRetirada')
+          return { Component: SolicitudRetirada }
+        },
+      },
+      {
+        path: 'admin/retiradas',
+        lazy: async () => {
+          const { AdminRetiradas } = await import('@/paginas/admin/Retiradas')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminRetiradas /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'oposiciones',
+        lazy: async () => {
+          const { CatalogoOposiciones } = await import('@/paginas/Oposiciones')
+          return { Component: CatalogoOposiciones }
+        },
+      },
+      {
+        path: 'oposiciones/:id',
+        lazy: async () => {
+          const { FichaOposicion } = await import('@/paginas/Oposiciones')
+          return { Component: FichaOposicion }
+        },
+      },
+      {
+        path: 'contacto',
+        lazy: async () => {
+          const { Contacto } = await import('@/paginas/Contacto')
+          return { Component: Contacto }
+        },
+      },
+      {
+        path: 'admin/contacto',
+        lazy: async () => {
+          const { AdminContacto } = await import('@/paginas/admin/Contacto')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminContacto /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'admin/enlaces',
+        lazy: async () => {
+          const { AdminEnlaces } = await import('@/paginas/admin/Enlaces')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminEnlaces /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'privacidad',
+        lazy: async () => {
+          const { Legal } = await import('@/paginas/Legal')
+          return { element: <Legal documento="privacidad" /> }
+        },
+      },
+      {
+        path: 'terminos',
+        lazy: async () => {
+          const { Legal } = await import('@/paginas/Legal')
+          return { element: <Legal documento="terminos" /> }
+        },
+      },
       { path: 'acceso', element: <Acceso /> },
       { path: 'cuenta', element: <RutaProtegida><Cuenta /></RutaProtegida> },
       { path: '*', element: <NoEncontrada /> },

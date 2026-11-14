@@ -34,9 +34,12 @@ import org.openpdf.text.pdf.PdfWriter;
  */
 final class GeneradorPdfExamen {
 
-	/** Pregunta numerada con sus opciones en el orden en que se imprimen. */
+	/**
+	 * Pregunta numerada con sus opciones en el orden en que se imprimen; {@code aviso} (o
+	 * {@code null}) avisa de que se basa en normativa no vigente.
+	 */
 	record PreguntaCuaderno(int numero, String tipo, String enunciado, List<String> opciones, int correcta,
-			String explicacion, List<String> fundamentos) {
+			String explicacion, List<String> fundamentos, String aviso) {
 
 		boolean desarrollo() {
 			return "DESARROLLO".equals(tipo);
@@ -63,6 +66,7 @@ final class GeneradorPdfExamen {
 	private static final Font TABLA = new Font(Font.HELVETICA, 8);
 	private static final Font TABLA_NEGRITA = new Font(Font.HELVETICA, 8, Font.BOLD);
 	private static final Font CASILLA = new Font(Font.HELVETICA, 8, Font.NORMAL, GRIS);
+	private static final Font AVISO = new Font(Font.HELVETICA, 8.5f, Font.BOLDITALIC, new Color(150, 60, 0));
 
 	private GeneradorPdfExamen() {
 	}
@@ -126,6 +130,11 @@ final class GeneradorPdfExamen {
 					e.add(new Chunk(p.numero() + ". ", NEGRITA));
 					e.add(new Chunk(texto(p.enunciado()), NORMAL));
 					bloque.addElement(e);
+					if (p.aviso() != null) {
+						Paragraph aviso = new Paragraph(INTERLINEADO, "[!] " + texto(p.aviso()), AVISO);
+						aviso.setIndentationLeft(12);
+						bloque.addElement(aviso);
+					}
 					if (p.desarrollo()) {
 						for (int i = 0; i < 6; i++) {
 							bloque.addElement(new Paragraph(16, "_".repeat(95), PEQUENA));
@@ -219,7 +228,7 @@ final class GeneradorPdfExamen {
 				}
 				d.add(tabla);
 			}
-			Paragraph t = new Paragraph("Explicaciones", SUBTITULO);
+			Paragraph t = new Paragraph("Respuestas y fundamento legal", SUBTITULO);
 			t.setSpacingBefore(14);
 			t.setSpacingAfter(4);
 			d.add(t);
@@ -228,22 +237,31 @@ final class GeneradorPdfExamen {
 			if (comun != null) {
 				d.add(new Paragraph(INTERLINEADO, "Salvo que se indique otra cosa: " + texto(comun), NORMAL));
 			}
+			// Cada respuesta, con el texto de la opción correcta y, a continuación, el fundamento legal que la respalda
 			for (SeccionCuaderno s : c.secciones()) {
 				for (PreguntaCuaderno p : s.preguntas()) {
 					String explicacion = p.explicacion() == null || p.explicacion().equals(comun) ? null : p.explicacion();
-					if (explicacion == null && p.fundamentos().isEmpty()) {
-						continue;
-					}
 					Paragraph e = new Paragraph(INTERLINEADO);
 					e.setSpacingBefore(4);
-					e.add(new Chunk(p.numero() + (p.correcta() >= 0 ? " (" + LETRAS.charAt(p.correcta()) + ")" : "") + ". ",
-							NEGRITA));
-					if (explicacion != null) {
-						e.add(new Chunk(texto(explicacion), NORMAL));
+					if (p.correcta() >= 0) {
+						e.add(new Chunk(p.numero() + " (" + LETRAS.charAt(p.correcta()) + "). ", NEGRITA));
+						e.add(new Chunk(texto(p.opciones().get(p.correcta())), NEGRITA));
+					} else {
+						e.add(new Chunk(p.numero() + ". " + (p.desarrollo() ? "Pregunta de desarrollo." : "Sin respuesta correcta."),
+								NEGRITA));
 					}
+					if (explicacion != null) {
+						e.add(new Chunk("  " + texto(explicacion), NORMAL));
+					}
+					e.setKeepTogether(true);
 					d.add(e);
+					if (p.aviso() != null) {
+						Paragraph x = new Paragraph("[!] " + texto(p.aviso()), AVISO);
+						x.setIndentationLeft(12);
+						d.add(x);
+					}
 					for (String f : p.fundamentos()) {
-						Paragraph x = new Paragraph("Fundamento: " + texto(f), PEQUENA);
+						Paragraph x = new Paragraph("Fundamento legal: " + texto(f), PEQUENA);
 						x.setIndentationLeft(12);
 						d.add(x);
 					}

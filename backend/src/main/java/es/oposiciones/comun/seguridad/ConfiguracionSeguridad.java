@@ -66,6 +66,8 @@ public class ConfiguracionSeguridad {
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(a -> a
 						.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
+						// Métricas y demás endpoints de gestión: solo administración
+						.requestMatchers("/actuator/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/v1/auth/**").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/plantillas/mias").authenticated()
@@ -81,6 +83,12 @@ public class ConfiguracionSeguridad {
 								.permitAll()
 						// Telegram llama al webhook sin JWT; el controlador exige el secreto acordado
 						.requestMatchers(HttpMethod.POST, "/api/v1/telegram/webhook").permitAll()
+						// Solicitud de retirada por derechos de autor: formulario público (limitado por IP)
+						.requestMatchers(HttpMethod.POST, "/api/v1/solicitudes-retirada").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/solicitudes-retirada/pregunta/*").permitAll()
+						// Portal: enlaces de interés y formulario de contacto (limitado por IP)
+						.requestMatchers(HttpMethod.GET, "/api/v1/enlaces").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/v1/contacto").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/error").permitAll()
 						.anyRequest().authenticated())

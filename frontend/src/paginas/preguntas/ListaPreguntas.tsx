@@ -112,6 +112,7 @@ export function ListaPreguntas({ modo }: { modo: 'mias' | 'admin' }) {
                     {t(`editor.estados.${p.estado}`, { defaultValue: p.estado })}
                   </Etiqueta>
                   {p.revisionVigencia && <Etiqueta className="bg-acento/25">{t('editor.revisarVigencia')}</Etiqueta>}
+                  {p.obsoleta && <Etiqueta className="bg-fallo-suave">{t('editor.obsoleta')}</Etiqueta>}
                   <span className="text-texto-suave">
                     {t(`editor.tipos.${p.tipo}`)} · {t('editor.version', { n: p.numeroVersion })}
                     {p.fechaModificacion && ` · ${new Date(p.fechaModificacion).toLocaleDateString('es-ES')}`}

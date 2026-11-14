@@ -6,10 +6,17 @@ Monorepo con el backend (API REST, Spring Boot) y el frontend (React, PWA). El p
 ```
 backend/    API REST · Java 21 · Spring Boot 4.1 · MySQL 8.4 · Flyway · Envers
 frontend/   React 19 · TypeScript · Vite · Tailwind 4 · TanStack Query · PWA
+frontend/e2e/                pruebas de extremo a extremo (Playwright)
+docs/                        manual de operación y guía de uso
+carga/                       prueba de carga
 docker-compose.yml           despliegue base (tipo producción)
 docker-compose.override.yml  añadidos de desarrollo (se aplica solo en local)
 .github/workflows/ci.yml     integración continua
 ```
+
+Documentación: [manual de operación](docs/manual-operacion.md) (instalar en un servidor,
+actualizar, copias de seguridad, vigilancia, secretos e incidentes) y
+[guía de uso](docs/guia-uso.md) (qué puede hacer cada papel y dónde).
 
 ## Arrancar en local
 
@@ -182,6 +189,22 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Añadir preguntas a una plantilla fija | selector con filtros | Buscador por texto del enunciado (o número) que muestra una lista para elegir (`GET /preguntas/buscar`): en plantillas públicas solo preguntas públicas y activas; en privadas, también las de las empresas del usuario y las propias no retiradas; nunca las de `solo_en_examen` | Petición del cliente |
 | Categorías favoritas | «se aplican dinámicamente por consulta» | El equipo de la empresa elige las favoritas del grupo (globales o propias); el alumno practica con «Practicar sus favoritas» (`/practicar?grupo=`) y el servidor las lee en cada sorteo (`grupoId` en la petición), así que un cambio se nota al momento | — |
 | Plantillas de empresa y asignadas | `grupo_plantilla_examen` con apertura y cierre | Plantillas con visibilidad EMPRESA (las gestiona su equipo; se crean desde la ficha del grupo). Se asignan a un grupo con plazo opcional; sus alumnos las ven en «Mis grupos» y solo pueden empezarlas con el plazo abierto. El PDF (lleva las soluciones) de una plantilla de empresa solo lo descarga su equipo. Un intento ya empezado no se corta al cerrar el plazo | El simulacro con soluciones no debe llegar antes a los alumnos |
+| Consentimiento | aceptación versionada en el primer acceso | `opo.privacidad.version-politica` (por defecto la fecha del texto); mientras el usuario no acepte la vigente, la web solo muestra el aviso, la política y los términos (`/privacidad`, `/terminos`). Cambiar la versión hace que todos vuelvan a aceptarla. Los textos son un **borrador pendiente de revisión legal** | — |
+| Exportar mis datos | JSON y CSV | `GET /api/v1/cuenta/exportacion?formato=JSON|CSV`: un JSON por apartados o un ZIP con un CSV por apartado (cuenta, consentimientos, respuestas, exámenes, repaso, marcadores, notas, progreso, medallas, preguntas, plantillas, reportes, importaciones, empresas, grupos, invitaciones, mensajes de contacto). Sin tokens (solo hay resúmenes). 10 por hora | — |
+| Borrar la cuenta | anonimizar; autor genérico en auditoría y preguntas | `DELETE /api/v1/cuenta` con el nick como confirmación: fila del usuario anonimizada (`anonimo-<id>`, estado ANONIMIZADO, sin roles); se borran tokens, repaso, marcadores, notas, preferencias, medallas, grupos, invitaciones, empresas y mensajes de contacto; respuestas, exámenes, reportes, importaciones, preguntas y plantillas pasan al usuario genérico nº 2; en todas las tablas (también `_aud`) la autoría pasa al genérico, `revision_auditoria` pierde usuario e IP y el historial del usuario pierde nick, email, alias y `chat_id`. No pueden darse de baja así los administradores ni los propietarios de una empresa. El token de acceso ya emitido sigue valiendo hasta 15 minutos (la web cierra la sesión) | Mantener las estadísticas y la trazabilidad sin datos identificables |
+| Avisos por Telegram | notificaciones | Además de los de moderación: al opositor invitado a un grupo y a cada alumno de un grupo cuando se le asigna un examen (con apertura y cierre en hora peninsular). Solo a quien tiene Telegram vinculado; tras confirmar la transacción y en otro hilo | No hay email: Telegram es el único canal |
+| Retirada por derechos de autor | formulario público `solicitud_retirada` | `/retirada?pregunta=` (sin cuenta; se llega desde el enlace bajo cada pregunta de la práctica, que muestra su enunciado de solo lectura, nunca su número; desde el pie solo se explica cómo llegar): nombre, email, titular o representante, obra, descripción y declaración de buena fe; 5 por hora. El administrador (`/admin/retiradas`) la acepta (la pregunta pasa a RETIRADA, se conservan sus estadísticas y se avisa al autor) o la rechaza con motivo; la respuesta al solicitante se hace por email fuera de la aplicación. Con Envers | Sin servicio de correo propio |
+| Plazos de conservación | retención configurable de tokens, intentos abandonados y auditoría | Tarea nocturna `ServicioRetencion` (`opo.retencion.*`): borra tokens caducados, usados o revocados a los 30 días; marca ABANDONADO los exámenes sin corregir a los 30 días; borra la IP de la auditoría al año (el historial se conserva). Sin borrar revisiones de auditoría | La trazabilidad es un requisito; la IP es el único dato personal que no hace falta guardar siempre |
+| Endurecimiento | revisión de seguridad (ASVS 2) | Sin perfil por defecto (antes `dev`: un despliegue sin `SPRING_PROFILES_ACTIVE` habría activado el acceso de desarrollo); en `prod` no se publica el contrato OpenAPI ni las métricas; `/actuator/**` salvo `health` e `info`, solo administración; CSP también en el service worker. Revisado sin cambios: CSP y cabeceras de Nginx, secretos solo por entorno, tokens con resumen, comparación en tiempo constante del secreto del webhook, IP real puesta por Nginx (el backend no se publica), límites de peticiones, `npm audit` sin vulnerabilidades | — |
+| Prueba de carga | rendimiento acorde al tamaño objetivo | El plan no fija tamaño: se ha medido con 20 000 preguntas, 2 000 usuarios y 1 millón de respuestas (`carga/`). Con 50 usuarios simultáneos, mediana de 6–40 ms y p95 por debajo de 70 ms, sin errores; con 200, sin errores. Para llegar ahí: caché de 10 minutos de las medias de todos los usuarios y de los totales del progreso, y alta de la fila de repaso sin interbloqueos. Detalle en `carga/README.md` | Ajustar el objetivo cuando se conozca el uso real |
+| Catálogo de oposiciones | consulta de oposiciones y convocatorias | Menú «Oposiciones» (`/oposiciones`, también para anónimos): búsqueda por nombre o descripción y filtros por nivel (subgrupo) y por categoría de preguntas; la ficha (`/oposiciones/:id`) reúne las convocatorias con fecha, plazas, datos y enlaces, los exámenes oficiales publicados, el temario y las categorías con el número de preguntas visibles para quien consulta (enlazan a la práctica ya filtrada). Módulo `portal`, `GET /oposiciones/catalogo` y `/oposiciones/{id}/ficha`. En móvil se llega desde el pie (la barra inferior no da para más) | Una sola consulta por pantalla |
+| Enlaces de interés | — | Pie de página con enlaces agrupados por categoría (BOE, códigos electrónicos, leyes básicas, INAP, empleo público, recursos), sembrados en V22; la administración crea, edita, ordena, oculta y categoriza enlaces y categorías (`/admin/enlaces`). Solo URLs http/https. Con Envers | — |
+| Contacto | — | «Contacta con nosotros» (`/contacto`, con o sin cuenta; sin cuenta, el email es obligatorio para poder responder): el mensaje llega a una bandeja de la administración (`/admin/contacto`, aviso de pendientes en el panel, como la cola de revisión) que lo marca atendido con una nota interna; la respuesta se da fuera de la aplicación. 5 por hora. Sin Envers: es un dato personal que se exporta y se borra con la cuenta | Sin servicio de correo propio |
+| Versión | — | El pie muestra la versión de la aplicación (`package.json`, la misma que `pom.xml`: 0.6.0) | — |
+| Fundamento en las soluciones | — | La hoja de soluciones del PDF, además de la tabla de letras, lista cada pregunta con su respuesta (letra y texto) y, a continuación, el fundamento legal (norma, artículo y enlace) si lo tiene | — |
+| Preguntas obsoletas | — | Marca `obsoleta` (con motivo) que pone el autor o un administrador desde el editor cuando la respuesta se basa en normativa no vigente (además de la revisión de vigencia automática, que solo avisa). Dejan de salir en la práctica, el repaso, las plantillas, los exámenes aleatorios y los recuentos, pero siguen en el examen oficial al que pertenecen con el aviso «Normativa no vigente» (web y PDF). Se puede deshacer | Los exámenes oficiales se conservan tal como fueron |
+| Pruebas de extremo a extremo | Playwright | `frontend/e2e` (`npm run e2e`) contra la pila de desarrollo (`docker compose up`): necesitan los usuarios de prueba del perfil `dev`. Recorren la práctica y un examen sin cuenta, el catálogo y la ficha de oposiciones, el pie, un examen en modo estudio de un opositor, la empresa, el contacto hasta la bandeja de administración, los enlaces de interés, el acceso denegado a administración, que la cabecera quepa y la vista de móvil. En local usan el Edge instalado (sin descargar navegadores); en CI, el trabajo `e2e` levanta la pila con Docker y usa Chromium. Cada papel entra una vez por ejecución por el límite de 10 accesos por minuto | No se ejecutan contra producción (no hay acceso sin Telegram) |
+| Documentación | manual de operación | `docs/manual-operacion.md` (despliegue con `-f docker-compose.yml`, HTTPS y IP real detrás de un proxy, primer administrador, Telegram por webhook, actualizaciones, copias con `mysqldump`, vigilancia, tareas nocturnas, límites, secretos e incidentes) y `docs/guia-uso.md` (por papel) | — |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 
@@ -233,6 +256,23 @@ extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `Ac
 | 3 | Preguntas y categorías privadas de empresa, publicar y despublicar (`/empresa/:id/preguntas` y destino en el editor); aislamiento entre empresas probado | Hecho |
 | 4 | Categorías favoritas del grupo (práctica) y plantillas de empresa asignadas a grupos con plazo (`/grupos/:id`, `/mis-grupos`) | Hecho |
 | 5 | Panel de estadísticas por grupo y alumno (`/grupos/:id`) y ranking opcional (`/mis-grupos`); buscador de preguntas en el editor de plantillas fijas | Hecho |
+
+**Fase 5 (Cierre)** — terminada y fusionada en `main`, en bloques:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | RGPD: aceptación versionada de la política y los términos, exportar todos los datos (JSON y CSV) y borrar la cuenta anonimizándola | Hecho |
+| 2 | Avisos por Telegram (invitaciones, exámenes asignados) y solicitud de retirada por derechos de autor (`/retirada`, `/admin/retiradas`) | Hecho |
+| 3 | Revisión de seguridad (perfiles, actuator, contrato OpenAPI y CSP), plazos de conservación configurables y prueba de carga con sus mejoras de rendimiento (`carga/`) | Hecho |
+| 4 | Pruebas de extremo a extremo con Playwright (`frontend/e2e`, también en CI), manual de operación y guía de uso (`docs/`) | Hecho |
+
+**Mejoras del portal** — fusionadas en `main` con la fase 5:
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| 1 | Menú «Oposiciones» con catálogo filtrable y ficha de cada oposición (convocatorias, datos, enlaces, exámenes, temario y categorías) | Hecho |
+| 2 | Pie con enlaces de interés por categoría (mantenidos en `/admin/enlaces`), «Contacta con nosotros» con bandeja en `/admin/contacto` y número de versión | Hecho |
+| 3 | Fundamento legal tras cada respuesta en el PDF de soluciones y preguntas obsoletas (solo en su examen oficial, con aviso de normativa no vigente) | Hecho |
 
 Pantallas de gestión: **Mis preguntas** (`/mis-preguntas`: lista, editor con versiones, estado y reportes recibidos) y
 **Administración** (`/admin`: cola de revisión, oposiciones con su temario y convocatorias, todas las preguntas,

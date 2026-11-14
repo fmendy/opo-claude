@@ -102,12 +102,14 @@ public final class PreguntaDtos {
 	 * @param soloEnExamen  depende del contexto de un examen y no sale en la práctica aleatoria
 	 * @param revisionVigencia pendiente de revisar porque cambió una norma que cita
 	 * @param empresaId     empresa a la que pertenece (null si es de un usuario)
+	 * @param obsoleta      basada en normativa no vigente (solo sale en su examen oficial)
+	 * @param motivoObsoleta por qué está obsoleta
 	 */
 	public record PreguntaDetalle(Long id, String tipo, String estado, String visibilidad, String origen,
 			String detalleOrigen, Long autorId, String dificultad, int numeroVersion, String enunciado,
 			String explicacion, List<OpcionDetalle> opciones, List<FundamentoDto> fundamentos,
 			List<Referencia> categorias, List<TemaReferencia> temas, Long version, List<String> avisos, boolean soloEnExamen,
-			boolean revisionVigencia, Long empresaId) {
+			boolean revisionVigencia, Long empresaId, boolean obsoleta, String motivoObsoleta) {
 	}
 
 	/**
@@ -166,9 +168,10 @@ public final class PreguntaDtos {
 	 * @param fechaModificacion última modificación (o creación)
 	 * @param revisionVigencia  pendiente de revisar por un cambio normativo
 	 * @param visibilidad       PUBLICA o EMPRESA
+	 * @param obsoleta          basada en normativa no vigente
 	 */
 	public record PreguntaResumen(Long id, String tipo, String estado, String enunciado, int numeroVersion,
-			String dificultad, Instant fechaModificacion, boolean revisionVigencia, String visibilidad) {
+			String dificultad, Instant fechaModificacion, boolean revisionVigencia, String visibilidad, boolean obsoleta) {
 	}
 
 	/**

@@ -1,4 +1,4 @@
-import { Check, ExternalLink, X } from 'lucide-react'
+import { AlertTriangle, Check, ExternalLink, X } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TextoConTablas } from '@/componentes/examen/TextoConTablas'
@@ -134,6 +134,15 @@ const PreguntaExamen = memo(function PreguntaExamen({
           </legend>
           {p.numeroOriginal && p.numeroOriginal !== String(orden) && (
             <p className="mt-1 text-xs text-texto-suave">{t('examenes.numeroOriginal', { numero: p.numeroOriginal })}</p>
+          )}
+          {p.obsoleta && (
+            <p role="note" className="mt-2 flex gap-2 rounded-xl border border-acento bg-acento/10 px-3 py-2 text-sm">
+              <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-acento" />
+              <span>
+                <strong>{t('examenes.normativaNoVigente')}</strong> {t('examenes.normativaNoVigenteTexto')}
+                {p.motivoObsoleta && <> {p.motivoObsoleta}</>}
+              </span>
+            </p>
           )}
           {desarrollo ? (
             <p className="mt-3 text-sm text-texto-suave">{t('examenes.desarrolloSinCorreccion')}</p>

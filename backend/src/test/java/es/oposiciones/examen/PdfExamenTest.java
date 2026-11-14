@@ -54,6 +54,17 @@ class PdfExamenTest extends PruebaIntegracion {
 	void examen_oficial_con_tabla_y_supuesto() throws Exception {
 		long p1 = pregunta("¿Qué editorial tiene más ejemplares?");
 		long p2 = pregunta("Pregunta del supuesto sobre la queja");
+		// p1 se apoya en un artículo y además queda obsoleta: sigue en su examen oficial, con aviso
+		long norma = id(crear("/api/v1/admin/normas", "{\"titulo\":\"Ley de bibliotecas " + sufijo + "\"}"));
+		String leida = mvc.perform(get("/api/v1/preguntas/{id}", p1).header(HttpHeaders.AUTHORIZATION, admin.bearer()))
+				.andReturn().getResponse().getContentAsString();
+		enviar(put("/api/v1/preguntas/{id}", p1), """
+				{"enunciado":"¿Qué editorial tiene más ejemplares? %s","temaIds":[%d],"explicacion":"Porque lo dice la norma",
+				 "fundamentos":[{"normaId":%d,"articulo":"art. 7"}],"version":%d,
+				 "opciones":[{"texto":"Primera"},{"texto":"Segunda","correcta":true},{"texto":"Tercera"}]}"""
+				.formatted(sufijo, tema, norma, ((Number) JsonPath.read(leida, "$.version")).longValue())).andExpect(status().isOk());
+		enviar(post("/api/v1/preguntas/{id}/obsoleta", p1), "{\"obsoleta\":true,\"motivo\":\"Derogado el art. 7.\"}")
+				.andExpect(status().isOk());
 		String e = crear("/api/v1/admin/examenes-oficiales", """
 				{"convocatoriaId":%d,"titulo":"Ejercicio único","fecha":"2026-05-23","duracionMinutos":90,
 				 "puntosAcierto":1,"puntosFallo":0.3333,"puntosBlanco":0,"supuestosAResolver":1,
@@ -87,11 +98,13 @@ class PdfExamenTest extends PruebaIntegracion {
 		assertThat(examenPdf).contains("Ejercicio único", "Fecha: 23/05/2026", "Duración: 90 minutos",
 				"1 de los 1 supuestos optativos", "error -0,3333", "Tabla Préstamos", "Aranmanoth", "Destino",
 				"Supuesto I (optativo)", "Doña Clara presenta una queja.", "1. ¿Qué editorial tiene más ejemplares?",
-				"2. Pregunta del supuesto");
+				"2. Pregunta del supuesto", "Normativa no vigente");
 		// Orden del cuestionario: la correcta (Segunda) es la b) en el examen y en las soluciones
 		assertThat(letraDe(examenPdf, "Segunda")).isEqualTo("b");
 		assertThat(pdfs.get("2-hoja-de-respuestas.pdf")).contains("Hoja de respuestas", "Nombre y apellidos");
-		assertThat(pdfs.get("3-soluciones.pdf")).contains("Soluciones", "1 (b). Porque lo dice la norma", "2 (b).");
+		assertThat(pdfs.get("3-soluciones.pdf")).contains("Soluciones", "Respuestas y fundamento legal",
+				"1 (b). Segunda Porque lo dice la norma", "Fundamento legal: Ley de bibliotecas " + sufijo + ", art. 7",
+				"Derogado el art. 7.", "2 (b). Segunda");
 	}
 
 	@Test
@@ -105,7 +118,7 @@ class PdfExamenTest extends PruebaIntegracion {
 			Map<String, String> pdfs = descargar(mvc.perform(get("/api/v1/plantillas/{id}/pdf", plantilla))
 					.andExpect(status().isOk()));
 			String letra = letraDe(pdfs.get("1-examen.pdf"), "Segunda");
-			assertThat(pdfs.get("3-soluciones.pdf")).contains("1 (" + letra + "). Porque lo dice la norma");
+			assertThat(pdfs.get("3-soluciones.pdf")).contains("1 (" + letra + "). Segunda Porque lo dice la norma");
 			assertThat(pdfs.get("1-examen.pdf")).contains("Repaso " + sufijo, "Duración: 15 minutos", "1 preguntas");
 		}
 		// Privada: sin sesión, 404
@@ -119,13 +132,14 @@ class PdfExamenTest extends PruebaIntegracion {
 		List<GeneradorPdfExamen.PreguntaCuaderno> preguntas = new java.util.ArrayList<>();
 		for (int i = 1; i <= 5; i++) {
 			preguntas.add(new GeneradorPdfExamen.PreguntaCuaderno(i, "TEST", "Pregunta " + i, List.of("Sí", "No"), 0,
-					i == 5 ? "Explicación propia" : "Según la plantilla oficial", List.of()));
+					i == 5 ? "Explicación propia" : "Según la plantilla oficial", List.of(), null));
 		}
 		byte[] pdf = GeneradorPdfExamen.soluciones(new GeneradorPdfExamen.Cuaderno("Examen", List.of(), List.of(),
 				List.of(new GeneradorPdfExamen.SeccionCuaderno(null, null, preguntas))));
-		String texto = new PdfTextExtractor(new PdfReader(pdf)).getTextFromPage(1);
-		assertThat(texto).contains("Salvo que se indique otra cosa: Según la plantilla oficial", "5 (a). Explicación propia")
-				.doesNotContain("1 (a).");
+		String texto = new PdfTextExtractor(new PdfReader(pdf)).getTextFromPage(1).replaceAll("[ \t]+", " ");
+		assertThat(texto).contains("Salvo que se indique otra cosa: Según la plantilla oficial", "5 (a). Sí Explicación propia",
+				"1 (a). Sí");
+		assertThat(texto.split("Según la plantilla oficial", -1)).hasSize(2);
 	}
 
 	@Test
