@@ -444,6 +444,10 @@
       "empresas": {
         "titulo": "Empresas",
         "texto": "Verificar, rechazar o suspender academias y preparadores."
+      },
+      "retiradas": {
+        "titulo": "Derechos de autor",
+        "texto": "Solicitudes de retirada de preguntas que reproducen obras protegidas."
       }
     },
     "oposiciones": "Oposiciones",
@@ -1110,5 +1114,49 @@
         }
       ]
     }
+  },
+  "retirada": {
+    "enlace": "Derechos de autor",
+    "enlacePregunta": "¿Esta pregunta reproduce una obra tuya? Solicita su retirada",
+    "titulo": "Solicitud de retirada por derechos de autor",
+    "explicacion": "Si una pregunta reproduce una obra de la que tienes los derechos (o representas a quien los tiene), cuéntanoslo. No hace falta tener cuenta. La revisaremos y, si procede, la retiraremos.",
+    "pregunta": "Número de la pregunta",
+    "ayudaPregunta": "Viene rellenado si llegas desde el enlace que hay bajo cada pregunta al practicar.",
+    "nombre": "Tu nombre o el de la entidad",
+    "email": "Email de contacto",
+    "ayudaEmail": "Solo lo usaremos para responder a esta solicitud.",
+    "relacion": "Tu relación con la obra",
+    "titular": "Soy el titular de los derechos",
+    "representante": "Represento al titular (editorial, agencia, abogado…)",
+    "obra": "Obra protegida",
+    "ayudaObra": "Título, autor, edición… lo necesario para identificarla.",
+    "descripcion": "Qué parte reproduce la pregunta",
+    "ayudaDescripcion": "Indica dónde aparece en la obra (capítulo, página, ejercicio).",
+    "declaracion": "Declaro de buena fe que la información es exacta y que tengo derecho a hacer esta solicitud.",
+    "privacidad": "Tus datos solo se usan para tramitar esta solicitud y se conservan como justificación de la decisión.",
+    "enviar": "Enviar solicitud",
+    "enviada": "Solicitud enviada",
+    "enviadaTexto": "Hemos recibido la solicitud nº {{id}}. La revisaremos y te escribiremos al email que has indicado."
+  },
+  "adminRetiradas": {
+    "titulo": "Derechos de autor",
+    "explicacion": "Al aceptar una solicitud la pregunta se retira (se conservan sus estadísticas) y se avisa a su autor. Responde a quien la pidió por email.",
+    "estados": {
+      "PENDIENTE": "Pendientes",
+      "ACEPTADA": "Aceptadas",
+      "RECHAZADA": "Rechazadas"
+    },
+    "vacia": "No hay solicitudes en este estado.",
+    "pregunta": "Pregunta nº {{id}}",
+    "solicitante": "Solicitante",
+    "relaciones": {
+      "TITULAR": "titular",
+      "REPRESENTANTE": "representante"
+    },
+    "fecha": "Recibida",
+    "aceptar": "Aceptar y retirar la pregunta",
+    "mantener": "Rechazar",
+    "rechazar": "Rechazar",
+    "motivoRechazo": "Motivo del rechazo"
   }
 }

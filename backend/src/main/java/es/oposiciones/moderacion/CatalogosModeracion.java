@@ -109,4 +109,34 @@ public final class CatalogosModeracion {
 			super(ResolucionReporte.class);
 		}
 	}
+
+	/** Estado de una solicitud de retirada por derechos de autor ({@code cat_estado_solicitud}, V21). */
+	public enum EstadoSolicitud implements ValorFijo {
+		/** Sin revisar. */
+		PENDIENTE(1),
+		/** Aceptada: la pregunta se ha retirado. */
+		ACEPTADA(2),
+		/** Rechazada con un motivo. */
+		RECHAZADA(3);
+
+		private final long id;
+
+		EstadoSolicitud(long id) {
+			this.id = id;
+		}
+
+		@Override
+		public long id() {
+			return id;
+		}
+	}
+
+	/** Conversor de {@link EstadoSolicitud}. */
+	@Converter(autoApply = true)
+	public static class ConversorEstadoSolicitud extends ValorFijo.Conversor<EstadoSolicitud> {
+		/** Constructor. */
+		public ConversorEstadoSolicitud() {
+			super(EstadoSolicitud.class);
+		}
+	}
 }

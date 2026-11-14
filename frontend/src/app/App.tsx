@@ -256,6 +256,20 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'retirada',
+        lazy: async () => {
+          const { SolicitudRetirada } = await import('@/paginas/SolicitudRetirada')
+          return { Component: SolicitudRetirada }
+        },
+      },
+      {
+        path: 'admin/retiradas',
+        lazy: async () => {
+          const { AdminRetiradas } = await import('@/paginas/admin/Retiradas')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminRetiradas /></RutaProtegida> }
+        },
+      },
+      {
         path: 'privacidad',
         lazy: async () => {
           const { Legal } = await import('@/paginas/Legal')

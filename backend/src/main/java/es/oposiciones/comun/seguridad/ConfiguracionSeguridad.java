@@ -81,6 +81,8 @@ public class ConfiguracionSeguridad {
 								.permitAll()
 						// Telegram llama al webhook sin JWT; el controlador exige el secreto acordado
 						.requestMatchers(HttpMethod.POST, "/api/v1/telegram/webhook").permitAll()
+						// Solicitud de retirada por derechos de autor: formulario público (limitado por IP)
+						.requestMatchers(HttpMethod.POST, "/api/v1/solicitudes-retirada").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/error").permitAll()
 						.anyRequest().authenticated())

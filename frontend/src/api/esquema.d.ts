@@ -350,6 +350,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/solicitudes-retirada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pide retirar una pregunta que reproduce una obra protegida */
+        post: operations["solicitarRetirada"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/repaso/siguiente": {
         parameters: {
             query?: never;
@@ -965,6 +982,23 @@ export interface paths {
         put?: never;
         /** Crea un tema del temario base */
         post: operations["adminCrearTema"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/solicitudes-retirada/{id}/resolver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acepta (retira la pregunta) o rechaza con motivo una solicitud */
+        post: operations["adminResolverSolicitudRetirada"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1961,6 +1995,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/solicitudes-retirada": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Solicitudes de retirada por estado */
+        get: operations["adminListarSolicitudesRetirada"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/revision": {
         parameters: {
             query?: never;
@@ -2725,6 +2776,18 @@ export interface components {
             temaId?: number;
             titulo?: string;
         };
+        PeticionSolicitud: {
+            /** Format: int64 */
+            preguntaId: number;
+            nombre: string;
+            /** Format: email */
+            email: string;
+            /** @enum {string} */
+            relacion: "TITULAR" | "REPRESENTANTE";
+            obra: string;
+            descripcion: string;
+            declaracion: boolean;
+        };
         PeticionRepaso: {
             modo?: string;
             /** Format: int64 */
@@ -3103,6 +3166,29 @@ export interface components {
         };
         PeticionCanje: {
             token: string;
+        };
+        PeticionDecisionRetirada: {
+            aceptar: boolean;
+            nota?: string;
+        };
+        SolicitudDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            estadoPregunta?: string;
+            nombre?: string;
+            email?: string;
+            relacion?: string;
+            obra?: string;
+            descripcion?: string;
+            estado?: string;
+            notaResolucion?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: date-time */
+            fechaResolucion?: string;
         };
         PeticionResolucion: {
             resolucion: string;
@@ -3490,6 +3576,17 @@ export interface components {
             descripcion?: string;
             /** Format: int32 */
             orden?: number;
+        };
+        PaginaSolicitudDto: {
+            contenido?: components["schemas"]["SolicitudDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
         };
         ElementoCola: {
             /** Format: int64 */
@@ -4598,6 +4695,32 @@ export interface operations {
             };
         };
     };
+    solicitarRetirada: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionSolicitud"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
     siguienteRepaso: {
         parameters: {
             query?: never;
@@ -5690,6 +5813,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TemaDto"];
+                };
+            };
+        };
+    };
+    adminResolverSolicitudRetirada: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionDecisionRetirada"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SolicitudDto"];
                 };
             };
         };
@@ -7120,6 +7269,34 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    adminListarSolicitudesRetirada: {
+        parameters: {
+            query?: {
+                estado?: "PENDIENTE" | "ACEPTADA" | "RECHAZADA";
+                /** @description Zero-based page index (0..N) */
+                pagina?: number;
+                /** @description The size of the page to be returned */
+                tamano?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                orden?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaSolicitudDto"];
                 };
             };
         };

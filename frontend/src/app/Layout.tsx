@@ -117,6 +117,9 @@ export function Layout() {
         <Link to="/terminos" className="hover:text-texto">
           {t('privacidad.terminos')}
         </Link>
+        <Link to="/retirada" className="hover:text-texto">
+          {t('retirada.enlace')}
+        </Link>
       </footer>
 
       {/* Navegación inferior en móvil: pulgar primero. */}

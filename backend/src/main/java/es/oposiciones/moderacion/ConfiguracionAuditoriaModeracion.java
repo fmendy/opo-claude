@@ -42,4 +42,15 @@ public class ConfiguracionAuditoriaModeracion {
 				r.getEstado().name(), r.getResolucion() == null ? null : r.getResolucion().name(),
 				r.getNotaResolucion(), r.getResueltoPor(), r.getFechaResolucion()));
 	}
+
+	/**
+	 * @return historial de solicitudes de retirada (la decisión debe poder justificarse)
+	 */
+	@Bean
+	RegistroAuditable<SolicitudRetirada> historialSolicitudRetirada() {
+		return new RegistroAuditable<>("solicitud-retirada", SolicitudRetirada.class, s -> java.util.Map.of(
+				"preguntaId", s.getPreguntaId(),
+				"estado", s.getEstado().name(),
+				"notaResolucion", s.getNotaResolucion() == null ? "" : s.getNotaResolucion()));
+	}
 }

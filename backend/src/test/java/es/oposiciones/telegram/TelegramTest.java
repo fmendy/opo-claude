@@ -160,6 +160,50 @@ class TelegramTest extends PruebaIntegracion {
 	}
 
 	@Test
+	void avisa_de_invitaciones_y_examenes_asignados() throws Exception {
+		long chat = CHATS.incrementAndGet();
+		String s = Long.toString(chat, 36);
+		Sesion admin = iniciarSesion("admin-telegram", CodigoRol.ADMINISTRADOR);
+		Sesion empresa = iniciarSesion("tg-emp-" + s, CodigoRol.OPOSITOR);
+		Sesion alumna = iniciarSesion("tg-alumna-" + s, CodigoRol.OPOSITOR);
+		jdbc.sql("UPDATE usuario SET telegram_chat_id = ? WHERE id = ?").params(chat, alumna.usuarioId()).update();
+		int dni = 10_000_000 + (int) (chat % 89_999_999);
+		long idEmpresa = crear(empresa.bearer(), "/api/v1/empresas", "{\"nombre\":\"Academia TG " + s
+				+ "\",\"identificadorFiscal\":\"" + dni + "TRWAGMYFPDXBNJZSQVHLCKE".charAt(dni % 23) + "\"}");
+		mvc.perform(post("/api/v1/admin/empresas/{id}/verificar", idEmpresa).header(HttpHeaders.AUTHORIZATION, admin.bearer()))
+				.andExpect(status().isOk());
+		long grupo = crear(empresa.bearer(), "/api/v1/empresas/" + idEmpresa + "/grupos", "{\"titulo\":\"Tardes\"}");
+		long invitacion = crear(empresa.bearer(), "/api/v1/grupos/" + grupo + "/invitaciones", "{\"nick\":\"tg-alumna-" + s + "\"}");
+		esperarAviso(chat, "te invita");
+		assertThat(telegram.a(chat).getLast().texto()).contains("<b>Academia TG " + s + "</b>", "«Tardes»", "/mis-grupos");
+		mvc.perform(post("/api/v1/invitaciones/{id}/aceptar", invitacion).header(HttpHeaders.AUTHORIZATION, alumna.bearer()))
+				.andExpect(status().isOk());
+
+		long pregunta = crear(empresa.bearer(), "/api/v1/preguntas", """
+				{"enunciado":"Pregunta para el aviso %s","publicar":true,"empresaId":%d,
+				 "opciones":[{"texto":"Sí","correcta":true},{"texto":"No"}]}""".formatted(s, idEmpresa));
+		String json = mvc.perform(post("/api/v1/plantillas").header(HttpHeaders.AUTHORIZATION, empresa.bearer())
+				.contentType(MediaType.APPLICATION_JSON).content("{\"titulo\":\"Simulacro TG\",\"aleatoria\":false,\"preguntaIds\":["
+						+ pregunta + "],\"empresaId\":" + idEmpresa + "}"))
+				.andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+		long plantilla = ((Number) JsonPath.read(json, "$.resumen.id")).longValue();
+		mvc.perform(post("/api/v1/grupos/{id}/plantillas", grupo).header(HttpHeaders.AUTHORIZATION, empresa.bearer())
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"plantillaId\":" + plantilla + ",\"cierre\":\"2099-01-31T10:00:00Z\"}"))
+				.andExpect(status().isCreated());
+		esperarAviso(chat, "examen nuevo");
+		assertThat(telegram.a(chat).getLast().texto()).contains("<b>Simulacro TG</b>", "Cierra: 31/1/2099 11:00");
+	}
+
+	private void esperarAviso(long chat, String texto) throws InterruptedException {
+		long limite = System.currentTimeMillis() + 5_000;
+		while (System.currentTimeMillis() < limite && telegram.a(chat).stream().noneMatch(e -> e.texto().contains(texto))) {
+			Thread.sleep(50);
+		}
+		assertThat(telegram.a(chat)).anyMatch(e -> e.texto().contains(texto));
+	}
+
+	@Test
 	void solo_se_ponen_botones_con_urls_publicas() {
 		assertThat(ServicioBot.esPublica("https://oposiciones.example.es/acceso?token=x")).isTrue();
 		assertThat(ServicioBot.esPublica("http://localhost:5173/acceso?token=x")).isFalse();

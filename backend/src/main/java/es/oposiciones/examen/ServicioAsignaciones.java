@@ -68,6 +68,7 @@ public class ServicioAsignaciones {
 	private final AccesoEmpresas accesoEmpresas;
 	private final JdbcClient jdbc;
 	private final Clock reloj;
+	private final org.springframework.context.ApplicationEventPublisher eventos;
 
 	/**
 	 * @param asignaciones   repositorio de asignaciones
@@ -75,14 +76,17 @@ public class ServicioAsignaciones {
 	 * @param accesoEmpresas equipo de cada empresa
 	 * @param jdbc           nombres de grupos y empresas, y grupos del alumno
 	 * @param reloj          reloj UTC
+	 * @param eventos        avisos (examen asignado)
 	 */
 	public ServicioAsignaciones(AsignacionPlantillaRepositorio asignaciones, PlantillaExamenRepositorio plantillas,
-			AccesoEmpresas accesoEmpresas, JdbcClient jdbc, Clock reloj) {
+			AccesoEmpresas accesoEmpresas, JdbcClient jdbc, Clock reloj,
+			org.springframework.context.ApplicationEventPublisher eventos) {
 		this.asignaciones = asignaciones;
 		this.plantillas = plantillas;
 		this.accesoEmpresas = accesoEmpresas;
 		this.jdbc = jdbc;
 		this.reloj = reloj;
+		this.eventos = eventos;
 	}
 
 	/**
@@ -118,7 +122,10 @@ public class ServicioAsignaciones {
 		AsignacionPlantilla a = new AsignacionPlantilla(grupoId, p.getId());
 		a.setFechaApertura(peticion.apertura());
 		a.setFechaCierre(peticion.cierre());
-		return aDtos(List.of(asignaciones.saveAndFlush(a))).getFirst();
+		ExamenAsignado dto = aDtos(List.of(asignaciones.saveAndFlush(a))).getFirst();
+		eventos.publishEvent(new EventosExamen.ExamenAsignado(grupoId, p.getId(), p.getTitulo(), a.getFechaApertura(),
+				a.getFechaCierre()));
+		return dto;
 	}
 
 	/**

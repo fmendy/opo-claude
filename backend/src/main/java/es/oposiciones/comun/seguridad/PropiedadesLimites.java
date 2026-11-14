@@ -19,6 +19,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param reportes          reportes por hora y usuario
  * @param importaciones     ficheros subidos para importar por hora y usuario
  * @param exportaciones     descargas de «mis datos» (RGPD) por hora y usuario
+ * @param retiradas         solicitudes de retirada por derechos de autor por hora (IP o usuario)
  */
 @ConfigurationProperties("opo.limites")
 public record PropiedadesLimites(
@@ -33,5 +34,6 @@ public record PropiedadesLimites(
 		@DefaultValue("60") int examenesUsuario,
 		@DefaultValue("20") int reportes,
 		@DefaultValue("10") int importaciones,
-		@DefaultValue("10") int exportaciones) {
+		@DefaultValue("10") int exportaciones,
+		@DefaultValue("5") int retiradas) {
 }
