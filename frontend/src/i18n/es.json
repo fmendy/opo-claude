@@ -17,7 +17,8 @@
     "misPreguntas": "Mis preguntas",
     "admin": "Administración",
     "repaso": "Repaso",
-    "empresa": "Mi empresa"
+    "empresa": "Mi empresa",
+    "oposiciones": "Oposiciones"
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -399,7 +400,17 @@
     "destinoEmpresaPublica": "De {{empresa}}: pública, la ve todo el mundo",
     "deEmpresaPublica": "Pregunta pública de {{empresa}}: la ve todo el mundo y la gestiona el equipo de la empresa.",
     "hacerPublica": "Hacerla pública",
-    "limitarAEmpresa": "Solo para la empresa y sus alumnos"
+    "limitarAEmpresa": "Solo para la empresa y sus alumnos",
+    "obsoleta": "Obsoleta",
+    "obsoletaTitulo": "Pregunta obsoleta: normativa no vigente",
+    "obsoletaTexto": "No sale en la práctica, el repaso ni las plantillas. En su examen oficial sigue saliendo, con un aviso.",
+    "motivoObsoleta": "Motivo: {{motivo}}",
+    "quitarObsoleta": "Volver a ponerla en circulación",
+    "marcarObsoleta": "Marcar como obsoleta (normativa no vigente)",
+    "marcarObsoletaExplicacion": "Si la respuesta ya no es válida porque la norma se ha derogado o modificado, márcala como obsoleta: dejará de salir fuera de su examen oficial, donde se mostrará con un aviso.",
+    "motivoObsoletaCampo": "Motivo (opcional)",
+    "motivoObsoletaAyuda": "p. ej. Derogado por la Ley 4/2026",
+    "confirmarObsoleta": "Marcar como obsoleta"
   },
   "admin": {
     "panel": "Administración",
@@ -448,6 +459,14 @@
       "retiradas": {
         "titulo": "Derechos de autor",
         "texto": "Solicitudes de retirada de preguntas que reproducen obras protegidas."
+      },
+      "contacto": {
+        "titulo": "Contacto",
+        "texto": "Mensajes que llegan desde «Contacta con nosotros»."
+      },
+      "enlaces": {
+        "titulo": "Enlaces de interés",
+        "texto": "Enlaces del pie de página y sus categorías."
       }
     },
     "oposiciones": "Oposiciones",
@@ -694,7 +713,9 @@
     "anadirElegida": "Añadir la elegida",
     "borrador": "borrador",
     "anadirPorNumero": "Añadir pregunta por número",
-    "plantillaDeEmpresa": "Plantilla de la empresa: la gestiona todo su equipo y solo la hacen los alumnos de los grupos a los que se asigne, dentro de su plazo."
+    "plantillaDeEmpresa": "Plantilla de la empresa: la gestiona todo su equipo y solo la hacen los alumnos de los grupos a los que se asigne, dentro de su plazo.",
+    "normativaNoVigente": "Normativa no vigente.",
+    "normativaNoVigenteTexto": "La respuesta corresponde a la normativa de la fecha del examen y hoy puede no ser válida."
   },
   "repaso": {
     "titulo": "Repaso",
@@ -1160,5 +1181,90 @@
     "mantener": "Rechazar",
     "rechazar": "Rechazar",
     "motivoRechazo": "Motivo del rechazo"
+  },
+  "oposiciones": {
+    "titulo": "Oposiciones",
+    "explicacion": "Todas las oposiciones de la aplicación: sus convocatorias, temario, categorías y exámenes oficiales.",
+    "buscar": "Buscar",
+    "buscarAyuda": "Nombre o descripción",
+    "nivel": "Nivel (subgrupo)",
+    "categoria": "Categoría de preguntas",
+    "todos": "Todos",
+    "todas": "Todas",
+    "vacio": "No hay oposiciones con esos filtros.",
+    "preguntasN_one": "{{count}} pregunta",
+    "preguntasN_other": "{{count}} preguntas",
+    "convocatoriasN_one": "{{count}} convocatoria",
+    "convocatoriasN_other": "{{count}} convocatorias",
+    "examenesN_one": "{{count}} examen oficial",
+    "examenesN_other": "{{count}} exámenes oficiales",
+    "ultima": "Última: {{fecha}}",
+    "volver": "Todas las oposiciones",
+    "practicar_one": "Practicar ({{count}} pregunta)",
+    "practicar_other": "Practicar ({{count}} preguntas)",
+    "ediciones": "Convocatorias",
+    "sinEdiciones": "Aún no hay convocatorias registradas.",
+    "examenes": "Exámenes oficiales",
+    "sinExamenes": "Aún no hay exámenes oficiales publicados.",
+    "minutos": "{{n}} minutos",
+    "temario": "Temario",
+    "sinTemario": "Aún no hay temario.",
+    "categorias": "Categorías",
+    "sinCategorias": "Aún no hay preguntas clasificadas.",
+    "fecha": "Fecha de convocatoria",
+    "reservaDiscapacidad": "{{n}} reservadas a personas con discapacidad",
+    "enlaceBoe": "Convocatoria en el BOE",
+    "enlaces": "Enlaces de la convocatoria",
+    "ventanaNueva": "se abre en otra pestaña"
+  },
+  "pie": {
+    "enlacesInteres": "Enlaces de interés",
+    "contacto": "Contacta con nosotros",
+    "version": "Versión de la aplicación",
+    "versionN": "Versión {{version}}"
+  },
+  "contacto": {
+    "titulo": "Contacta con nosotros",
+    "explicacion": "Escríbenos dudas, sugerencias o errores. Indica un email para poder responderte.",
+    "explicacionConSesion": "Escríbenos dudas, sugerencias o errores. El mensaje irá asociado a tu cuenta ({{nick}}); añade un email si quieres que te respondamos por correo.",
+    "nombre": "Nombre (opcional)",
+    "email": "Email",
+    "emailOpcional": "Email (opcional)",
+    "asunto": "Asunto",
+    "mensaje": "Mensaje",
+    "mensajeAyuda": "Entre 10 y 5000 caracteres.",
+    "privacidad": "Solo la administración lee el mensaje, y lo usa únicamente para atenderte. Puedes descargarlo o borrarlo desde tu cuenta.",
+    "enviar": "Enviar",
+    "enviado": "Mensaje enviado",
+    "enviadoTexto": "Gracias. Tu mensaje (n.º {{id}}) ha llegado a la administración."
+  },
+  "adminContacto": {
+    "titulo": "Mensajes de contacto",
+    "pendientes": "Pendientes",
+    "atendidos": "Atendidos",
+    "vacia": "No hay mensajes.",
+    "anonimo": "Sin nombre",
+    "nota": "Nota interna (opcional)",
+    "marcarAtendido": "Marcar como atendido",
+    "atendidoEl": "Atendido el {{fecha}}"
+  },
+  "adminEnlaces": {
+    "titulo": "Enlaces de interés",
+    "explicacion": "Se muestran en el pie de todas las páginas, agrupados por categoría.",
+    "categorias": "Categorías",
+    "nombreCategoria": "Categoría",
+    "nuevaCategoria": "Nueva categoría",
+    "enlacesN_one": "{{count}} enlace",
+    "enlacesN_other": "{{count}} enlaces",
+    "enlaces": "Enlaces",
+    "nuevo": "Nuevo enlace",
+    "oculto": "Oculto",
+    "texto": "Texto del enlace",
+    "categoria": "Categoría",
+    "url": "Dirección",
+    "urlAyuda": "Empieza por https:// (o http://).",
+    "descripcion": "Descripción (opcional)",
+    "descripcionAyuda": "Se muestra al pasar el ratón por encima.",
+    "visible": "Visible en el pie"
   }
 }

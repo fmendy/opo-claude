@@ -89,7 +89,9 @@ public class FiltroLimitePeticiones extends OncePerRequestFilter {
 				new Regla("exportacion-datos", HttpMethod.GET, List.of("/api/v1/cuenta/exportacion"),
 						0, p.exportaciones(), false, HORA),
 				new Regla("solicitudes-retirada", HttpMethod.POST, List.of("/api/v1/solicitudes-retirada"),
-						p.retiradas(), p.retiradas(), false, HORA));
+						p.retiradas(), p.retiradas(), false, HORA),
+				new Regla("contacto", HttpMethod.POST, List.of("/api/v1/contacto"),
+						p.contactos(), p.contactos(), false, HORA));
 	}
 
 	@Override

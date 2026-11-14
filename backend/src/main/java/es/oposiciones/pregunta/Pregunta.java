@@ -95,6 +95,19 @@ public class Pregunta extends EntidadBorrable {
 	@Column(name = "fecha_aviso_vigencia")
 	private Instant fechaAvisoVigencia;
 
+	/**
+	 * Basada en normativa no vigente: deja de salir fuera de su examen oficial, donde se
+	 * muestra con un aviso.
+	 */
+	@Column(name = "obsoleta", nullable = false)
+	private boolean obsoleta;
+
+	@Column(name = "motivo_obsoleta", length = 500)
+	private String motivoObsoleta;
+
+	@Column(name = "fecha_obsoleta")
+	private Instant fechaObsoleta;
+
 	/** Depende del contexto de un examen (supuesto, tabla): no sale en la práctica aleatoria. */
 	@Column(name = "solo_en_examen", nullable = false)
 	private boolean soloEnExamen;

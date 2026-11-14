@@ -82,10 +82,35 @@ public final class IntentoDtos {
 	 * @param opcionElegidaId respuesta guardada
 	 * @param comprobada      en estudio: ya se vio la solución
 	 * @param solucion        solución (solo tras comprobar o corregir)
+	 * @param obsoleta        basada en normativa no vigente (solo sale en su examen oficial)
+	 * @param motivoObsoleta  por qué está obsoleta
 	 */
 	public record PreguntaIntento(int orden, String numeroOriginal, Long seccionId, Long preguntaId, Long versionId,
 			String tipo, String enunciado, List<OpcionPractica> opciones, Long opcionElegidaId, boolean comprobada,
-			Solucion solucion) {
+			Solucion solucion, boolean obsoleta, String motivoObsoleta) {
+
+		/**
+		 * Toma el aviso de obsolescencia de la pregunta.
+		 *
+		 * @param orden           posición
+		 * @param numeroOriginal  número en el cuestionario oficial
+		 * @param seccionId       sección del examen
+		 * @param preguntaId      pregunta
+		 * @param versionId       versión mostrada
+		 * @param tipo            TEST o DESARROLLO
+		 * @param enunciado       enunciado
+		 * @param opciones        opciones en el orden que debe verse
+		 * @param opcionElegidaId respuesta guardada
+		 * @param comprobada      en estudio: ya se vio la solución
+		 * @param solucion        solución
+		 * @param pregunta        pregunta de la que se lee si está obsoleta
+		 */
+		public PreguntaIntento(int orden, String numeroOriginal, Long seccionId, Long preguntaId, Long versionId,
+				String tipo, String enunciado, List<OpcionPractica> opciones, Long opcionElegidaId, boolean comprobada,
+				Solucion solucion, es.oposiciones.pregunta.Pregunta pregunta) {
+			this(orden, numeroOriginal, seccionId, preguntaId, versionId, tipo, enunciado, opciones, opcionElegidaId,
+					comprobada, solucion, pregunta.isObsoleta(), pregunta.getMotivoObsoleta());
+		}
 	}
 
 	/**

@@ -60,12 +60,15 @@ public final class VisibilidadPreguntas {
 
 	/**
 	 * Excluye las preguntas que solo tienen sentido dentro de su examen (dependen del
-	 * enunciado de un supuesto o de una tabla).
+	 * enunciado de un supuesto o de una tabla) y las obsoletas, que solo se muestran, con un
+	 * aviso, en el examen oficial al que pertenecen.
 	 *
 	 * @return la propia especificación
 	 */
 	public VisibilidadPreguntas sueltas() {
 		condiciones.add("p.solo_en_examen = 0");
+		// Las obsoletas (normativa no vigente) solo salen dentro de su examen oficial
+		condiciones.add("p.obsoleta = 0");
 		return this;
 	}
 

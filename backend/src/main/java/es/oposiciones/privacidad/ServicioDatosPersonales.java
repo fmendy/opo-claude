@@ -89,6 +89,9 @@ public class ServicioDatosPersonales {
 				  FROM invitacion_grupo i JOIN grupo g ON g.id = i.grupo_id JOIN empresa e ON e.id = g.empresa_id
 				  JOIN cat_estado_invitacion s ON s.id = i.estado_id
 				 WHERE i.usuario_id = :usuario ORDER BY i.fecha_creacion""");
+		APARTADOS.put("contacto", """
+				SELECT nombre, email, asunto, mensaje, fecha_creacion, atendido FROM mensaje_contacto
+				 WHERE usuario_id = :usuario ORDER BY fecha_creacion""");
 	}
 
 	private final JdbcClient jdbc;

@@ -1,10 +1,11 @@
-import { BarChart3, BookOpenCheck, Building2, Home, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
+import { BarChart3, BookOpenCheck, Building2, Home, Landmark, LogIn, LogOut, Monitor, Moon, Repeat, ShieldCheck, Shuffle, Sun, UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { api } from '@/api/cliente'
 import { tieneRol, useSesion } from '@/auth/sesion'
 import { Consentimiento } from '@/componentes/Consentimiento'
+import { PiePagina } from '@/componentes/PiePagina'
 import { Boton } from '@/componentes/ui/boton'
 import { useCuenta } from '@/lib/cuenta'
 import { aplicarTema, useTema, type Tema } from '@/lib/tema'
@@ -33,6 +34,7 @@ export function Layout() {
 
   const enlaces = [
     { a: '/', icono: Home, texto: t('nav.inicio') },
+    { a: '/oposiciones', icono: Landmark, texto: t('nav.oposiciones'), soloEscritorio: true },
     { a: '/practicar', icono: Shuffle, texto: t('nav.practicar') },
     { a: '/examenes', icono: BookOpenCheck, texto: t('nav.examenes') },
     ...(usuario ? [{ a: '/repaso', icono: Repeat, texto: t('nav.repaso') }] : []),
@@ -40,6 +42,8 @@ export function Layout() {
     ...(tieneRol(usuario, 'EMPRESA') ? [{ a: '/empresa', icono: Building2, texto: t('nav.empresa') }] : []),
     ...(tieneRol(usuario, 'ADMINISTRADOR') ? [{ a: '/admin', icono: ShieldCheck, texto: t('nav.admin') }] : []),
   ]
+  // En móvil la barra inferior no da para todo: las oposiciones se abren desde el pie y el inicio
+  const enlacesMovil = enlaces.filter((e) => !('soloEscritorio' in e))
   const IconoTema = tema === 'oscuro' ? Moon : tema === 'claro' ? Sun : Monitor
 
   async function salir() {
@@ -110,22 +114,12 @@ export function Layout() {
         <ScrollRestoration />
       </main>
 
-      <footer className="mx-auto flex w-full max-w-5xl flex-wrap gap-x-4 gap-y-1 px-4 pb-28 text-xs text-texto-suave md:pb-6">
-        <Link to="/privacidad" className="hover:text-texto">
-          {t('privacidad.politica')}
-        </Link>
-        <Link to="/terminos" className="hover:text-texto">
-          {t('privacidad.terminos')}
-        </Link>
-        <Link to="/retirada" className="hover:text-texto">
-          {t('retirada.enlace')}
-        </Link>
-      </footer>
+      <PiePagina />
 
       {/* Navegación inferior en móvil: pulgar primero. */}
       <nav aria-label="Principal móvil" className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
-        <ul className="grid" style={{ gridTemplateColumns: `repeat(${enlaces.length}, minmax(0, 1fr))` }}>
-          {enlaces.map(({ a, icono: Icono, texto }) => (
+        <ul className="grid" style={{ gridTemplateColumns: `repeat(${enlacesMovil.length}, minmax(0, 1fr))` }}>
+          {enlacesMovil.map(({ a, icono: Icono, texto }) => (
             <li key={a}>
               <NavLink
                 to={a}

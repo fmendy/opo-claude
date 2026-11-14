@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookMarked, Briefcase, Building2, ClipboardList, Copyright, Gauge, FileQuestion, Scale, ShieldCheck, Tags } from 'lucide-react'
+import { BookMarked, Briefcase, Building2, ClipboardList, Copyright, Gauge, FileQuestion, Link2, Mail, Scale, ShieldCheck, Tags } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -25,16 +25,23 @@ export function PanelAdmin() {
       exigir(await api.GET('/api/v1/admin/solicitudes-retirada', { params: { query: { estado: 'PENDIENTE', pagina: 0, tamano: 20 } } })),
   })
   const pendientesRetiradas = retiradas.data?.totalElementos ?? 0
+  const contacto = useQuery({
+    queryKey: ['admin', 'contacto', false, 0],
+    queryFn: async () => exigir(await api.GET('/api/v1/admin/contacto', { params: { query: { atendidos: false, pagina: 0, tamano: 20 } } })),
+  })
+  const pendientesContacto = contacto.data?.totalElementos ?? 0
   const secciones: { a: string; icono: ComponentType<{ className?: string }>; clave: string; aviso?: string }[] = [
     { a: '/admin/revision', icono: ShieldCheck, clave: 'revision', aviso: pendientes > 0 ? t('admin.pendientes', { count: pendientes }) : undefined },
     { a: '/admin/empresas', icono: Briefcase, clave: 'empresas', aviso: pendientesEmpresas > 0 ? t('admin.pendientesEmpresas', { count: pendientesEmpresas }) : undefined },
     { a: '/admin/retiradas', icono: Copyright, clave: 'retiradas', aviso: pendientesRetiradas > 0 ? t('admin.pendientes', { count: pendientesRetiradas }) : undefined },
+    { a: '/admin/contacto', icono: Mail, clave: 'contacto', aviso: pendientesContacto > 0 ? t('admin.pendientes', { count: pendientesContacto }) : undefined },
     { a: '/admin/oposiciones', icono: Building2, clave: 'oposiciones' },
     { a: '/admin/examenes', icono: ClipboardList, clave: 'examenes' },
     { a: '/admin/preguntas', icono: FileQuestion, clave: 'preguntas' },
     { a: '/admin/dificultad', icono: Gauge, clave: 'dificultad' },
     { a: '/admin/categorias', icono: Tags, clave: 'categorias' },
     { a: '/admin/normas', icono: Scale, clave: 'normas' },
+    { a: '/admin/enlaces', icono: Link2, clave: 'enlaces' },
     { a: '/mis-preguntas', icono: BookMarked, clave: 'misPreguntas' },
   ]
   return (

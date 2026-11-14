@@ -270,6 +270,41 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'oposiciones',
+        lazy: async () => {
+          const { CatalogoOposiciones } = await import('@/paginas/Oposiciones')
+          return { Component: CatalogoOposiciones }
+        },
+      },
+      {
+        path: 'oposiciones/:id',
+        lazy: async () => {
+          const { FichaOposicion } = await import('@/paginas/Oposiciones')
+          return { Component: FichaOposicion }
+        },
+      },
+      {
+        path: 'contacto',
+        lazy: async () => {
+          const { Contacto } = await import('@/paginas/Contacto')
+          return { Component: Contacto }
+        },
+      },
+      {
+        path: 'admin/contacto',
+        lazy: async () => {
+          const { AdminContacto } = await import('@/paginas/admin/Contacto')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminContacto /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'admin/enlaces',
+        lazy: async () => {
+          const { AdminEnlaces } = await import('@/paginas/admin/Enlaces')
+          return { element: <RutaProtegida rol="ADMINISTRADOR"><AdminEnlaces /></RutaProtegida> }
+        },
+      },
+      {
         path: 'privacidad',
         lazy: async () => {
           const { Legal } = await import('@/paginas/Legal')

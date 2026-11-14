@@ -251,6 +251,39 @@ public class ServicioPregunta {
 		return mapper.aDetalle(preguntas.saveAndFlush(p));
 	}
 
+	/**
+	 * El autor (o un administrador) marca la pregunta como obsoleta porque se basa en normativa
+	 * que ya no está vigente, o lo deshace. Obsoleta deja de salir en la práctica, el repaso y
+	 * las plantillas, y en su examen oficial sale con un aviso. Resuelve la revisión de vigencia.
+	 *
+	 * @param id       pregunta
+	 * @param peticion si queda obsoleta y por qué
+	 * @return pregunta modificada
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreguntaDetalle marcarObsoleta(long id, PeticionObsoleta peticion) {
+		Pregunta p = propia(id);
+		boolean obsoleta = Boolean.TRUE.equals(peticion.obsoleta());
+		p.setObsoleta(obsoleta);
+		p.setMotivoObsoleta(obsoleta && peticion.motivo() != null && !peticion.motivo().isBlank()
+				? TextoSeguro.exigir(peticion.motivo(), "motivo").strip() : null);
+		p.setFechaObsoleta(obsoleta ? reloj.instant() : null);
+		if (obsoleta) {
+			p.setRevisionVigencia(false);
+			p.setFechaAvisoVigencia(null);
+		}
+		return mapper.aDetalle(preguntas.saveAndFlush(p));
+	}
+
+	/**
+	 * @param obsoleta si queda obsoleta ({@code false} la vuelve a poner en circulación)
+	 * @param motivo   por qué (p. ej. «Derogado el art. 12 por la Ley 4/2026»)
+	 */
+	public record PeticionObsoleta(@jakarta.validation.constraints.NotNull Boolean obsoleta,
+			@jakarta.validation.constraints.Size(max = 500) String motivo) {
+	}
+
 	private void marcarVigente(Pregunta p) {
 		p.setRevisionVigencia(false);
 		p.setFechaAvisoVigencia(null);

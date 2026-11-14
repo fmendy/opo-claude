@@ -204,7 +204,7 @@ public class ServicioIntento {
 			PreguntaVersion v = vs.get(n);
 			lista.add(new PreguntaIntento(n + 1, null, null, v.getPregunta().getId(), v.getId(),
 					v.getPregunta().getTipo().name(), v.getEnunciado(), opcionesDto(BarajadorOpciones.barajar(v.getOpciones())),
-					null, false, null));
+					null, false, null, v.getPregunta()));
 		}
 		return new PlantillaParaHacer(plantillas.obtener(plantillaId), lista);
 	}
@@ -247,7 +247,7 @@ public class ServicioIntento {
 			PreguntaVersion v = items.get(n).version();
 			lista.add(new PreguntaIntento(ordenadas.get(n).orden(), null, null, v.getPregunta().getId(), v.getId(),
 					v.getPregunta().getTipo().name(), v.getEnunciado(), opcionesDto(v.getOpciones()), items.get(n).elegida(),
-					false, solucion(v, c.aciertos().get(n))));
+					false, solucion(v, c.aciertos().get(n)), v.getPregunta()));
 		}
 		return new ResultadoAnonimo(c.resultado(), List.of(), lista);
 	}
@@ -397,7 +397,7 @@ public class ServicioIntento {
 			PreguntaVersion v = pe.getPregunta().getVersionActual();
 			return new PreguntaIntento(pe.getNumeroOrden(), numeros.get(pe.getNumeroOrden()), seccionId(pe.getSeccion()),
 					v.getPregunta().getId(), v.getId(), v.getPregunta().getTipo().name(), v.getEnunciado(),
-					opcionesDto(opciones(e, v)), null, false, null);
+					opcionesDto(opciones(e, v)), null, false, null, v.getPregunta());
 		}).toList();
 		return new ExamenParaHacer(ServicioExamenOficial.aDto(e), preguntas);
 	}
@@ -445,7 +445,7 @@ public class ServicioIntento {
 			PreguntaVersion v = it.version();
 			preguntas.add(new PreguntaIntento(orden, numeros.get(orden), seccionId(it.seccion()), v.getPregunta().getId(),
 					v.getId(), v.getPregunta().getTipo().name(), v.getEnunciado(), opcionesDto(v.getOpciones()),
-					it.elegida(), false, solucion(v, c.aciertos().get(n))));
+					it.elegida(), false, solucion(v, c.aciertos().get(n)), v.getPregunta()));
 		}
 		return new ResultadoAnonimo(c.resultado(), List.copyOf(c.evaluadas()), preguntas);
 	}
@@ -583,7 +583,8 @@ public class ServicioIntento {
 		List<OpcionRespuesta> enOrden = p.idsOpciones().stream().map(porId::get).filter(Objects::nonNull).toList();
 		return new PreguntaIntento(p.getOrden(), numeros.get(p.getOrden()), seccionId(p.getSeccion()),
 				v.getPregunta().getId(), v.getId(), v.getPregunta().getTipo().name(), v.getEnunciado(),
-				opcionesDto(enOrden), p.getOpcionElegidaId(), p.isComprobada(), conSolucion ? solucion(v, acierto) : null);
+				opcionesDto(enOrden), p.getOpcionElegidaId(), p.isComprobada(), conSolucion ? solucion(v, acierto) : null,
+				v.getPregunta());
 	}
 
 	private static Solucion solucion(PreguntaVersion v, Boolean acierto) {
