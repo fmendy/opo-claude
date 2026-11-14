@@ -210,6 +210,24 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 
 ## Estado
 
+**Resumen:** las seis fases del plan (0–5) y las mejoras del portal están terminadas, fusionadas en `main` y
+publicadas en GitHub (versión 0.6.0). La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
+pruebas del backend con MySQL real (cobertura mínima del 80 % en servicios), las del frontend y las de extremo a
+extremo con Playwright sobre la pila de Docker, y construye las imágenes.
+
+Pendiente antes de abrir al público, porque depende del propietario y no del código:
+
+- Revisión jurídica de la política de privacidad y los términos (`/privacidad`, `/terminos`, hoy un borrador) con los
+  datos del responsable del tratamiento.
+- Confirmar los derechos de reutilización de los exámenes y plantillas del INAP que se publican.
+- Fijar el tamaño esperado (usuarios, preguntas) y repetir la prueba de carga en un servidor parecido al de
+  producción (`carga/README.md`).
+- Regenerar el token del bot de Telegram (`/revoke` en @BotFather) y configurar el webhook en el servidor.
+- Desplegar siguiendo el [manual de operación](docs/manual-operacion.md) (HTTPS, IP real tras el proxy, copias de
+  seguridad).
+- Opcional: 6 avisos de `npm audit` en dependencias de compilación del PWA (`workbox-build`); no afectan a lo que se
+  despliega y su arreglo automático rebaja `vite-plugin-pwa`.
+
 **Fase 0 (Cimientos)** — criterio de terminado cumplido: la entidad `oposicion` tiene auditoría completa
 (columnas + historial Envers con usuario, IP, origen y operación) y hay endpoints protegidos, probados de extremo a
 extremo con autenticación real y MySQL real (`FaseCeroExtremoAExtremoTest`, `AccesoTest`).
