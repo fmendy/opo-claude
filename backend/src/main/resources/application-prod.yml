@@ -5,8 +5,17 @@ opo:
     acceso-desarrollo-habilitado: false
 
 springdoc:
+  # Ni la interfaz ni el contrato publicados: el frontend lleva sus tipos generados
+  api-docs:
+    enabled: false
   swagger-ui:
     enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 
 logging:
   structured:

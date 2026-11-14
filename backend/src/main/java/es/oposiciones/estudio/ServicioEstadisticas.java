@@ -1,6 +1,7 @@
 package es.oposiciones.estudio;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.DateTimeException;
 import java.time.DayOfWeek;
 import java.time.Instant;
@@ -20,6 +21,9 @@ import java.util.TreeMap;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
+
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
@@ -106,15 +110,29 @@ public class ServicioEstadisticas {
 	private final int minimoUsuariosMedia;
 
 	/**
+	 * Medias de todos los usuarios, por alcance (y dimensión). Recorren todas las respuestas, así
+	 * que se recalculan como mucho cada {@code opo.estadisticas.minutos-cache-media} (10 por defecto; 0 en las pruebas): la comparación no necesita estar al segundo
+	 * (prueba de carga: 1,4 s por consulta con un millón de respuestas).
+	 */
+	private final Cache<Object, Object> medias;
+
+	/** Clave de la caché de medias: dimensión ({@code null} = resumen) y alcance. */
+	private record ClaveMedia(Dimension dimension, Alcance alcance) {
+	}
+
+	/**
 	 * @param jdbc                acceso a la base de datos
 	 * @param reloj               reloj UTC
 	 * @param minimoUsuariosMedia usuarios distintos necesarios para mostrar la media de todos
+	 * @param minutosCacheMedia   minutos que se reutilizan las medias de todos los usuarios
 	 */
 	public ServicioEstadisticas(JdbcClient jdbc, Clock reloj,
-			@Value("${opo.estadisticas.minimo-usuarios-media:5}") int minimoUsuariosMedia) {
+			@Value("${opo.estadisticas.minimo-usuarios-media:5}") int minimoUsuariosMedia,
+			@Value("${opo.estadisticas.minutos-cache-media:10}") int minutosCacheMedia) {
 		this.jdbc = jdbc;
 		this.reloj = reloj;
 		this.minimoUsuariosMedia = minimoUsuariosMedia;
+		this.medias = Caffeine.newBuilder().maximumSize(2_000).expireAfterWrite(Duration.ofMinutes(minutosCacheMedia)).build();
 	}
 
 	/**
@@ -125,10 +143,12 @@ public class ServicioEstadisticas {
 		Consulta propia = new Consulta(alcance, UsuarioActual.id(), null);
 		Map<String, Object> fila = jdbc.sql("SELECT " + AGREGADOS + ", COUNT(DISTINCT v.pregunta_id) AS preguntas"
 				+ DESDE_RESPUESTAS + propia.donde()).params(propia.parametros).query().singleRow();
-		Consulta todos = new Consulta(alcance, null, null);
-		Map<String, Object> global = jdbc.sql("SELECT " + AGREGADOS + DESDE_RESPUESTAS + todos.donde())
-				.params(todos.parametros).query().singleRow();
-		return new Resumen(Acumulador.de(fila).cifras(), numero(fila, "preguntas"), media(Acumulador.de(global)));
+		Acumulador global = (Acumulador) medias.get(new ClaveMedia(null, alcance), clave -> {
+			Consulta todos = new Consulta(alcance, null, null);
+			return Acumulador.de(jdbc.sql("SELECT " + AGREGADOS + DESDE_RESPUESTAS + todos.donde())
+					.params(todos.parametros).query().singleRow());
+		});
+		return new Resumen(Acumulador.de(fila).cifras(), numero(fila, "preguntas"), media(global));
 	}
 
 	/**
@@ -209,11 +229,15 @@ public class ServicioEstadisticas {
 			return List.of();
 		}
 
-		Consulta todos = new Consulta(alcance, null, dimension);
-		todos.parametros.put("ids", filas.keySet());
-		Map<Long, Acumulador> globales = new HashMap<>();
-		jdbc.sql(select + todos.donde() + " AND g.id IN (:ids) GROUP BY g.id").params(todos.parametros).query()
-				.listOfRows().forEach(f -> globales.put(numero(f, "id"), Acumulador.de(f)));
+		// Medias de todos los usuarios para todos los grupos de la dimensión (en caché)
+		@SuppressWarnings("unchecked")
+		Map<Long, Acumulador> globales = (Map<Long, Acumulador>) medias.get(new ClaveMedia(dimension, alcance), clave -> {
+			Consulta todos = new Consulta(alcance, null, dimension);
+			Map<Long, Acumulador> mapa = new HashMap<>();
+			jdbc.sql(select + todos.donde() + " GROUP BY g.id").params(todos.parametros).query()
+					.listOfRows().forEach(f -> mapa.put(numero(f, "id"), Acumulador.de(f)));
+			return mapa;
+		});
 
 		return filas.values().stream().map(f -> {
 			Object opo = f.get("oposicion_id");

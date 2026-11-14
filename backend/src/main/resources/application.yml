@@ -2,8 +2,6 @@
 spring:
   application:
     name: oposiciones-backend
-  profiles:
-    default: dev
   threads:
     virtual:
       enabled: true
@@ -72,6 +70,12 @@ logging:
     correlation: "[%X{idPeticion:-}] "
 
 opo:
+  retencion:
+    # Plazos de conservación (días) y hora de la limpieza nocturna; "-" la desactiva
+    tokens-dias: ${OPO_RETENCION_TOKENS_DIAS:30}
+    intentos-dias: ${OPO_RETENCION_INTENTOS_DIAS:30}
+    ip-auditoria-dias: ${OPO_RETENCION_IP_AUDITORIA_DIAS:365}
+    cron: "0 15 4 * * *"
   privacidad:
     # Versión vigente de la política de privacidad y los términos; al cambiarla, todos vuelven a aceptarla
     version-politica: ${OPO_VERSION_POLITICA:2026-11-13}
@@ -97,6 +101,7 @@ opo:
   estadisticas:
     # Usuarios distintos necesarios para mostrar la media de todos (no revelar a nadie en concreto)
     minimo-usuarios-media: 5
+    minutos-cache-media: 10
   moderacion:
     # Reportes sin resolver que mandan una pregunta a revisión (plan §2)
     reportes-para-revision: 3

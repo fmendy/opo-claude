@@ -66,6 +66,8 @@ public class ConfiguracionSeguridad {
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(a -> a
 						.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
+						// Métricas y demás endpoints de gestión: solo administración
+						.requestMatchers("/actuator/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/v1/auth/**").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/plantillas/mias").authenticated()

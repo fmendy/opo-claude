@@ -5,6 +5,7 @@ import java.math.RoundingMode;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.DateTimeException;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -18,14 +19,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+
 import es.oposiciones.catalogo.ValorFijo;
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
+import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.estudio.ProgresoDtos.Dia;
 import es.oposiciones.estudio.ProgresoDtos.Medalla;
 import es.oposiciones.estudio.ProgresoDtos.PeticionPreferencias;
@@ -102,14 +108,30 @@ public class ServicioProgreso {
 
 	private final JdbcClient jdbc;
 	private final Clock reloj;
+	private final AccesoEmpresas accesoEmpresas;
+
+	/** Oposición y número de preguntas visibles sueltas de test que tiene. */
+	private record Total(String titulo, long preguntas) {
+	}
+
+	/**
+	 * Preguntas públicas por oposición: iguales para todos, se recalculan como mucho cada
+	 * {@code opo.estadisticas.minutos-cache-media} (recorren todo el banco).
+	 */
+	private final Cache<String, Map<Long, Total>> totalesPublicos;
 
 	/**
 	 * @param jdbc  consultas
 	 * @param reloj reloj UTC
+	 * @param accesoEmpresas empresas cuyas preguntas ve el usuario
+	 * @param minutosCache   minutos que se reutilizan los totales públicos por oposición
 	 */
-	public ServicioProgreso(JdbcClient jdbc, Clock reloj) {
+	public ServicioProgreso(JdbcClient jdbc, Clock reloj, AccesoEmpresas accesoEmpresas,
+			@Value("${opo.estadisticas.minutos-cache-media:10}") int minutosCache) {
 		this.jdbc = jdbc;
 		this.reloj = reloj;
+		this.accesoEmpresas = accesoEmpresas;
+		this.totalesPublicos = Caffeine.newBuilder().maximumSize(1).expireAfterWrite(Duration.ofMinutes(minutosCache)).build();
 	}
 
 	/**
@@ -245,30 +267,66 @@ public class ServicioProgreso {
 	}
 
 	/** Preguntas visibles sueltas de test acertadas al menos una vez, por oposición. */
+	/**
+	 * Preguntas visibles sueltas de test acertadas al menos una vez, por oposición. El total se
+	 * suma de las públicas (en caché, comunes a todos) y de las de las empresas a las que el
+	 * usuario tiene acceso; los aciertos solo recorren las preguntas que el usuario ha acertado.
+	 */
 	private List<ProgresoOposicion> oposiciones(long usuario) {
+		Map<Long, Long> acertadas = new HashMap<>();
 		VisibilidadPreguntas v = VisibilidadPreguntas.para(usuario).sueltas().soloTest(false);
-		return jdbc.sql("""
-				SELECT o.id, o.titulo, COUNT(DISTINCT p.id) AS total,
-				       COUNT(DISTINCT a.pregunta_id) AS acertadas
+		jdbc.sql("""
+				SELECT t.oposicion_id, COUNT(DISTINCT p.id) AS acertadas
+				  FROM (SELECT DISTINCT pv.pregunta_id FROM respuesta_usuario r
+				          JOIN pregunta_version pv ON pv.id = r.pregunta_version_id
+				         WHERE r.usuario_id = :usuario AND r.acierto) a
+				  JOIN pregunta p ON p.id = a.pregunta_id
+				  JOIN pregunta_tema pt ON pt.pregunta_id = p.id
+				  JOIN tema t ON t.id = pt.tema_id AND t.eliminado = 0
+				 WHERE\s""" + v.where() + """
+
+				 GROUP BY t.oposicion_id""").params(v.parametros()).param("usuario", usuario)
+				.query((rs, i) -> Map.entry(rs.getLong(1), rs.getLong(2))).list()
+				.forEach(e -> acertadas.put(e.getKey(), e.getValue()));
+		if (acertadas.isEmpty()) {
+			return List.of();
+		}
+		Map<Long, Total> totales = new HashMap<>(totalesPublicos.get("publicas", clave -> totales(VisibilidadPreguntas.publicas())));
+		List<Long> empresas = accesoEmpresas.accesibles(usuario);
+		if (!empresas.isEmpty()) {
+			VisibilidadPreguntas deEmpresas = VisibilidadPreguntas.para(usuario).sueltas().soloTest(false);
+			String where = deEmpresas.where() + " AND p.visibilidad_id <> :visibilidadPublica";
+			totalesDe(where, deEmpresas.parametros()).forEach((id, tot) -> totales.merge(id, tot,
+					(a, b) -> new Total(a.titulo(), a.preguntas() + b.preguntas())));
+		}
+		return acertadas.entrySet().stream().filter(e -> totales.containsKey(e.getKey())).map(e -> {
+			Total tot = totales.get(e.getKey());
+			double porcentaje = BigDecimal.valueOf(e.getValue() * 100.0 / tot.preguntas()).setScale(2, RoundingMode.HALF_UP)
+					.doubleValue();
+			return new ProgresoOposicion(e.getKey(), tot.titulo(), e.getValue(), tot.preguntas(), porcentaje);
+		}).sorted(java.util.Comparator.comparing((ProgresoOposicion o) -> -o.porcentaje()).thenComparing(ProgresoOposicion::titulo))
+				.toList();
+	}
+
+	private Map<Long, Total> totales(VisibilidadPreguntas v) {
+		VisibilidadPreguntas sueltas = v.sueltas().soloTest(false);
+		return totalesDe(sueltas.where(), sueltas.parametros());
+	}
+
+	private Map<Long, Total> totalesDe(String where, Map<String, Object> parametros) {
+		Map<Long, Total> mapa = new HashMap<>();
+		jdbc.sql("""
+				SELECT o.id, o.titulo, COUNT(DISTINCT p.id) AS total
 				  FROM pregunta p
 				  JOIN pregunta_tema pt ON pt.pregunta_id = p.id
 				  JOIN tema t ON t.id = pt.tema_id AND t.eliminado = 0
 				  JOIN oposicion o ON o.id = t.oposicion_id AND o.eliminado = 0
-				  LEFT JOIN (SELECT DISTINCT pv.pregunta_id FROM respuesta_usuario r
-				               JOIN pregunta_version pv ON pv.id = r.pregunta_version_id
-				              WHERE r.usuario_id = :usuario AND r.acierto) a ON a.pregunta_id = p.id
-				 WHERE\s""" + v.where() + """
+				 WHERE\s""" + where + """
 
-				 GROUP BY o.id, o.titulo
-				HAVING acertadas > 0
-				 ORDER BY acertadas / total DESC, o.titulo""").params(v.parametros()).param("usuario", usuario)
-				.query((rs, i) -> {
-					long acertadas = rs.getLong("acertadas");
-					long total = rs.getLong("total");
-					double porcentaje = BigDecimal.valueOf(acertadas * 100.0 / total).setScale(2, RoundingMode.HALF_UP)
-							.doubleValue();
-					return new ProgresoOposicion(rs.getLong("id"), rs.getString("titulo"), acertadas, total, porcentaje);
-				}).list();
+				 GROUP BY o.id, o.titulo""").params(parametros)
+				.query((rs, i) -> Map.entry(rs.getLong(1), new Total(rs.getString(2), rs.getLong(3)))).list()
+				.forEach(e -> mapa.put(e.getKey(), e.getValue()));
+		return mapa;
 	}
 
 	private static ZoneId zona(String zona) {

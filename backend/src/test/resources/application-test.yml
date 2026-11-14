@@ -4,9 +4,13 @@ opo:
     acceso-desarrollo-habilitado: false
   estadisticas:
     minimo-usuarios-media: 3
+    # Sin caché de medias: las pruebas comprueban el valor recién calculado
+    minutos-cache-media: 0
   dificultad:
     # Pocas respuestas bastan en las pruebas; la tarea nocturna no se programa
     minimo-respuestas: 4
+    cron: "-"
+  retencion:
     cron: "-"
   limites:
     # Solo LimitesTest los activa: el resto de pruebas hacen muchas peticiones desde la misma IP
