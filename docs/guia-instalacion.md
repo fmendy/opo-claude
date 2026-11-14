@@ -5,8 +5,8 @@ Cómo poner en marcha la aplicación en tres entornos:
 | Entorno | Para qué | Perfil | Datos | Acceso |
 |---|---|---|---|---|
 | **Local** | Desarrollar y probar en tu equipo | `dev` | Demostración (se cargan solos) | Botones de usuarios de prueba, sin Telegram |
-| **Preproducción** | Probar una versión antes de publicarla, con la configuración de producción | `prod` | Demostración (`OPO_DATOS_DEMO=true`), sin datos personales | Telegram con un bot propio de pruebas |
-| **Producción** | Servicio real | `prod` | Los que cargue la administración | Telegram |
+| **Preproducción** | Probar una versión antes de publicarla, con la configuración de producción | `prod` | Contenido inicial (`OPO_DATOS_DEMO=true`), sin datos personales | Telegram con un bot propio de pruebas |
+| **Producción** | Servicio real | `prod` | Contenido inicial (`OPO_DATOS_DEMO=true`, opcional) y lo que cargue la administración | Telegram |
 
 Cómo mantener la aplicación una vez instalada (actualizaciones, copias, vigilancia, incidentes)
 está en el [manual de operación](manual-operacion.md).
@@ -125,7 +125,7 @@ cp .env.example .env.pre && chmod 600 .env.pre
 ```bash
 OPO_URL_FRONTEND=https://pre.tu-dominio
 OPO_PUERTO_WEB=8100                       # distinto del de producción
-OPO_DATOS_DEMO=true                       # contenido de demostración, sin datos personales
+OPO_DATOS_DEMO=true                       # contenido inicial, sin datos personales ni usuarios de prueba
 OPO_TELEGRAM_BOT=tu_bot_pre_bot           # un bot distinto del de producción
 OPO_TELEGRAM_TOKEN=...
 OPO_TELEGRAM_MODO=WEBHOOK
@@ -179,7 +179,7 @@ openssl rand -hex 32         # OPO_TELEGRAM_SECRETO_WEBHOOK
 | `OPO_TELEGRAM_MODO` | Sí | `WEBHOOK` |
 | `OPO_TELEGRAM_URL_WEBHOOK` | Sí | `https://tu-dominio/api/v1/telegram/webhook` |
 | `OPO_TELEGRAM_SECRETO_WEBHOOK` | Sí | Hexadecimal aleatorio |
-| `OPO_DATOS_DEMO` | No | `false` (nunca `true` en producción) |
+| `OPO_DATOS_DEMO` | No | `true` carga el contenido inicial: seis oposiciones con temario y convocatoria, 676 preguntas verificadas, cuatro exámenes oficiales y diez plantillas de simulacro. Solo crea lo que falte; no crea usuarios de prueba |
 | `OPO_VERSION_POLITICA` | No | Fecha de la versión vigente de la política; subirla obliga a aceptarla de nuevo |
 | `OPO_RETENCION_*_DIAS`, `OPO_LIMITES_*` | No | Plazos de conservación y límites de peticiones (manual de operación) |
 
@@ -220,9 +220,11 @@ docker compose -f docker-compose.yml logs backend | grep -i "administrador"
    `/admin`.
 2. Quita `OPO_ADMIN_NICK` de `.env` y aplica con `docker compose -f docker-compose.yml up -d`.
 3. Comprueba «Entrar con Telegram» desde otro navegador: el bot responde y la web entra.
-4. Carga el contenido: oposiciones, temario, convocatorias, normas, categorías y enlaces de
-   interés desde la administración; preguntas desde el editor o con importaciones; exámenes
-   oficiales desde «Exámenes».
+4. Carga el contenido: con `OPO_DATOS_DEMO=true` en el primer arranque se crean las seis
+   oposiciones (cinco del INAP y el Cuerpo Técnico de Hacienda) con su temario, convocatoria,
+   preguntas verificadas, exámenes oficiales y plantillas de simulacro. El resto se mantiene desde la
+   administración (oposiciones, convocatorias, normas, categorías, enlaces de interés y exámenes
+   oficiales) y con el editor o las importaciones (preguntas).
 5. Programa las copias de seguridad (manual de operación, apartado 2).
 
 ## 5. Lista de comprobación antes de publicar

@@ -39,7 +39,7 @@ services:
       OPO_URL_FRONTEND: ${OPO_URL_FRONTEND:-http://localhost:8000}
       OPO_CORS_ORIGENES: ${OPO_URL_FRONTEND:-http://localhost:8000}
       OPO_ADMIN_NICK: ${OPO_ADMIN_NICK:-}
-      # Solo preproducción: carga los datos de demostración (oposiciones, temario, preguntas, exámenes)
+      # true: carga el contenido inicial (oposiciones, temario, preguntas, exámenes, plantillas)
       OPO_DATOSDEMO_HABILITADO: ${OPO_DATOS_DEMO:-false}
       OPO_TELEGRAM_TOKEN: ${OPO_TELEGRAM_TOKEN:-}
       OPO_TELEGRAM_BOT: ${OPO_TELEGRAM_BOT:-oposiciones_web_bot}

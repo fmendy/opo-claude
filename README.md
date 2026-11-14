@@ -50,11 +50,23 @@ docker compose up --build
 `dev`; en producción la ruta no existe (404). En producción el bot usa webhook: define `OPO_TELEGRAM_MODO=WEBHOOK`,
 `OPO_TELEGRAM_URL_WEBHOOK` (HTTPS público) y `OPO_TELEGRAM_SECRETO_WEBHOOK`.
 
-**Datos de demostración (perfil `dev`):** al arrancar se cargan, si faltan, cinco oposiciones de la Administración
-General del Estado (Auxiliar C2, Administrativo C1, Gestión A2, Técnicos Auxiliares de Informática C1 y Gestión de
-Sistemas e Informática A2) con su temario oficial completo (221 temas) y la convocatoria de ingreso libre de 2025
-(BOE-A-2025-26262: plazas, plazos, fases y enlaces), 11 normas, 8 categorías y 176 preguntas. Las 162 preguntas con
-fundamento legal se han comprobado contra el texto consolidado del BOE y enlazan al artículo exacto. Fuente:
+**Contenido inicial (perfil `dev`, o `OPO_DATOS_DEMO=true` en preproducción y producción):** al arrancar se
+cargan, si faltan:
+
+- Cinco oposiciones de la Administración General del Estado (Auxiliar C2, Administrativo C1, Gestión A2, Técnicos
+  Auxiliares de Informática C1 y Gestión de Sistemas e Informática A2) con su temario oficial (221 temas), la
+  convocatoria de 2025 (BOE-A-2025-26262) y los ejercicios del INAP del 23 de mayo de 2026 con la plantilla definitiva.
+- El **Cuerpo Técnico de Hacienda** (A2) con su programa completo (87 temas en cuatro bloques), la convocatoria de la
+  AEAT de 2025 (BOE-A-2025-27149: 446 plazas de acceso libre) y los dos primeros ejercicios de 11 de abril de 2026,
+  con la plantilla definitiva: turno libre (96 preguntas válidas) y promoción interna, acceso R (98).
+- 22 normas, 16 categorías y 676 preguntas propias: 176 de las oposiciones del INAP y 500 del Cuerpo Técnico de
+  Hacienda (204 de Derecho civil, 91 de Derecho mercantil, 84 de Derecho constitucional y administrativo, 71 de la Ley
+  General Tributaria y 50 de Economía). Cada pregunta con fundamento legal cita literalmente el artículo vigente que la
+  respalda (comprobado contra el texto consolidado de la API de datos abiertos del BOE) y enlaza a él.
+- Diez plantillas públicas de simulacro que sortean preguntas en cada intento (por ejemplo, el primer ejercicio del
+  Cuerpo Técnico de Hacienda con 100 preguntas, o tests de Constitución, Derecho administrativo y empleo público).
+
+Los usuarios de prueba (`demo-admin`…) solo se crean si además existe el acceso de desarrollo. Fuente:
 `backend/src/main/resources/demo/datos-demostracion.json`.
 
 **Administrador:** los administradores solo se crean desde el backend. Con `OPO_ADMIN_NICK=admin` en `.env`,
@@ -214,6 +226,7 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Preguntas obsoletas | — | Marca `obsoleta` (con motivo) que pone el autor o un administrador desde el editor cuando la respuesta se basa en normativa no vigente (además de la revisión de vigencia automática, que solo avisa). Dejan de salir en la práctica, el repaso, las plantillas, los exámenes aleatorios y los recuentos, pero siguen en el examen oficial al que pertenecen con el aviso «Normativa no vigente» (web y PDF). Se puede deshacer | Los exámenes oficiales se conservan tal como fueron |
 | Pruebas de extremo a extremo | Playwright | `frontend/e2e` (`npm run e2e`) contra la pila de desarrollo (`docker compose up`): necesitan los usuarios de prueba del perfil `dev`. Recorren la práctica y un examen sin cuenta, el catálogo y la ficha de oposiciones, el pie, un examen en modo estudio de un opositor, la empresa, el contacto hasta la bandeja de administración, los enlaces de interés, el acceso denegado a administración, que la cabecera quepa y la vista de móvil. En local usan el Edge instalado (sin descargar navegadores); en CI, el trabajo `e2e` levanta la pila con Docker y usa Chromium. Cada papel entra una vez por ejecución por el límite de 10 accesos por minuto | No se ejecutan contra producción (no hay acceso sin Telegram) |
 | Documentación | manual de operación | `docs/manual-operacion.md` (despliegue con `-f docker-compose.yml`, HTTPS y IP real detrás de un proxy, primer administrador, Telegram por webhook, actualizaciones, copias con `mysqldump`, vigilancia, tareas nocturnas, límites, secretos e incidentes) y `docs/guia-usuario.md`, guía por papel con capturas generada con Playwright (`npm run guia`), descargable en PDF desde el pie; además guía de instalación (local, preproducción, producción), guía de desarrollo e informe de pruebas. En preproducción, `OPO_DATOS_DEMO=true` carga el contenido de demostración con el perfil `prod` | Una sola fuente para la guía en Markdown y en PDF; capturas reales y repetibles |
+| Contenido inicial | — | Oposiciones, temarios, convocatorias, normas, categorías, preguntas, exámenes oficiales y plantillas cargados por `DatosDemostracion` desde un JSON idempotente. Además de las oposiciones del INAP, el Cuerpo Técnico de Hacienda: programa del BOE-A-2025-27149, 500 preguntas propias redactadas a partir del material oficial de apoyo de la AEAT (con permiso de uso) y verificadas contra el texto consolidado vigente de cada norma, y los primeros ejercicios de 2026 (turno libre y promoción interna) sin las preguntas anuladas. Las preguntas de Economía no citan norma: llevan una explicación. Se puede cargar en producción con `OPO_DATOS_DEMO=true`, que ya no crea los usuarios de prueba | Que los usuarios tengan material para estudiar desde el primer día |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
 

@@ -157,9 +157,6 @@ En cada grupo:
 - Ves los **resultados** del grupo y de cada alumno, solo con las preguntas de tu empresa y desde que el alumno entró.
 - Activas, si quieres, un **ranking** para los alumnos.
 
-![Un grupo: alumnos, exámenes asignados y resultados.](capturas/20-grupo.jpg)
-*Un grupo: alumnos, exámenes asignados y resultados.*
-
 Las **preguntas y categorías propias** de la empresa se crean desde su página de preguntas: pueden ser solo para la empresa y sus alumnos o públicas para todos.
 
 ## Administración

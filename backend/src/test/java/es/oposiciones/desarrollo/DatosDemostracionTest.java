@@ -21,7 +21,7 @@ import es.oposiciones.PruebaIntegracion;
  * sola vez aunque se ejecute de nuevo, cada pregunta enlaza al artículo del BOE y los
  * exámenes oficiales del INAP reproducen el cuestionario original.
  */
-@TestPropertySource(properties = "opo.datos-demo.habilitado=true")
+@TestPropertySource(properties = { "opo.datos-demo.habilitado=true", "opo.seguridad.acceso-desarrollo-habilitado=true" })
 class DatosDemostracionTest extends PruebaIntegracion {
 
 	@Autowired
@@ -95,6 +95,23 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		mvc.perform(get("/api/v1/oposiciones/{id}/convocatorias", auxiliar))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].plazasConvocadas").value(1700));
+
+		// Cuerpo Técnico de Hacienda: programa completo, banco propio, primer ejercicio oficial y plantillas
+		long hacienda = contar("SELECT id FROM oposicion WHERE titulo = 'Cuerpo Técnico de Hacienda'");
+		assertThat(contar("SELECT COUNT(*) FROM tema WHERE oposicion_id = " + hacienda)).isEqualTo(87);
+		mvc.perform(get("/api/v1/oposiciones/{id}/ficha", hacienda))
+				.andExpect(jsonPath("$.convocatorias[0].plazasConvocadas").value(446))
+				.andExpect(jsonPath("$.examenes[*].numPreguntas").value(org.hamcrest.Matchers.containsInAnyOrder(96, 98)))
+				.andExpect(jsonPath("$.preguntas").value(org.hamcrest.Matchers.greaterThanOrEqualTo(450)));
+		assertThat(contar("""
+				SELECT COUNT(DISTINCT p.id) FROM pregunta p JOIN pregunta_categoria pc ON pc.pregunta_id = p.id
+				  JOIN categoria c ON c.id = pc.categoria_id WHERE c.nombre = 'Derecho civil'""")).isGreaterThanOrEqualTo(200);
+		assertThat(contar("SELECT COUNT(*) FROM plantilla_examen WHERE autor_id = 1 AND visibilidad_id = 3 AND aleatoria = 1"))
+				.isGreaterThanOrEqualTo(10);
+		long simulacro = contar("SELECT id FROM plantilla_examen WHERE titulo = 'Simulacro Cuerpo Técnico de Hacienda: primer ejercicio'");
+		mvc.perform(get("/api/v1/plantillas/{id}/preguntas", simulacro))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.preguntas.length()").value(100));
 	}
 
 	@Test
