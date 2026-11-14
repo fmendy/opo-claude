@@ -109,8 +109,10 @@ function FormularioCategoria({ categoria }: { categoria?: Categoria }) {
     },
   })
   const eliminar = useMutation({
-    mutationFn: async () =>
-      exigir(await api.DELETE('/api/v1/admin/enlaces/categorias/{id}', { params: { path: { id: categoria!.id! }, query: { version: categoria!.version } } })),
+    mutationFn: async () => {
+      const r = await api.DELETE('/api/v1/admin/enlaces/categorias/{id}', { params: { path: { id: categoria!.id! }, query: { version: categoria!.version } } })
+      if (r.error !== undefined) exigir(r)
+    },
     onSuccess: refrescar,
   })
   return (
@@ -148,8 +150,10 @@ function FichaEnlace({ enlace: e, categorias }: { enlace: Enlace; categorias: Ca
   const refrescar = useRefrescar()
   const [editando, setEditando] = useState(false)
   const eliminar = useMutation({
-    mutationFn: async () =>
-      exigir(await api.DELETE('/api/v1/admin/enlaces/{id}', { params: { path: { id: e.id! }, query: { version: e.version } } })),
+    mutationFn: async () => {
+      const r = await api.DELETE('/api/v1/admin/enlaces/{id}', { params: { path: { id: e.id! }, query: { version: e.version } } })
+      if (r.error !== undefined) exigir(r)
+    },
     onSuccess: refrescar,
   })
   if (editando) return <FormularioEnlace enlace={e} categorias={categorias} cerrar={() => setEditando(false)} />

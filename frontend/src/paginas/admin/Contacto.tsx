@@ -65,8 +65,11 @@ function FichaMensaje({ mensaje: m }: { mensaje: Mensaje }) {
   const cliente = useQueryClient()
   const [nota, setNota] = useState('')
   const atender = useMutation({
-    mutationFn: async () =>
-      exigir(await api.POST('/api/v1/admin/contacto/{id}/atender', { params: { path: { id: m.id! } }, body: { nota: nota.trim() || undefined } })),
+    mutationFn: async () => {
+      // 204 sin cuerpo: solo hay que comprobar el error
+      const r = await api.POST('/api/v1/admin/contacto/{id}/atender', { params: { path: { id: m.id! } }, body: { nota: nota.trim() || undefined } })
+      if (r.error !== undefined) exigir(r)
+    },
     onSuccess: () => void cliente.invalidateQueries({ queryKey: ['admin', 'contacto'] }),
   })
   const remitente = [m.nombre, m.nick ? `@${m.nick}` : null].filter(Boolean).join(' · ') || t('adminContacto.anonimo')
