@@ -1195,6 +1195,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/solicitudes-retirada/pregunta/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Enunciado de una pregunta pública para el formulario de retirada */
+        get: operations["preguntaReclamable"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/repaso/hoy": {
         parameters: {
             query?: never;
@@ -3223,6 +3240,11 @@ export interface components {
         };
         PeticionMotivo: {
             motivo: string;
+        };
+        PreguntaReclamable: {
+            /** Format: int64 */
+            id?: number;
+            enunciado?: string;
         };
         DiaRepaso: {
             /** Format: date */
@@ -6180,6 +6202,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["CategoriaDto"];
+                };
+            };
+        };
+    };
+    preguntaReclamable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreguntaReclamable"];
                 };
             };
         };

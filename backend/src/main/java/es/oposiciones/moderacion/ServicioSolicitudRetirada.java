@@ -83,6 +83,13 @@ public class ServicioSolicitudRetirada {
 			Instant fechaResolucion) {
 	}
 
+	/**
+	 * @param id        pregunta
+	 * @param enunciado enunciado actual (sin opciones ni respuesta)
+	 */
+	public record PreguntaReclamable(long id, String enunciado) {
+	}
+
 	private final SolicitudRetiradaRepositorio solicitudes;
 	private final PreguntaRepositorio preguntas;
 	private final ApplicationEventPublisher eventos;
@@ -103,6 +110,25 @@ public class ServicioSolicitudRetirada {
 	}
 
 	/**
+	 * Para mostrar en el formulario la pregunta de la que se viene, sin opciones ni respuesta.
+	 *
+	 * @param id pregunta pública y activa (o en revisión)
+	 * @return su enunciado
+	 */
+	@Transactional(readOnly = true)
+	public PreguntaReclamable reclamable(long id) {
+		Pregunta p = publica(id);
+		return new PreguntaReclamable(p.getId(), p.getVersionActual().getEnunciado());
+	}
+
+	private Pregunta publica(long id) {
+		return preguntas.findById(id)
+				.filter(x -> x.getVisibilidad() == Visibilidad.PUBLICA && x.getVersionActual() != null)
+				.filter(x -> x.getEstado() == EstadoPregunta.ACTIVA || x.getEstado() == EstadoPregunta.EN_REVISION)
+				.orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", id));
+	}
+
+	/**
 	 * Formulario público (también sin cuenta).
 	 *
 	 * @param p datos de la solicitud
@@ -110,10 +136,7 @@ public class ServicioSolicitudRetirada {
 	 */
 	@Transactional
 	public long solicitar(PeticionSolicitud p) {
-		Pregunta pregunta = preguntas.findById(p.preguntaId())
-				.filter(x -> x.getVisibilidad() == Visibilidad.PUBLICA)
-				.filter(x -> x.getEstado() == EstadoPregunta.ACTIVA || x.getEstado() == EstadoPregunta.EN_REVISION)
-				.orElseThrow(() -> ErrorNegocio.noEncontrado("pregunta", p.preguntaId()));
+		Pregunta pregunta = publica(p.preguntaId());
 		SolicitudRetirada s = new SolicitudRetirada(pregunta.getId(), TextoSeguro.exigir(p.nombre(), "nombre"),
 				p.email().strip(), p.relacion(), TextoSeguro.exigir(p.obra(), "obra"),
 				TextoSeguro.exigir(p.descripcion(), "descripcion"));

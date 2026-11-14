@@ -38,6 +38,12 @@ class SolicitudRetiradaTest extends PruebaIntegracion {
 				.andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
 		long pregunta = ((Number) JsonPath.read(json, "$.id")).longValue();
 
+		// El formulario muestra el enunciado (sin sesión), nunca de una pregunta que no sea pública
+		mvc.perform(get("/api/v1/solicitudes-retirada/pregunta/" + pregunta))
+				.andExpect(jsonPath("$.enunciado").value("Pregunta copiada de un libro " + s))
+				.andExpect(jsonPath("$.opciones").doesNotExist());
+		mvc.perform(get("/api/v1/solicitudes-retirada/pregunta/999999999")).andExpect(status().isNotFound());
+
 		// Validaciones del formulario (sin sesión)
 		solicitar(pregunta, "editorial@ejemplo.es", false).andExpect(status().isBadRequest());
 		solicitar(pregunta, "no-es-un-email", true).andExpect(status().isBadRequest());

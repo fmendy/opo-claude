@@ -83,6 +83,7 @@ public class ConfiguracionSeguridad {
 						.requestMatchers(HttpMethod.POST, "/api/v1/telegram/webhook").permitAll()
 						// Solicitud de retirada por derechos de autor: formulario público (limitado por IP)
 						.requestMatchers(HttpMethod.POST, "/api/v1/solicitudes-retirada").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/solicitudes-retirada/pregunta/*").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/error").permitAll()
 						.anyRequest().authenticated())

@@ -21,10 +21,13 @@ describe('Derechos de autor', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('envía la solicitud pública con la pregunta del enlace', async () => {
+    vi.spyOn(cliente.api, 'GET').mockResolvedValue(ok({ id: 42, enunciado: '¿Quién sanciona las leyes?' }))
     const post = vi.spyOn(cliente.api, 'POST').mockResolvedValue(ok({ id: 9 }, 201))
     pintar(<SolicitudRetirada />, '/retirada?pregunta=42')
 
-    expect(screen.getByRole('spinbutton', { name: 'Número de la pregunta' })).toHaveValue(42)
+    // Se ve el enunciado de la pregunta, ni su número ni un campo para cambiarla
+    expect(await screen.findByText('¿Quién sanciona las leyes?')).toBeInTheDocument()
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
     await userEvent.type(screen.getByRole('textbox', { name: 'Tu nombre o el de la entidad' }), 'Editorial Sol')
     await userEvent.type(screen.getByRole('textbox', { name: 'Email de contacto' }), 'legal@sol.es')
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Tu relación con la obra' }), 'REPRESENTANTE')
@@ -47,6 +50,12 @@ describe('Derechos de autor', () => {
       },
     })
     expect(await screen.findByText(/Hemos recibido la solicitud nº 9/)).toBeInTheDocument()
+  })
+
+  it('sin pregunta explica cómo llegar desde la práctica', () => {
+    pintar(<SolicitudRetirada />, '/retirada')
+    expect(screen.getByText(/ábrela al practicar/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Enviar solicitud' })).not.toBeInTheDocument()
   })
 
   it('el administrador acepta una solicitud y retira la pregunta', async () => {

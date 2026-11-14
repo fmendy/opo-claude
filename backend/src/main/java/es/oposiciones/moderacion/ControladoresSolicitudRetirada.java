@@ -49,6 +49,16 @@ public final class ControladoresSolicitudRetirada {
 		}
 
 		/**
+		 * @param id pregunta
+		 * @return su enunciado, para mostrarlo en el formulario
+		 */
+		@GetMapping("/pregunta/{id}")
+		@Operation(operationId = "preguntaReclamable", summary = "Enunciado de una pregunta pública para el formulario de retirada")
+		public ServicioSolicitudRetirada.PreguntaReclamable pregunta(@PathVariable long id) {
+			return servicio.reclamable(id);
+		}
+
+		/**
 		 * @param peticion datos de la solicitud
 		 * @return 201 con el número de la solicitud
 		 */

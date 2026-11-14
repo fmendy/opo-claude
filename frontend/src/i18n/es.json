@@ -1120,8 +1120,7 @@
     "enlacePregunta": "¿Esta pregunta reproduce una obra tuya? Solicita su retirada",
     "titulo": "Solicitud de retirada por derechos de autor",
     "explicacion": "Si una pregunta reproduce una obra de la que tienes los derechos (o representas a quien los tiene), cuéntanoslo. No hace falta tener cuenta. La revisaremos y, si procede, la retiraremos.",
-    "pregunta": "Número de la pregunta",
-    "ayudaPregunta": "Viene rellenado si llegas desde el enlace que hay bajo cada pregunta al practicar.",
+    "pregunta": "Pregunta",
     "nombre": "Tu nombre o el de la entidad",
     "email": "Email de contacto",
     "ayudaEmail": "Solo lo usaremos para responder a esta solicitud.",
@@ -1136,7 +1135,10 @@
     "privacidad": "Tus datos solo se usan para tramitar esta solicitud y se conservan como justificación de la decisión.",
     "enviar": "Enviar solicitud",
     "enviada": "Solicitud enviada",
-    "enviadaTexto": "Hemos recibido la solicitud nº {{id}}. La revisaremos y te escribiremos al email que has indicado."
+    "enviadaTexto": "Hemos recibido la solicitud nº {{id}}. La revisaremos y te escribiremos al email que has indicado.",
+    "comoLlegar": "Para pedir la retirada de una pregunta, ábrela al practicar y pulsa el enlace «¿Esta pregunta reproduce una obra tuya?» que hay debajo. Así sabremos exactamente de qué pregunta se trata.",
+    "noDisponible": "Esa pregunta ya no está disponible: puede que se haya retirado. Si ves otra que reproduzca tu obra, usa el enlace que hay bajo ella.",
+    "irPracticar": "Ir a practicar"
   },
   "adminRetiradas": {
     "titulo": "Derechos de autor",
