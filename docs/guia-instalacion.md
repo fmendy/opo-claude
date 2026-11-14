@@ -178,7 +178,7 @@ openssl rand -hex 32         # OPO_TELEGRAM_SECRETO_WEBHOOK
 | `OPO_TELEGRAM_MODO` | Sí | `WEBHOOK` |
 | `OPO_TELEGRAM_URL_WEBHOOK` | Sí | `https://tu-dominio/api/v1/telegram/webhook` |
 | `OPO_TELEGRAM_SECRETO_WEBHOOK` | Sí | Hexadecimal aleatorio |
-| `OPO_DATOS_DEMO` | No | `true` carga el contenido inicial: seis oposiciones con temario y convocatoria, 733 preguntas verificadas, cuatro exámenes oficiales y diez plantillas de simulacro. Solo crea lo que falte; no crea usuarios de prueba |
+| `OPO_DATOS_DEMO` | No | `true` carga el contenido inicial: seis oposiciones con temario y convocatoria, 932 preguntas verificadas, cuatro exámenes oficiales y doce plantillas de simulacro. Solo crea lo que falte; no crea usuarios de prueba |
 | `OPO_VERSION_POLITICA` | No | Fecha de la versión vigente de la política; subirla obliga a aceptarla de nuevo |
 | `OPO_RETENCION_*_DIAS`, `OPO_LIMITES_*` | No | Plazos de conservación y límites de peticiones (manual de operación) |
 

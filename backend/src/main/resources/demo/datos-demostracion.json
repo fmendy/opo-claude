@@ -131,6 +131,48 @@
    "titulo": "Ley de 16 de diciembre de 1954 sobre hipoteca mobiliaria y prenda sin desplazamiento de posesión",
    "boe": "BOE-A-1954-15448",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1954-15448"
+  },
+  {
+   "clave": "LIRPF",
+   "titulo": "Ley 35/2006, de 28 de noviembre, del Impuesto sobre la Renta de las Personas Físicas",
+   "boe": "BOE-A-2006-20764",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+  },
+  {
+   "clave": "LIVA",
+   "titulo": "Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido",
+   "boe": "BOE-A-1992-28740",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+  },
+  {
+   "clave": "LIS",
+   "titulo": "Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades",
+   "boe": "BOE-A-2014-12328",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328"
+  },
+  {
+   "clave": "LITP",
+   "titulo": "Texto refundido de la Ley del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados (Real Decreto Legislativo 1/1993)",
+   "boe": "BOE-A-1993-25359",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359"
+  },
+  {
+   "clave": "LISD",
+   "titulo": "Ley 29/1987, de 18 de diciembre, del Impuesto sobre Sucesiones y Donaciones",
+   "boe": "BOE-A-1987-28141",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141"
+  },
+  {
+   "clave": "LIP",
+   "titulo": "Ley 19/1991, de 6 de junio, del Impuesto sobre el Patrimonio",
+   "boe": "BOE-A-1991-14392",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392"
+  },
+  {
+   "clave": "LTPP",
+   "titulo": "Ley 8/1989, de 13 de abril, de Tasas y Precios Públicos",
+   "boe": "BOE-A-1989-8508",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508"
   }
  ],
  "categorias": [
@@ -1121,6 +1163,25 @@
     [
      "CTH",
      86
+    ]
+   ]
+  },
+  {
+   "nombre": "Contabilidad y matemática financiera",
+   "descripcion": "Plan General de Contabilidad, operaciones societarias, capitalización, rentas y préstamos.",
+   "materias": [],
+   "temas": [
+    [
+     "CTH",
+     46
+    ],
+    [
+     "CTH",
+     47
+    ],
+    [
+     "CTH",
+     48
     ]
    ]
   }
@@ -18923,6 +18984,581 @@
   },
   {
    "tipo": "TEST",
+   "enunciado": "Cuando el cumplimiento de la condición depende de la exclusiva voluntad del deudor, la obligación condicional es:",
+   "opciones": [
+    "Nula",
+    "Válida y exigible",
+    "Anulable a instancia del acreedor",
+    "Válida, pero sin intereses"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1115 del Código Civil: «Cuando el cumplimiento de la condición dependa de la exclusiva voluntad del deudor, la obligación condicional será nula».",
+   "norma": "CC",
+   "articulo": "art. 1115",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1115"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A efectos de las obligaciones a plazo, se entiende por día cierto:",
+   "opciones": [
+    "Aquel que necesariamente ha de venir, aunque se ignore cuándo",
+    "Aquel cuya fecha consta en el contrato",
+    "Aquel que puede llegar o no",
+    "El último día hábil del mes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1125 del Código Civil: «Entiéndese por día cierto aquel que necesariamente ha de venir, aunque se ignore cuándo».",
+   "norma": "CC",
+   "articulo": "art. 1125",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1125"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Cuando en una obligación se designa un término, se presume establecido:",
+   "opciones": [
+    "En beneficio de acreedor y deudor, salvo que resulte otra cosa",
+    "En beneficio exclusivo del deudor",
+    "En beneficio exclusivo del acreedor",
+    "En beneficio de terceros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1127 del Código Civil: «se presume establecido en beneficio de acreedor y deudor».",
+   "norma": "CC",
+   "articulo": "art. 1127",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1127"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Cuando el plazo de una obligación ha quedado a voluntad del deudor:",
+   "opciones": [
+    "Los Tribunales fijan su duración",
+    "El deudor puede no cumplir nunca",
+    "La obligación es nula",
+    "El acreedor fija el plazo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1128 del Código Civil: «También fijarán los Tribunales la duración del plazo cuando éste haya quedado a voluntad del deudor».",
+   "norma": "CC",
+   "articulo": "art. 1128",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1128"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El deudor pierde el derecho a utilizar el plazo, entre otros supuestos:",
+   "opciones": [
+    "Cuando, después de contraída la obligación, resulte insolvente, salvo que garantice la deuda",
+    "Cuando cambia de domicilio",
+    "Cuando contrae nuevas deudas",
+    "Cuando fallece el acreedor"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1129 del Código Civil: «Cuando, después de contraída la obligación, resulte insolvente, salvo que garantice la deuda».",
+   "norma": "CC",
+   "articulo": "art. 1129",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1129"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Si el plazo de una obligación está señalado por días a contar desde uno determinado:",
+   "opciones": [
+    "Ese día queda excluido del cómputo, que empieza el día siguiente",
+    "Ese día se incluye en el cómputo",
+    "Solo se cuentan los días hábiles",
+    "El cómputo empieza a la semana siguiente"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1130 del Código Civil: «Si el plazo de la obligación está señalado por días a contar desde uno determinado, quedará éste excluido del cómputo, que deberá empezar en el día siguiente».",
+   "norma": "CC",
+   "articulo": "art. 1130",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1130"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En las obligaciones alternativas, la elección de la prestación corresponde:",
+   "opciones": [
+    "Al deudor, salvo que expresamente se haya concedido al acreedor",
+    "Al acreedor en todo caso",
+    "Al juez",
+    "A ambos de común acuerdo necesariamente"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1132 del Código Civil: «La elección corresponde al deudor, a menos que expresamente se hubiese concedido al acreedor».",
+   "norma": "CC",
+   "articulo": "art. 1132",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1132"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El pago debe hacerse:",
+   "opciones": [
+    "A la persona en cuyo favor está constituida la obligación o a otra autorizada para recibirlo en su nombre",
+    "A cualquier familiar del acreedor",
+    "Al notario en todo caso",
+    "A quien elija el deudor"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1162 del Código Civil: «El pago deberá hacerse a la persona en cuyo favor estuviese constituida la obligación, o a otra autorizada para recibirla en su nombre».",
+   "norma": "CC",
+   "articulo": "art. 1162",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1162"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El pago hecho de buena fe a quien estaba en posesión del crédito:",
+   "opciones": [
+    "Libera al deudor",
+    "No libera al deudor",
+    "Libera al deudor solo si el acreedor lo ratifica",
+    "Es nulo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1164 del Código Civil: «El pago hecho de buena fe al que estuviere en posesión del crédito, liberará al deudor».",
+   "norma": "CC",
+   "articulo": "art. 1164",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1164"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El deudor de una cosa:",
+   "opciones": [
+    "No puede obligar al acreedor a recibir otra diferente, aunque sea de igual o mayor valor",
+    "Puede entregar otra de mayor valor",
+    "Puede entregar otra de igual valor",
+    "Puede pagar su valor en dinero"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1166 del Código Civil: «El deudor de una cosa no puede obligar a su acreedor a que reciba otra diferente, aun cuando fuere de igual o mayor valor que la debida».",
+   "norma": "CC",
+   "articulo": "art. 1166",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1166"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Si la deuda produce interés, el pago no puede imputarse al capital:",
+   "opciones": [
+    "Mientras no estén cubiertos los intereses",
+    "Salvo que lo decida el deudor",
+    "En ningún caso",
+    "Hasta que venza la deuda"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1173 del Código Civil: «Si la deuda produce interés, no podrá estimarse hecho el pago por cuenta del capital mientras no estén cubiertos los intereses».",
+   "norma": "CC",
+   "articulo": "art. 1173",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1173"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La obligación de entregar una cosa determinada se extingue si esta se pierde o destruye:",
+   "opciones": [
+    "Sin culpa del deudor y antes de que este se haya constituido en mora",
+    "En cualquier caso",
+    "Aunque medie culpa del deudor",
+    "Después de la mora del deudor"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1182 del Código Civil: «Quedará extinguida la obligación que consista en entregar una cosa determinada cuando ésta se perdiere o destruyere sin culpa del deudor y antes de haberse éste constituido en mora».",
+   "norma": "CC",
+   "articulo": "art. 1182",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1182"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La condonación de la deuda:",
+   "opciones": [
+    "Puede hacerse expresa o tácitamente",
+    "Solo puede hacerse por escrito",
+    "Solo puede hacerse ante notario",
+    "Requiere autorización judicial"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1187 del Código Civil: «La condonación podrá hacerse expresa o tácitamente».",
+   "norma": "CC",
+   "articulo": "art. 1187",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1187"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para que una obligación quede extinguida por otra que la sustituya (novación extintiva) es preciso:",
+   "opciones": [
+    "Que así se declare terminantemente o que la antigua y la nueva sean de todo punto incompatibles",
+    "Que lo apruebe el juez",
+    "Que transcurra un año",
+    "Que se otorgue escritura pública"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1204 del Código Civil: «Para que una obligación quede extinguida por otra que la sustituya, es preciso que así se declare terminantemente, o que la antigua y la nueva sean de todo punto incompatibles».",
+   "norma": "CC",
+   "articulo": "art. 1204",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1204"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La novación que consiste en sustituir un nuevo deudor en lugar del primitivo:",
+   "opciones": [
+    "Puede hacerse sin conocimiento del deudor primitivo, pero no sin el consentimiento del acreedor",
+    "Requiere el consentimiento del deudor primitivo",
+    "No requiere el consentimiento del acreedor",
+    "Está prohibida"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1205 del Código Civil: «puede hacerse sin el conocimiento de éste, pero no sin el consentimiento del acreedor».",
+   "norma": "CC",
+   "articulo": "art. 1205",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1205"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La subrogación de un tercero en los derechos del acreedor:",
+   "opciones": [
+    "No puede presumirse fuera de los casos expresamente mencionados en el Código Civil",
+    "Se presume siempre que un tercero paga",
+    "Requiere siempre sentencia judicial",
+    "Está prohibida"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1209 del Código Civil: «La subrogación de un tercero en los derechos del acreedor no puede presumirse fuera de los casos expresamente mencionados en este Código».",
+   "norma": "CC",
+   "articulo": "art. 1209",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1209"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El deudor que paga al acreedor originario antes de tener conocimiento de la cesión del crédito:",
+   "opciones": [
+    "Queda libre de la obligación",
+    "Debe pagar de nuevo al cesionario",
+    "Queda obligado solidariamente",
+    "Pierde el derecho a oponer excepciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1527 del Código Civil: «El deudor que antes de tener conocimiento de la cesión satisfaga al acreedor quedará libre de la obligación».",
+   "norma": "CC",
+   "articulo": "art. 1527",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1527"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El retracto legal es el derecho de:",
+   "opciones": [
+    "Subrogarse, con las mismas condiciones, en lugar del que adquiere una cosa por compra o dación en pago",
+    "Recuperar la cosa vendida pagando su precio, pactado en el contrato",
+    "Resolver la compraventa por incumplimiento",
+    "Adquirir preferentemente cualquier cosa del vecino"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1521 del Código Civil: «El retracto legal es el derecho de subrogarse, con las mismas condiciones estipuladas en el contrato, en lugar del que adquiere una cosa por compra o dación en pago».",
+   "norma": "CC",
+   "articulo": "art. 1521",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1521"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El derecho de retracto legal solo puede ejercitarse dentro de:",
+   "opciones": [
+    "Nueve días desde la inscripción en el Registro o, en su defecto, desde que el retrayente conoció la venta",
+    "Treinta días desde la venta",
+    "Cuatro años desde la venta",
+    "Un año desde la inscripción"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1524 del Código Civil: «No podrá ejercitarse el derecho de retracto legal sino dentro de nueve días, contados desde la inscripción en el Registro».",
+   "norma": "CC",
+   "articulo": "art. 1524",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1524"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Cuando concurren el retracto de comuneros y el de colindantes:",
+   "opciones": [
+    "El retracto de comuneros excluye el de colindantes",
+    "El de colindantes excluye el de comuneros",
+    "Se reparten la cosa por mitad",
+    "Prevalece el que se ejercite antes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1524 del Código Civil: «El retracto de comuneros excluye el de colindantes».",
+   "norma": "CC",
+   "articulo": "art. 1524",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1524"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el arrendamiento de obras o servicios, una de las partes se obliga:",
+   "opciones": [
+    "A ejecutar una obra o prestar un servicio por precio cierto",
+    "A ceder el uso de una cosa por tiempo determinado",
+    "A entregar una cosa a cambio de otra",
+    "A custodiar una cosa gratuitamente"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1544 del Código Civil: «En el arrendamiento de obras o servicios, una de las partes se obliga a ejecutar una obra o a prestar a la otra un servicio por precio cierto».",
+   "norma": "CC",
+   "articulo": "art. 1544",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1544"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el Código Civil, el arrendatario está obligado, entre otras cosas, a:",
+   "opciones": [
+    "Usar la cosa arrendada como un diligente padre de familia, destinándola al uso pactado",
+    "Pagar el IBI del inmueble",
+    "Realizar todas las reparaciones necesarias",
+    "Asegurar la cosa a su nombre"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1555 del Código Civil: «A usar de la cosa arrendada como un diligente padre de familia, destinándola al uso pactado».",
+   "norma": "CC",
+   "articulo": "art. 1555",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1555"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Hay tácita reconducción en el arrendamiento del Código Civil cuando, al terminar el contrato, el arrendatario permanece disfrutando la cosa con aquiescencia del arrendador durante:",
+   "opciones": [
+    "Quince días",
+    "Un mes",
+    "Tres meses",
+    "Un año"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     7
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1566 del Código Civil: «Si al terminar el contrato, permanece el arrendatario disfrutando quince días de la cosa arrendada con aquiescencia del arrendador, se entiende que hay tácita reconducción».",
+   "norma": "CC",
+   "articulo": "art. 1566",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1566"
+  },
+  {
+   "tipo": "TEST",
    "enunciado": "Los derechos de uso y habitación:",
    "opciones": [
     "No se pueden arrendar ni traspasar a otro por ninguna clase de título",
@@ -21968,6 +22604,2112 @@
   },
   {
    "tipo": "TEST",
+   "enunciado": "Las personas físicas, salvo que estén obligadas a relacionarse electrónicamente:",
+   "opciones": [
+    "Pueden elegir en todo momento si se comunican con las Administraciones por medios electrónicos o no",
+    "Deben relacionarse siempre por medios electrónicos",
+    "Deben relacionarse siempre en papel",
+    "Solo pueden cambiar de medio una vez al año"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho administrativo"
+   ],
+   "temas": [
+    [
+     "CTH",
+     41
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 14 de la Ley 39/2015, del Procedimiento Administrativo Común: «Las personas físicas podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, salvo que estén obligadas».",
+   "norma": "L39",
+   "articulo": "art. 14",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a14"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están obligados en todo caso a relacionarse electrónicamente con las Administraciones Públicas, entre otros:",
+   "opciones": [
+    "Las personas jurídicas y las entidades sin personalidad jurídica",
+    "Todas las personas físicas mayores de edad",
+    "Los menores de edad",
+    "Los extranjeros no residentes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho administrativo"
+   ],
+   "temas": [
+    [
+     "CTH",
+     41
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 14 de la Ley 39/2015, del Procedimiento Administrativo Común: «Las personas jurídicas. b) Las entidades sin personalidad jurídica».",
+   "norma": "L39",
+   "articulo": "art. 14",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a14"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según la Ley 39/2015, cada Administración dispondrá de:",
+   "opciones": [
+    "Un Registro Electrónico General en el que se asienta todo documento presentado o recibido en cualquier órgano",
+    "Un registro en papel por cada ministerio",
+    "Un registro único para todas las Administraciones",
+    "Un registro solo de salida"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho administrativo"
+   ],
+   "temas": [
+    [
+     "CTH",
+     41
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 16 de la Ley 39/2015, del Procedimiento Administrativo Común: «Cada Administración dispondrá de un Registro Electrónico General, en el que se hará el correspondiente asiento de todo documento que sea presentado o que se reciba en cualquier órgano administrativo».",
+   "norma": "L39",
+   "articulo": "art. 16",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a16"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Es un derecho de los obligados tributarios reconocido en el artículo 34 de la Ley General Tributaria:",
+   "opciones": [
+    "Ser informado y asistido por la Administración tributaria sobre sus derechos y obligaciones",
+    "No ser objeto de inspección",
+    "Elegir el inspector que le comprueba",
+    "No presentar declaraciones si no tiene deuda"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     54
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 34 de la Ley General Tributaria: «Derecho a ser informado y asistido por la Administración tributaria sobre el ejercicio de sus derechos y el cumplimiento de sus obligaciones tributarias».",
+   "norma": "LGT",
+   "articulo": "art. 34",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a34"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son responsables solidarios de la deuda tributaria, alcanzando su responsabilidad también a la sanción:",
+   "opciones": [
+    "Quienes sean causantes o colaboren activamente en la realización de una infracción tributaria",
+    "Los administradores de sociedades que cesen en su actividad",
+    "Los adquirentes de bienes afectos a la deuda",
+    "Los asesores fiscales en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     54
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 42 de la Ley General Tributaria: «Las que sean causantes o colaboren activamente en la realización de una infracción tributaria. Su responsabilidad también se extenderá a la sanción».",
+   "norma": "LGT",
+   "articulo": "art. 42",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a42"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los obligados tributarios con capacidad de obrar pueden actuar por medio de representante, que:",
+   "opciones": [
+    "Puede ser un asesor fiscal",
+    "Debe ser abogado",
+    "Debe ser un familiar",
+    "Debe estar inscrito en el Registro Mercantil"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     54
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 46 de la Ley General Tributaria: «Los obligados tributarios con capacidad de obrar podrán actuar por medio de representante, que podrá ser un asesor fiscal».",
+   "norma": "LGT",
+   "articulo": "art. 46",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a46"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el Plan General de Contabilidad, el principio de devengo implica que los efectos de las transacciones se registran:",
+   "opciones": [
+    "Cuando ocurren, imputándose al ejercicio al que afectan, con independencia de la fecha de pago o cobro",
+    "Cuando se cobran o se pagan",
+    "Al final del ejercicio en todo caso",
+    "Cuando lo decida la junta general"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     46
+    ]
+   ],
+   "explicacion": "El principio de devengo exige imputar ingresos y gastos al ejercicio en que se producen los hechos económicos, no al del cobro o pago."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El principio de prudencia del Plan General de Contabilidad exige que:",
+   "opciones": [
+    "Solo se contabilicen los beneficios obtenidos a la fecha de cierre, mientras que los riesgos se tienen en cuenta en cuanto se conozcan",
+    "Se contabilicen todos los beneficios esperados",
+    "Se valoren todos los activos a valor de mercado",
+    "Se eliminen las amortizaciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     46
+    ]
+   ],
+   "explicacion": "La prudencia lleva a reconocer solo los beneficios realizados al cierre y a considerar los riesgos y pérdidas en cuanto se conocen."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el balance, el patrimonio neto está formado por:",
+   "opciones": [
+    "Los fondos propios, los ajustes por cambios de valor y las subvenciones, donaciones y legados recibidos",
+    "Las deudas a largo plazo",
+    "El activo corriente menos el pasivo corriente",
+    "Las provisiones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     46
+    ]
+   ],
+   "explicacion": "Según el PGC, el patrimonio neto es la parte residual de los activos una vez deducidos los pasivos y comprende esas tres agrupaciones."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La regularización de existencias al cierre del ejercicio tiene por objeto:",
+   "opciones": [
+    "Reflejar en la cuenta de resultados la variación entre las existencias iniciales y finales",
+    "Calcular el IVA del ejercicio",
+    "Amortizar el inmovilizado",
+    "Distribuir el resultado"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     46
+    ]
+   ],
+   "explicacion": "La variación de existencias corrige las compras para obtener el consumo real del ejercicio."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La amortización contable de un elemento del inmovilizado refleja:",
+   "opciones": [
+    "La depreciación sistemática que sufre el elemento durante su vida útil",
+    "El pago de la deuda que financió su compra",
+    "El aumento de valor del elemento",
+    "El coste de su reparación"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     46
+    ]
+   ],
+   "explicacion": "La amortización distribuye el coste del activo depreciable a lo largo de su vida útil."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la constitución de una sociedad anónima, la parte del capital suscrito y no desembolsado se registra contablemente como:",
+   "opciones": [
+    "Un saldo deudor que minora el capital (accionistas por desembolsos no exigidos)",
+    "Un ingreso del ejercicio",
+    "Una reserva voluntaria",
+    "Una deuda a corto plazo de la sociedad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     47
+    ]
+   ],
+   "explicacion": "Los desembolsos pendientes figuran con signo negativo en los fondos propios hasta que se exigen; una vez exigidos, se registran como crédito frente a los socios."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la distribución del beneficio de una sociedad anónima, antes de repartir dividendos debe dotarse:",
+   "opciones": [
+    "La reserva legal, en la cuantía exigida por la ley",
+    "Una reserva estatutaria en todo caso",
+    "Un fondo de amortización",
+    "Una provisión por impuestos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     47
+    ]
+   ],
+   "explicacion": "La Ley de Sociedades de Capital obliga a destinar el 10 % del beneficio a reserva legal hasta que alcance, al menos, el 20 % del capital social."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una reducción de capital para devolver aportaciones a los socios produce:",
+   "opciones": [
+    "Una disminución del patrimonio neto y una salida de recursos de la sociedad",
+    "Un aumento del patrimonio neto",
+    "Un beneficio contable",
+    "Ningún efecto patrimonial"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     47
+    ]
+   ],
+   "explicacion": "Al devolver aportaciones, la sociedad entrega recursos a los socios y reduce sus fondos propios en la misma cuantía."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la capitalización simple, los intereses de cada período se calculan:",
+   "opciones": [
+    "Siempre sobre el capital inicial",
+    "Sobre el capital inicial más los intereses acumulados",
+    "Sobre el capital final",
+    "Sobre la media de los capitales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "En capitalización simple los intereses no se acumulan al capital: I = C0 · i · n."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la capitalización compuesta, el capital final de C0 euros a un tipo i durante n períodos es:",
+   "opciones": [
+    "C0 · (1 + i)^n",
+    "C0 · (1 + i · n)",
+    "C0 · i · n",
+    "C0 / (1 + i)^n"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "En capitalización compuesta los intereses de cada período se suman al capital y generan nuevos intereses."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Un capital de 1.000 euros colocado al 5 % anual en capitalización simple durante 3 años genera unos intereses de:",
+   "opciones": [
+    "150 euros",
+    "157,63 euros",
+    "50 euros",
+    "1.150 euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "I = C0 · i · n = 1.000 · 0,05 · 3 = 150 euros (el montante sería 1.150 euros)."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Un capital de 1.000 euros colocado al 10 % anual en capitalización compuesta durante 2 años alcanza un montante de:",
+   "opciones": [
+    "1.210 euros",
+    "1.200 euros",
+    "1.100 euros",
+    "1.221 euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "Cn = 1.000 · (1,10)² = 1.210 euros."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El tipo de interés efectivo anual equivalente a un tipo nominal del 12 % con capitalización mensual es:",
+   "opciones": [
+    "Superior al 12 %",
+    "Igual al 12 %",
+    "Inferior al 12 %",
+    "Del 1 %"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "TAE = (1 + 0,12/12)^12 − 1 ≈ 12,68 %: al capitalizar con más frecuencia, el tipo efectivo supera al nominal."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En un préstamo amortizable por el sistema francés, las cuotas (términos amortizativos):",
+   "opciones": [
+    "Son constantes, con intereses decrecientes y amortización de capital creciente",
+    "Son decrecientes, con amortización de capital constante",
+    "Solo incluyen intereses hasta el último período",
+    "Son crecientes en progresión geométrica"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "En el método francés la anualidad es constante; al reducirse el capital pendiente, cada cuota lleva menos intereses y más amortización."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En un préstamo por el sistema de cuotas de amortización constantes (método lineal):",
+   "opciones": [
+    "La parte de capital amortizada es igual en cada período y la cuota total decrece",
+    "La cuota total es constante",
+    "Solo se pagan intereses hasta el vencimiento",
+    "La cuota total crece"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "Se amortiza cada período C0/n; los intereses, calculados sobre un capital pendiente decreciente, disminuyen, y con ellos la cuota."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El valor actual de una renta es:",
+   "opciones": [
+    "La suma de los valores actualizados de todos sus términos en el momento inicial",
+    "La suma aritmética de sus términos",
+    "El valor del último término",
+    "Los intereses que genera"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "Se actualiza cada término al origen con la ley financiera pactada y se suman."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una renta en la que los términos se pagan al principio de cada período se denomina:",
+   "opciones": [
+    "Prepagable",
+    "Pospagable",
+    "Diferida",
+    "Perpetua"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "En la renta prepagable cada término vence al inicio del período; en la pospagable, al final."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El valor actual de una renta perpetua pospagable de término constante C, al tipo i, es:",
+   "opciones": [
+    "C / i",
+    "C · i",
+    "C · (1 + i)",
+    "C / (1 + i)"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Contabilidad y matemática financiera"
+   ],
+   "temas": [
+    [
+     "CTH",
+     48
+    ]
+   ],
+   "explicacion": "Al tender el número de términos a infinito, el valor actual de la renta pospagable constante converge a C/i."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La rentabilidad esperada de una inversión que no supera el coste de los recursos que la financian:",
+   "opciones": [
+    "Destruye valor para la empresa",
+    "Crea valor para la empresa",
+    "Es indiferente en todo caso",
+    "Aumenta siempre la rentabilidad financiera"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     30
+    ]
+   ],
+   "explicacion": "Para crear valor, la rentabilidad de la inversión debe superar el coste de su financiación."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La renta disponible de los hogares se obtiene a partir de su renta:",
+   "opciones": [
+    "Restando los impuestos directos y las cotizaciones sociales y sumando las transferencias recibidas",
+    "Sumando los impuestos indirectos",
+    "Restando el consumo",
+    "Sumando las amortizaciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     19
+    ]
+   ],
+   "explicacion": "La renta disponible es la que los hogares pueden destinar a consumo o ahorro tras impuestos y transferencias."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La política monetaria contractiva tiende a:",
+   "opciones": [
+    "Elevar los tipos de interés y reducir la demanda agregada",
+    "Reducir los tipos de interés",
+    "Aumentar el gasto público",
+    "Reducir los impuestos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     20
+    ]
+   ],
+   "explicacion": "Al reducir la oferta monetaria o encarecer el dinero, sube el tipo de interés y se frenan inversión y consumo."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Si la elasticidad renta de la demanda de un bien es mayor que uno, el bien es:",
+   "opciones": [
+    "De lujo",
+    "Inferior",
+    "De primera necesidad",
+    "Giffen"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     23
+    ]
+   ],
+   "explicacion": "Los bienes de lujo tienen elasticidad renta superior a la unidad: su demanda crece más que proporcionalmente con la renta."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A largo plazo, en un mercado de competencia perfecta, las empresas obtienen:",
+   "opciones": [
+    "Beneficios extraordinarios nulos",
+    "Beneficios extraordinarios positivos",
+    "Pérdidas permanentes",
+    "Beneficios de monopolio"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     25
+    ]
+   ],
+   "explicacion": "La libre entrada y salida lleva el precio al mínimo del coste medio a largo plazo, eliminando los beneficios extraordinarios."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre la Renta de las Personas Físicas es un tributo de carácter:",
+   "opciones": [
+    "Personal y directo",
+    "Real e indirecto",
+    "Personal e indirecto",
+    "Real y directo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del IRPF: «El Impuesto sobre la Renta de las Personas Físicas es un tributo de carácter personal y directo».",
+   "norma": "LIRPF",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El IRPF grava la renta de las personas físicas según los principios de:",
+   "opciones": [
+    "Igualdad, generalidad y progresividad",
+    "Proporcionalidad y neutralidad",
+    "Capacidad contributiva y beneficio",
+    "Territorialidad y residencia exclusivamente"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del IRPF: «grava, según los principios de igualdad, generalidad y progresividad, la renta de las personas físicas».",
+   "norma": "LIRPF",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Constituye el objeto del IRPF:",
+   "opciones": [
+    "La renta del contribuyente: la totalidad de sus rendimientos, ganancias y pérdidas patrimoniales y las imputaciones de renta",
+    "Solo los rendimientos del trabajo",
+    "El patrimonio neto del contribuyente",
+    "El consumo de bienes y servicios"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 2 de la Ley del IRPF: «Constituye el objeto de este Impuesto la renta del contribuyente, entendida como la totalidad de sus rendimientos, ganancias y pérdidas patrimoniales y las imputaciones de renta que se establezcan por la ley».",
+   "norma": "LIRPF",
+   "articulo": "art. 2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a2"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El hecho imponible del IRPF es:",
+   "opciones": [
+    "La obtención de renta por el contribuyente",
+    "La titularidad de un patrimonio",
+    "La adquisición de bienes por herencia",
+    "La realización de actividades económicas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 6 de la Ley del IRPF: «Constituye el hecho imponible la obtención de renta por el contribuyente».",
+   "norma": "LIRPF",
+   "articulo": "art. 6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a6"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el artículo 6 de la Ley del IRPF, NO es un componente de la renta del contribuyente:",
+   "opciones": [
+    "Las herencias recibidas",
+    "Los rendimientos del capital",
+    "Las ganancias y pérdidas patrimoniales",
+    "Los rendimientos de actividades económicas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 6 de la Ley del IRPF: «Los rendimientos del trabajo. b) Los rendimientos del capital. c) Los rendimientos de las actividades económicas. d) Las ganancias y pérdidas patrimoniales».",
+   "norma": "LIRPF",
+   "articulo": "art. 6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a6"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son contribuyentes por el IRPF:",
+   "opciones": [
+    "Las personas físicas que tengan su residencia habitual en territorio español",
+    "Todas las personas físicas que obtengan rentas en España",
+    "Las personas jurídicas residentes",
+    "Las herencias yacentes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 8 de la Ley del IRPF: «Las personas físicas que tengan su residencia habitual en territorio español».",
+   "norma": "LIRPF",
+   "articulo": "art. 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a8"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Se entiende que una persona tiene su residencia habitual en territorio español, entre otras circunstancias, cuando permanece en él durante el año natural:",
+   "opciones": [
+    "Más de 183 días",
+    "Más de 90 días",
+    "Más de 120 días",
+    "Más de 365 días"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 9 de la Ley del IRPF: «Que permanezca más de 183 días, durante el año natural, en territorio español».",
+   "norma": "LIRPF",
+   "articulo": "art. 9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a9"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para determinar el período de permanencia en territorio español a efectos de residencia, las ausencias esporádicas:",
+   "opciones": [
+    "Se computan, salvo que el contribuyente acredite su residencia fiscal en otro país",
+    "No se computan nunca",
+    "Se computan solo si superan treinta días",
+    "Solo se computan para los funcionarios en el extranjero"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 9 de la Ley del IRPF: «se computarán las ausencias esporádicas, salvo que el contribuyente acredite su residencia fiscal en otro país».",
+   "norma": "LIRPF",
+   "articulo": "art. 9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a9"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el IRPF, los rendimientos del trabajo se atribuyen:",
+   "opciones": [
+    "Exclusivamente a quien haya generado el derecho a su percepción",
+    "Por mitad a cada cónyuge en régimen de gananciales",
+    "Al titular de la cuenta donde se cobran",
+    "Al cabeza de familia"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 11 de la Ley del IRPF: «Los rendimientos del trabajo se atribuirán exclusivamente a quien haya generado el derecho a su percepción».",
+   "norma": "LIRPF",
+   "articulo": "art. 11",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a11"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La renta se entiende obtenida por los contribuyentes en función de su origen o fuente:",
+   "opciones": [
+    "Cualquiera que sea el régimen económico del matrimonio",
+    "Salvo que el régimen sea de gananciales",
+    "Solo si el contribuyente es soltero",
+    "Según lo que pacten los cónyuges"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 11 de la Ley del IRPF: «La renta se entenderá obtenida por los contribuyentes en función del origen o fuente de aquélla, cualquiera que sea, en su caso, el régimen económico del matrimonio».",
+   "norma": "LIRPF",
+   "articulo": "art. 11",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a11"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, el IRPF se devenga:",
+   "opciones": [
+    "El 31 de diciembre de cada año",
+    "El 1 de enero de cada año",
+    "El 30 de junio de cada año",
+    "En el momento de obtener cada renta"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 12 de la Ley del IRPF: «El período impositivo será el año natural. 2. El Impuesto se devengará el 31 de diciembre de cada año».",
+   "norma": "LIRPF",
+   "articulo": "art. 12",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a12"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, los rendimientos del trabajo y del capital se imputan al período impositivo:",
+   "opciones": [
+    "En que sean exigibles por su perceptor",
+    "En que se cobren efectivamente",
+    "En que se devengue la obligación del pagador",
+    "Que elija el contribuyente"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 14 de la Ley del IRPF: «Los rendimientos del trabajo y del capital se imputarán al período impositivo en que sean exigibles por su perceptor».",
+   "norma": "LIRPF",
+   "articulo": "art. 14",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a14"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Se consideran rendimientos íntegros del trabajo:",
+   "opciones": [
+    "Todas las contraprestaciones o utilidades, dinerarias o en especie, derivadas del trabajo personal o de la relación laboral o estatutaria",
+    "Solo los sueldos y salarios en dinero",
+    "Los ingresos de una actividad profesional por cuenta propia",
+    "Los intereses de cuentas bancarias"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 17 de la Ley del IRPF: «Se considerarán rendimientos íntegros del trabajo todas las contraprestaciones o utilidades, cualquiera que sea su denominación o naturaleza, dinerarias o en especie, que deriven, directa o indirectamente, del trabajo personal o de la relación laboral o estatutaria».",
+   "norma": "LIRPF",
+   "articulo": "art. 17",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a17"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Es gasto deducible de los rendimientos del trabajo:",
+   "opciones": [
+    "Las cotizaciones a la Seguridad Social o a mutualidades generales obligatorias de funcionarios",
+    "Las primas de un seguro de vida",
+    "Los gastos de vestuario",
+    "Las cuotas a cualquier asociación"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 19 de la Ley del IRPF: «Las cotizaciones a la Seguridad Social o a mutualidades generales obligatorias de funcionarios».",
+   "norma": "LIRPF",
+   "articulo": "art. 19",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a19"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los gastos de defensa jurídica derivados de litigios con el empleador son deducibles de los rendimientos del trabajo con el límite anual de:",
+   "opciones": [
+    "300 euros",
+    "500 euros",
+    "1.000 euros",
+    "2.000 euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 19 de la Ley del IRPF: «con el límite de 300 euros anuales».",
+   "norma": "LIRPF",
+   "articulo": "art. 19",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a19"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son rendimientos de actividades económicas los que suponen por parte del contribuyente:",
+   "opciones": [
+    "La ordenación por cuenta propia de medios de producción y de recursos humanos, o de uno de ambos, para intervenir en la producción o distribución de bienes o servicios",
+    "La percepción de un salario",
+    "La cesión de capitales a terceros",
+    "El arrendamiento de un inmueble sin empleado"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 27 de la Ley del IRPF: «supongan por parte del contribuyente la ordenación por cuenta propia de medios de producción y de recursos humanos o de uno de ambos, con la finalidad de intervenir en la producción o distribución de bienes o servicios».",
+   "norma": "LIRPF",
+   "articulo": "art. 27",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a27"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, los rendimientos de actividades económicas se determinan por el método de:",
+   "opciones": [
+    "Estimación directa, en sus modalidades normal y simplificada",
+    "Estimación objetiva",
+    "Estimación indirecta",
+    "Módulos en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 30 de la Ley del IRPF: «La determinación de los rendimientos de actividades económicas se efectuará, con carácter general, por el método de estimación directa, admitiendo dos modalidades, la normal y la simplificada».",
+   "norma": "LIRPF",
+   "articulo": "art. 30",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a30"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son ganancias y pérdidas patrimoniales en el IRPF:",
+   "opciones": [
+    "Las variaciones en el valor del patrimonio que se pongan de manifiesto con ocasión de cualquier alteración en su composición, salvo que la ley las califique como rendimientos",
+    "Cualquier ingreso del contribuyente",
+    "Las revalorizaciones de bienes sin transmitirlos",
+    "Los rendimientos del capital mobiliario"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 33 de la Ley del IRPF: «Son ganancias y pérdidas patrimoniales las variaciones en el valor del patrimonio del contribuyente que se pongan de manifiesto con ocasión de cualquier alteración en la composición de aquél, salvo que por esta Ley se califiquen como rendimientos».",
+   "norma": "LIRPF",
+   "articulo": "art. 33",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a33"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Pueden excluirse de gravamen en el IRPF las ganancias patrimoniales obtenidas por la transmisión de la vivienda habitual cuando:",
+   "opciones": [
+    "El importe total obtenido se reinvierte en la adquisición de una nueva vivienda habitual",
+    "El contribuyente la ha poseído más de un año",
+    "El comprador es un familiar",
+    "La vivienda está en una comunidad autónoma de régimen común"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 38 de la Ley del IRPF: «Podrán excluirse de gravamen las ganancias patrimoniales obtenidas por la transmisión de la vivienda habitual del contribuyente, siempre que el importe total obtenido por la transmisión se reinvierta en la adquisición de una nueva vivienda habitual».",
+   "norma": "LIRPF",
+   "articulo": "art. 38",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a38"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Constituyen rentas en especie:",
+   "opciones": [
+    "La utilización, consumo u obtención, para fines particulares, de bienes, derechos o servicios gratuitamente o por precio inferior al de mercado",
+    "Las retribuciones en dinero",
+    "Las dietas de viaje exentas",
+    "Las indemnizaciones por despido"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 42 de la Ley del IRPF: «Constituyen rentas en especie la utilización, consumo u obtención, para fines particulares, de bienes, derechos o servicios de forma gratuita o por precio inferior al normal de mercado».",
+   "norma": "LIRPF",
+   "articulo": "art. 42",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a42"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A efectos del cálculo del IRPF, las rentas del contribuyente se clasifican en:",
+   "opciones": [
+    "Renta general y renta del ahorro",
+    "Renta regular e irregular",
+    "Renta interior y exterior",
+    "Renta de trabajo y renta de capital"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 44 de la Ley del IRPF: «las rentas del contribuyente se clasificarán, según proceda, como renta general o como renta del ahorro».",
+   "norma": "LIRPF",
+   "articulo": "art. 44",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a44"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el IRPF, la base imponible se divide en:",
+   "opciones": [
+    "Base imponible general y base imponible del ahorro",
+    "Base imponible estatal y autonómica",
+    "Base imponible regular e irregular",
+    "Base imponible de trabajo y de capital"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 47 de la Ley del IRPF: «la base imponible se dividirá en dos partes: a) La base imponible general. b) La base imponible del ahorro».",
+   "norma": "LIRPF",
+   "articulo": "art. 47",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a47"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El saldo negativo de ganancias y pérdidas patrimoniales de la base general puede compensarse con el saldo positivo de rendimientos e imputaciones de renta del mismo período con el límite del:",
+   "opciones": [
+    "25 por ciento de dicho saldo positivo",
+    "10 por ciento",
+    "50 por ciento",
+    "100 por ciento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 48 de la Ley del IRPF: «con el límite del 25 por ciento de dicho saldo positivo».",
+   "norma": "LIRPF",
+   "articulo": "art. 48",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a48"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El mínimo personal y familiar del IRPF es:",
+   "opciones": [
+    "La parte de la base liquidable que, por destinarse a necesidades básicas personales y familiares, no tributa",
+    "Una deducción en la cuota por hijos",
+    "El importe mínimo para estar obligado a declarar",
+    "Una reducción por aportaciones a planes de pensiones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 56 de la Ley del IRPF: «El mínimo personal y familiar constituye la parte de la base liquidable que, por destinarse a satisfacer las necesidades básicas personales y familiares del contribuyente, no se somete a tributación por este Impuesto».",
+   "norma": "LIRPF",
+   "articulo": "art. 56",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a56"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, el mínimo del contribuyente en el IRPF es de:",
+   "opciones": [
+    "5.550 euros anuales",
+    "2.400 euros anuales",
+    "4.000 euros anuales",
+    "1.150 euros anuales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 57 de la Ley del IRPF: «El mínimo del contribuyente será, con carácter general, de 5.550 euros anuales».",
+   "norma": "LIRPF",
+   "articulo": "art. 57",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a57"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Cuando el contribuyente tiene más de 65 años, el mínimo del contribuyente se incrementa en:",
+   "opciones": [
+    "1.150 euros anuales",
+    "1.400 euros anuales",
+    "2.400 euros anuales",
+    "5.550 euros anuales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 57 de la Ley del IRPF: «Cuando el contribuyente tenga una edad superior a 65 años, el mínimo se aumentará en 1.150 euros anuales».",
+   "norma": "LIRPF",
+   "articulo": "art. 57",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a57"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El mínimo por descendientes por el primer descendiente que da derecho a él es de:",
+   "opciones": [
+    "2.400 euros anuales",
+    "2.700 euros anuales",
+    "4.000 euros anuales",
+    "5.550 euros anuales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 58 de la Ley del IRPF: «2.400 euros anuales por el primero».",
+   "norma": "LIRPF",
+   "articulo": "art. 58",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a58"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Da derecho al mínimo por descendientes cada descendiente que conviva con el contribuyente, no tenga rentas anuales superiores a 8.000 euros y sea:",
+   "opciones": [
+    "Menor de veinticinco años o con discapacidad, cualquiera que sea su edad",
+    "Menor de dieciocho años",
+    "Menor de treinta años",
+    "Estudiante, cualquiera que sea su edad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 58 de la Ley del IRPF: «por cada uno de ellos menor de veinticinco años o con discapacidad cualquiera que sea su edad, siempre que conviva con el contribuyente y no tenga rentas anuales, excluidas las exentas, superiores a 8.000 euros».",
+   "norma": "LIRPF",
+   "articulo": "art. 58",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a58"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la tributación conjunta del IRPF:",
+   "opciones": [
+    "Nadie puede formar parte de dos unidades familiares al mismo tiempo",
+    "Los hijos pueden integrarse en la unidad familiar de ambos progenitores separados",
+    "Las parejas de hecho forman siempre unidad familiar sin hijos",
+    "Los hijos mayores de edad forman parte de la unidad familiar en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 82 de la Ley del IRPF: «Nadie podrá formar parte de dos unidades familiares al mismo tiempo».",
+   "norma": "LIRPF",
+   "articulo": "art. 82",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a82"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La determinación de los miembros de la unidad familiar a efectos del IRPF se hace atendiendo a la situación existente:",
+   "opciones": [
+    "El 31 de diciembre de cada año",
+    "El 1 de enero de cada año",
+    "En la fecha de presentación de la declaración",
+    "Durante la mayor parte del año"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 82 de la Ley del IRPF: «La determinación de los miembros de la unidad familiar se realizará atendiendo a la situación existente a 31 de diciembre de cada año».",
+   "norma": "LIRPF",
+   "articulo": "art. 82",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a82"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el IRPF, los pagos a cuenta pueden consistir en:",
+   "opciones": [
+    "Retenciones, ingresos a cuenta y pagos fraccionados",
+    "Solo retenciones",
+    "Retenciones y recargos",
+    "Autoliquidaciones complementarias"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 99 de la Ley del IRPF: «los pagos a cuenta que, en todo caso, tendrán la consideración de deuda tributaria, podrán consistir en: a) Retenciones. b) Ingresos a cuenta. c) Pagos fraccionados».",
+   "norma": "LIRPF",
+   "articulo": "art. 99",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a99"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el IRPF, los contribuyentes, al presentar su declaración:",
+   "opciones": [
+    "Deben determinar la deuda tributaria e ingresarla (autoliquidación)",
+    "Esperan a que la Administración practique la liquidación",
+    "Solo comunican sus datos",
+    "Solicitan la devolución en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 97 de la Ley del IRPF: «Los contribuyentes, al tiempo de presentar su declaración, deberán determinar la deuda tributaria correspondiente e ingresarla».",
+   "norma": "LIRPF",
+   "articulo": "art. 97",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a97"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre el Valor Añadido es un tributo:",
+   "opciones": [
+    "De naturaleza indirecta que recae sobre el consumo",
+    "De naturaleza directa que grava la renta",
+    "Directo que grava el patrimonio",
+    "Indirecto que grava solo las importaciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del IVA: «El Impuesto sobre el Valor Añadido es un tributo de naturaleza indirecta que recae sobre el consumo».",
+   "norma": "LIVA",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El IVA grava:",
+   "opciones": [
+    "Las entregas de bienes y prestaciones de servicios de empresarios o profesionales, las adquisiciones intracomunitarias y las importaciones de bienes",
+    "Solo las entregas de bienes entre particulares",
+    "Solo las importaciones",
+    "Las transmisiones patrimoniales entre particulares"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del IVA: «Las entregas de bienes y prestaciones de servicios efectuadas por empresarios o profesionales. b) Las adquisiciones intracomunitarias de bienes. c) Las importaciones de bienes».",
+   "norma": "LIVA",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A efectos del IVA, quedan excluidos del territorio de aplicación del impuesto por no estar comprendidos en la Unión Aduanera:",
+   "opciones": [
+    "Ceuta y Melilla",
+    "Las Islas Baleares",
+    "Las islas adyacentes",
+    "El mar territorial"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 3 de la Ley del IVA: «en el Reino de España, Ceuta y Melilla».",
+   "norma": "LIVA",
+   "articulo": "art. 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a3"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según la Ley del IVA, Canarias es, a efectos del impuesto:",
+   "opciones": [
+    "Un territorio excluido de la armonización de los impuestos sobre el volumen de negocios",
+    "Parte del territorio de aplicación del impuesto",
+    "Territorio de un tercer país a todos los efectos",
+    "Un territorio sujeto al tipo superreducido"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 3 de la Ley del IVA: «b) En el Reino de España, Canarias».",
+   "norma": "LIVA",
+   "articulo": "art. 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a3"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están sujetas al IVA las entregas de bienes y prestaciones de servicios realizadas en su ámbito espacial por empresarios o profesionales:",
+   "opciones": [
+    "A título oneroso, con carácter habitual u ocasional, en el desarrollo de su actividad",
+    "Solo a título gratuito",
+    "Solo con carácter habitual",
+    "Solo cuando el destinatario es otro empresario"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 4 de la Ley del IVA: «Estarán sujetas al impuesto las entregas de bienes y prestaciones de servicios realizadas en el ámbito espacial del impuesto por empresarios o profesionales a título oneroso, con carácter habitual u ocasional».",
+   "norma": "LIVA",
+   "articulo": "art. 4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a4"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "No está sujeta al IVA:",
+   "opciones": [
+    "La transmisión de un conjunto de elementos patrimoniales que constituyan una unidad económica autónoma en el transmitente",
+    "La venta de una maquinaria usada por un empresario",
+    "La prestación de un servicio de asesoría",
+    "La importación de bienes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 de la Ley del IVA: «La transmisión de un conjunto de elementos corporales y, en su caso, incorporales que, formando parte del patrimonio empresarial o profesional del sujeto pasivo, constituyan o sean susceptibles de constituir una unidad económica autónoma».",
+   "norma": "LIVA",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A efectos del IVA, se considera entrega de bienes:",
+   "opciones": [
+    "La transmisión del poder de disposición sobre bienes corporales",
+    "Cualquier operación que no sea una importación",
+    "La cesión de derechos de autor",
+    "La prestación de un servicio de transporte"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 8 de la Ley del IVA: «Se considerará entrega de bienes la transmisión del poder de disposición sobre bienes corporales».",
+   "norma": "LIVA",
+   "articulo": "art. 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a8"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A efectos del IVA, tienen la condición de bienes corporales:",
+   "opciones": [
+    "El gas, el calor, el frío y la energía eléctrica",
+    "Los derechos de propiedad intelectual",
+    "Los servicios de telecomunicaciones",
+    "Los créditos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 8 de la Ley del IVA: «tendrán la condición de bienes corporales el gas, el calor, el frío, la energía eléctrica».",
+   "norma": "LIVA",
+   "articulo": "art. 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a8"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A efectos del IVA, es prestación de servicios:",
+   "opciones": [
+    "Toda operación sujeta que no tenga la consideración de entrega, adquisición intracomunitaria o importación de bienes",
+    "Solo el trabajo personal por cuenta ajena",
+    "Solo los arrendamientos",
+    "Las entregas de bienes inmuebles"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 11 de la Ley del IVA: «se entenderá por prestación de servicios toda operación sujeta al citado tributo que, de acuerdo con esta Ley, no tenga la consideración de entrega, adquisición intracomunitaria o importación de bienes».",
+   "norma": "LIVA",
+   "articulo": "art. 11",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a11"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Se entiende por adquisición intracomunitaria de bienes:",
+   "opciones": [
+    "La obtención del poder de disposición sobre bienes muebles corporales transportados al territorio de aplicación del impuesto desde otro Estado miembro",
+    "La compra de bienes en un país no comunitario",
+    "La venta de bienes a otro Estado miembro",
+    "La importación de servicios"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 15 de la Ley del IVA: «La obtención del poder de disposición sobre bienes muebles corporales expedidos o transportados al territorio de aplicación del Impuesto, con destino al adquirente, desde otro Estado miembro».",
+   "norma": "LIVA",
+   "articulo": "art. 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a15"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las importaciones de bienes están sujetas al IVA:",
+   "opciones": [
+    "Cualquiera que sea el fin a que se destinen y la condición del importador",
+    "Solo si el importador es empresario",
+    "Solo si los bienes se destinan a la reventa",
+    "Solo si superan 150 euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 17 de la Ley del IVA: «Estarán sujetas al impuesto las importaciones de bienes, cualquiera que sea el fin a que se destinen y la condición del importador».",
+   "norma": "LIVA",
+   "articulo": "art. 17",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a17"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, el IVA se devenga en las entregas de bienes:",
+   "opciones": [
+    "Cuando tiene lugar su puesta a disposición del adquirente",
+    "Cuando se emite la factura",
+    "Cuando se cobra el precio",
+    "Al final del período de liquidación"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 75 de la Ley del IVA: «En las entregas de bienes, cuando tenga lugar su puesta a disposición del adquirente».",
+   "norma": "LIVA",
+   "articulo": "art. 75",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a75"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, el IVA se devenga en las prestaciones de servicios:",
+   "opciones": [
+    "Cuando se prestan, ejecutan o efectúan las operaciones gravadas",
+    "Cuando se firma el contrato",
+    "Cuando se paga la factura",
+    "El 31 de diciembre"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 75 de la Ley del IVA: «En las prestaciones de servicios, cuando se presten, ejecuten o efectúen las operaciones gravadas».",
+   "norma": "LIVA",
+   "articulo": "art. 75",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a75"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La base imponible del IVA está constituida, como regla general, por:",
+   "opciones": [
+    "El importe total de la contraprestación de las operaciones sujetas, procedente del destinatario o de terceros",
+    "El valor de mercado de los bienes",
+    "El coste de producción",
+    "El precio de adquisición más un margen legal"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 78 de la Ley del IVA: «La base imponible del impuesto estará constituida por el importe total de la contraprestación de las operaciones sujetas al mismo procedente del destinatario o de terceras personas».",
+   "norma": "LIVA",
+   "articulo": "art. 78",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a78"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, son sujetos pasivos del IVA en las operaciones interiores:",
+   "opciones": [
+    "Los empresarios o profesionales que realizan las entregas de bienes o prestan los servicios sujetos",
+    "Los consumidores finales",
+    "Los destinatarios de las operaciones en todo caso",
+    "Las administraciones públicas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 84 de la Ley del IVA: «Las personas físicas o jurídicas que tengan la condición de empresarios o profesionales y realicen las entregas de bienes o presten los servicios sujetos al Impuesto».",
+   "norma": "LIVA",
+   "articulo": "art. 84",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a84"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los sujetos pasivos del IVA deben repercutir el impuesto sobre el destinatario de la operación:",
+   "opciones": [
+    "Íntegramente, quedando este obligado a soportarlo",
+    "Solo si el destinatario es empresario",
+    "Por mitad",
+    "Solo si así lo pactan"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 88 de la Ley del IVA: «Los sujetos pasivos deberán repercutir íntegramente el importe del impuesto sobre aquel para quien se realice la operación gravada, quedando éste obligado a soportarlo».",
+   "norma": "LIVA",
+   "articulo": "art. 88",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a88"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El tipo impositivo general del IVA es del:",
+   "opciones": [
+    "21 por ciento",
+    "18 por ciento",
+    "10 por ciento",
+    "16 por ciento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 90 de la Ley del IVA: «El Impuesto se exigirá al tipo del 21 por ciento».",
+   "norma": "LIVA",
+   "articulo": "art. 90",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a90"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El tipo impositivo de IVA aplicable a cada operación es:",
+   "opciones": [
+    "El vigente en el momento del devengo",
+    "El vigente al emitir la factura",
+    "El vigente al cobrar",
+    "El vigente al presentar la declaración"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 90 de la Ley del IVA: «El tipo impositivo aplicable a cada operación será el vigente en el momento del devengo».",
+   "norma": "LIVA",
+   "articulo": "art. 90",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a90"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El tipo reducido general del IVA es del:",
+   "opciones": [
+    "10 por ciento",
+    "4 por ciento",
+    "7 por ciento",
+    "5 por ciento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 91 de la Ley del IVA: «Se aplicará el tipo del 10 por ciento a las operaciones siguientes».",
+   "norma": "LIVA",
+   "articulo": "art. 91",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a91"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Del tipo reducido aplicable a los productos para la nutrición humana se excluyen expresamente:",
+   "opciones": [
+    "Las bebidas alcohólicas",
+    "El pan común",
+    "La leche",
+    "Las frutas y verduras"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 91 de la Ley del IVA: «a) Las bebidas alcohólicas».",
+   "norma": "LIVA",
+   "articulo": "art. 91",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a91"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los sujetos pasivos del IVA pueden deducir de las cuotas devengadas por sus operaciones gravadas:",
+   "opciones": [
+    "Las cuotas que hayan soportado por repercusión directa, entre otras",
+    "Solo las cuotas de importación",
+    "Las cuotas soportadas por sus clientes",
+    "Ninguna cuota"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 92 de la Ley del IVA: «Los sujetos pasivos podrán deducir de las cuotas del Impuesto sobre el Valor Añadido devengadas por las operaciones gravadas que realicen en el interior del país las que, devengadas en el mismo territorio, hayan soportado por repercusión directa».",
+   "norma": "LIVA",
+   "articulo": "art. 92",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a92"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las deducciones de IVA soportado deben efectuarse:",
+   "opciones": [
+    "En función del destino previsible de los bienes y servicios adquiridos, sin perjuicio de su rectificación posterior",
+    "Solo cuando los bienes se hayan revendido",
+    "En función del precio de adquisición",
+    "Al final de la vida útil de los bienes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 99 de la Ley del IVA: «Las deducciones deberán efectuarse en función del destino previsible de los bienes y servicios adquiridos, sin perjuicio de su rectificación posterior si aquél fuese alterado».",
+   "norma": "LIVA",
+   "articulo": "art. 99",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a99"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La regla de prorrata del IVA se aplica cuando el sujeto pasivo:",
+   "opciones": [
+    "Realiza conjuntamente operaciones que originan el derecho a deducir y otras que no lo originan",
+    "Realiza solo operaciones exentas",
+    "Realiza solo operaciones con derecho a deducción",
+    "Importa bienes de terceros países"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 102 de la Ley del IVA: «La regla de prorrata será de aplicación cuando el sujeto pasivo, en el ejercicio de su actividad empresarial o profesional, efectúe conjuntamente entregas de bienes o prestaciones de servicios que originen el derecho a la deducción y otras operaciones de análoga naturaleza que no habiliten para el ejercicio del citado derecho».",
+   "norma": "LIVA",
+   "articulo": "art. 102",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a102"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la prorrata general, el numerador de la fracción que determina el porcentaje de deducción recoge:",
+   "opciones": [
+    "El importe total anual de las operaciones que originan el derecho a la deducción",
+    "El total de operaciones realizadas",
+    "El IVA soportado",
+    "Las operaciones exentas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     73
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 104 de la Ley del IVA: «En el numerador, el importe total, determinado para cada año natural, de las entregas de bienes y prestaciones de servicios que originen el derecho a la deducción».",
+   "norma": "LIVA",
+   "articulo": "art. 104",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a104"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son regímenes especiales del IVA, entre otros:",
+   "opciones": [
+    "El régimen simplificado y el régimen especial de la agricultura, ganadería y pesca",
+    "El régimen de estimación directa",
+    "El régimen de transparencia fiscal",
+    "El régimen de consolidación fiscal"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     74
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 120 de la Ley del IVA: «Régimen simplificado. 2.º Régimen especial de la agricultura, ganadería y pesca».",
+   "norma": "LIVA",
+   "articulo": "art. 120",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a120"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el régimen especial del recargo de equivalencia, el IVA exigible a los comerciantes minoristas se recauda:",
+   "opciones": [
+    "Mediante la repercusión del recargo de equivalencia por sus proveedores",
+    "Mediante declaraciones trimestrales del minorista",
+    "Mediante módulos",
+    "En la aduana"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     74
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 154 de la Ley del IVA: «La exacción del Impuesto sobre el Valor Añadido exigible a los comerciantes minoristas a quienes resulte aplicable este régimen especial se efectuará mediante la repercusión del recargo de equivalencia efectuada por sus proveedores».",
+   "norma": "LIVA",
+   "articulo": "art. 154",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a154"
+  },
+  {
+   "tipo": "TEST",
    "enunciado": "Según el Código de Comercio, todo empresario debe llevar una contabilidad ordenada que permita:",
    "opciones": [
     "Un seguimiento cronológico de todas sus operaciones y la elaboración periódica de balances e inventarios",
@@ -24243,6 +26985,1681 @@
   },
   {
    "tipo": "TEST",
+   "enunciado": "El Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados es un tributo de naturaleza:",
+   "opciones": [
+    "Indirecta",
+    "Directa y personal",
+    "Directa y real",
+    "Mixta"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 del texto refundido de la Ley del ITPAJD: «es un tributo de naturaleza indirecta».",
+   "norma": "LITP",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El ITPAJD grava tres modalidades:",
+   "opciones": [
+    "Transmisiones patrimoniales onerosas, operaciones societarias y actos jurídicos documentados",
+    "Transmisiones onerosas, donaciones y herencias",
+    "Transmisiones onerosas, importaciones y entregas de bienes",
+    "Operaciones societarias, dividendos y plusvalías"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 del texto refundido de la Ley del ITPAJD: «1.º Las transmisiones patrimoniales onerosas. 2.º Las operaciones societarias. 3.º Los actos jurídicos documentados».",
+   "norma": "LITP",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el ITPAJD, a una sola convención:",
+   "opciones": [
+    "No puede exigírsele más que el pago de un solo derecho",
+    "Pueden exigírsele tantos derechos como modalidades concurran",
+    "Se le exige siempre el derecho de mayor cuantía y el de actos documentados",
+    "No se le exige derecho alguno si consta en documento privado"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 4 del texto refundido de la Ley del ITPAJD: «A una sola convención no puede exigírsele más que el pago de un solo derecho».",
+   "norma": "LITP",
+   "articulo": "art. 4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a4"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son transmisiones patrimoniales sujetas al ITP:",
+   "opciones": [
+    "Las transmisiones onerosas por actos inter vivos de toda clase de bienes y derechos",
+    "Las adquisiciones por herencia",
+    "Las donaciones",
+    "Las entregas de bienes realizadas por empresarios sujetas a IVA en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 del texto refundido de la Ley del ITPAJD: «Las transmisiones onerosas por actos «inter vivos» de toda clase de bienes y derechos que integren el patrimonio de las personas físicas o jurídicas».",
+   "norma": "LITP",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Se consideran transmisiones patrimoniales a efectos de liquidación y pago del impuesto:",
+   "opciones": [
+    "Las adjudicaciones en pago y para pago de deudas",
+    "Las aportaciones a sociedades",
+    "Los préstamos concedidos por entidades financieras",
+    "Las escrituras de declaración de obra nueva"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 del texto refundido de la Ley del ITPAJD: «Las adjudicaciones en pago y para pago de deudas».",
+   "norma": "LITP",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Si la comunidad autónoma no ha aprobado otro tipo, en el ITP se aplica a la transmisión de inmuebles el:",
+   "opciones": [
+    "6 por 100",
+    "4 por 100",
+    "10 por 100",
+    "1 por 100"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 11 del texto refundido de la Ley del ITPAJD: «se aplicará el 6 por 100 a la transmisión de inmuebles».",
+   "norma": "LITP",
+   "articulo": "art. 11",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a11"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están sujetos a gravamen por actos jurídicos documentados:",
+   "opciones": [
+    "Los documentos notariales, mercantiles y administrativos",
+    "Solo los documentos privados",
+    "Solo las escrituras de compraventa",
+    "Los documentos judiciales exclusivamente"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 27 del texto refundido de la Ley del ITPAJD: «Los documentos notariales. b) Los documentos mercantiles. c) Los documentos administrativos».",
+   "norma": "LITP",
+   "articulo": "art. 27",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a27"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la modalidad de actos jurídicos documentados, las copias simples de escrituras notariales:",
+   "opciones": [
+    "No están sujetas al impuesto",
+    "Tributan a cuota fija",
+    "Tributan a cuota variable",
+    "Tributan como las primeras copias"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     75
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 31 del texto refundido de la Ley del ITPAJD: «Las copias simples no estarán sujetas al impuesto».",
+   "norma": "LITP",
+   "articulo": "art. 31",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a31"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre Sucesiones y Donaciones grava:",
+   "opciones": [
+    "Los incrementos patrimoniales obtenidos a título lucrativo por personas físicas",
+    "Los incrementos patrimoniales obtenidos a título oneroso",
+    "Las rentas de las sociedades",
+    "El patrimonio neto de las personas físicas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del Impuesto sobre Sucesiones y Donaciones: «El Impuesto sobre Sucesiones y Donaciones, de naturaleza directa y subjetiva, grava los incrementos patrimoniales obtenidos a título lucrativo por personas físicas».",
+   "norma": "LISD",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre Sucesiones y Donaciones es un impuesto de naturaleza:",
+   "opciones": [
+    "Directa y subjetiva",
+    "Indirecta y objetiva",
+    "Indirecta y subjetiva",
+    "Directa y objetiva"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del Impuesto sobre Sucesiones y Donaciones: «de naturaleza directa y subjetiva».",
+   "norma": "LISD",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Constituye hecho imponible del Impuesto sobre Sucesiones y Donaciones:",
+   "opciones": [
+    "La adquisición de bienes y derechos por herencia, legado o cualquier otro título sucesorio",
+    "La compraventa de inmuebles entre particulares",
+    "La obtención de rendimientos del trabajo",
+    "La constitución de sociedades"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 3 de la Ley del Impuesto sobre Sucesiones y Donaciones: «La adquisición de bienes y derechos por herencia, legado o cualquier otro título sucesorio».",
+   "norma": "LISD",
+   "articulo": "art. 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a3"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "También constituye hecho imponible del Impuesto sobre Sucesiones y Donaciones:",
+   "opciones": [
+    "La percepción de cantidades por los beneficiarios de seguros sobre la vida, cuando el contratante sea persona distinta del beneficiario",
+    "El cobro de una pensión de jubilación",
+    "La venta de acciones",
+    "El cobro de un premio de lotería"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 3 de la Ley del Impuesto sobre Sucesiones y Donaciones: «La percepción de cantidades por los beneficiarios».",
+   "norma": "LISD",
+   "articulo": "art. 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a3"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En las adquisiciones mortis causa, son sujetos pasivos del Impuesto sobre Sucesiones y Donaciones:",
+   "opciones": [
+    "Los causahabientes",
+    "El causante",
+    "El albacea",
+    "El notario autorizante"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 5 de la Ley del Impuesto sobre Sucesiones y Donaciones: «En las adquisiciones «mortis causa», los causahabientes».",
+   "norma": "LISD",
+   "articulo": "art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a5"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En las donaciones, es sujeto pasivo del Impuesto sobre Sucesiones y Donaciones:",
+   "opciones": [
+    "El donatario o el favorecido por ellas",
+    "El donante",
+    "Ambos solidariamente",
+    "El notario"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 5 de la Ley del Impuesto sobre Sucesiones y Donaciones: «En las donaciones y demás transmisiones lucrativas «inter vivos» equiparables, el donatario o el favorecido por ellas».",
+   "norma": "LISD",
+   "articulo": "art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a5"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En las transmisiones mortis causa, la base imponible del Impuesto sobre Sucesiones y Donaciones es:",
+   "opciones": [
+    "El valor neto de la adquisición individual de cada causahabiente",
+    "El valor total del caudal relicto",
+    "El valor catastral de los inmuebles heredados",
+    "El valor de los bienes sin descontar deudas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     76
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 9 de la Ley del Impuesto sobre Sucesiones y Donaciones: «el valor neto de la adquisición individual de cada causahabiente, entendiéndose como tal el valor de los bienes y derechos minorado por las cargas y deudas que fueren deducibles».",
+   "norma": "LISD",
+   "articulo": "art. 9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141#a9"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre el Patrimonio grava:",
+   "opciones": [
+    "El patrimonio neto de las personas físicas",
+    "La renta de las personas físicas",
+    "Las transmisiones de bienes",
+    "El patrimonio de las sociedades"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     69
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del Impuesto sobre el Patrimonio: «El Impuesto sobre el Patrimonio es un tributo de carácter directo y naturaleza personal que grava el patrimonio neto de las personas físicas».",
+   "norma": "LIP",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El hecho imponible del Impuesto sobre el Patrimonio es:",
+   "opciones": [
+    "La titularidad por el sujeto pasivo, en el momento del devengo, del patrimonio neto",
+    "La obtención de rentas del patrimonio",
+    "La adquisición de bienes durante el año",
+    "La transmisión de bienes del patrimonio"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     69
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 3 de la Ley del Impuesto sobre el Patrimonio: «Constituirá el hecho imponible del Impuesto la titularidad por el sujeto pasivo en el momento del devengo, del patrimonio neto».",
+   "norma": "LIP",
+   "articulo": "art. 3",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392#a3"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las personas físicas residentes en España tributan por obligación personal en el Impuesto sobre el Patrimonio:",
+   "opciones": [
+    "Por la totalidad de su patrimonio neto, con independencia de dónde estén los bienes",
+    "Solo por los bienes situados en España",
+    "Solo por los bienes inmuebles",
+    "Solo por el patrimonio que supere la vivienda habitual"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     69
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 5 de la Ley del Impuesto sobre el Patrimonio: «exigiéndose el impuesto por la totalidad de su patrimonio neto con independencia del lugar donde se encuentren situados los bienes o puedan ejercitarse los derechos».",
+   "norma": "LIP",
+   "articulo": "art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392#a5"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La base imponible del Impuesto sobre el Patrimonio es:",
+   "opciones": [
+    "El valor del patrimonio neto del sujeto pasivo",
+    "El valor de los bienes sin descontar deudas",
+    "El valor catastral de sus inmuebles",
+    "Las rentas obtenidas del patrimonio"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     69
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 9 de la Ley del Impuesto sobre el Patrimonio: «Constituye la base imponible de este impuesto el valor del patrimonio neto del sujeto pasivo».",
+   "norma": "LIP",
+   "articulo": "art. 9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392#a9"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Si la comunidad autónoma no ha regulado el mínimo exento del Impuesto sobre el Patrimonio, la base imponible se reduce en:",
+   "opciones": [
+    "700.000 euros",
+    "300.000 euros",
+    "1.000.000 de euros",
+    "500.000 euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     69
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 28 de la Ley del Impuesto sobre el Patrimonio: «Si la Comunidad Autónoma no hubiese regulado el mínimo exento a que se refiere el apartado anterior, la base imponible se reducirá en 700.000 euros».",
+   "norma": "LIP",
+   "articulo": "art. 28",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392#a28"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre el Patrimonio se devenga:",
+   "opciones": [
+    "El 31 de diciembre de cada año, sobre el patrimonio del que sea titular el sujeto pasivo en esa fecha",
+    "El 1 de enero de cada año",
+    "El 30 de junio",
+    "Cuando se adquieren los bienes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     69
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 29 de la Ley del Impuesto sobre el Patrimonio: «El Impuesto se devengará el 31 de diciembre de cada año y afectará al patrimonio del cual sea titular el sujeto pasivo en dicha fecha».",
+   "norma": "LIP",
+   "articulo": "art. 29",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-14392#a29"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La Ley General Presupuestaria tiene por objeto regular, respecto del sector público estatal:",
+   "opciones": [
+    "El régimen presupuestario, económico-financiero, de contabilidad, intervención y control financiero",
+    "El sistema tributario estatal",
+    "El régimen de los funcionarios",
+    "La contratación del sector público"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley General Presupuestaria: «Esta ley tiene por objeto la regulación del régimen presupuestario, económico-financiero, de contabilidad, intervención y de control financiero del sector público estatal».",
+   "norma": "LGP",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La Hacienda Pública estatal está constituida por:",
+   "opciones": [
+    "El conjunto de derechos y obligaciones de contenido económico cuya titularidad corresponde a la Administración General del Estado y a sus organismos autónomos",
+    "Los bienes de dominio público del Estado",
+    "Los tributos estatales exclusivamente",
+    "El patrimonio de las empresas públicas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 5 de la Ley General Presupuestaria: «La Hacienda Pública estatal, está constituida por el conjunto de derechos y obligaciones de contenido económico cuya titularidad corresponde a la Administración General del Estado y a sus organismos autónomos».",
+   "norma": "LGP",
+   "articulo": "art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a5"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Salvo lo que dispongan las leyes de cada recurso, el derecho de la Hacienda Pública estatal a reconocer o liquidar créditos a su favor prescribe a los:",
+   "opciones": [
+    "Cuatro años",
+    "Cinco años",
+    "Diez años",
+    "Tres años"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 15 de la Ley General Presupuestaria: «prescribirá a los cuatro años el derecho de la Hacienda Pública estatal».",
+   "norma": "LGP",
+   "articulo": "art. 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a15"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La prescripción de los derechos de la Hacienda Pública estatal:",
+   "opciones": [
+    "Se interrumpe conforme a la Ley General Tributaria y se aplica de oficio",
+    "Solo se aplica a instancia del deudor",
+    "No admite interrupción",
+    "Se rige por el Código Civil"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 15 de la Ley General Presupuestaria: «La prescripción de los derechos de la Hacienda Pública estatal se interrumpirá conforme a lo establecido en la Ley General Tributaria y se aplicará de oficio».",
+   "norma": "LGP",
+   "articulo": "art. 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a15"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los Presupuestos Generales del Estado constituyen:",
+   "opciones": [
+    "La expresión cifrada, conjunta y sistemática de los derechos y obligaciones a liquidar durante el ejercicio por el sector público estatal",
+    "Una previsión orientativa de ingresos",
+    "El plan plurianual de inversiones",
+    "La cuenta general del Estado"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 32 de la Ley General Presupuestaria: «Los Presupuestos Generales del Estado constituyen la expresión cifrada, conjunta y sistemática de los derechos y obligaciones a liquidar durante el ejercicio».",
+   "norma": "LGP",
+   "articulo": "art. 32",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a32"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El ejercicio presupuestario:",
+   "opciones": [
+    "Coincide con el año natural",
+    "Va de julio a junio",
+    "Dura dos años",
+    "Lo fija cada ley de presupuestos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 34 de la Ley General Presupuestaria: «El ejercicio presupuestario coincidirá con el año natural».",
+   "norma": "LGP",
+   "articulo": "art. 34",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a34"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El proyecto de Ley de Presupuestos Generales del Estado debe remitirse a las Cortes Generales:",
+   "opciones": [
+    "Antes del día 1 de octubre del año anterior al que se refiera",
+    "Antes del 1 de enero del ejercicio",
+    "Antes del 30 de junio",
+    "En la primera semana de diciembre"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 37 de la Ley General Presupuestaria: «será remitido a las Cortes Generales antes del día 1 de octubre del año anterior al que se refiera».",
+   "norma": "LGP",
+   "articulo": "art. 37",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a37"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Si la Ley de Presupuestos no se aprueba antes del primer día del ejercicio:",
+   "opciones": [
+    "Se consideran automáticamente prorrogados los presupuestos iniciales del ejercicio anterior",
+    "El Gobierno aprueba unos presupuestos provisionales por decreto-ley",
+    "No puede realizarse gasto alguno",
+    "Se disuelven las Cortes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 38 de la Ley General Presupuestaria: «se considerarán automáticamente prorrogados los presupuestos iniciales del ejercicio anterior hasta la aprobación y publicación de los nuevos».",
+   "norma": "LGP",
+   "articulo": "art. 38",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a38"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según la Ley General Presupuestaria, los créditos para gastos son:",
+   "opciones": [
+    "Limitativos",
+    "Estimativos",
+    "Orientativos",
+    "Ampliables en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 46 de la Ley General Presupuestaria: «Los créditos para gastos son limitativos».",
+   "norma": "LGP",
+   "articulo": "art. 46",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a46"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los actos administrativos que comprometan gastos por cuantía superior a los créditos autorizados son:",
+   "opciones": [
+    "Nulos de pleno derecho",
+    "Anulables",
+    "Válidos si se convalidan",
+    "Válidos hasta el cierre del ejercicio"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 46 de la Ley General Presupuestaria: «siendo nulos de pleno derecho los actos administrativos».",
+   "norma": "LGP",
+   "articulo": "art. 46",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a46"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los créditos para gastos no afectados al cumplimiento de obligaciones ya reconocidas el último día del ejercicio:",
+   "opciones": [
+    "Quedan anulados de pleno derecho, salvo las incorporaciones de crédito",
+    "Se incorporan automáticamente al ejercicio siguiente",
+    "Se transfieren al Fondo de Contingencia",
+    "Se mantienen dos ejercicios más"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 49 de la Ley General Presupuestaria: «Los créditos para gastos que en el último día del ejercicio presupuestario no estén afectados al cumplimiento de obligaciones ya reconocidas, quedarán anulados de pleno derecho».",
+   "norma": "LGP",
+   "articulo": "art. 49",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a49"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la Ley General Presupuestaria, las transferencias de crédito son:",
+   "opciones": [
+    "Traspasos de dotaciones entre créditos",
+    "Aumentos de crédito financiados con deuda",
+    "Créditos para gastos no previstos",
+    "Incorporaciones de remanentes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 52 de la Ley General Presupuestaria: «Las transferencias son traspasos de dotaciones entre créditos».",
+   "norma": "LGP",
+   "articulo": "art. 52",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a52"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Proceden los créditos extraordinarios o suplementos de crédito cuando hay que realizar un gasto que no puede demorarse hasta el ejercicio siguiente y:",
+   "opciones": [
+    "No existe crédito adecuado o es insuficiente y no ampliable el consignado",
+    "Sobra crédito en otro programa",
+    "Lo solicita el centro gestor",
+    "Se ha prorrogado el presupuesto"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 55 de la Ley General Presupuestaria: «Cuando haya de realizarse con cargo al Presupuesto del Estado algún gasto que no pueda demorarse hasta el ejercicio siguiente, y no exista crédito adecuado o sea insuficiente y no ampliable el consignado».",
+   "norma": "LGP",
+   "articulo": "art. 55",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a55"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las fases del procedimiento de gestión de los gastos son, por este orden:",
+   "opciones": [
+    "Aprobación, compromiso, reconocimiento de la obligación, ordenación del pago y pago material",
+    "Compromiso, aprobación, ordenación del pago, reconocimiento y pago",
+    "Reconocimiento, aprobación, compromiso y pago",
+    "Autorización, intervención y pago"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 73 de la Ley General Presupuestaria: «Aprobación del gasto. b) Compromiso de gasto. c) Reconocimiento de la obligación. d) Ordenación del pago. e) Pago material».",
+   "norma": "LGP",
+   "articulo": "art. 73",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a73"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La aprobación del gasto es el acto mediante el cual:",
+   "opciones": [
+    "Se autoriza la realización de un gasto determinado, reservando a tal fin todo o parte de un crédito",
+    "Se acuerda con un tercero la realización del gasto",
+    "Se reconoce una deuda exigible",
+    "Se ordena el pago al Tesoro"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     50
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 73 de la Ley General Presupuestaria: «La aprobación es el acto mediante el cual se autoriza la realización de un gasto determinado por una cuantía cierta o aproximada, reservando a tal fin la totalidad o parte de un crédito presupuestario».",
+   "norma": "LGP",
+   "articulo": "art. 73",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a73"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La Ley 8/1989, de Tasas y Precios Públicos, regula el régimen jurídico de:",
+   "opciones": [
+    "Las tasas y los precios públicos",
+    "Los impuestos estatales",
+    "Las contribuciones especiales",
+    "Las cotizaciones a la Seguridad Social"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley de Tasas y Precios Públicos: «La presente Ley tiene por objeto la regulación del régimen jurídico de los siguientes recursos de Derecho público. a) Tasas. b) Precios públicos».",
+   "norma": "LTPP",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según la Ley de Tasas y Precios Públicos, sus preceptos NO son aplicables a:",
+   "opciones": [
+    "Las cotizaciones al sistema de la Seguridad Social",
+    "Las tasas por expedición de documentos",
+    "Los precios públicos de los museos estatales",
+    "Las tasas por utilización del dominio público"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 2 de la Ley de Tasas y Precios Públicos: «Las cotizaciones al sistema de la Seguridad Social».",
+   "norma": "LTPP",
+   "articulo": "art. 2",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a2"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la fijación de las tasas se tiene en cuenta, cuando lo permitan las características del tributo:",
+   "opciones": [
+    "La capacidad económica de quienes deben satisfacerlas",
+    "El valor de mercado del servicio",
+    "El coste total del órgano que las percibe",
+    "El número de solicitantes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 8 de la Ley de Tasas y Precios Públicos: «En la fijación de las tasas se tendrá en cuenta, cuando lo permitan las características del tributo, la capacidad económica de las personas que deben satisfacerlas».",
+   "norma": "LTPP",
+   "articulo": "art. 8",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a8"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El establecimiento de las tasas y la regulación de sus elementos esenciales:",
+   "opciones": [
+    "Debe realizarse con arreglo a ley",
+    "Puede hacerse por orden ministerial",
+    "Corresponde a cada órgano gestor",
+    "Puede hacerse por resolución de la Agencia Tributaria"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 10 de la Ley de Tasas y Precios Públicos: «El establecimiento de las tasas, así como la regulación de los elementos esenciales de cada una de ellas, deberá realizarse con arreglo a Ley».",
+   "norma": "LTPP",
+   "articulo": "art. 10",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a10"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son sujetos pasivos de las tasas, entre otros:",
+   "opciones": [
+    "Las personas beneficiarias de la utilización privativa o aprovechamiento especial del dominio público",
+    "Los funcionarios que prestan el servicio",
+    "Todos los contribuyentes del IRPF",
+    "Las entidades que recaudan la tasa"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 16 de la Ley de Tasas y Precios Públicos: «Serán sujetos pasivos de las tasas, las personas físicas o jurídicas beneficiarias de la utilización privativa o aprovechamiento especial del dominio público».",
+   "norma": "LTPP",
+   "articulo": "art. 16",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a16"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En materia de tasas, como regla general:",
+   "opciones": [
+    "No se admite beneficio tributario alguno, salvo a favor del Estado y demás entes públicos o por tratados internacionales",
+    "Se admiten exenciones para cualquier colectivo",
+    "Se bonifica a las personas jurídicas",
+    "Se admiten exenciones por resolución del órgano gestor"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 18 de la Ley de Tasas y Precios Públicos: «no se admitirá, en materia de tasas, beneficio tributario alguno, salvo a favor del Estado y los demás Entes públicos territoriales o institucionales».",
+   "norma": "LTPP",
+   "articulo": "art. 18",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a18"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son precios públicos las contraprestaciones por servicios o actividades en régimen de Derecho público cuando:",
+   "opciones": [
+    "Se prestan también por el sector privado y son de solicitud voluntaria",
+    "Son de solicitud obligatoria",
+    "No se prestan por el sector privado",
+    "Suponen la utilización privativa del dominio público"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 24 de la Ley de Tasas y Precios Públicos: «cuando, prestándose también tales servicios o actividades por el sector privado, sean de solicitud voluntaria por parte de los administrados».",
+   "norma": "LTPP",
+   "articulo": "art. 24",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a24"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El establecimiento o modificación de la cuantía de los precios públicos puede hacerse:",
+   "opciones": [
+    "Por orden del departamento ministerial del que dependa el órgano que ha de percibirlos, a su propuesta",
+    "Solo por ley",
+    "Por real decreto del Consejo de Ministros en todo caso",
+    "Por acuerdo de las Cortes Generales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     85
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 26 de la Ley de Tasas y Precios Públicos: «Por Orden del Departamento ministerial del que dependa el órgano que ha de percibirlos y a propuesta de éste».",
+   "norma": "LTPP",
+   "articulo": "art. 26",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8508#a26"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El Impuesto sobre Sociedades es un tributo:",
+   "opciones": [
+    "De carácter directo y naturaleza personal que grava la renta de las sociedades y demás entidades jurídicas",
+    "Indirecto que grava el consumo de las empresas",
+    "Real que grava el patrimonio de las sociedades",
+    "Directo que grava solo los dividendos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1 de la Ley del Impuesto sobre Sociedades: «El Impuesto sobre Sociedades es un tributo de carácter directo y naturaleza personal que grava la renta de las sociedades y demás entidades jurídicas».",
+   "norma": "LIS",
+   "articulo": "art. 1",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a1"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El hecho imponible del Impuesto sobre Sociedades es:",
+   "opciones": [
+    "La obtención de renta por el contribuyente, cualquiera que fuese su fuente u origen",
+    "La obtención de beneficios distribuidos",
+    "La titularidad de activos empresariales",
+    "La realización de ventas en España"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 4 de la Ley del Impuesto sobre Sociedades: «Constituirá el hecho imponible la obtención de renta por el contribuyente, cualquiera que fuese su fuente u origen».",
+   "norma": "LIS",
+   "articulo": "art. 4",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a4"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el Impuesto sobre Sociedades se entiende por actividad económica:",
+   "opciones": [
+    "La ordenación por cuenta propia de medios de producción y recursos humanos, o de uno de ambos, para intervenir en la producción o distribución de bienes o servicios",
+    "Cualquier tenencia de valores",
+    "El arrendamiento de inmuebles en todo caso",
+    "La obtención de cualquier renta"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 5 de la Ley del Impuesto sobre Sociedades: «Se entenderá por actividad económica la ordenación por cuenta propia de los medios de producción y de recursos humanos o de uno de ambos con la finalidad de intervenir en la producción o distribución de bienes o servicios».",
+   "norma": "LIS",
+   "articulo": "art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a5"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el arrendamiento de inmuebles, a efectos del Impuesto sobre Sociedades, solo existe actividad económica cuando para su ordenación se utiliza al menos:",
+   "opciones": [
+    "Una persona empleada con contrato laboral y jornada completa",
+    "Un local dedicado exclusivamente a la gestión",
+    "Diez inmuebles arrendados",
+    "Un administrador remunerado"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 5 de la Ley del Impuesto sobre Sociedades: «únicamente cuando para su ordenación se utilice, al menos, una persona empleada con contrato laboral y jornada completa».",
+   "norma": "LIS",
+   "articulo": "art. 5",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a5"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son contribuyentes del Impuesto sobre Sociedades, cuando tengan su residencia en territorio español:",
+   "opciones": [
+    "Las personas jurídicas, excluidas las sociedades civiles que no tengan objeto mercantil",
+    "Todas las sociedades civiles",
+    "Las comunidades de bienes",
+    "Las herencias yacentes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 de la Ley del Impuesto sobre Sociedades: «Las personas jurídicas, excluidas las sociedades civiles que no tengan objeto mercantil».",
+   "norma": "LIS",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las rentas de las comunidades de bienes y de las herencias yacentes:",
+   "opciones": [
+    "Se atribuyen a sus socios, herederos, comuneros o partícipes (régimen de atribución de rentas)",
+    "Tributan por el Impuesto sobre Sociedades",
+    "Están exentas",
+    "Tributan por el Impuesto sobre el Patrimonio"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 6 de la Ley del Impuesto sobre Sociedades: «herencias yacentes, comunidades de bienes».",
+   "norma": "LIS",
+   "articulo": "art. 6",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a6"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están totalmente exentos del Impuesto sobre Sociedades, entre otros:",
+   "opciones": [
+    "El Estado, las comunidades autónomas y las entidades locales",
+    "Las sociedades anónimas laborales",
+    "Las cooperativas de trabajo",
+    "Las fundaciones en todo caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 9 de la Ley del Impuesto sobre Sociedades: «El Estado, las Comunidades Autónomas y las entidades locales».",
+   "norma": "LIS",
+   "articulo": "art. 9",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a9"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La base imponible del Impuesto sobre Sociedades está constituida por:",
+   "opciones": [
+    "La renta obtenida en el período impositivo minorada por la compensación de bases imponibles negativas anteriores",
+    "El resultado contable sin ajustes",
+    "Los ingresos íntegros de la entidad",
+    "El patrimonio neto al cierre"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 10 de la Ley del Impuesto sobre Sociedades: «La base imponible estará constituida por el importe de la renta obtenida en el período impositivo minorada por la compensación de bases imponibles negativas de períodos impositivos anteriores».",
+   "norma": "LIS",
+   "articulo": "art. 10",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a10"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el Impuesto sobre Sociedades, los ingresos y gastos se imputan, como regla general, al período impositivo:",
+   "opciones": [
+    "En que se produzca su devengo, con independencia de la fecha de pago o cobro",
+    "En que se cobren o paguen",
+    "Que elija la entidad",
+    "En que se registren en el libro diario"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 11 de la Ley del Impuesto sobre Sociedades: «se imputarán al período impositivo en que se produzca su devengo, con arreglo a la normativa contable, con independencia de la fecha de su pago o de su cobro».",
+   "norma": "LIS",
+   "articulo": "art. 11",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a11"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son deducibles las amortizaciones del inmovilizado que correspondan a:",
+   "opciones": [
+    "La depreciación efectiva por funcionamiento, uso, disfrute u obsolescencia",
+    "Cualquier importe que decida la entidad",
+    "El valor de mercado de los elementos",
+    "La revalorización de los activos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 12 de la Ley del Impuesto sobre Sociedades: «correspondan a la depreciación efectiva que sufran los distintos elementos por funcionamiento, uso, disfrute u obsolescencia».",
+   "norma": "LIS",
+   "articulo": "art. 12",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a12"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "No tienen la consideración de gastos fiscalmente deducibles en el Impuesto sobre Sociedades:",
+   "opciones": [
+    "Los que representen una retribución de los fondos propios",
+    "Los sueldos del personal",
+    "Los intereses de préstamos con terceros",
+    "Los suministros de la actividad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 15 de la Ley del Impuesto sobre Sociedades: «Los que representen una retribución de los fondos propios».",
+   "norma": "LIS",
+   "articulo": "art. 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a15"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según la Ley del Impuesto sobre Sociedades, es un gasto no deducible:",
+   "opciones": [
+    "Las multas y sanciones penales y administrativas",
+    "Las amortizaciones del inmovilizado",
+    "Las cotizaciones sociales a cargo de la empresa",
+    "Los gastos de publicidad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 15 de la Ley del Impuesto sobre Sociedades: «Las multas y sanciones penales y administrativas».",
+   "norma": "LIS",
+   "articulo": "art. 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a15"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para la exención de dividendos en el Impuesto sobre Sociedades, el porcentaje de participación en el capital o fondos propios de la entidad debe ser al menos del:",
+   "opciones": [
+    "5 por ciento",
+    "3 por ciento",
+    "10 por ciento",
+    "25 por ciento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 21 de la Ley del Impuesto sobre Sociedades: «Que el porcentaje de participación, directa o indirecta, en el capital o en los fondos propios de la entidad sea, al menos, del 5 por ciento».",
+   "norma": "LIS",
+   "articulo": "art. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a21"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para la exención de dividendos, la participación debe poseerse de manera ininterrumpida durante:",
+   "opciones": [
+    "El año anterior al día en que sea exigible el beneficio, o mantenerse después hasta completarlo",
+    "Los dos años anteriores",
+    "Los seis meses anteriores",
+    "Los cinco años anteriores"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     70
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 21 de la Ley del Impuesto sobre Sociedades: «La participación correspondiente se deberá poseer de manera ininterrumpida durante el año anterior al día en que sea exigible el beneficio que se distribuya».",
+   "norma": "LIS",
+   "articulo": "art. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a21"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las bases imponibles negativas pueden compensarse con las rentas positivas de períodos siguientes con el límite general del:",
+   "opciones": [
+    "70 por ciento de la base imponible previa a la reserva de capitalización y a su compensación",
+    "50 por ciento",
+    "25 por ciento",
+    "100 por ciento, sin límite"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 26 de la Ley del Impuesto sobre Sociedades: «con el límite del 70 por ciento de la base imponible previa a la aplicación de la reserva de capitalización».",
+   "norma": "LIS",
+   "articulo": "art. 26",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a26"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En todo caso, en cada período impositivo pueden compensarse bases imponibles negativas hasta el importe de:",
+   "opciones": [
+    "1 millón de euros",
+    "500.000 euros",
+    "100.000 euros",
+    "10 millones de euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 26 de la Ley del Impuesto sobre Sociedades: «En todo caso, se podrán compensar en el período impositivo bases imponibles negativas hasta el importe de 1 millón de euros».",
+   "norma": "LIS",
+   "articulo": "art. 26",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a26"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el Impuesto sobre Sociedades, el período impositivo:",
+   "opciones": [
+    "Coincide con el ejercicio económico de la entidad",
+    "Es siempre el año natural",
+    "Es de seis meses",
+    "Lo fija la Administración"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 27 de la Ley del Impuesto sobre Sociedades: «El período impositivo coincidirá con el ejercicio económico de la entidad».",
+   "norma": "LIS",
+   "articulo": "art. 27",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a27"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En todo caso concluye el período impositivo del Impuesto sobre Sociedades, entre otros supuestos:",
+   "opciones": [
+    "Cuando la entidad residente traslada su residencia al extranjero",
+    "Cuando cambia de administrador",
+    "Cuando amplía capital",
+    "Cuando cambia de domicilio dentro de España"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 27 de la Ley del Impuesto sobre Sociedades: «Cuando tenga lugar un cambio de residencia de la entidad residente en territorio español al extranjero».",
+   "norma": "LIS",
+   "articulo": "art. 27",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a27"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El tipo general de gravamen del Impuesto sobre Sociedades es el:",
+   "opciones": [
+    "25 por ciento",
+    "30 por ciento",
+    "20 por ciento",
+    "15 por ciento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 29 de la Ley del Impuesto sobre Sociedades: «El tipo general de gravamen para los contribuyentes de este Impuesto será el 25 por ciento».",
+   "norma": "LIS",
+   "articulo": "art. 29",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a29"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el Impuesto sobre Sociedades, la cuota íntegra es:",
+   "opciones": [
+    "La cantidad resultante de aplicar a la base imponible el tipo de gravamen",
+    "La cuota menos las deducciones",
+    "La cuota menos los pagos a cuenta",
+    "El resultado contable por el tipo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 30 de la Ley del Impuesto sobre Sociedades: «Se entenderá por cuota íntegra la cantidad resultante de aplicar a la base imponible el tipo de gravamen».",
+   "norma": "LIS",
+   "articulo": "art. 30",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a30"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La parte de cuota íntegra que corresponde a rentas obtenidas en Ceuta o Melilla por entidades que operan efectiva y materialmente en ellas tiene una bonificación del:",
+   "opciones": [
+    "60 por ciento",
+    "50 por ciento",
+    "25 por ciento",
+    "99 por ciento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 33 de la Ley del Impuesto sobre Sociedades: «Tendrá una bonificación del 60 por ciento, la parte de cuota íntegra que corresponda a las rentas obtenidas en Ceuta o Melilla».",
+   "norma": "LIS",
+   "articulo": "art. 33",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a33"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los incentivos fiscales para entidades de reducida dimensión se aplican si el importe neto de la cifra de negocios del período inmediato anterior es inferior a:",
+   "opciones": [
+    "10 millones de euros",
+    "1 millón de euros",
+    "6 millones de euros",
+    "50 millones de euros"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 101 de la Ley del Impuesto sobre Sociedades: «siempre que el importe neto de la cifra de negocios habida en el período impositivo inmediato anterior sea inferior a 10 millones de euros».",
+   "norma": "LIS",
+   "articulo": "art. 101",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a101"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La declaración del Impuesto sobre Sociedades se presenta en el plazo de:",
+   "opciones": [
+    "Los 25 días naturales siguientes a los 6 meses posteriores a la conclusión del período impositivo",
+    "El mes de julio en todo caso",
+    "Los tres meses siguientes al cierre",
+    "Los 20 primeros días naturales de abril"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     71
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 124 de la Ley del Impuesto sobre Sociedades: «La declaración se presentará en el plazo de los 25 días naturales siguientes a los 6 meses posteriores a la conclusión del período impositivo».",
+   "norma": "LIS",
+   "articulo": "art. 124",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328#a124"
+  },
+  {
+   "tipo": "TEST",
    "enunciado": "Según la Ley General Tributaria, los tributos se clasifican en:",
    "opciones": [
     "Tasas, contribuciones especiales e impuestos",
@@ -26015,6 +30432,556 @@
    "norma": "LGT",
    "articulo": "art. 216",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a216"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están exentas del IRPF, entre otras rentas:",
+   "opciones": [
+    "Las prestaciones públicas extraordinarias por actos de terrorismo",
+    "Los premios de cualquier concurso",
+    "Los salarios de los funcionarios",
+    "Las rentas de alquiler de vivienda"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 de la Ley del IRPF: «Las prestaciones públicas extraordinarias por actos de terrorismo».",
+   "norma": "LIRPF",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el IRPF, las indemnizaciones por responsabilidad civil por daños personales están exentas:",
+   "opciones": [
+    "En la cuantía legal o judicialmente reconocida",
+    "En su totalidad, sin límite",
+    "Solo hasta 3.000 euros",
+    "Nunca"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 de la Ley del IRPF: «Las indemnizaciones como consecuencia de responsabilidad civil por daños personales, en la cuantía legal o judicialmente reconocida».",
+   "norma": "LIRPF",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las indemnizaciones por despido o cese del trabajador están exentas del IRPF:",
+   "opciones": [
+    "En la cuantía establecida con carácter obligatorio en el Estatuto de los Trabajadores",
+    "En la cuantía pactada en el convenio, sin límite",
+    "Solo si el despido es objetivo",
+    "En ningún caso"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     66
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 7 de la Ley del IRPF: «Las indemnizaciones por despido o cese del trabajador, en la cuantía establecida con carácter obligatorio en el texto refundido de la Ley del Estatuto de los Trabajadores».",
+   "norma": "LIRPF",
+   "articulo": "art. 7",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a7"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para determinar el rendimiento neto del capital inmobiliario se deducen de los rendimientos íntegros:",
+   "opciones": [
+    "Todos los gastos necesarios para la obtención de los rendimientos, entre otros",
+    "Solo el IBI",
+    "Ningún gasto",
+    "Solo la amortización del inmueble"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 23 de la Ley del IRPF: «Todos los gastos necesarios para la obtención de los rendimientos».",
+   "norma": "LIRPF",
+   "articulo": "art. 23",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a23"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Son rendimientos del capital mobiliario por la participación en fondos propios de entidades:",
+   "opciones": [
+    "Los dividendos, primas de asistencia a juntas y participaciones en beneficios",
+    "Los alquileres de locales",
+    "Los sueldos de los administradores",
+    "Las ganancias por venta de acciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 25 de la Ley del IRPF: «Los dividendos, primas de asistencia a juntas y participaciones en los beneficios de cualquier tipo de entidad».",
+   "norma": "LIRPF",
+   "articulo": "art. 25",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a25"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Con carácter general, no tienen que declarar el IRPF los contribuyentes que obtengan exclusivamente rendimientos íntegros del trabajo con el límite de:",
+   "opciones": [
+    "22.000 euros anuales",
+    "15.000 euros anuales",
+    "12.000 euros anuales",
+    "30.000 euros anuales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 96 de la Ley del IRPF: «Rendimientos íntegros del trabajo, con el límite de 22.000 euros anuales».",
+   "norma": "LIRPF",
+   "articulo": "art. 96",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a96"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "No tienen obligación de declarar quienes obtengan exclusivamente rendimientos del capital mobiliario y ganancias patrimoniales sometidos a retención con el límite conjunto de:",
+   "opciones": [
+    "1.600 euros anuales",
+    "1.000 euros anuales",
+    "3.000 euros anuales",
+    "22.000 euros anuales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     67
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 96 de la Ley del IRPF: «con el límite conjunto de 1.600 eur».",
+   "norma": "LIRPF",
+   "articulo": "art. 96",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a96"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Está exenta del IVA:",
+   "opciones": [
+    "La asistencia a personas físicas por profesionales médicos o sanitarios",
+    "La venta de medicamentos en farmacias",
+    "Los servicios veterinarios",
+    "La venta de gafas de sol"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 20 de la Ley del IVA: «La asistencia a personas físicas por profesionales médicos o sanitarios, cualquiera que sea la persona destinataria de dichos servicios».",
+   "norma": "LIVA",
+   "articulo": "art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a20"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La exención del IVA de los servicios de hospitalización y asistencia sanitaria NO se extiende a:",
+   "opciones": [
+    "Los servicios veterinarios",
+    "La asistencia hospitalaria pública",
+    "La alimentación de los pacientes hospitalizados",
+    "El suministro de medicamentos dentro de la clínica"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 20 de la Ley del IVA: «Los servicios veterinarios».",
+   "norma": "LIVA",
+   "articulo": "art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a20"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están exentos del IVA los servicios prestados en el ámbito de su profesión por:",
+   "opciones": [
+    "Estomatólogos, odontólogos, mecánicos dentistas y protésicos dentales",
+    "Abogados",
+    "Arquitectos",
+    "Asesores fiscales"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 20 de la Ley del IVA: «Las prestaciones de servicios realizadas en el ámbito de sus respectivas profesiones por estomatólogos, odontólogos, mecánicos dentistas y protésicos dentales».",
+   "norma": "LIVA",
+   "articulo": "art. 20",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a20"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Están exentas del IVA las entregas de bienes expedidos o transportados fuera de la Comunidad por el transmitente o un tercero por su cuenta, es decir:",
+   "opciones": [
+    "Las exportaciones",
+    "Las adquisiciones intracomunitarias",
+    "Las importaciones",
+    "Las entregas interiores"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 21 de la Ley del IVA: «Las entregas de bienes expedidos o transportados fuera de la Comunidad por el transmitente o por un tercero que actúe en nombre y por cuenta de éste».",
+   "norma": "LIVA",
+   "articulo": "art. 21",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a21"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las entregas de bienes transportados al territorio de otro Estado miembro están exentas del IVA cuando, entre otros requisitos, el adquirente sea:",
+   "opciones": [
+    "Un empresario o profesional o una persona jurídica que no actúe como tal",
+    "Un consumidor final particular en todo caso",
+    "Una persona física residente en España",
+    "Cualquier persona, sin requisitos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     72
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 25 de la Ley del IVA: «siempre que el adquirente sea un empresario o profesional».",
+   "norma": "LIVA",
+   "articulo": "art. 25",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a25"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Es obligación formal de los sujetos pasivos del IVA:",
+   "opciones": [
+    "Presentar declaraciones de comienzo, modificación y cese de las actividades",
+    "Llevar el libro de inventarios",
+    "Depositar las cuentas en el Registro Mercantil",
+    "Solicitar autorización para cada factura"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho tributario"
+   ],
+   "temas": [
+    [
+     "CTH",
+     74
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 164 de la Ley del IVA: «Presentar declaraciones relativas al comienzo, modificación y cese de las actividades que determinen su sujeción al Impuesto».",
+   "norma": "LIVA",
+   "articulo": "art. 164",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a164"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para ser nombrado administrador de una sociedad de capital, salvo disposición contraria de los estatutos:",
+   "opciones": [
+    "No se requiere la condición de socio",
+    "Se requiere ser socio",
+    "Se requiere ser persona física",
+    "Se requiere ser mayor de veinticinco años"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 212 de la Ley de Sociedades de Capital: «Salvo disposición contraria de los estatutos, para ser nombrado administrador no se requerirá la condición de socio».",
+   "norma": "LSC",
+   "articulo": "art. 212",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a212"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los administradores de una sociedad de capital pueden ser:",
+   "opciones": [
+    "Personas físicas o jurídicas",
+    "Solo personas físicas",
+    "Solo socios personas físicas",
+    "Solo personas jurídicas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 212 de la Ley de Sociedades de Capital: «Los administradores de la sociedad de capital podrán ser personas físicas o jurídicas».",
+   "norma": "LSC",
+   "articulo": "art. 212",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a212"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "No pueden ser administradores de una sociedad de capital, entre otros:",
+   "opciones": [
+    "Los menores de edad no emancipados",
+    "Los extranjeros",
+    "Los no socios",
+    "Los trabajadores de la sociedad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 213 de la Ley de Sociedades de Capital: «No pueden ser administradores los menores de edad no emancipados».",
+   "norma": "LSC",
+   "articulo": "art. 213",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a213"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los administradores deben desempeñar el cargo y cumplir sus deberes:",
+   "opciones": [
+    "Con la diligencia de un ordenado empresario",
+    "Con la diligencia de un buen padre de familia",
+    "Con la máxima diligencia posible en todo caso",
+    "Sin estándar de diligencia exigible"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 225 de la Ley de Sociedades de Capital: «con la diligencia de un ordenado empresario».",
+   "norma": "LSC",
+   "articulo": "art. 225",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a225"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El deber de lealtad obliga a los administradores a desempeñar el cargo:",
+   "opciones": [
+    "Con la lealtad de un fiel representante, de buena fe y en el mejor interés de la sociedad",
+    "En interés del socio mayoritario",
+    "En interés de los acreedores sociales",
+    "En interés propio, si no perjudica a la sociedad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 227 de la Ley de Sociedades de Capital: «Los administradores deberán desempeñar el cargo con la lealtad de un fiel representante, obrando de buena fe y en el mejor interés de la sociedad».",
+   "norma": "LSC",
+   "articulo": "art. 227",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a227"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Entre las obligaciones básicas derivadas del deber de lealtad, el administrador debe:",
+   "opciones": [
+    "Guardar secreto sobre las informaciones a las que haya tenido acceso en el desempeño de su cargo",
+    "Ser socio de la sociedad",
+    "Asistir a todas las juntas como socio",
+    "Aportar capital adicional"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 228 de la Ley de Sociedades de Capital: «Guardar secreto sobre las informaciones, datos, informes o antecedentes a los que haya tenido acceso en el desempeño de su cargo».",
+   "norma": "LSC",
+   "articulo": "art. 228",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a228"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los administradores responden frente a la sociedad, los socios y los acreedores sociales del daño que causen por actos u omisiones:",
+   "opciones": [
+    "Contrarios a la ley o a los estatutos o realizados incumpliendo los deberes de su cargo",
+    "Cualesquiera, aunque actúen diligentemente",
+    "Solo si son dolosos",
+    "Solo frente a la sociedad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 236 de la Ley de Sociedades de Capital: «Los administradores responderán frente a la sociedad, frente a los socios y frente a los acreedores sociales, del daño que causen por actos u omisiones contrarios a la ley o a los estatutos».",
+   "norma": "LSC",
+   "articulo": "art. 236",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a236"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La acción social de responsabilidad contra los administradores la entabla la sociedad, previo acuerdo de la junta general, que:",
+   "opciones": [
+    "Puede adoptarse a solicitud de cualquier socio aunque no conste en el orden del día",
+    "Exige unanimidad",
+    "Debe constar siempre en el orden del día",
+    "Solo pueden solicitar los acreedores"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 238 de la Ley de Sociedades de Capital: «La acción de responsabilidad contra los administradores se entablará por la sociedad, previo acuerdo de la junta general, que puede ser adoptado a solicitud de cualquier socio aunque no conste en el orden del día».",
+   "norma": "LSC",
+   "articulo": "art. 238",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a238"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La acción que corresponde a los socios y terceros por actos de los administradores que lesionen directamente sus intereses se denomina:",
+   "opciones": [
+    "Acción individual de responsabilidad",
+    "Acción social de responsabilidad",
+    "Acción de impugnación de acuerdos",
+    "Acción de separación"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 241 de la Ley de Sociedades de Capital: «Quedan a salvo las acciones de indemnización que puedan corresponder a los socios y a los terceros por actos de administradores que lesionen directamente los intereses de aquellos».",
+   "norma": "LSC",
+   "articulo": "art. 241",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a241"
   }
  ],
  "examenes": [
@@ -38327,6 +43294,38 @@
      "tema": null,
      "oposicion": null,
      "numPreguntas": 25
+    }
+   ]
+  },
+  {
+   "titulo": "Cuerpo Técnico de Hacienda: Derecho tributario (parte general y especial)",
+   "descripcion": "40 preguntas sorteadas de la Ley General Tributaria, IRPF, IVA, Sociedades, Transmisiones, Sucesiones, Patrimonio, presupuestos y tasas.",
+   "duracionMinutos": 40,
+   "puntosAcierto": 1,
+   "puntosFallo": 0.25,
+   "puntosBlanco": 0,
+   "reglas": [
+    {
+     "categoria": "Derecho tributario",
+     "tema": null,
+     "oposicion": null,
+     "numPreguntas": 40
+    }
+   ]
+  },
+  {
+   "titulo": "Cuerpo Técnico de Hacienda: Contabilidad y matemática financiera",
+   "descripcion": "15 preguntas de conceptos de contabilidad y matemática financiera (capitalización, rentas y préstamos).",
+   "duracionMinutos": 20,
+   "puntosAcierto": 1,
+   "puntosFallo": 0.25,
+   "puntosBlanco": 0,
+   "reglas": [
+    {
+     "categoria": "Contabilidad y matemática financiera",
+     "tema": null,
+     "oposicion": null,
+     "numPreguntas": 15
     }
    ]
   },
