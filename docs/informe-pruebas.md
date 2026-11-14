@@ -37,7 +37,7 @@ falso.
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
 | Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
 | Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
-| Contenido inicial | `DatosDemostracionTest` (2) | Las seis oposiciones con sus temarios, las 676 preguntas, los cuatro exámenes oficiales y las diez plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan |
+| Contenido inicial | `DatosDemostracionTest` (2) | Las seis oposiciones con sus temarios, las 733 preguntas, los cuatro exámenes oficiales y las diez plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan |
 | Contrato | `ContratoOpenApiTest` (1) | Exportación del contrato OpenAPI |
 
 ### Cobertura (JaCoCo)
@@ -179,9 +179,9 @@ Además de las pruebas automáticas, cada pregunta propia con fundamento legal p
 que comprueba que su cita literal está en el texto **vigente** del artículo citado. El texto se
 descarga de la API de datos abiertos del BOE, la misma fuente que enlaza la pregunta. El script
 rechaza además las preguntas con opciones repetidas o con longitudes no admitidas, y las preguntas
-duplicadas. Resultado: 500 preguntas del Cuerpo Técnico de Hacienda sin ningún error, entre ellas
-Código Civil (184), Ley General Tributaria (71), Ley 39/2015 (30), Constitución (25), Código de Comercio (33), Ley de Sociedades de
-Capital (30), Ley Cambiaria (15), Ley Concursal (13) y Ley Hipotecaria (10). Las 50 de Economía no
+duplicadas. Resultado: 557 preguntas del Cuerpo Técnico de Hacienda sin ningún error, entre ellas
+Código Civil (195), Ley General Tributaria (71), Ley 39/2015 (30), Constitución (25), Código de Comercio (36), Ley de Sociedades de
+Capital (34), Ley Cambiaria (18), Ley Concursal (14) y Ley Hipotecaria (10). Las 85 de Economía no
 citan norma: se contrastaron con el material oficial de apoyo de la AEAT.
 
 ## 10. Lo que no se ha probado y recomendaciones

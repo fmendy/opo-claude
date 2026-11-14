@@ -18923,6 +18923,556 @@
   },
   {
    "tipo": "TEST",
+   "enunciado": "Los derechos de uso y habitación:",
+   "opciones": [
+    "No se pueden arrendar ni traspasar a otro por ninguna clase de título",
+    "Pueden arrendarse con consentimiento del propietario",
+    "Pueden traspasarse por herencia",
+    "Pueden hipotecarse"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     3
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 525 del Código Civil: «Los derechos de uso y habitación no se pueden arrendar ni traspasar a otro por ninguna clase de título».",
+   "norma": "CC",
+   "articulo": "art. 525",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art525"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "No puede intentarse acción contra el heredero para que acepte o repudie la herencia hasta pasados, desde la muerte del causante:",
+   "opciones": [
+    "Nueve días",
+    "Treinta días",
+    "Tres meses",
+    "Un año"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     9
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1004 del Código Civil: «Hasta pasados nueve días después de la muerte de aquel de cuya herencia se trate, no podrá intentarse acción contra el heredero para que acepte o repudie».",
+   "norma": "CC",
+   "articulo": "art. 1004",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1004"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Cuando un interesado acude al Notario para que requiera al llamado a la herencia, este dispone para aceptar o repudiar de un plazo de:",
+   "opciones": [
+    "Treinta días naturales",
+    "Nueve días",
+    "Tres meses",
+    "Seis meses"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     9
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1005 del Código Civil: «tiene un plazo de treinta días naturales para aceptar pura o simplemente, o a beneficio de inventario, o repudiar la herencia».",
+   "norma": "CC",
+   "articulo": "art. 1005",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1005"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Por el beneficio de inventario, el heredero:",
+   "opciones": [
+    "Solo queda obligado a pagar las deudas de la herencia hasta donde alcancen los bienes de la misma",
+    "Responde de las deudas con sus propios bienes",
+    "No responde de ninguna deuda",
+    "Responde solo de las deudas tributarias"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     9
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1023 del Código Civil: «El heredero no queda obligado a pagar las deudas y demás cargas de la herencia sino hasta donde alcancen los bienes de la misma».",
+   "norma": "CC",
+   "articulo": "art. 1023",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1023"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El heredero pierde el beneficio de inventario, entre otros supuestos:",
+   "opciones": [
+    "Si a sabiendas deja de incluir en el inventario algún bien, derecho o acción de la herencia",
+    "Si paga las deudas por el orden de presentación",
+    "Si solicita la formación de inventario",
+    "Si tarda más de un año en partir la herencia"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     9
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1024 del Código Civil: «Si a sabiendas dejare de incluir en el inventario alguno de los bienes, derechos o acciones de la herencia».",
+   "norma": "CC",
+   "articulo": "art. 1024",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1024"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el artículo 1902 del Código Civil, quien por acción u omisión causa daño a otro está obligado a repararlo cuando:",
+   "opciones": [
+    "Interviene culpa o negligencia",
+    "Lo exige la víctima por escrito",
+    "El daño supera seiscientos euros",
+    "Existe un contrato previo entre ambos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1902 del Código Civil: «El que por acción u omisión causa daño a otro, interviniendo culpa o negligencia, está obligado a reparar el daño causado».",
+   "norma": "CC",
+   "articulo": "art. 1902",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1902"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el artículo 1903 del Código Civil, los padres responden de los daños causados por:",
+   "opciones": [
+    "Los hijos que se encuentren bajo su guarda",
+    "Cualquier hijo, aunque sea mayor de edad",
+    "Sus empleados domésticos exclusivamente",
+    "Ningún tercero"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1903 del Código Civil: «Los padres son responsables de los daños causados por los hijos que se encuentren bajo su guarda».",
+   "norma": "CC",
+   "articulo": "art. 1903",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1903"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Del cumplimiento de las obligaciones, el deudor responde:",
+   "opciones": [
+    "Con todos sus bienes, presentes y futuros",
+    "Solo con sus bienes presentes",
+    "Solo con los bienes que señale el contrato",
+    "Solo con sus bienes inmuebles"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     5
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1911 del Código Civil: «Del cumplimiento de las obligaciones responde el deudor con todos sus bienes, presentes y futuros».",
+   "norma": "CC",
+   "articulo": "art. 1911",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1911"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El principio de autonomía de la voluntad del artículo 1255 del Código Civil permite a los contratantes establecer pactos siempre que no sean contrarios:",
+   "opciones": [
+    "A las leyes, a la moral ni al orden público",
+    "A los usos de comercio",
+    "A los intereses de la parte más débil",
+    "A la costumbre local"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     6
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1255 del Código Civil: «Los contratantes pueden establecer los pactos, cláusulas y condiciones que tengan por conveniente, siempre que no sean contrarios a las leyes, a la moral ni al orden público».",
+   "norma": "CC",
+   "articulo": "art. 1255",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La validez y el cumplimiento de los contratos:",
+   "opciones": [
+    "No pueden dejarse al arbitrio de uno de los contratantes",
+    "Pueden dejarse al arbitrio del deudor",
+    "Pueden dejarse al arbitrio del acreedor",
+    "Dependen de la ratificación judicial"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     6
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1256 del Código Civil: «La validez y el cumplimiento de los contratos no pueden dejarse al arbitrio de uno de los contratantes».",
+   "norma": "CC",
+   "articulo": "art. 1256",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Para juzgar la intención de los contratantes debe atenderse principalmente:",
+   "opciones": [
+    "A sus actos coetáneos y posteriores al contrato",
+    "Al sentido literal en todo caso",
+    "A la interpretación más favorable al acreedor",
+    "A la opinión de un perito"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho civil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     6
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 1282 del Código Civil: «Para juzgar de la intención de los contratantes, deberá atenderse principalmente a los actos de éstos, coetáneos y posteriores al contrato».",
+   "norma": "CC",
+   "articulo": "art. 1282",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1282"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el artículo 221 del Código de Comercio, las compañías de cualquier clase se disuelven totalmente, entre otras causas, por:",
+   "opciones": [
+    "El cumplimiento del término prefijado en el contrato o la conclusión de la empresa que constituya su objeto",
+    "La muerte de cualquier socio comanditario",
+    "El cambio de domicilio social",
+    "El nombramiento de un nuevo administrador"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     14
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 221 del Código de Comercio: «El cumplimiento del término prefijado en el contrato de sociedad o la conclusión de la empresa que constituya su objeto».",
+   "norma": "CCOM",
+   "articulo": "art. 221",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1885-6627#art221"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Es causa de disolución total de las compañías según el artículo 221 del Código de Comercio:",
+   "opciones": [
+    "La pérdida entera del capital",
+    "La pérdida de un tercio del capital",
+    "El cese de un administrador",
+    "La entrada de un nuevo socio"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     14
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 221 del Código de Comercio: «La pérdida entera del capital».",
+   "norma": "CCOM",
+   "articulo": "art. 221",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1885-6627#art221"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Las compañías colectivas y en comandita se disuelven, además, por la muerte de uno de los socios colectivos:",
+   "opciones": [
+    "Si la escritura no contiene pacto expreso de continuar con sus herederos o de subsistir entre los supervivientes",
+    "En todo caso, sin excepción",
+    "Solo si era el socio administrador",
+    "Nunca"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     14
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 222 del Código de Comercio: «La muerte de uno de los socios colectivos, si no contiene la escritura social pacto expreso de continuar en la sociedad los herederos del socio difunto».",
+   "norma": "CCOM",
+   "articulo": "art. 222",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1885-6627#art222"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la sociedad de responsabilidad limitada, la mayoría ordinaria exige la mayoría de los votos válidamente emitidos, siempre que representen al menos:",
+   "opciones": [
+    "Un tercio de los votos correspondientes a las participaciones sociales",
+    "La mitad del capital social",
+    "Dos tercios del capital",
+    "El veinticinco por ciento del capital"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 198 de la Ley de Sociedades de Capital: «En la sociedad de responsabilidad limitada los acuerdos sociales se adoptarán por mayoría de los votos válidamente emitidos, siempre que representen al menos un tercio de los votos correspondientes a las participaciones sociales en que se divida el capital social».",
+   "norma": "LSC",
+   "articulo": "art. 198",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a198"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En la sociedad limitada, el aumento o la reducción del capital y cualquier otra modificación estatutaria requieren el voto favorable de:",
+   "opciones": [
+    "Más de la mitad de los votos correspondientes a las participaciones del capital",
+    "Un tercio de los votos",
+    "Dos tercios de los votos",
+    "La unanimidad"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 199 de la Ley de Sociedades de Capital: «El aumento o la reducción del capital y cualquier otra modificación de los estatutos sociales requerirán el voto favorable de más de la mitad de los votos correspondientes a las participaciones en que se divida el capital social».",
+   "norma": "LSC",
+   "articulo": "art. 199",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a199"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En las sociedades de capital, la incorporación a los estatutos de causas determinadas de exclusión de socios requiere:",
+   "opciones": [
+    "El consentimiento de todos los socios",
+    "La mayoría ordinaria",
+    "La mayoría reforzada de dos tercios",
+    "Autorización judicial"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 351 de la Ley de Sociedades de Capital: «con el consentimiento de todos los socios, podrán incorporarse a los estatutos causas determinadas de exclusión».",
+   "norma": "LSC",
+   "articulo": "art. 351",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a351"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los socios que no votaron a favor del acuerdo tienen derecho de separación, entre otros casos, por:",
+   "opciones": [
+    "La sustitución o modificación sustancial del objeto social",
+    "El nombramiento de un nuevo administrador",
+    "La aprobación de las cuentas anuales",
+    "El reparto de dividendos"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     13
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 346 de la Ley de Sociedades de Capital: «Sustitución o modificación sustancial del objeto social».",
+   "norma": "LSC",
+   "articulo": "art. 346",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544#a346"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El tenedor de una letra de cambio se considera portador legítimo cuando:",
+   "opciones": [
+    "Justifica su derecho por una serie no interrumpida de endosos, aunque el último esté en blanco",
+    "La tiene en su poder, sin más",
+    "Es el tomador designado por el librador",
+    "La ha aceptado el librado"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     15
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 19 de la Ley Cambiaria y del Cheque: «El tenedor de la letra de cambio se considerará portador legítimo de la misma cuando justifique su derecho por una serie no interrumpida de endosos, aun cuando el último endoso esté en blanco».",
+   "norma": "LCCH",
+   "articulo": "art. 19",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-14880#adiecinueve"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El portador de una letra de cambio:",
+   "opciones": [
+    "No puede ser obligado a recibir el pago antes de su vencimiento",
+    "Debe aceptar el pago anticipado",
+    "Debe aceptar pagos parciales anticipados",
+    "Puede exigir el pago antes del vencimiento"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     15
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 46 de la Ley Cambiaria y del Cheque: «El portador de una letra de cambio no podrá ser obligado a recibir el pago antes de su vencimiento».",
+   "norma": "LCCH",
+   "articulo": "art. 46",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-14880#acuarentayseis"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El librado que paga la letra antes de su vencimiento:",
+   "opciones": [
+    "Lo hace por su cuenta y riesgo",
+    "Queda liberado en todo caso",
+    "Tiene derecho a un descuento legal",
+    "Comete una infracción cambiaria"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     15
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 46 de la Ley Cambiaria y del Cheque: «El librado que pagare antes del vencimiento, lo hará por su cuenta y riesgo».",
+   "norma": "LCCH",
+   "articulo": "art. 46",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-14880#acuarentayseis"
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según el texto refundido de la Ley Concursal, en ningún caso pueden ser objeto de rescisión:",
+   "opciones": [
+    "Los actos ordinarios de la actividad profesional o empresarial del deudor realizados en condiciones normales",
+    "Las donaciones hechas en los dos años anteriores",
+    "Los pagos anticipados de deudas no vencidas",
+    "Las garantías constituidas a favor de deudas preexistentes"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Derecho mercantil"
+   ],
+   "temas": [
+    [
+     "CTH",
+     17
+    ]
+   ],
+   "explicacion": "Lo establece el artículo 230 del texto refundido de la Ley Concursal: «Los actos ordinarios de la actividad profesional o empresarial del deudor que hubieran sido realizados en condiciones normales».",
+   "norma": "TRLC",
+   "articulo": "art. 230",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-4859#a2-42"
+  },
+  {
+   "tipo": "TEST",
    "enunciado": "Según el artículo 62 de la Constitución, corresponde al Rey:",
    "opciones": [
     "Sancionar y promulgar las leyes",
@@ -20645,6 +21195,776 @@
     ]
    ],
    "explicacion": "Para poder atender las deudas a corto plazo, los recursos permanentes deben financiar el activo no corriente y parte del corriente (fondo de maniobra positivo)."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una situación es un óptimo de Pareto cuando:",
+   "opciones": [
+    "No es posible mejorar el bienestar de un individuo sin empeorar el de otro",
+    "Todos los individuos tienen la misma renta",
+    "Se maximiza el producto total de la economía",
+    "Los precios son iguales a los costes medios"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     18
+    ]
+   ],
+   "explicacion": "El criterio de eficiencia de Pareto define como óptima la situación en la que no se puede mejorar a nadie sin perjudicar a alguien."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La renta nacional neta se obtiene a partir de la renta nacional bruta:",
+   "opciones": [
+    "Restando el consumo de capital fijo (amortizaciones)",
+    "Restando los impuestos indirectos",
+    "Sumando las subvenciones",
+    "Restando las rentas pagadas al exterior"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     19
+    ]
+   ],
+   "explicacion": "Las magnitudes netas descuentan el consumo de capital fijo: RNN = RNB − amortizaciones."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La diferencia entre una magnitud a precios de mercado y la misma magnitud a coste de los factores está en:",
+   "opciones": [
+    "Los impuestos sobre la producción y las importaciones netos de subvenciones",
+    "Las amortizaciones",
+    "Las rentas de los factores procedentes del exterior",
+    "Las variaciones de existencias"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     19
+    ]
+   ],
+   "explicacion": "Precios de mercado = coste de los factores + impuestos indirectos − subvenciones."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El deflactor del PIB se calcula como:",
+   "opciones": [
+    "El cociente entre el PIB nominal y el PIB real",
+    "El cociente entre el PIB real y la población",
+    "La variación del índice de precios de consumo",
+    "El cociente entre exportaciones e importaciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     19
+    ]
+   ],
+   "explicacion": "El deflactor mide la evolución de los precios de todos los bienes y servicios incluidos en el PIB: PIB nominal / PIB real (× 100)."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Según la teoría cuantitativa del dinero (M·V = P·Y), si la velocidad de circulación y la producción real son constantes, un aumento de la cantidad de dinero provoca:",
+   "opciones": [
+    "Un aumento proporcional del nivel de precios",
+    "Una reducción del nivel de precios",
+    "Un aumento de la producción real",
+    "Una reducción de la velocidad de circulación"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     20
+    ]
+   ],
+   "explicacion": "Con V e Y constantes, la ecuación de cambios implica que P varía en la misma proporción que M."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Un aumento de la oferta monetaria, manteniendo constante la demanda de dinero, provoca a corto plazo:",
+   "opciones": [
+    "Una reducción del tipo de interés",
+    "Un aumento del tipo de interés",
+    "Una reducción de la renta",
+    "Un aumento de la demanda de dinero por motivo precaución"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     20
+    ]
+   ],
+   "explicacion": "En el mercado monetario, el desplazamiento a la derecha de la oferta de dinero con demanda constante reduce el tipo de interés de equilibrio."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Puede crear dinero bancario mediante la concesión de créditos:",
+   "opciones": [
+    "Un banco comercial que recibe depósitos",
+    "Una sociedad de valores",
+    "Una compañía de seguros",
+    "Una sociedad gestora de fondos de pensiones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     21
+    ]
+   ],
+   "explicacion": "Las entidades de crédito que captan depósitos crean dinero bancario al conceder préstamos que vuelven al sistema como nuevos depósitos."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Un mercado financiero primario es aquel en el que:",
+   "opciones": [
+    "Se emiten y colocan por primera vez los activos financieros",
+    "Se negocian activos ya emitidos",
+    "Solo se negocian divisas",
+    "Solo opera el banco central"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     21
+    ]
+   ],
+   "explicacion": "En el mercado primario los emisores obtienen financiación colocando nuevos activos; en el secundario se negocian los ya emitidos, lo que les da liquidez."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La función de prestamista de última instancia corresponde:",
+   "opciones": [
+    "Al banco central",
+    "A los bancos comerciales",
+    "Al Tesoro Público",
+    "A las agencias de calificación"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     21
+    ]
+   ],
+   "explicacion": "El banco central presta liquidez a las entidades de crédito solventes en situaciones de tensión para evitar crisis sistémicas."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el mercado de divisas, la demanda de una divisa extranjera es decreciente respecto al tipo de cambio porque:",
+   "opciones": [
+    "Cuanto más cara es la divisa, más caros resultan los bienes importados y menos se compran",
+    "Cuanto más cara es la divisa, más se exporta",
+    "El banco central fija su precio",
+    "Su demanda solo depende del tipo de interés"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     22
+    ]
+   ],
+   "explicacion": "Una apreciación de la divisa extranjera encarece las importaciones en moneda nacional, reduciendo la cantidad demandada de esa divisa."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una cuota de importación consiste en:",
+   "opciones": [
+    "Una limitación de la cantidad física que puede importarse de un bien",
+    "Un impuesto proporcional al valor del bien importado",
+    "Una subvención a las exportaciones",
+    "Un tipo de cambio fijo para un bien"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     22
+    ]
+   ],
+   "explicacion": "La cuota restringe directamente la cantidad importada; a diferencia del arancel, no genera ingresos públicos salvo que se subasten las licencias."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En un sistema de tipos de cambio flexibles, un déficit de la balanza de pagos tiende a corregirse mediante:",
+   "opciones": [
+    "La depreciación de la moneda nacional",
+    "La apreciación de la moneda nacional",
+    "La venta de reservas por el banco central en todo caso",
+    "Un aumento de los aranceles"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     22
+    ]
+   ],
+   "explicacion": "El exceso de demanda de divisas deprecia la moneda nacional, lo que abarata exportaciones y encarece importaciones."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Ante una subida del precio de un bien normal, el efecto sustitución:",
+   "opciones": [
+    "Reduce siempre la cantidad demandada del bien",
+    "Aumenta la cantidad demandada del bien",
+    "Es nulo",
+    "Depende de si el bien es inferior"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     23
+    ]
+   ],
+   "explicacion": "El efecto sustitución siempre actúa en sentido contrario a la variación del precio relativo: al encarecerse el bien, se sustituye por otros."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Provoca un desplazamiento hacia la derecha de la curva de demanda de un bien normal:",
+   "opciones": [
+    "Un aumento de la renta de los consumidores",
+    "Una reducción del precio del propio bien",
+    "Un aumento del precio de un bien complementario",
+    "Una reducción del precio de un bien sustitutivo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     23
+    ]
+   ],
+   "explicacion": "Los cambios en la renta, gustos o precios de otros bienes desplazan la curva; el precio del propio bien produce un movimiento a lo largo de ella."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Dos bienes son complementarios cuando:",
+   "opciones": [
+    "Al subir el precio de uno disminuye la demanda del otro",
+    "Al subir el precio de uno aumenta la demanda del otro",
+    "Satisfacen la misma necesidad",
+    "Su elasticidad cruzada es positiva"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     23
+    ]
+   ],
+   "explicacion": "Los bienes complementarios se consumen conjuntamente: su elasticidad cruzada es negativa."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una función de producción presenta rendimientos crecientes a escala cuando:",
+   "opciones": [
+    "Al multiplicar todos los factores por un número, la producción se multiplica por un número mayor",
+    "Al aumentar un solo factor, la producción crece más que proporcionalmente",
+    "Los costes fijos son nulos",
+    "El producto marginal es constante"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     24
+    ]
+   ],
+   "explicacion": "Los rendimientos a escala se refieren a variaciones proporcionales de todos los factores (largo plazo); con rendimientos crecientes el coste medio a largo plazo disminuye."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A corto plazo, el coste fijo medio:",
+   "opciones": [
+    "Disminuye continuamente al aumentar la producción",
+    "Aumenta al aumentar la producción",
+    "Es constante",
+    "Es igual al coste marginal"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     24
+    ]
+   ],
+   "explicacion": "El coste fijo total no varía con la producción, de modo que repartido entre más unidades su valor medio decrece siempre."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La productividad media del trabajo se calcula como:",
+   "opciones": [
+    "El producto total dividido entre el número de trabajadores",
+    "El aumento de producción por un trabajador adicional",
+    "El salario dividido entre el producto",
+    "Las horas trabajadas por unidad producida"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     24
+    ]
+   ],
+   "explicacion": "Producto medio = producción total / cantidad de factor; el producto marginal es el aumento por unidad adicional."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "A corto plazo, una empresa competitiva cuyo precio de venta es inferior al coste total medio pero superior al coste variable medio debe:",
+   "opciones": [
+    "Seguir produciendo, porque cubre los costes variables y parte de los fijos",
+    "Cerrar inmediatamente",
+    "Subir el precio por encima del de mercado",
+    "Producir donde el coste medio es mínimo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     25
+    ]
+   ],
+   "explicacion": "Mientras el precio cubra el coste variable medio, producir reduce las pérdidas respecto a cerrar (en cuyo caso se perderían todos los costes fijos)."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El excedente del productor es:",
+   "opciones": [
+    "La diferencia entre el precio que recibe el productor y el precio mínimo al que estaría dispuesto a vender",
+    "La diferencia entre lo que el consumidor está dispuesto a pagar y lo que paga",
+    "El beneficio contable de la empresa",
+    "La producción no vendida"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     25
+    ]
+   ],
+   "explicacion": "Gráficamente es el área por encima de la curva de oferta y por debajo del precio de mercado."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "En el modelo de oligopolio de Cournot, las empresas compiten:",
+   "opciones": [
+    "Fijando cantidades, considerando dada la cantidad de la rival",
+    "Fijando precios",
+    "Mediante publicidad exclusivamente",
+    "Formando un cártel"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     25
+    ]
+   ],
+   "explicacion": "En Cournot cada empresa elige su producción tomando como dada la de la otra; en Bertrand compiten en precios."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una empresa compra camisetas a 3 euros y las vende a 5 euros. Si sus costes fijos son de 4.000 euros, su punto muerto es de:",
+   "opciones": [
+    "2.000 camisetas",
+    "800 camisetas",
+    "1.333 camisetas",
+    "4.000 camisetas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     26
+    ]
+   ],
+   "explicacion": "Q* = CF / (P − CVu) = 4.000 / (5 − 3) = 2.000 unidades."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Los costes directos de un producto son aquellos que:",
+   "opciones": [
+    "Pueden asignarse de forma inequívoca a ese producto",
+    "Varían siempre con el volumen de producción",
+    "Se reparten entre productos mediante claves de reparto",
+    "Corresponden a la administración general"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     26
+    ]
+   ],
+   "explicacion": "La clasificación directos/indirectos atiende a la posibilidad de imputación al producto; la de fijos/variables, a su relación con el volumen de actividad."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El margen de contribución unitario es:",
+   "opciones": [
+    "La diferencia entre el precio de venta y el coste variable unitario",
+    "La diferencia entre el precio y el coste total unitario",
+    "El beneficio neto por unidad",
+    "El cociente entre costes fijos y ventas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     26
+    ]
+   ],
+   "explicacion": "Indica lo que cada unidad vendida aporta para cubrir los costes fijos y, una vez cubiertos, generar beneficio."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Desde el enfoque favorable de la responsabilidad social de la empresa:",
+   "opciones": [
+    "La empresa debe atender los intereses de todos los grupos afectados por su actividad, no solo los de los accionistas",
+    "El único objetivo de la empresa es maximizar beneficios",
+    "La responsabilidad social corresponde solo al Estado",
+    "La empresa solo debe cumplir la ley fiscal"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     27
+    ]
+   ],
+   "explicacion": "El enfoque favorable sostiene que la empresa debe responder ante trabajadores, clientes, comunidad y medio ambiente, además de ante los accionistas."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La sociedad anónima se caracteriza, desde el punto de vista económico, por:",
+   "opciones": [
+    "La separación entre la propiedad y la dirección y la responsabilidad limitada de los socios",
+    "La responsabilidad ilimitada de los socios",
+    "La gestión directa por todos los socios",
+    "La imposibilidad de transmitir las acciones"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     27
+    ]
+   ],
+   "explicacion": "La división del capital en acciones transmisibles y la responsabilidad limitada facilitan reunir grandes capitales y separan propiedad y control."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El PER de una acción relaciona:",
+   "opciones": [
+    "Su precio de mercado con el beneficio por acción",
+    "El dividendo con el precio",
+    "El valor contable con el precio",
+    "El beneficio con los fondos propios"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     28
+    ]
+   ],
+   "explicacion": "PER = cotización / beneficio por acción: indica cuántas veces se paga el beneficio anual."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El valor de rendimiento de una empresa es:",
+   "opciones": [
+    "El valor actual de los beneficios futuros esperados",
+    "El valor de reposición de sus activos",
+    "El valor de liquidación de sus activos",
+    "Su cotización bursátil"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     28
+    ]
+   ],
+   "explicacion": "Se obtiene actualizando a una tasa adecuada los beneficios (o flujos) que se espera que genere la empresa."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El valor razonable de un activo se diferencia del valor bursátil en que:",
+   "opciones": [
+    "El valor razonable es el precio que se recibiría en una transacción ordenada entre participantes del mercado, aunque no cotice",
+    "El valor razonable es siempre el precio de cotización",
+    "El valor bursátil incluye las amortizaciones",
+    "No hay diferencia alguna"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     28
+    ]
+   ],
+   "explicacion": "El valor bursátil es el precio de cotización de un título en bolsa; el valor razonable puede estimarse también para activos que no cotizan."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "Una operación de lease-back consiste en:",
+   "opciones": [
+    "Vender un activo a una entidad financiera y tomarlo a continuación en arrendamiento financiero",
+    "Comprar un activo a plazos",
+    "Arrendar un activo a un tercero para obtener rentas",
+    "Ceder créditos comerciales a una entidad financiera"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     29
+    ]
+   ],
+   "explicacion": "Con el lease-back la empresa obtiene liquidez inmediata sin dejar de utilizar el activo."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El factoring es una fuente de financiación a corto plazo que consiste en:",
+   "opciones": [
+    "Ceder los créditos comerciales a una entidad que se encarga de su cobro y anticipa su importe",
+    "Alquilar un bien con opción de compra",
+    "Emitir obligaciones",
+    "Retener beneficios"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     29
+    ]
+   ],
+   "explicacion": "La empresa cede sus derechos de cobro a una sociedad de factoring, que puede anticipar los fondos y asumir o no el riesgo de impago."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "La rentabilidad financiera de una empresa se mide como:",
+   "opciones": [
+    "El beneficio neto dividido entre los fondos propios",
+    "El beneficio antes de intereses e impuestos dividido entre el activo total",
+    "Las ventas divididas entre el activo",
+    "El beneficio neto dividido entre las ventas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     30
+    ]
+   ],
+   "explicacion": "La rentabilidad financiera (ROE) mide el rendimiento de los recursos aportados por los propietarios."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El coeficiente básico de financiación relaciona:",
+   "opciones": [
+    "Los recursos permanentes con el activo no corriente más el fondo de rotación necesario",
+    "El activo corriente con el pasivo corriente",
+    "Las deudas totales con el patrimonio neto",
+    "El beneficio con las ventas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     31
+    ]
+   ],
+   "explicacion": "Mide si los capitales permanentes cubren las necesidades permanentes de financiación (activo fijo y fondo de maniobra necesario)."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El ratio de liquidez general se calcula como:",
+   "opciones": [
+    "Activo corriente dividido entre pasivo corriente",
+    "Pasivo corriente dividido entre activo corriente",
+    "Tesorería dividida entre pasivo total",
+    "Patrimonio neto dividido entre activo"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     31
+    ]
+   ],
+   "explicacion": "Valores superiores a uno indican que el activo corriente cubre las deudas a corto plazo."
+  },
+  {
+   "tipo": "TEST",
+   "enunciado": "El ratio de endeudamiento mide:",
+   "opciones": [
+    "La proporción de financiación ajena respecto a los recursos propios o al total",
+    "La capacidad de pagar a corto plazo",
+    "La rotación de existencias",
+    "La rentabilidad de las ventas"
+   ],
+   "origen": "PROPIA",
+   "detalleOrigen": "Banco propio basado en el texto consolidado del BOE y en el programa del Cuerpo Técnico de Hacienda",
+   "categorias": [
+    "Economía"
+   ],
+   "temas": [
+    [
+     "CTH",
+     31
+    ]
+   ],
+   "explicacion": "Se calcula habitualmente como deudas / patrimonio neto o deudas / pasivo total: cuanto mayor, más dependencia de financiación ajena."
   },
   {
    "tipo": "TEST",

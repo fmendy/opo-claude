@@ -74,7 +74,7 @@ import tools.jackson.databind.json.JsonMapper;
  * por todas las validaciones y queda auditado con origen SISTEMA.</p>
  *
  * <p>Incluye también la oposición al Cuerpo Técnico de Hacienda (convocatoria de la AEAT de 2025,
- * BOE-A-2025-27149) con su programa completo, 500 preguntas propias de Derecho civil, mercantil,
+ * BOE-A-2025-27149) con su programa completo, 557 preguntas propias de Derecho civil, mercantil,
  * constitucional, administrativo, tributario y Economía comprobadas contra el texto consolidado del
  * BOE, sus primeros ejercicios de 11 de abril de 2026 (libre y promoción interna) con la plantilla definitiva, y plantillas públicas de
  * simulacro.</p>
