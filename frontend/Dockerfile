@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ---- Compilación ----------------------------------------------------------
-FROM node:24-alpine AS compilacion
+FROM node:26-alpine AS compilacion
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
