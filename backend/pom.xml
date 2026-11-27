@@ -24,7 +24,7 @@
 		<bucket4j.version>8.14.0</bucket4j.version>
 		<commons-csv.version>1.14.1</commons-csv.version>
 		<openpdf.version>3.0.5</openpdf.version>
-		<fastexcel.version>0.20.2</fastexcel.version>
+		<fastexcel.version>0.20.3</fastexcel.version>
 	</properties>
 
 	<dependencies>
