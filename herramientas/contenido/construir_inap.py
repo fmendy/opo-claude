@@ -22,6 +22,7 @@ S = Path(__file__).resolve().parent
 DESTINO = S.parents[1] / 'backend' / 'src' / 'main' / 'resources' / 'demo' / 'datos-demostracion.json'
 datos = json.load(open(DESTINO, encoding='utf-8'))
 PROGRAMAS = json.load(open(S / 'fuentes' / 'inap2026_programas.json', encoding='utf-8'))
+PROGRAMAS_2025 = json.load(open(S / 'fuentes' / 'inap2025_programas.json', encoding='utf-8'))
 DOCUMENTOS = json.load(open(S / 'fuentes' / 'inap_documentos.json', encoding='utf-8'))
 
 BOE_2026 = 'https://www.boe.es/boe/dias/2026/11/26/pdfs/BOE-A-2026-24839.pdf'
@@ -32,6 +33,7 @@ PLAZO = ('Veinte días hábiles contados desde el día siguiente al de la public
 TITULO_2025 = 'Ingreso libre. Convocatoria 2025'
 TITULO_LIBRE = 'Ingreso libre. Convocatoria 2026'
 TITULO_PI = 'Promoción interna. Convocatoria 2026'
+TITULO_PI_2025 = 'Promoción interna. Convocatoria 2025'
 
 CUERPOS = {
     'AUXLI': {
@@ -67,6 +69,14 @@ CUERPOS = {
                   'méritos (antigüedad, grado o trabajo desarrollado y cursos de formación).'),
         'requisito_pi': 'Dos años de servicio activo como personal funcionario de cuerpos o escalas del subgrupo C2 o como '
                         'personal laboral fijo de los grupos previstos en el anexo IV.',
+        # Convocatoria de promoción interna de 2025 (anexo IV de BOE-A-2025-26262), con su ejercicio oficial
+        'pi2025': {'plazas': (6178, 433), 'fases': (
+            'Concurso-oposición. Ejercicio único de 90 minutos: un cuestionario de hasta 50 preguntas (cada error descuenta '
+            'un cuarto) y un supuesto práctico de 15 preguntas a elegir entre dos (cada pregunta vale 3 puntos y cada error '
+            'descuenta un cuarto); de 0 a 100 puntos, 50 para superarlo. Después, valoración de méritos. Ejercicio '
+            'celebrado el 23 de mayo de 2026.'),
+            'minimas': ('Puntuación directa mínima para superar el ejercicio (sistema general y cupo de la norma común 13): '
+                        '28,50 sobre una máxima de 95 (aciertos descontados los errores), equivalente a 50 puntos.')},
     },
     'TAILI': {
         'anexos': ('V', 'VI'), 'slug': 'cuerpo-de-tecnicos-auxiliares-de-informatica-de-la-administracion-del-estado', 'sigla': 'TAI',
@@ -193,13 +203,17 @@ for o in datos['oposiciones']:
         orden.append(i)
 
     # --- Programa de promoción interna: temas del temario base que cubre cada uno de sus temas ---
-    temas_pi = []
-    for t in pi:
-        frases = [f for f in re.split(r'(?<=\.)\s+', t['texto']) if len(palabras(f)) >= 2]
-        for f in frases:
-            k, s = max(((k, contenida(f, lt['texto'])) for k, lt in enumerate(libre)), key=lambda x: x[1])
-            if s >= 0.75 and orden[k] not in temas_pi:
-                temas_pi.append(orden[k])
+    def temas_de(programa):
+        temas = []
+        for t in programa:
+            frases = [f for f in re.split(r'(?<=\.)\s+', t['texto']) if len(palabras(f)) >= 2]
+            for f in frases:
+                k, s = max(((k, contenida(f, lt['texto'])) for k, lt in enumerate(libre)), key=lambda x: x[1])
+                if s >= 0.75 and orden[k] not in temas:
+                    temas.append(orden[k])
+        return temas
+
+    temas_pi = temas_de(pi)
     programa_pi = ' '.join(f"{t['numero']}. {t['texto'].strip()}" if not t['bloque'] else f"{t['bloque']}: {t['numero']}. {t['texto'].strip()}"
                            for t in pi)
 
@@ -234,9 +248,37 @@ for o in datos['oposiciones']:
                 'plazasDiscapacidad': plazas[1], 'promocionInterna': True if interna else None,
                 'enlaces': enlaces, 'datos': datos_conv, 'temas': temas}
 
-    o['convocatorias'] = [anterior,
-                          nueva(TITULO_LIBRE, 'ingreso-libre-convocatoria-2026', c['libre'], c['fases'][0], False, orden),
-                          nueva(TITULO_PI, 'promocion-interna-convocatoria-2026', c['pi'], c['fases'][1], True, temas_pi)]
+    convocatorias = [anterior]
+    if 'pi2025' in c:
+        pi25, programa25 = c['pi2025'], PROGRAMAS_2025[c['anexos'][1]]
+        temas25 = temas_de(programa25)
+        docs = documentos(o['clave'], 'promocion-interna-convocatoria-2025')
+        plazo = next(d['valor'] for d in anterior['datos'] if d['tipo'] == 'PLAZO_SOLICITUD')
+        convocatorias.append({
+            'titulo': TITULO_PI_2025, 'fecha': anterior['fecha'], 'enlaceBoe': anterior['enlaceBoe'],
+            'plazas': pi25['plazas'][0], 'plazasDiscapacidad': pi25['plazas'][1], 'promocionInterna': True,
+            'enlaces': [e for e in anterior['enlaces'] if e['tipo'] == 'BOE']
+                       + [{'titulo': 'Normas específicas y programa (anexo de la convocatoria)', 'url': u, 'tipo': 'BASES'}
+                          for t, u in docs if re.search(r'(?i)normas espec', t)]
+                       + [{'titulo': 'Página del proceso selectivo en la sede del INAP',
+                           'url': f"{SEDE}procedimientos-y-servicios/seleccion/procesos-selectivos-de-cuerpos-y-escalas-generales/"
+                                  f"{c['slug']}-promocion-interna-convocatoria-2025", 'tipo': 'WEB_OFICIAL'}]
+                       + [e for e in anterior['enlaces'] if e['tipo'] == 'TEMARIO']
+                       + [{'titulo': t.rstrip('.:'), 'url': u, 'tipo': 'OTRO'} for t, u in docs
+                          if not re.search(r'(?i)normas espec', t)],
+            'datos': [{'tipo': 'TITULACION', 'valor': c['titulacion'] + ' Además, ' + c['requisito_pi'][0].lower()
+                       + c['requisito_pi'][1:]},
+                      {'tipo': 'PLAZO_SOLICITUD', 'valor': plazo},
+                      {'tipo': 'FASES', 'valor': pi25['fases']},
+                      {'tipo': 'OTRO', 'valor': pi25['minimas']},
+                      {'tipo': 'OTRO', 'valor': (
+                          f'Programa propio de promoción interna de {len(programa25)} temas (ver las normas específicas). En '
+                          f'esta aplicación, su temario reúne los {len(temas25)} temas del temario base que cubren sus '
+                          'epígrafes, para practicar con sus preguntas.')}],
+            'temas': temas25})
+    o['convocatorias'] = convocatorias + [
+        nueva(TITULO_LIBRE, 'ingreso-libre-convocatoria-2026', c['libre'], c['fases'][0], False, orden),
+        nueva(TITULO_PI, 'promocion-interna-convocatoria-2026', c['pi'], c['fases'][1], True, temas_pi)]
     for e in datos['examenes']:
         if e['oposicion'] == o['clave'] and not e.get('convocatoria'):
             e['convocatoria'] = TITULO_2025
@@ -244,6 +286,35 @@ for o in datos['oposiciones']:
     fuera = [i for i in range(len(anterior['temas'])) if i not in orden]
     resumen.append(f"{o['clave']}: temario base {len(base)} (nuevos {nuevos}, fuera de 2026 {fuera}); "
                    f"2026 libre {len(orden)} temas, PI {len(temas_pi)} temas del temario base")
+
+# --- Plantillas de simulacro de promoción interna de 2026, por temas de su convocatoria ---
+# Solo donde el banco tiene preguntas en todos los temas de ese temario (Auxiliar y Administrativo); en
+# Gestión, TAI y GSI la mayoría de esos temas aún no tiene preguntas.
+PLANTILLAS_PI = {
+    'AUXLI': ('Simulacro Auxiliar Administrativo del Estado: promoción interna 2026',
+              '40 preguntas del programa de promoción interna de 2026 (informática básica y ofimática: Windows 11 y '
+              'Microsoft 365), 5 de cada uno de sus 8 temas. 60 minutos; cada error descuenta un cuarto, como en el '
+              'ejercicio único.', 60, lambda n: [5] * n),
+    'ADVOLI': ('Simulacro Administrativo del Estado: promoción interna 2026 (cuestionario)',
+               '50 preguntas del programa de promoción interna de 2026 (Derecho administrativo general, gestión de personal '
+               'y gestión financiera), repartidas entre los temas del temario base que lo cubren, como la primera parte del '
+               'ejercicio único. 60 minutos; cada error descuenta un cuarto.', 60,
+               lambda n: [3] * (50 - 2 * n) + [2] * (3 * n - 50)),
+}
+titulos_pi = {t for t, *_ in PLANTILLAS_PI.values()}
+datos['plantillas'] = [x for x in datos['plantillas'] if x['titulo'] not in titulos_pi]
+for o in datos['oposiciones']:
+    if o['clave'] not in PLANTILLAS_PI:
+        continue
+    titulo, descripcion, minutos, reparto = PLANTILLAS_PI[o['clave']]
+    temas = next(c for c in o['convocatorias'] if c['titulo'] == TITULO_PI)['temas']
+    cuantas = reparto(len(temas))
+    assert len(temas) <= 30 and len(cuantas) == len(temas), (o['clave'], len(temas), len(cuantas))
+    datos['plantillas'].append({
+        'titulo': titulo, 'descripcion': descripcion, 'duracionMinutos': minutos, 'puntosAcierto': 1, 'puntosFallo': 0.25,
+        'puntosBlanco': 0, 'reglas': [{'categoria': None, 'tema': [o['clave'], i], 'oposicion': None, 'numPreguntas': n}
+                                      for i, n in zip(temas, cuantas)]})
+    resumen.append(f"plantilla «{titulo}»: {sum(cuantas)} preguntas en {len(temas)} reglas")
 
 # El orden de las claves de cada oposición: clave, título, nivel, descripción, temario, convocatorias
 for o in datos['oposiciones']:

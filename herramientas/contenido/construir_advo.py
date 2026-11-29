@@ -161,7 +161,7 @@ for p in preguntas:
     datos['preguntas'].append(q)
     nuevas += 1
 
-# --- Llamamiento extraordinario del ejercicio único de 2025 (24 de julio de 2026), plantilla definitiva ---
+# --- Ejercicios oficiales del Administrativo con su plantilla definitiva (fuentes de extraer_examen_inap.py) ---
 def sin_tildes(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.category(c).startswith('M'))
 
@@ -219,8 +219,8 @@ TRAMOS_CE = [(55, 'I-1'), (65, 'I-2'), (96, 'I-3'), (116, 'I-5'), (136, 'I-4'), 
              (158, 'I-9'), (169, 'I-1')]
 
 
-# Asignaciones revisadas a mano donde las reglas no aciertan: (sección, número original) -> tema
-TEMAS_REVISADOS = {
+# Asignaciones revisadas a mano donde las reglas no aciertan, por examen: (sección, número original) -> tema
+REVISADOS_EXTRA = {
     ('Primera parte', '26'): 'IV-3', ('Primera parte', '27'): 'IV-1', ('Primera parte', '31'): 'IV-5',
     ('Primera parte', '40'): 'V-3', ('Primera parte', '45'): 'VI-8', ('Primera parte', '46'): 'VI-3',
     ('Primera parte', '48'): 'VI-3', ('Primera parte', '49'): 'VI-3', ('Primera parte', '50'): 'VI-3',
@@ -229,13 +229,27 @@ TEMAS_REVISADOS = {
     ('Supuesto II', '8'): 'V-4', ('Supuesto II', '9'): 'V-4', ('Supuesto II', '15'): 'V-6',
     ('Supuesto II', '16'): 'V-6', ('Supuesto II', '18'): 'V-2',
 }
+REVISADOS_PI = {
+    ('Primera parte', '1'): 'III-1', ('Primera parte', '21'): 'III-7', ('Primera parte', '22'): 'III-7',
+    ('Primera parte', 'R1 (anulada la 23)'): 'V-3', ('Primera parte', '25'): 'IV-5', ('Primera parte', '26'): 'IV-3',
+    ('Primera parte', '27'): 'IV-1', ('Primera parte', '29'): 'IV-2', ('Primera parte', '30'): 'IV-4',
+    ('Primera parte', '40'): 'V-1', ('Primera parte', '41'): 'V-1', ('Primera parte', '43'): 'V-2',
+    ('Primera parte', '44'): 'V-2', ('Primera parte', '45'): 'V-3', ('Primera parte', '46'): 'V-2',
+    ('Primera parte', '47'): 'V-3', ('Primera parte', '50'): 'V-4',
+    ('Primera parte', 'R2'): 'V-3', ('Primera parte', 'R3'): 'V-3', ('Primera parte', 'R4'): 'V-3',
+    ('Primera parte', 'R5'): 'V-2',
+    ('Supuesto I', '7'): 'V-3', ('Supuesto I', '9'): 'III-4', ('Supuesto II', '10'): 'V-2',
+}
 
 
-def tema_examen(seccion, numero, q):
-    if (seccion, str(numero)) in TEMAS_REVISADOS:
-        return TEMAS_REVISADOS[(seccion, str(numero))]
+def tema_examen(seccion, numero, q, revisados, ofimatica_desde):
+    """Tema de ADVOLI de una pregunta de examen. `ofimatica_desde`: primer número de la primera parte
+    que es del bloque VI (None si el examen no tiene ofimática)."""
+    if (seccion, str(numero)) in revisados:
+        return revisados[(seccion, str(numero))]
     texto = sin_tildes(q['enunciado'] + ' ' + ' '.join(q['opciones']))
-    bloque_vi = seccion == 'Primera parte' and isinstance(numero, int) and numero > 40
+    bloque_vi = (ofimatica_desde is not None and seccion == 'Primera parte' and isinstance(numero, int)
+                 and numero >= ofimatica_desde)
     if bloque_vi:
         for expresion, tema in REGLAS:
             if tema.startswith('VI-') and re.search(expresion, texto):
@@ -269,12 +283,39 @@ def tema_examen(seccion, numero, q):
     return 'III-3'
 
 
-EXTRA = json.load(open(S / 'fuentes' / 'advo25_extraordinario.json', encoding='utf-8'))
-CONV_2025 = 'Ingreso libre. Convocatoria 2025'
-DETALLE_EX = ('INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario '
-              'del 24/07/2026')
 SEDE_25 = 'https://sede.inap.gob.es/sites/sede/files/public/'
-datos['examenes'] = [e for e in datos['examenes'] if not e['titulo'].startswith('Llamamiento extraordinario')]
+EXAMENES = [
+    {'fuente': 'advo25_extraordinario.json', 'clave': 'ADVOLI-2026EX-', 'convocatoria': 'Ingreso libre. Convocatoria 2025',
+     'titulo': 'Llamamiento extraordinario del 24 de julio de 2026', 'fecha': '2026-07-24', 'duracion': 100, 'fallo': 0.3333,
+     'revisados': REVISADOS_EXTRA, 'ofimatica_desde': 41,
+     'detalle': 'INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026',
+     'explicacion': 'Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (llamamiento extraordinario).',
+     'primera': 'Cuestionario: bloques I a V (preguntas 1 a 40) y bloque VI, informática básica y ofimática (41 a 70).',
+     'descripcion': ('Ejercicio único del llamamiento extraordinario de la convocatoria de ingreso libre de 2025 (Resolución de '
+                     '18 de diciembre de 2025, BOE-A-2025-26262), celebrado el 24 de julio de 2026 en aplicación de las normas '
+                     'comunes 12.9 y 14, con la plantilla definitiva del INAP. 100 minutos: un cuestionario de 70 preguntas (40 '
+                     'de los bloques I a V y 30 del bloque VI) y un supuesto práctico de 20 preguntas a elegir entre dos. Cada '
+                     'error descuenta un tercio de un acierto. En el proceso real cada parte se califica por separado; aquí la '
+                     'nota es la suma.'),
+     'cuestionario': SEDE_25 + '2026-07/cuestionario_ADVO-L_ext_HXVSEPVBLX_154AB89SD658.pdf',
+     'plantilla': SEDE_25 + '2026-09/Plantilla%20respuestas%20ADVO-L-extraordinario.pdf'},
+    {'fuente': 'advo25_pi.json', 'clave': 'ADVOLI-2025PI-', 'convocatoria': 'Promoción interna. Convocatoria 2025',
+     'titulo': 'Ejercicio único de promoción interna del 23 de mayo de 2026 (modelo A)', 'fecha': '2026-05-23',
+     'duracion': 90, 'fallo': 0.25, 'revisados': REVISADOS_PI, 'ofimatica_desde': None,
+     'detalle': 'INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A',
+     'explicacion': 'Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).',
+     'primera': ('Cuestionario de 50 preguntas sobre el programa de promoción interna: Derecho administrativo general, '
+                 'gestión de personal y gestión financiera.'),
+     'descripcion': ('Ejercicio único de la convocatoria de promoción interna de 2025 (Resolución de 18 de diciembre de 2025, '
+                     'BOE-A-2025-26262, anexo IV), modelo A, celebrado el 23 de mayo de 2026, con la plantilla definitiva del '
+                     'INAP. 90 minutos: un cuestionario de 50 preguntas y un supuesto práctico de 15 preguntas a elegir entre '
+                     'dos. Cada error descuenta un cuarto de un acierto. En el proceso real cada pregunta del supuesto vale 3 '
+                     'puntos y cada una del cuestionario 1; aquí todas valen lo mismo.'),
+     'cuestionario': SEDE_25 + '2026-05/Cuestionario-ADVO-P-ModeloA.pdf',
+     'plantilla': SEDE_25 + '2026-09/Plantilla%20respuestas%20ADVO-P_MODELO%20A.pdf'},
+]
+datos['examenes'] = [e for e in datos['examenes']
+                     if not (e['oposicion'] == 'ADVOLI' and e['titulo'] in {x['titulo'] for x in EXAMENES})]
 por_huella = {}
 for p in datos['preguntas']:
     por_huella.setdefault(huella(p), p)
@@ -284,74 +325,74 @@ for e in datos['examenes']:
             por_huella.setdefault(huella(pn['pregunta']), pn['pregunta'])
 
 
-def oficial(seccion, numero, q, clave, solo):
-    codigo = tema_examen(seccion, numero, q)
-    nueva = {'clave': clave, 'tipo': 'TEST', 'enunciado': q['enunciado'], 'opciones': q['opciones'], 'correcta': q['correcta'],
-             'explicacion': ('Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP '
-                             '(llamamiento extraordinario).'),
-             'origen': 'OFICIAL', 'detalleOrigen': f'{DETALLE_EX} · {seccion}, pregunta {numero}',
-             'categorias': [categoria[codigo]], 'temas': [['ADVOLI', INDICE[codigo]]]}
-    if solo:
-        nueva['soloEnExamen'] = True
-    igual = por_huella.get(huella(nueva))
-    if igual is not None:
-        assert igual['opciones'][igual.get('correcta') or 0] == q['opciones'][q['correcta']], clave
-        if ['ADVOLI', INDICE[codigo]] not in igual['temas']:
-            igual['temas'].append(['ADVOLI', INDICE[codigo]])
-        return igual
-    por_huella[huella(nueva)] = nueva
-    return nueva
-
-
 def opciones_repetidas(q):
     vistas = [huella({'enunciado': '', 'opciones': [o]}) for o in q['opciones']]
     return len(set(vistas)) != len(vistas)
 
 
-secciones, reservas, anuladas, repetidas, temas_ex = [], [], [], [], Counter()
-for s_, prefijo in zip(EXTRA, ['', 'S1-', 'S2-']):
-    solo = s_['titulo'] != 'Primera parte'
-    preguntas_s = []
-    validas_reserva = [r for r in s_['reservas'] if not r['anulada']]
-    for q in s_['preguntas']:
-        numero = q['numero']
-        if q['anulada'] or opciones_repetidas(q):
-            r = validas_reserva.pop(0)
-            donde = f"{q['numero']} " + ('de la primera parte' if s_['titulo'] == 'Primera parte' else 'del ' + s_['titulo'].replace('Supuesto', 'supuesto'))
-            (anuladas if q['anulada'] else repetidas).append(donde)
-            numero, q = f"R{r['numero']} (por la {q['numero']})" if not q['anulada'] else f"R{r['numero']} (anulada la {q['numero']})", r
-        p = oficial(s_['titulo'], numero, q, f"ADVOLI-2026EX-{prefijo}{q['numero'] if isinstance(numero, int) else 'R' + str(q['numero'])}", solo)
-        temas_ex[p['temas'][-1][1]] += 1
-        preguntas_s.append({'numeroOriginal': str(numero), 'pregunta': p})
-    if not solo:
-        for r in validas_reserva:
-            reservas.append(oficial(s_['titulo'], f"R{r['numero']}", r, f"ADVOLI-2026EX-R{r['numero']}", False))
-    secciones.append({'titulo': s_['titulo'],
-                      'enunciado': ('Cuestionario: bloques I a V (preguntas 1 a 40) y bloque VI, informática básica y '
-                                    'ofimática (41 a 70).') if not solo else s_['enunciado'],
-                      'obligatorio': not solo, 'preguntas': preguntas_s})
-datos['examenes'].append({
-    'oposicion': 'ADVOLI', 'convocatoria': CONV_2025,
-    'titulo': 'Llamamiento extraordinario del 24 de julio de 2026',
-    'descripcion': ('Ejercicio único del llamamiento extraordinario de la convocatoria de ingreso libre de 2025 (Resolución de '
-                    '18 de diciembre de 2025, BOE-A-2025-26262), celebrado el 24 de julio de 2026 en aplicación de las normas '
-                    'comunes 12.9 y 14, con la plantilla definitiva del INAP. 100 minutos: un cuestionario de 70 preguntas (40 '
-                    'de los bloques I a V y 30 del bloque VI) y un supuesto práctico de 20 preguntas a elegir entre dos. Cada '
-                    'error descuenta un tercio de un acierto. En el proceso real cada parte se califica por separado; aquí la '
-                    'nota es la suma.' + ((' Según la plantilla definitiva se anularon: ' + '; '.join(anuladas)
-                                           + ', que se sustituyen por las de reserva.') if anuladas else
-                                          ' La plantilla definitiva no anuló ninguna pregunta del cuestionario.')
-                    + ((' En el cuestionario oficial, la pregunta ' + '; '.join(repetidas) + ' tiene dos opciones con el mismo '
-                        'texto (b y d; la plantilla da por buena la d), lo que la aplicación no admite: se sustituye por la '
-                        'primera de reserva de su supuesto.') if repetidas else '')),
-    'tipo': 'TEST', 'fecha': '2026-07-24', 'duracionMinutos': 100, 'puntosAcierto': 1, 'puntosFallo': 0.3333,
-    'puntosBlanco': 0, 'supuestosAResolver': 1,
-    'enlaceCuestionario': SEDE_25 + '2026-07/cuestionario_ADVO-L_ext_HXVSEPVBLX_154AB89SD658.pdf',
-    'enlacePlantilla': SEDE_25 + '2026-09/Plantilla%20respuestas%20ADVO-L-extraordinario.pdf',
-    'secciones': secciones, 'reservas': reservas})
-codigo_de = {i: c for c, i in INDICE.items()}
-print('examen extraordinario:', sum(len(s_['preguntas']) for s_ in secciones), 'preguntas,', len(reservas),
-      'de reserva al banco; por tema', {codigo_de[i]: n for i, n in sorted(temas_ex.items())})
+def examen(cfg):
+    def oficial(seccion, numero, q, clave, solo):
+        codigo = tema_examen(seccion, numero, q, cfg['revisados'], cfg['ofimatica_desde'])
+        nueva = {'clave': clave, 'tipo': 'TEST', 'enunciado': q['enunciado'], 'opciones': q['opciones'],
+                 'correcta': q['correcta'], 'explicacion': cfg['explicacion'], 'origen': 'OFICIAL',
+                 'detalleOrigen': f"{cfg['detalle']} · {seccion}, pregunta {numero}",
+                 'categorias': [categoria[codigo]], 'temas': [['ADVOLI', INDICE[codigo]]]}
+        if solo:
+            nueva['soloEnExamen'] = True
+        igual = por_huella.get(huella(nueva))
+        if igual is not None:
+            # La misma pregunta ya está (en el banco o en otro ejercicio): se usa esa, con sus temas ya revisados
+            assert igual['opciones'][igual.get('correcta') or 0] == q['opciones'][q['correcta']], clave
+            if not any(t[0] == 'ADVOLI' for t in igual['temas']):
+                igual['temas'].append(['ADVOLI', INDICE[codigo]])
+            return igual
+        por_huella[huella(nueva)] = nueva
+        return nueva
+
+    fuente = json.load(open(S / 'fuentes' / cfg['fuente'], encoding='utf-8'))
+    secciones, reservas, anuladas, repetidas, temas_ex = [], [], [], [], Counter()
+    for s_, prefijo in zip(fuente, ['', 'S1-', 'S2-']):
+        solo = s_['titulo'] != 'Primera parte'
+        preguntas_s = []
+        validas_reserva = [r for r in s_['reservas'] if not r['anulada']]
+        for q in s_['preguntas']:
+            numero = q['numero']
+            if q['anulada'] or opciones_repetidas(q):
+                r = validas_reserva.pop(0)
+                donde = f"{q['numero']} " + ('de la primera parte' if s_['titulo'] == 'Primera parte'
+                                             else 'del ' + s_['titulo'].replace('Supuesto', 'supuesto'))
+                (anuladas if q['anulada'] else repetidas).append(donde)
+                numero, q = (f"R{r['numero']} (por la {q['numero']})" if not q['anulada']
+                             else f"R{r['numero']} (anulada la {q['numero']})"), r
+            clave = f"{cfg['clave']}{prefijo}{q['numero'] if isinstance(numero, int) else 'R' + str(q['numero'])}"
+            p = oficial(s_['titulo'], numero, q, clave, solo)
+            temas_ex[next(t[1] for t in p['temas'] if t[0] == 'ADVOLI')] += 1
+            preguntas_s.append({'numeroOriginal': str(numero), 'pregunta': p})
+        if not solo:
+            for r in validas_reserva:
+                reservas.append(oficial(s_['titulo'], f"R{r['numero']}", r, f"{cfg['clave']}R{r['numero']}", False))
+        secciones.append({'titulo': s_['titulo'], 'enunciado': cfg['primera'] if not solo else s_['enunciado'],
+                          'obligatorio': not solo, 'preguntas': preguntas_s})
+    descripcion = (cfg['descripcion']
+                   + ((' Según la plantilla definitiva se anularon: ' + '; '.join(anuladas)
+                       + ', que se sustituyen por las de reserva.') if anuladas
+                      else ' La plantilla definitiva no anuló ninguna pregunta del cuestionario.')
+                   + ((' En el cuestionario oficial, la pregunta ' + '; '.join(repetidas) + ' tiene dos opciones con el '
+                       'mismo texto (b y d; la plantilla da por buena la d), lo que la aplicación no admite: se sustituye '
+                       'por la primera de reserva de su supuesto.') if repetidas else ''))
+    datos['examenes'].append({
+        'oposicion': 'ADVOLI', 'convocatoria': cfg['convocatoria'], 'titulo': cfg['titulo'], 'descripcion': descripcion,
+        'tipo': 'TEST', 'fecha': cfg['fecha'], 'duracionMinutos': cfg['duracion'], 'puntosAcierto': 1,
+        'puntosFallo': cfg['fallo'], 'puntosBlanco': 0, 'supuestosAResolver': 1,
+        'enlaceCuestionario': cfg['cuestionario'], 'enlacePlantilla': cfg['plantilla'],
+        'secciones': secciones, 'reservas': reservas})
+    codigo_de = {i: c for c, i in INDICE.items()}
+    print(f"{cfg['titulo']}:", sum(len(s_['preguntas']) for s_ in secciones), 'preguntas,', len(reservas),
+          'de reserva al banco; por tema', {codigo_de[i]: n for i, n in sorted(temas_ex.items())})
+
+
+for cfg in EXAMENES:
+    examen(cfg)
 
 
 DESTINO.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')

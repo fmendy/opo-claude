@@ -120,6 +120,25 @@ tasas y estructura de cada proceso están en el diccionario `CUERPOS` del script
   oficial de su programa) y la de promoción interna de 2026 (los temas del temario base que contienen cada epígrafe de
   su programa propio).
 
+`construir_inap.py` también añade la convocatoria de promoción interna de 2025 del Administrativo (programa de
+`fuentes/inap2025_programas.json`, del BOE-A-2025-26262) y las plantillas de simulacro de promoción interna de 2026 del
+Auxiliar y del Administrativo, con una regla por tema de su temario.
+
 Orden de ejecución: `construir_cth.py` (CTH y plantillas), `construir_inap.py` y `construir_advo.py` (preguntas del
-Administrativo y su llamamiento extraordinario de 2025, de `fuentes/advo25_extraordinario.json`). Con las mismas
-entradas, la secuencia da siempre el mismo fichero.
+Administrativo y sus ejercicios oficiales). Con las mismas entradas, la secuencia da siempre el mismo fichero.
+
+# Ejercicios oficiales del INAP (`extraer_examen_inap.py`)
+
+```bash
+python extraer_examen_inap.py cuestionario.pdf plantilla.pdf fuentes/<ejercicio>.json
+```
+
+Convierte el cuestionario y la plantilla definitiva (PDF de la sede del INAP, con `pdftotext`) en la fuente de un
+ejercicio: sus partes («Primera parte», «Supuesto I», «Supuesto II»), los enunciados de los supuestos, las preguntas
+con su respuesta oficial y las de reserva, con las anuladas marcadas. Comprueba que cada pregunta tenga cuatro opciones
+y que el número de respuestas de la plantilla coincida con el cuestionario. `construir_advo.py` (lista `EXAMENES`)
+convierte cada fuente en un examen: las anuladas se sustituyen por las de reserva, las reservas sobrantes de la primera
+parte van al banco, el tema de cada pregunta lo asignan unas reglas (con correcciones a mano en `REVISADOS_*`) y una
+pregunta que ya está en el fichero (por ejemplo, un supuesto repetido en otro ejercicio) se reutiliza con sus temas.
+Fuentes: `advo25_extraordinario.json` (llamamiento extraordinario del 24/07/2026) y `advo25_pi.json` (promoción
+interna, 23/05/2026).
