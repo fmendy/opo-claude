@@ -26,23 +26,35 @@ public final class PaqueteDtos {
 	public record PaqueteDetalle(PaqueteResumen paquete, DiferenciasPaquete diferencias, ResultadoPaquete resultado) {
 	}
 
-	/** Recuentos de la vista previa. */
+	/**
+	 * Recuentos de la vista previa. Los tres últimos faltan en las vistas previas guardadas antes de
+	 * existir (por eso admiten null).
+	 *
+	 * @param temasModificados         temas existentes cuyo título o descripción cambiaría
+	 * @param convocatoriasNuevas      convocatorias que se crearían
+	 * @param convocatoriasModificadas convocatorias existentes que se pondrían al día
+	 */
 	public record ResumenPaquete(int normasNuevas, int oposicionesNuevas, int temasNuevos, int categoriasNuevas,
 			int preguntasNuevas, int preguntasModificadas, int preguntasAdoptadas, int preguntasSinCambios,
-			int preguntasOmitidas, int examenesNuevos, int plantillasNuevas, int errores, int avisos) {
+			int preguntasOmitidas, int examenesNuevos, int plantillasNuevas, int errores, int avisos,
+			Integer temasModificados, Integer convocatoriasNuevas, Integer convocatoriasModificadas) {
 	}
 
 	/**
 	 * Vista previa: qué crearía y qué cambiaría el paquete respecto a la base de datos actual. Las
-	 * normas, oposiciones, categorías, exámenes y plantillas que ya existen no se modifican.
+	 * normas, oposiciones, categorías, exámenes y plantillas que ya existen no se modifican; las
+	 * preguntas, los temas y las convocatorias, sí.
 	 *
-	 * @param preguntas solo las que cambian (nuevas, modificadas, adoptadas u omitidas)
-	 * @param errores   elementos que no se aplicarán
-	 * @param avisos    situaciones a revisar que no impiden aplicar
+	 * @param preguntas                solo las que cambian (nuevas, modificadas, adoptadas u omitidas)
+	 * @param errores                  elementos que no se aplicarán
+	 * @param avisos                   situaciones a revisar que no impiden aplicar
+	 * @param convocatoriasNuevas      «oposición: convocatoria» que se crearían
+	 * @param convocatoriasModificadas «oposición: convocatoria» que se pondrían al día (datos, enlaces o temario)
 	 */
 	public record DiferenciasPaquete(ResumenPaquete resumen, List<String> normasNuevas, List<String> oposicionesNuevas,
 			List<String> categoriasNuevas, List<String> examenesNuevos, List<String> plantillasNuevas,
-			List<CambioPreguntaPaquete> preguntas, List<IncidenciaPaquete> errores, List<IncidenciaPaquete> avisos) {
+			List<CambioPreguntaPaquete> preguntas, List<IncidenciaPaquete> errores, List<IncidenciaPaquete> avisos,
+			List<String> convocatoriasNuevas, List<String> convocatoriasModificadas) {
 	}
 
 	/**

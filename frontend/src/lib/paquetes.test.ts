@@ -19,6 +19,8 @@ describe('paquetes', () => {
     expect(sinCambios({ ...vacio, preguntasSinCambios: 900, avisos: 1 })).toBe(true)
     expect(sinCambios({ ...vacio, preguntasSinCambios: 900, temasNuevos: 1 })).toBe(false)
     expect(sinCambios({ ...vacio, errores: 1 })).toBe(false)
+    expect(sinCambios({ ...vacio, preguntasSinCambios: 900, convocatoriasModificadas: 2 })).toBe(false)
+    expect(sinCambios({ ...vacio, preguntasSinCambios: 900, temasModificados: 1 })).toBe(false)
   })
 
   it('agrupa las preguntas por lo que les pasaría, en orden fijo', () => {

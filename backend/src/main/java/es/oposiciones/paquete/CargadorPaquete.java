@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.IntStream;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.Tokens;
+import es.oposiciones.comun.web.Textos;
 import es.oposiciones.contenido.ContenidoDtos.CategoriaPeticion;
 import es.oposiciones.contenido.ContenidoDtos.NormaPeticion;
 import es.oposiciones.contenido.ContenidoDtos.TemaNumerado;
@@ -32,6 +34,7 @@ import es.oposiciones.examen.PlantillaDtos.PlantillaPeticion;
 import es.oposiciones.examen.PlantillaDtos.ReglaPeticion;
 import es.oposiciones.examen.ServicioExamenOficial;
 import es.oposiciones.examen.ServicioPlantilla;
+import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaDto;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaPeticion;
 import es.oposiciones.oposicion.OposicionPeticion;
 import es.oposiciones.oposicion.ServicioConvocatoria;
@@ -58,11 +61,13 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Aplica un paquete de contenido con los servicios normales (todas las validaciones, auditado con
  * el origen y el motivo que fije quien llama). Es idempotente: crea solo lo que falte
- * (oposiciones por título, temas por su posición, normas por su identificador del BOE, categorías
- * por nombre, exámenes por convocatoria y título y plantillas por título) y no modifica lo que ya
- * existe, salvo las preguntas, que se identifican por su clave estable ({@code clave_contenido}):
- * si su entrada del paquete cambia, se modifica la misma pregunta (versión nueva si cambia el
- * contenido) en lugar de crear otra; si no cambia, no se toca. Las oposiciones y normas también
+ * (oposiciones por título, temas por su posición, convocatorias por título dentro de su oposición,
+ * normas por su identificador del BOE, categorías por nombre, exámenes por convocatoria y título y
+ * plantillas por título) y no modifica lo que ya existe, salvo las preguntas, los temas y las
+ * convocatorias, que se identifican por su clave estable ({@code clave_contenido}): si su entrada
+ * del paquete cambia, se modifica el mismo elemento (la pregunta, con versión nueva si cambia el
+ * contenido) en lugar de crear otro; si no cambia, no se toca, así que las ediciones hechas en la
+ * aplicación se respetan hasta que el paquete traiga otra entrada. Las oposiciones y normas también
  * guardan su clave del paquete, para exportarlas con la misma.
  *
  * <p>Un error en un elemento no detiene la carga: se anota y se sigue con el siguiente (cada
@@ -78,6 +83,8 @@ public class CargadorPaquete {
 	static final String PREGUNTA = "PREGUNTA";
 	static final String OPOSICION = "OPOSICION";
 	static final String NORMA = "NORMA";
+	static final String TEMA = "TEMA";
+	static final String CONVOCATORIA = "CONVOCATORIA";
 
 	private final JdbcClient jdbc;
 	private final JsonMapper json;
@@ -121,7 +128,7 @@ public class CargadorPaquete {
 	 * Lo que hizo una carga.
 	 *
 	 * @param creados      elementos creados
-	 * @param actualizadas preguntas modificadas
+	 * @param actualizadas preguntas, temas y convocatorias modificados
 	 * @param errores      elementos que no se pudieron aplicar
 	 */
 	public record ResultadoCarga(int creados, int actualizadas, List<IncidenciaPaquete> errores) {
@@ -135,7 +142,7 @@ public class CargadorPaquete {
 	private record Resultado(Long id, Cambio cambio) {
 	}
 
-	private record Registro(long id, String huella) {
+	record Registro(long id, String huella) {
 	}
 
 	private record Estado(long version, long estadoId) {
@@ -248,20 +255,174 @@ public class CargadorPaquete {
 		guardarClave(OPOSICION, o.clave(), opo, "");
 		List<Tema> temario = o.temario() == null ? List.of() : o.temario();
 		for (int i = 0; i < temario.size(); i++) {
-			Tema t = temario.get(i);
-			int orden = i + 1;
-			Optional<Long> tema = id("SELECT id FROM tema WHERE oposicion_id = ? AND orden = ? AND eliminado = 0", opo, orden);
-			recuento.creados += tema.isEmpty() ? 1 : 0;
-			idTema.put(o.clave() + "#" + i,
-					tema.orElseGet(() -> temas.crear(new TemaPeticion(opo, t.titulo(), t.descripcion(), orden, null)).id()));
+			try {
+				tema(o, opo, i, temario.get(i), idTema, recuento);
+			} catch (ErrorNegocio e) {
+				recuento.error("Tema " + (i + 1) + " de " + o.clave(), e.getMessage());
+			}
 		}
-		if (existente.isEmpty() && o.convocatoria() != null) {
-			Convocatoria c = o.convocatoria();
+		for (Convocatoria c : o.todasLasConvocatorias()) {
+			try {
+				convocatoria(o, opo, c, idTema, recuento);
+			} catch (ErrorNegocio e) {
+				recuento.error("Convocatoria «" + c.titulo() + "» de " + o.clave(), e.getMessage());
+			}
+		}
+	}
+
+	/**
+	 * Crea el tema que falte en su posición o, si existe y su entrada del paquete cambió desde la
+	 * última carga, le pone el título y la descripción del paquete (las ediciones hechas después en
+	 * la aplicación se respetan mientras el paquete no cambie).
+	 */
+	private void tema(Oposicion o, long opo, int i, Tema t, Map<String, Long> idTema, Recuento recuento) {
+		int orden = i + 1;
+		String clave = o.clave() + "#" + i;
+		String huella = Tokens.hash(json.writeValueAsString(t));
+		Optional<FilaTema> actual = jdbc.sql("SELECT id, titulo, descripcion, version FROM tema"
+				+ " WHERE oposicion_id = ? AND orden = ? AND eliminado = 0 ORDER BY id LIMIT 1").params(opo, orden)
+				.query((rs, n) -> new FilaTema(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getLong(4))).optional();
+		if (actual.isEmpty()) {
+			long id = temas.crear(new TemaPeticion(opo, t.titulo(), t.descripcion(), orden, null)).id();
+			recuento.creados++;
+			idTema.put(clave, id);
+			guardarClave(TEMA, clave, id, huella);
+			return;
+		}
+		FilaTema fila = actual.get();
+		idTema.put(clave, fila.id());
+		if (registro(TEMA, clave).filter(r -> r.id() == fila.id() && r.huella().equals(huella)).isPresent()) {
+			return;
+		}
+		if (temaDistinto(fila.titulo(), fila.descripcion(), t)) {
+			temas.modificar(fila.id(), new TemaPeticion(opo, t.titulo(), t.descripcion(), orden, fila.version()));
+			recuento.actualizadas++;
+		}
+		guardarClave(TEMA, clave, fila.id(), huella);
+	}
+
+	private record FilaTema(long id, String titulo, String descripcion, long version) {
+	}
+
+	/**
+	 * @param titulo      título del tema en la base de datos
+	 * @param descripcion descripción en la base de datos
+	 * @param t           tema del paquete
+	 * @return si aplicar el tema del paquete lo cambiaría
+	 */
+	static boolean temaDistinto(String titulo, String descripcion, Tema t) {
+		return !t.titulo().strip().equals(titulo) || !Objects.equals(Textos.limpiar(t.descripcion()), descripcion);
+	}
+
+	/**
+	 * @param tipo  tipo de elemento
+	 * @param clave clave del paquete
+	 * @param id    elemento en la base de datos
+	 * @param valor entrada del paquete
+	 * @return si la entrada es la misma que se aplicó la última vez a ese elemento
+	 */
+	boolean yaAplicada(String tipo, String clave, long id, Object valor) {
+		String huella = Tokens.hash(json.writeValueAsString(valor));
+		return registro(tipo, clave).filter(r -> r.id() == id && r.huella().equals(huella)).isPresent();
+	}
+
+	/**
+	 * @param actual convocatoria de la base de datos
+	 * @param c      convocatoria del paquete
+	 * @return si aplicar la convocatoria del paquete cambiaría sus datos o enlaces
+	 */
+	boolean datosDistintos(ConvocatoriaDto actual, Convocatoria c) {
+		return !Objects.equals(actual.fechaConvocatoria(), c.fecha())
+				|| !Objects.equals(actual.enlaceBoe(), Textos.limpiar(c.enlaceBoe()))
+				|| !Objects.equals(actual.plazasConvocadas(), c.plazas())
+				|| !Objects.equals(actual.plazasDiscapacidad(), c.plazasDiscapacidad())
+				|| actual.promocionInterna() != Boolean.TRUE.equals(c.promocionInterna())
+				|| !actual.enlaces().stream().map(e -> List.of(e.titulo(), e.url(), e.tipo())).toList()
+						.equals(lista(c.enlaces()).stream().map(e -> List.of(e.titulo().strip(), e.url().strip(), e.tipo())).toList())
+				|| !actual.datos().stream().map(d -> List.of(d.tipo(), d.valor())).toList()
+						.equals(lista(c.datos()).stream().map(d -> List.of(d.tipo(), d.valor().strip())).toList());
+	}
+
+	/**
+	 * @param conv    convocatoria de la base de datos
+	 * @param indices índices de sus temas en el temario base del paquete, en orden
+	 * @return si su temario no es ese (por posición en el temario base y numerado de 1 en 1)
+	 */
+	boolean temarioDistinto(long conv, List<Integer> indices) {
+		List<List<Integer>> actual = jdbc.sql("""
+				SELECT ct.numero_orden, t.orden FROM convocatoria_tema ct JOIN tema t ON t.id = ct.tema_id
+				 WHERE ct.convocatoria_id = ? ORDER BY ct.numero_orden, ct.id""").param(conv)
+				.query((rs, n) -> List.of(rs.getInt(1), rs.getInt(2))).list();
+		List<List<Integer>> esperado = IntStream.range(0, indices.size()).mapToObj(n -> List.of(n + 1, indices.get(n) + 1)).toList();
+		return !actual.equals(esperado);
+	}
+
+	/**
+	 * @param opo    oposición
+	 * @param titulo título de la convocatoria
+	 * @return convocatoria no borrada con ese título
+	 */
+	Optional<Long> idConvocatoria(long opo, String titulo) {
+		return id("SELECT id FROM convocatoria WHERE oposicion_id = ? AND titulo = ? AND eliminado = 0 ORDER BY id LIMIT 1",
+				opo, titulo);
+	}
+
+	/**
+	 * @param oposicion clave de la oposición en el paquete
+	 * @param titulo    título de la convocatoria
+	 * @return clave de la convocatoria en {@code clave_contenido}
+	 */
+	static String claveConvocatoria(String oposicion, String titulo) {
+		return oposicion + "|" + titulo;
+	}
+
+	/**
+	 * Crea la convocatoria que falte (por título dentro de su oposición) con su temario o, si existe
+	 * y su entrada cambió desde la última carga, la pone al día (datos, enlaces y temario). No
+	 * vuelve a crear una convocatoria del paquete que se haya borrado en la aplicación.
+	 */
+	private void convocatoria(Oposicion o, long opo, Convocatoria c, Map<String, Long> idTema, Recuento recuento) {
+		String clave = claveConvocatoria(o.clave(), c.titulo());
+		String huella = Tokens.hash(json.writeValueAsString(c));
+		int temario = o.temario() == null ? 0 : o.temario().size();
+		List<Integer> indices = c.indicesTemas(temario);
+		List<TemaNumerado> numerados = IntStream.range(0, indices.size())
+				.mapToObj(n -> new TemaNumerado(idTema.get(o.clave() + "#" + indices.get(n)), n + 1)).toList();
+		boolean interna = Boolean.TRUE.equals(c.promocionInterna());
+		Optional<Registro> registro = registro(CONVOCATORIA, clave);
+		Optional<Long> existente = idConvocatoria(opo, c.titulo());
+		if (existente.isEmpty()) {
+			if (registro.isPresent()) {
+				LOG.info("Paquete de contenido: la convocatoria «{}» de {} se borró; no se vuelve a crear", c.titulo(), o.clave());
+				return;
+			}
 			long conv = convocatorias.crear(new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(),
-					c.plazas(), c.plazasDiscapacidad(), false, c.enlaces(), c.datos(), null)).id();
-			temas.fijarTemarioConvocatoria(conv, IntStream.range(0, temario.size())
-					.mapToObj(i -> new TemaNumerado(idTema.get(o.clave() + "#" + i), i + 1)).toList());
+					c.plazas(), c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), null)).id();
+			temas.fijarTemarioConvocatoria(conv, numerados);
+			recuento.creados++;
+			guardarClave(CONVOCATORIA, clave, conv, huella);
+			return;
 		}
+		long conv = existente.get();
+		if (registro.filter(r -> r.id() == conv && r.huella().equals(huella)).isPresent()) {
+			return;
+		}
+		ConvocatoriaDto actual = convocatorias.obtener(conv, false);
+		boolean cambia = datosDistintos(actual, c);
+		if (cambia) {
+			convocatorias.modificar(conv, new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(), c.plazas(),
+					c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), actual.version()));
+		}
+		if (temarioDistinto(conv, indices)) {
+			temas.fijarTemarioConvocatoria(conv, numerados);
+			cambia = true;
+		}
+		recuento.actualizadas += cambia ? 1 : 0;
+		guardarClave(CONVOCATORIA, clave, conv, huella);
+	}
+
+	private static <T> List<T> lista(List<T> valores) {
+		return valores == null ? List.of() : valores;
 	}
 
 	/**
@@ -337,8 +498,12 @@ public class CargadorPaquete {
 	 * @return pregunta registrada con esa clave y la huella de la última entrada aplicada
 	 */
 	private Optional<Registro> registro(String clave) {
-		return jdbc.sql("SELECT entidad_id, huella FROM clave_contenido WHERE tipo = 'PREGUNTA' AND clave = ?")
-				.param(clave).query((rs, n) -> new Registro(rs.getLong(1), rs.getString(2))).optional();
+		return registro(PREGUNTA, clave);
+	}
+
+	Optional<Registro> registro(String tipo, String clave) {
+		return jdbc.sql("SELECT entidad_id, huella FROM clave_contenido WHERE tipo = ? AND clave = ?")
+				.params(tipo, clave).query((rs, n) -> new Registro(rs.getLong(1), rs.getString(2))).optional();
 	}
 
 	/**
@@ -382,15 +547,16 @@ public class CargadorPaquete {
 	 * correcciones) y crea el examen si aún no está en la convocatoria de su oposición.
 	 */
 	private int examen(Examen e, Oposicion o, Referencias refs, ReglasPaquete reglas, Recuento recuento) {
-		if (o == null || o.convocatoria() == null) {
-			recuento.error("Examen «" + e.titulo() + "»", "Su oposición no está en el paquete o no tiene convocatoria.");
+		Optional<Convocatoria> convocatoria = o == null ? Optional.empty() : o.convocatoria(e.convocatoria());
+		if (convocatoria.isEmpty()) {
+			recuento.error("Examen «" + e.titulo() + "»", "Su oposición o su convocatoria no está en el paquete.");
 			return 0;
 		}
 		Optional<Long> conv = id("SELECT c.id FROM convocatoria c JOIN oposicion o ON o.id = c.oposicion_id"
 				+ " WHERE o.titulo = ? AND c.titulo = ? AND o.eliminado = 0 AND c.eliminado = 0 LIMIT 1",
-				o.titulo(), o.convocatoria().titulo());
+				o.titulo(), convocatoria.get().titulo());
 		if (conv.isEmpty()) {
-			recuento.error("Examen «" + e.titulo() + "»", "No existe la convocatoria «" + o.convocatoria().titulo() + "».");
+			recuento.error("Examen «" + e.titulo() + "»", "No existe la convocatoria «" + convocatoria.get().titulo() + "».");
 			return 0;
 		}
 		List<PreguntaAsignada> asignadas = new ArrayList<>();

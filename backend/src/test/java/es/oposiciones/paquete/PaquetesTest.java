@@ -9,7 +9,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,8 +27,15 @@ import com.jayway.jsonpath.JsonPath;
 
 import es.oposiciones.PruebaIntegracion;
 import es.oposiciones.catalogo.CodigoRol;
+import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
+import es.oposiciones.paquete.FormatoPaquete.Convocatoria;
+import es.oposiciones.paquete.FormatoPaquete.Examen;
+import es.oposiciones.paquete.FormatoPaquete.Oposicion;
 import es.oposiciones.paquete.FormatoPaquete.Paquete;
 import es.oposiciones.paquete.FormatoPaquete.Pregunta;
+import es.oposiciones.paquete.FormatoPaquete.PreguntaNumerada;
+import es.oposiciones.paquete.FormatoPaquete.Seccion;
+import es.oposiciones.paquete.FormatoPaquete.Tema;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Con el contenido inicial cargado (mismas propiedades que DatosDemostracionTest: comparten contexto). */
@@ -137,6 +146,86 @@ class PaquetesTest extends PruebaIntegracion {
 		assertThat(JsonPath.<Integer>read(esperar(admin, restaurar), "$.resultado.actualizadas")).isEqualTo(1);
 		assertThat(explicacion(id)).isEqualTo(explicacionAntes);
 		con(admin, delete("/api/v1/preguntas/{id}", creada)).andExpect(status().isNoContent());
+	}
+
+	@Test
+	void varias_convocatorias_por_oposicion_y_puesta_al_dia_de_temas_y_convocatorias() throws Exception {
+		String s = sufijo();
+		Sesion admin = iniciarSesion("admin-paq-" + s, CodigoRol.ADMINISTRADOR);
+		String clave = "PRU" + s;
+		List<Tema> temario = List.of(new Tema("I", 1, "Primer tema " + s, "Descripción del primer tema"),
+				new Tema("I", 2, "Segundo tema " + s, "Descripción del segundo tema"),
+				new Tema("II", 1, "Tercer tema " + s, "Descripción del tercer tema"));
+		Convocatoria libre = new Convocatoria("Ingreso libre " + s, LocalDate.of(2026, 11, 26), "https://www.boe.es/a", 100, 10,
+				null, List.of(new EnlacePeticion("BOE", "https://www.boe.es/a", "BOE")), List.of(), null);
+		Convocatoria interna = new Convocatoria("Promoción interna " + s, LocalDate.of(2026, 11, 26), null, 50, 5, true,
+				List.of(), List.of(), List.of(0, 2));
+		Pregunta pregunta = new Pregunta("PRU-EX-" + s, "TEST", "¿Qué prueba el examen de promoción interna " + s + "?",
+				List.of("Que cuelga de su convocatoria", "Nada", "El PDF", "El repaso"), 0, "Prueba.", null, null, null, "OFICIAL",
+				null, List.of(), List.of(List.of(clave, 2)), null);
+		Examen examen = new Examen(clave, interna.titulo(), "Ejercicio de prueba " + s, null, "TEST", LocalDate.of(2027, 5, 1),
+				60, BigDecimal.ONE, BigDecimal.ZERO, BigDecimal.ZERO, null, null, null,
+				List.of(new Seccion("Cuestionario", null, true, List.of(new PreguntaNumerada("1", pregunta)))), List.of());
+		String titulo = "Oposición de prueba " + s;
+
+		String vista = subir(admin, "convocatorias.json", json.writeValueAsBytes(new Paquete(List.of(), List.of(),
+				List.of(new Oposicion(clave, titulo, "A2", null, temario, null, List.of(libre, interna))), List.of(),
+				List.of(examen), List.of()))).andExpect(status().isOk())
+				.andExpect(jsonPath("$.diferencias.resumen.convocatoriasNuevas").value(2))
+				.andExpect(jsonPath("$.diferencias.resumen.examenesNuevos").value(1))
+				.andExpect(jsonPath("$.diferencias.resumen.errores").value(0)).andReturn().getResponse().getContentAsString();
+		aplicarSinErrores(admin, vista);
+
+		long opo = jdbc.sql("SELECT id FROM oposicion WHERE titulo = ?").param(titulo).query(Long.class).single();
+		long idInterna = jdbc.sql("SELECT id FROM convocatoria WHERE oposicion_id = ? AND titulo = ?")
+				.params(opo, interna.titulo()).query(Long.class).single();
+		assertThat(jdbc.sql("SELECT promocion_interna FROM convocatoria WHERE id = ?").param(idInterna).query(Boolean.class)
+				.single()).isTrue();
+		assertThat(temarioDe(idInterna)).containsExactly("1:1", "2:3");
+		assertThat(jdbc.sql("SELECT convocatoria_id FROM examen_oficial WHERE titulo = ?").param(examen.titulo())
+				.query(Long.class).single()).isEqualTo(idInterna);
+
+		// El paquete cambia: plazas de la convocatoria libre y título del segundo tema
+		Convocatoria libre2 = new Convocatoria(libre.titulo(), libre.fecha(), libre.enlaceBoe(), 120, 12, null, libre.enlaces(),
+				List.of(), null);
+		List<Tema> temario2 = List.of(temario.get(0), new Tema("I", 2, "Segundo tema revisado " + s, "Otra descripción"),
+				temario.get(2));
+		byte[] cambiado = json.writeValueAsBytes(new Paquete(List.of(), List.of(),
+				List.of(new Oposicion(clave, titulo, "A2", null, temario2, null, List.of(libre2, interna))), List.of(),
+				List.of(examen), List.of()));
+		vista = subir(admin, "cambiado.json", cambiado).andExpect(status().isOk())
+				.andExpect(jsonPath("$.diferencias.resumen.convocatoriasNuevas").value(0))
+				.andExpect(jsonPath("$.diferencias.resumen.convocatoriasModificadas").value(1))
+				.andExpect(jsonPath("$.diferencias.convocatoriasModificadas[0]").value(titulo + ": " + libre.titulo()))
+				.andExpect(jsonPath("$.diferencias.resumen.temasModificados").value(1))
+				.andReturn().getResponse().getContentAsString();
+		aplicarSinErrores(admin, vista);
+		assertThat(jdbc.sql("SELECT plazas_convocadas FROM convocatoria WHERE oposicion_id = ? AND titulo = ?")
+				.params(opo, libre.titulo()).query(Integer.class).single()).isEqualTo(120);
+		assertThat(jdbc.sql("SELECT titulo FROM tema WHERE oposicion_id = ? AND orden = 2").param(opo).query(String.class)
+				.single()).isEqualTo("Segundo tema revisado " + s);
+
+		// Lo editado después en la aplicación se respeta mientras el paquete no cambie
+		jdbc.sql("UPDATE convocatoria SET plazas_convocadas = 130 WHERE oposicion_id = ? AND titulo = ?")
+				.params(opo, libre.titulo()).update();
+		subir(admin, "igual.json", cambiado).andExpect(status().isOk())
+				.andExpect(jsonPath("$.diferencias.resumen.convocatoriasModificadas").value(0))
+				.andExpect(jsonPath("$.diferencias.resumen.temasModificados").value(0));
+	}
+
+	private void aplicarSinErrores(Sesion admin, String vista) throws Exception {
+		long id = ((Number) JsonPath.read(vista, "$.paquete.id")).longValue();
+		con(admin, post("/api/v1/admin/paquetes/{id}/aplicar", id)).andExpect(status().isAccepted());
+		String resultado = esperar(admin, id);
+		assertThat(JsonPath.<String>read(resultado, "$.paquete.estado")).isEqualTo("APLICADO");
+		assertThat(JsonPath.<List<Object>>read(resultado, "$.resultado.errores")).isEmpty();
+	}
+
+	/** «número:orden del tema en el temario base» del temario de una convocatoria. */
+	private List<String> temarioDe(long convocatoria) {
+		return jdbc.sql("""
+				SELECT CONCAT(ct.numero_orden, ':', t.orden) FROM convocatoria_tema ct JOIN tema t ON t.id = ct.tema_id
+				 WHERE ct.convocatoria_id = ? ORDER BY ct.numero_orden""").param(convocatoria).query(String.class).list();
 	}
 
 	@Test
