@@ -57,9 +57,9 @@ cargan, si faltan:
   Auxiliares de Informática C1 y Gestión de Sistemas e Informática A2) con su temario oficial (224 temas, con la
   redacción del programa de 2026) y tres convocatorias cada una: la de 2025 (BOE-A-2025-26262, con las plantillas
   definitivas, los aprobados y las puntuaciones mínimas publicados) y las de ingreso libre y promoción interna de 2026
-  (BOE-A-2026-24839), cada una con su temario. Exámenes del INAP: los del 23 de mayo de 2026 (Auxiliar y
-  Administrativo, modelo A) y el llamamiento extraordinario del Administrativo del 24 de julio de 2026, con la
-  plantilla definitiva.
+  (BOE-A-2026-24839), cada una con su temario; el Administrativo tiene además la de promoción interna de 2025.
+  Exámenes del INAP con la plantilla definitiva: los del 23 de mayo de 2026 (Auxiliar y Administrativo, modelo A, y la
+  promoción interna del Administrativo) y el llamamiento extraordinario del Administrativo del 24 de julio de 2026.
 - El **Cuerpo Técnico de Hacienda** (A2) con su programa completo (87 temas en cuatro bloques), la convocatoria de la
   AEAT de 2025 (BOE-A-2025-27149: 446 plazas de acceso libre) y los dos primeros ejercicios de 11 de abril de 2026,
   con la plantilla definitiva: turno libre (96 preguntas válidas) y promoción interna, acceso R (98).
@@ -71,9 +71,10 @@ cargan, si faltan:
   General Presupuestaria y tasas—, 90 de Economía y 18 de Contabilidad y matemática financiera; otras dos coinciden con preguntas del INAP y se
   comparten). Cada pregunta con fundamento legal cita literalmente el artículo vigente que la
   respalda (comprobado contra el texto consolidado de la API de datos abiertos del BOE) y enlaza a él.
-- Diecinueve plantillas públicas de simulacro que sortean preguntas en cada intento (por ejemplo, el primer ejercicio
+- Veintiuna plantillas públicas de simulacro que sortean preguntas en cada intento (por ejemplo, el primer ejercicio
   del Cuerpo Técnico de Hacienda con 100 preguntas, la primera parte del ejercicio del Administrativo con 70, un test por
-  cada bloque del programa del Administrativo, o tests de Constitución, Derecho administrativo y empleo público).
+  cada bloque del programa del Administrativo, simulacros de promoción interna de 2026 del Auxiliar y del
+  Administrativo, o tests de Constitución, Derecho administrativo y empleo público).
 
 Los usuarios de prueba (`demo-admin`…) solo se crean si además existe el acceso de desarrollo. Fuente:
 `backend/src/main/resources/demo/datos-demostracion.json`.
@@ -260,6 +261,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Varias convocatorias por oposición en el contenido inicial | una convocatoria | `convocatorias` (lista) en cada oposición del paquete, con `promocionInterna` y su temario como índices del temario base; cada examen indica su `convocatoria`. Temas y convocatorias con clave y huella en `clave_contenido` | La convocatoria de 2026 trae ingreso libre y promoción interna; hay que mantener la de 2025 (sus exámenes cuelgan de ella) y actualizar sus datos |
 | Temario al cambiar el programa | — | Los temas nuevos del programa de 2026 se añaden al final del temario base y cada convocatoria lleva su orden oficial; los que desaparecen siguen en el base y en la convocatoria de 2025 | Las preguntas cuelgan de los temas por posición; reordenar el temario las movería de tema |
 | Temario de promoción interna | programa propio | La convocatoria de promoción interna reúne los temas del temario base que cubren los epígrafes de su programa (se indica en sus datos) | Así se practica con las preguntas del temario base; crear temas aparte los dejaría sin preguntas |
+| Reglas de una plantilla aleatoria | — | Hasta 30 (antes 20) | Una regla por tema permite sortear el programa de promoción interna del Administrativo (22 temas) |
+| Valor de las preguntas en la promoción interna del Administrativo | cuestionario 1 punto, supuesto 3 | Todas valen lo mismo (un acierto suma 1 y un error resta un cuarto) | La puntuación se configura por examen, no por sección; se indica en la descripción del examen |
 | Preguntas de los Tratados de la UE | fundamento con norma del BOE | Sin norma enlazada: la cita literal del artículo (versión consolidada del DOUE C 202 de 7 de junio de 2016, verificada) va en la explicación | Los Tratados no tienen identificador del BOE y la norma lo exige |
 | Contenido inicial | — | Oposiciones, temarios, convocatorias, normas, categorías, preguntas, exámenes oficiales y plantillas cargados por `DatosDemostracion` desde un JSON idempotente. Además de las oposiciones del INAP, el Cuerpo Técnico de Hacienda: programa del BOE-A-2025-27149, 756 preguntas propias redactadas a partir del material oficial de apoyo de la AEAT (con permiso de uso) y verificadas contra el texto consolidado vigente de cada norma, y los primeros ejercicios de 2026 (turno libre y promoción interna) sin las preguntas anuladas. Las preguntas de Economía no citan norma: llevan una explicación. Se puede cargar en producción con `OPO_DATOS_DEMO=true`, que ya no crea los usuarios de prueba | Que los usuarios tengan material para estudiar desde el primer día |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
@@ -271,7 +274,8 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 publicadas en GitHub (versión 0.6.0), junto con los paquetes de contenido (claves estables, importación con vista
 previa y exportación). En la rama `convocatoria-2026`: la convocatoria de 2026 del INAP (BOE-A-2026-24839) para los
 cinco cuerpos, con ingreso libre y promoción interna, la puesta al día de las de 2025, 2 350 preguntas nuevas del Cuerpo
-General Administrativo, su llamamiento extraordinario de 2025 y siete plantillas nuevas. La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
+General Administrativo, su llamamiento extraordinario y su ejercicio de promoción interna de 2025, y nueve
+plantillas nuevas (entre ellas, simulacros de promoción interna de 2026 del Auxiliar y del Administrativo). La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
 pruebas del backend con MySQL real (cobertura mínima del 80 % en servicios), las del frontend y las de extremo a
 extremo con Playwright sobre la pila de Docker, y construye las imágenes.
 
