@@ -161,6 +161,185 @@ for p in preguntas:
     datos['preguntas'].append(q)
     nuevas += 1
 
+# --- Llamamiento extraordinario del ejercicio único de 2025 (24 de julio de 2026), plantilla definitiva ---
+def sin_tildes(t):
+    return ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.category(c).startswith('M'))
+
+
+def art_ce(t):
+    m = re.search(r'articulos? (\d+)(?:\.\d+)? de la constitucion', t)
+    return int(m.group(1)) if m else None
+
+
+REGLAS = [  # (expresión sobre el texto sin tildes, tema), en orden
+    (r'excedencia|servicios especiales|servicio activo|situaciones administrativas|suspension de funciones', 'IV-4'),
+    (r'personal laboral|convenio colectivo|estatuto de los trabajadores', 'IV-8'),
+    (r'transferencias? de credito|autorizar la transferencia|credito extraordinario|suplemento de credito|generacion de credito', 'V-2'),
+    (r'agenda 2030|desarrollo sostenible|gobierno abierto', 'I-6'),
+    (r'ley 19/2013|transparencia', 'I-7'),
+    (r'servicio exterior|consular|embajad', 'I-8'),
+    (r'ley 7/1985|municipio|provincia|alcalde|ayuntamiento|diputacion provincial|cabildo', 'I-10'),
+    (r'union europea|parlamento europeo|comision europea|consejo europeo|tratado de', 'I-11'),
+    (r'atencion al ciudadano|208/1996|quejas y sugerencias|informacion administrativa', 'II-1'),
+    (r'archivo|asiento registral|oficina de asistencia en materia de registros', 'II-2'),
+    (r'sede electronica|punto de acceso general|carpeta ciudadana|cl@ve|ventanilla unica|203/2021|registro electronico', 'II-3'),
+    (r'proteccion de datos|datos personales|2016/679|3/2018|derecho de rectificacion|delegado de proteccion', 'II-4'),
+    (r'responsabilidad patrimonial', 'III-6'),
+    (r'igualdad|violencia de genero|lgtbi|discapacidad|dependencia', 'III-7'),
+    (r'jurisdiccion contencioso|ley 29/1998|recurso contencioso', 'III-3'),
+    (r'subvenci', 'V-6'),
+    (r'contrat|licitacion|adjudicacion|acuerdo marco|9/2017', 'III-4'),
+    (r'decretos?-leyes?(?! \d)|decretos? legislativos?(?! \d)|potestad reglamentaria|jerarquia normativa|fuentes del derecho|reserva de ley', 'III-1'),
+    (r'acto administrativo|actos administrativos|notificacion|nulidad|anulabilidad|motivacion', 'III-2'),
+    (r'ley 39/2015|procedimiento administrativo|recurso de alzada|recurso de reposicion|silencio|interesad|revision de oficio', 'III-3'),
+    (r'ley 40/2015|organo colegiado|abstencion|recusacion|delegacion de competencias|avocacion', 'III-3'),
+    (r'incompatibilidad|disciplinari|falta muy grave|falta grave|sancion', 'IV-6'),
+    (r'muface|clases pasivas|mutualismo|funcionarios civiles del estado', 'IV-7'),
+    (r'personal laboral|convenio colectivo|estatuto de los trabajadores', 'IV-8'),
+    (r'seguridad social|incapacidad temporal|prestacion|jubilacion', 'IV-9'),
+    (r'excedencia|servicios especiales|servicio activo|situaciones administrativas|suspension de funciones', 'IV-4'),
+    (r'concurso|libre designacion|comision de servicios|provision|promocion interna|carrera|permiso|vacaciones|deberes', 'IV-5'),
+    (r'interino|funcionarios de carrera', 'IV-3'),
+    (r'oferta de empleo|proceso selectivo|seleccion|oposicion', 'IV-2'),
+    (r'registro central de personal|empleado publico|estatuto basico', 'IV-1'),
+    (r'caja fija|a justificar', 'V-5'),
+    (r'retribuci|trienio|complemento de destino|complemento especifico|nomina|indemnizacion|dieta', 'V-4'),
+    (r'tribunal de cuentas|intervencion|documento contable|ordenacion del pago|obligacion|compromiso de gasto|autorizacion del gasto', 'V-3'),
+    (r'credito extraordinario|suplemento de credito|transferencia de credito|generacion de credito|incorporacion|ampliacion|plurianual|aplicacion presupuestaria|clasificacion', 'V-2'),
+    (r'presupuest', 'V-1'),
+    (r'windows|escritorio|menu inicio|barra de tareas', 'VI-2'),
+    (r'explorador|carpeta|comprimid|este equipo|acceso rapido', 'VI-3'),
+    (r'\bword\b|procesador de texto', 'VI-4'),
+    (r'excel|hoja de calculo|celda|formula', 'VI-5'),
+    (r'access|base de datos|consulta|clave primaria|sql', 'VI-6'),
+    (r'outlook|correo electronico|teams|onedrive', 'VI-7'),
+    (r'navegador|internet|\bweb\b|inteligencia artificial|copilot|\burl\b|http', 'VI-8'),
+]
+TRAMOS_CE = [(55, 'I-1'), (65, 'I-2'), (96, 'I-3'), (116, 'I-5'), (136, 'I-4'), (139, 'I-9'), (142, 'I-10'),
+             (158, 'I-9'), (169, 'I-1')]
+
+
+def tema_examen(seccion, numero, q):
+    texto = sin_tildes(q['enunciado'] + ' ' + ' '.join(q['opciones']))
+    bloque_vi = seccion == 'Primera parte' and isinstance(numero, int) and numero > 40
+    if bloque_vi:
+        for expresion, tema in REGLAS:
+            if tema.startswith('VI-') and re.search(expresion, texto):
+                return tema
+        return 'VI-1'
+    n = art_ce(texto)
+    if n is not None:
+        return next(t for limite, t in TRAMOS_CE if n <= limite) if n <= 169 else 'I-1'
+    if re.search(r'responsabilidad patrimonial|articulo 3[2-7] de la ley 40/2015', texto):
+        return 'III-6'
+    if seccion == 'Primera parte':
+        if re.search(r'servicio exterior|consular|embajad', texto):
+            return 'I-8'
+        if re.search(r'tribunal constitucional|defensor del pueblo', texto):
+            return 'I-1'
+        if re.search(r'\bel rey\b|la corona|regencia', texto):
+            return 'I-2'
+        if re.search(r'congreso|senado|cortes generales|diputados', texto):
+            return 'I-3'
+        if re.search(r'poder judicial|tribunal supremo', texto):
+            return 'I-4'
+        if re.search(r'consejo de ministros|presidente del gobierno|ley 50/1997', texto):
+            return 'I-5'
+        if re.search(r'comunidades autonomas|estatuto de autonomia|comunidad autonoma', texto):
+            return 'I-9'
+    for expresion, tema in REGLAS:
+        if tema.startswith('VI-'):
+            continue
+        if re.search(expresion, texto):
+            return tema
+    return 'III-3'
+
+
+EXTRA = json.load(open(S / 'fuentes' / 'advo25_extraordinario.json', encoding='utf-8'))
+CONV_2025 = 'Ingreso libre. Convocatoria 2025'
+DETALLE_EX = ('INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario '
+              'del 24/07/2026')
+SEDE_25 = 'https://sede.inap.gob.es/sites/sede/files/public/'
+datos['examenes'] = [e for e in datos['examenes'] if not e['titulo'].startswith('Llamamiento extraordinario')]
+por_huella = {}
+for p in datos['preguntas']:
+    por_huella.setdefault(huella(p), p)
+for e in datos['examenes']:
+    for s_ in e['secciones']:
+        for pn in s_['preguntas']:
+            por_huella.setdefault(huella(pn['pregunta']), pn['pregunta'])
+
+
+def oficial(seccion, numero, q, clave, solo):
+    codigo = tema_examen(seccion, numero, q)
+    nueva = {'clave': clave, 'tipo': 'TEST', 'enunciado': q['enunciado'], 'opciones': q['opciones'], 'correcta': q['correcta'],
+             'explicacion': ('Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP '
+                             '(llamamiento extraordinario).'),
+             'origen': 'OFICIAL', 'detalleOrigen': f'{DETALLE_EX} · {seccion}, pregunta {numero}',
+             'categorias': [categoria[codigo]], 'temas': [['ADVOLI', INDICE[codigo]]]}
+    if solo:
+        nueva['soloEnExamen'] = True
+    igual = por_huella.get(huella(nueva))
+    if igual is not None:
+        assert igual['opciones'][igual.get('correcta') or 0] == q['opciones'][q['correcta']], clave
+        if ['ADVOLI', INDICE[codigo]] not in igual['temas']:
+            igual['temas'].append(['ADVOLI', INDICE[codigo]])
+        return igual
+    por_huella[huella(nueva)] = nueva
+    return nueva
+
+
+def opciones_repetidas(q):
+    vistas = [huella({'enunciado': '', 'opciones': [o]}) for o in q['opciones']]
+    return len(set(vistas)) != len(vistas)
+
+
+secciones, reservas, anuladas, repetidas, temas_ex = [], [], [], [], Counter()
+for s_, prefijo in zip(EXTRA, ['', 'S1-', 'S2-']):
+    solo = s_['titulo'] != 'Primera parte'
+    preguntas_s = []
+    validas_reserva = [r for r in s_['reservas'] if not r['anulada']]
+    for q in s_['preguntas']:
+        numero = q['numero']
+        if q['anulada'] or opciones_repetidas(q):
+            r = validas_reserva.pop(0)
+            donde = f"{q['numero']} " + ('de la primera parte' if s_['titulo'] == 'Primera parte' else 'del ' + s_['titulo'].replace('Supuesto', 'supuesto'))
+            (anuladas if q['anulada'] else repetidas).append(donde)
+            numero, q = f"R{r['numero']} (por la {q['numero']})" if not q['anulada'] else f"R{r['numero']} (anulada la {q['numero']})", r
+        p = oficial(s_['titulo'], numero, q, f"ADVOLI-2026EX-{prefijo}{q['numero'] if isinstance(numero, int) else 'R' + str(q['numero'])}", solo)
+        temas_ex[p['temas'][-1][1]] += 1
+        preguntas_s.append({'numeroOriginal': str(numero), 'pregunta': p})
+    if not solo:
+        for r in validas_reserva:
+            reservas.append(oficial(s_['titulo'], f"R{r['numero']}", r, f"ADVOLI-2026EX-R{r['numero']}", False))
+    secciones.append({'titulo': s_['titulo'],
+                      'enunciado': ('Cuestionario: bloques I a V (preguntas 1 a 40) y bloque VI, informática básica y '
+                                    'ofimática (41 a 70).') if not solo else s_['enunciado'],
+                      'obligatorio': not solo, 'preguntas': preguntas_s})
+datos['examenes'].append({
+    'oposicion': 'ADVOLI', 'convocatoria': CONV_2025,
+    'titulo': 'Llamamiento extraordinario del 24 de julio de 2026',
+    'descripcion': ('Ejercicio único del llamamiento extraordinario de la convocatoria de ingreso libre de 2025 (Resolución de '
+                    '18 de diciembre de 2025, BOE-A-2025-26262), celebrado el 24 de julio de 2026 en aplicación de las normas '
+                    'comunes 12.9 y 14, con la plantilla definitiva del INAP. 100 minutos: un cuestionario de 70 preguntas (40 '
+                    'de los bloques I a V y 30 del bloque VI) y un supuesto práctico de 20 preguntas a elegir entre dos. Cada '
+                    'error descuenta un tercio de un acierto. En el proceso real cada parte se califica por separado; aquí la '
+                    'nota es la suma.' + ((' Según la plantilla definitiva se anularon: ' + '; '.join(anuladas)
+                                           + ', que se sustituyen por las de reserva.') if anuladas else
+                                          ' La plantilla definitiva no anuló ninguna pregunta del cuestionario.')
+                    + ((' En el cuestionario oficial, la pregunta ' + '; '.join(repetidas) + ' tiene dos opciones con el mismo '
+                        'texto (b y d; la plantilla da por buena la d), lo que la aplicación no admite: se sustituye por la '
+                        'primera de reserva de su supuesto.') if repetidas else '')),
+    'tipo': 'TEST', 'fecha': '2026-07-24', 'duracionMinutos': 100, 'puntosAcierto': 1, 'puntosFallo': 0.3333,
+    'puntosBlanco': 0, 'supuestosAResolver': 1,
+    'enlaceCuestionario': SEDE_25 + '2026-07/cuestionario_ADVO-L_ext_HXVSEPVBLX_154AB89SD658.pdf',
+    'enlacePlantilla': SEDE_25 + '2026-09/Plantilla%20respuestas%20ADVO-L-extraordinario.pdf',
+    'secciones': secciones, 'reservas': reservas})
+codigo_de = {i: c for c, i in INDICE.items()}
+print('examen extraordinario:', sum(len(s_['preguntas']) for s_ in secciones), 'preguntas,', len(reservas),
+      'de reserva al banco; por tema', {codigo_de[i]: n for i, n in sorted(temas_ex.items())})
+
+
 DESTINO.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 por_tema = Counter(p['t'] for p in preguntas)
 print('preguntas ADVO nuevas', nuevas, '| repetidas fusionadas', fusionadas, '| total banco', len(datos['preguntas']))
