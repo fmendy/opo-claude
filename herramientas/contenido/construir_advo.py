@@ -219,7 +219,21 @@ TRAMOS_CE = [(55, 'I-1'), (65, 'I-2'), (96, 'I-3'), (116, 'I-5'), (136, 'I-4'), 
              (158, 'I-9'), (169, 'I-1')]
 
 
+# Asignaciones revisadas a mano donde las reglas no aciertan: (sección, número original) -> tema
+TEMAS_REVISADOS = {
+    ('Primera parte', '26'): 'IV-3', ('Primera parte', '27'): 'IV-1', ('Primera parte', '31'): 'IV-5',
+    ('Primera parte', '40'): 'V-3', ('Primera parte', '45'): 'VI-8', ('Primera parte', '46'): 'VI-3',
+    ('Primera parte', '48'): 'VI-3', ('Primera parte', '49'): 'VI-3', ('Primera parte', '50'): 'VI-3',
+    ('Primera parte', '63'): 'VI-7', ('Primera parte', 'R2'): 'VI-6', ('Primera parte', 'R4'): 'III-1',
+    ('Supuesto I', '6'): 'V-2', ('Supuesto I', '17'): 'III-3', ('Supuesto I', 'R1 (por la 20)'): 'II-4',
+    ('Supuesto II', '8'): 'V-4', ('Supuesto II', '9'): 'V-4', ('Supuesto II', '15'): 'V-6',
+    ('Supuesto II', '16'): 'V-6', ('Supuesto II', '18'): 'V-2',
+}
+
+
 def tema_examen(seccion, numero, q):
+    if (seccion, str(numero)) in TEMAS_REVISADOS:
+        return TEMAS_REVISADOS[(seccion, str(numero))]
     texto = sin_tildes(q['enunciado'] + ' ' + ' '.join(q['opciones']))
     bloque_vi = seccion == 'Primera parte' and isinstance(numero, int) and numero > 40
     if bloque_vi:

@@ -92017,7 +92017,7 @@
    "tipo": "TEST",
    "enunciado": "En Windows con OneDrive, ¿qué carpetas del equipo puede proteger la copia de seguridad de carpetas de OneDrive?",
    "opciones": [
-    "Escritorio, Documentos e Imágenes",
+    "Carpetas personales como Escritorio, Documentos e Imágenes",
     "Archivos de programa y Windows",
     "Solo la carpeta Descargas",
     "Las carpetas del sistema y la papelera"
@@ -92033,7 +92033,7 @@
      43
     ]
    ],
-   "explicacion": "La copia de seguridad de carpetas de OneDrive protege las carpetas Escritorio, Documentos e Imágenes sincronizándolas con OneDrive."
+   "explicacion": "La copia de seguridad de carpetas de OneDrive sincroniza con la nube las carpetas personales del usuario (Escritorio, Documentos e Imágenes y, en las versiones recientes, también Música y Vídeos); no protege las carpetas del sistema ni los programas."
   },
   {
    "clave": "ADVO-vi-07-055",
@@ -106117,7 +106117,7 @@
         "temas": [
          [
           "ADVOLI",
-          22
+          24
          ]
         ]
        }
@@ -106144,7 +106144,7 @@
         "temas": [
          [
           "ADVOLI",
-          26
+          22
          ]
         ]
        }
@@ -106252,7 +106252,7 @@
         "temas": [
          [
           "ADVOLI",
-          22
+          26
          ]
         ]
        }
@@ -106490,12 +106490,12 @@
         "origen": "OFICIAL",
         "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Primera parte, pregunta 40",
         "categorias": [
-         "Contratación pública y subvenciones"
+         "Derecho administrativo"
         ],
         "temas": [
          [
           "ADVOLI",
-          36
+          33
          ]
         ]
        }
@@ -106630,7 +106630,7 @@
         "temas": [
          [
           "ADVOLI",
-          42
+          44
          ]
         ]
        }
@@ -106657,7 +106657,7 @@
         "temas": [
          [
           "ADVOLI",
-          38
+          39
          ]
         ]
        }
@@ -106711,7 +106711,7 @@
         "temas": [
          [
           "ADVOLI",
-          38
+          39
          ]
         ]
        }
@@ -106738,7 +106738,7 @@
         "temas": [
          [
           "ADVOLI",
-          37
+          39
          ]
         ]
        }
@@ -106765,7 +106765,7 @@
         "temas": [
          [
           "ADVOLI",
-          38
+          39
          ]
         ]
        }
@@ -107116,7 +107116,7 @@
         "temas": [
          [
           "ADVOLI",
-          39
+          43
          ]
         ]
        }
@@ -107479,7 +107479,7 @@
         "temas": [
          [
           "ADVOLI",
-          31
+          32
          ]
         ],
         "soloEnExamen": true
@@ -107782,12 +107782,12 @@
         "origen": "OFICIAL",
         "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Supuesto I, pregunta 17",
         "categorias": [
-         "Empleo público"
+         "Derecho administrativo"
         ],
         "temas": [
          [
           "ADVOLI",
-          26
+          17
          ]
         ],
         "soloEnExamen": true
@@ -107866,12 +107866,12 @@
         "origen": "OFICIAL",
         "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Supuesto I, pregunta R1 (por la 20)",
         "categorias": [
-         "Unión Europea"
+         "Transparencia y protección de datos"
         ],
         "temas": [
          [
           "ADVOLI",
-          10
+          14
          ]
         ],
         "soloEnExamen": true
@@ -108097,12 +108097,12 @@
         "origen": "OFICIAL",
         "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Supuesto II, pregunta 8",
         "categorias": [
-         "Empleo público"
+         "Gestión financiera"
         ],
         "temas": [
          [
           "ADVOLI",
-          27
+          34
          ]
         ],
         "soloEnExamen": true
@@ -108125,12 +108125,12 @@
         "origen": "OFICIAL",
         "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Supuesto II, pregunta 9",
         "categorias": [
-         "Empleo público"
+         "Gestión financiera"
         ],
         "temas": [
          [
           "ADVOLI",
-          27
+          34
          ]
         ],
         "soloEnExamen": true
@@ -108298,7 +108298,7 @@
         "temas": [
          [
           "ADVOLI",
-          18
+          36
          ]
         ],
         "soloEnExamen": true
@@ -108326,7 +108326,7 @@
         "temas": [
          [
           "ADVOLI",
-          18
+          36
          ]
         ],
         "soloEnExamen": true
@@ -108377,12 +108377,12 @@
         "origen": "OFICIAL",
         "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Supuesto II, pregunta 18",
         "categorias": [
-         "Contratación pública y subvenciones"
+         "Gestión financiera"
         ],
         "temas": [
          [
           "ADVOLI",
-          18
+          32
          ]
         ],
         "soloEnExamen": true
@@ -108487,12 +108487,12 @@
      "origen": "OFICIAL",
      "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Primera parte, pregunta R2",
      "categorias": [
-      "Derecho administrativo"
+      "Ofimática e informática"
      ],
      "temas": [
       [
        "ADVOLI",
-       17
+       42
       ]
      ]
     },
@@ -108511,12 +108511,12 @@
      "origen": "OFICIAL",
      "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · llamamiento extraordinario del 24/07/2026 · Primera parte, pregunta R4",
      "categorias": [
-      "Derecho constitucional"
+      "Derecho administrativo"
      ],
      "temas": [
       [
        "ADVOLI",
-       4
+       15
       ]
      ]
     },
