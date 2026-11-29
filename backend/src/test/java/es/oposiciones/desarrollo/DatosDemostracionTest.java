@@ -57,10 +57,12 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		assertThat(contar("SELECT COUNT(*) FROM pregunta")).isEqualTo(preguntas);
 		assertThat(contar("SELECT COUNT(*) FROM examen_oficial_pregunta")).isEqualTo(examenes);
 
-		// Las preguntas con fundamento enlazan al artículo exacto del BOE
+		// Las preguntas con fundamento enlazan al artículo exacto del BOE (el RGPD, que no tiene texto consolidado, a su
+		// publicación en la web del BOE)
 		assertThat(contar("""
 				SELECT COUNT(*) FROM pregunta_fundamento
-				 WHERE url NOT LIKE 'https://www.boe.es/buscar/act.php?id=BOE-A-%#%'""")).isZero();
+				 WHERE url NOT LIKE 'https://www.boe.es/buscar/act.php?id=BOE-A-%#%'
+				   AND url <> 'https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807'""")).isZero();
 		assertThat(contar("SELECT COUNT(*) FROM pregunta_fundamento")).isGreaterThanOrEqualTo(160);
 
 		// Se puede practicar por oposición y la corrección devuelve el enlace
@@ -99,9 +101,11 @@ class DatosDemostracionTest extends PruebaIntegracion {
 				.isGreaterThanOrEqualTo(5);
 
 		// La convocatoria es pública, con sus enlaces y datos
+		// Tres convocatorias: la de 2025 y las de ingreso libre y promoción interna de 2026, la más reciente primero
 		mvc.perform(get("/api/v1/oposiciones/{id}/convocatorias", auxiliar))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[0].plazasConvocadas").value(1700));
+				.andExpect(jsonPath("$[*].plazasConvocadas").value(org.hamcrest.Matchers.contains(475, 1450, 1700)))
+				.andExpect(jsonPath("$[0].promocionInterna").value(true));
 
 		// Cuerpo Técnico de Hacienda: programa completo, banco propio, primer ejercicio oficial y plantillas
 		long hacienda = contar("SELECT id FROM oposicion WHERE titulo = 'Cuerpo Técnico de Hacienda'");

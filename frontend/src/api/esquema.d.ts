@@ -3594,6 +3594,8 @@ export interface components {
             preguntas?: components["schemas"]["CambioPreguntaPaquete"][];
             errores?: components["schemas"]["IncidenciaPaquete"][];
             avisos?: components["schemas"]["IncidenciaPaquete"][];
+            convocatoriasNuevas?: string[];
+            convocatoriasModificadas?: string[];
         };
         IncidenciaPaquete: {
             elemento?: string;
@@ -3652,6 +3654,12 @@ export interface components {
             errores?: number;
             /** Format: int32 */
             avisos?: number;
+            /** Format: int32 */
+            temasModificados?: number;
+            /** Format: int32 */
+            convocatoriasNuevas?: number;
+            /** Format: int32 */
+            convocatoriasModificadas?: number;
         };
         NormaModificadaDto: {
             norma?: components["schemas"]["NormaDto"];
