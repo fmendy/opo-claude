@@ -18,6 +18,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
 import es.oposiciones.comun.web.Textos;
+import es.oposiciones.oposicion.ServicioConvocatoria;
 import es.oposiciones.paquete.FormatoPaquete.Categoria;
 import es.oposiciones.paquete.FormatoPaquete.Examen;
 import es.oposiciones.paquete.FormatoPaquete.Norma;
@@ -50,10 +51,12 @@ class AnalizadorPaquete {
 
 	private final JdbcClient jdbc;
 	private final CargadorPaquete cargador;
+	private final ServicioConvocatoria convocatorias;
 
-	AnalizadorPaquete(JdbcClient jdbc, CargadorPaquete cargador) {
+	AnalizadorPaquete(JdbcClient jdbc, CargadorPaquete cargador, ServicioConvocatoria convocatorias) {
 		this.jdbc = jdbc;
 		this.cargador = cargador;
+		this.convocatorias = convocatorias;
 	}
 
 	/** Una pregunta reducida a lo que el cargador puede cambiar, para compararla. */
@@ -73,6 +76,9 @@ class AnalizadorPaquete {
 		private final List<String> categorias = new ArrayList<>();
 		private final List<String> examenes = new ArrayList<>();
 		private final List<String> plantillas = new ArrayList<>();
+		private final List<String> convocatoriasNuevas = new ArrayList<>();
+		private final List<String> convocatoriasModificadas = new ArrayList<>();
+		private int temasModificados;
 		private final List<CambioPreguntaPaquete> preguntas = new ArrayList<>();
 		private final List<IncidenciaPaquete> errores = new ArrayList<>();
 		private final List<IncidenciaPaquete> avisos = new ArrayList<>();
@@ -110,9 +116,11 @@ class AnalizadorPaquete {
 				oposicionesNuevas.add(o.clave());
 				informe.oposiciones.add(o.titulo());
 				informe.temas += temario;
+				o.todasLasConvocatorias().forEach(c -> informe.convocatoriasNuevas.add(o.titulo() + ": " + c.titulo()));
 			} else {
 				informe.temas += temario - (int) contar("SELECT COUNT(DISTINCT orden) FROM tema WHERE oposicion_id = ?"
 						+ " AND orden BETWEEN 1 AND ? AND eliminado = 0", id.get(), temario);
+				temasYConvocatorias(o, id.get(), informe);
 			}
 		}
 
@@ -147,9 +155,46 @@ class AnalizadorPaquete {
 		ResumenPaquete resumen = new ResumenPaquete(informe.normas.size(), informe.oposiciones.size(), informe.temas,
 				informe.categorias.size(), informe.nuevas, informe.modificadas, informe.adoptadas, informe.sinCambios,
 				informe.omitidas, informe.examenes.size(), informe.plantillas.size(), informe.errores.size(),
-				informe.avisos.size());
+				informe.avisos.size(), informe.temasModificados, informe.convocatoriasNuevas.size(),
+				informe.convocatoriasModificadas.size());
 		return new DiferenciasPaquete(resumen, informe.normas, informe.oposiciones, informe.categorias,
-				informe.examenes, informe.plantillas, informe.preguntas, informe.errores, informe.avisos);
+				informe.examenes, informe.plantillas, informe.preguntas, informe.errores, informe.avisos,
+				informe.convocatoriasNuevas, informe.convocatoriasModificadas);
+	}
+
+	/**
+	 * Temas existentes que cambiarían y convocatorias que se crearían o pondrían al día, con las
+	 * mismas reglas que el cargador (solo si la entrada cambió desde la última carga y difiere de la
+	 * base de datos).
+	 */
+	private void temasYConvocatorias(Oposicion o, long opo, Informe informe) {
+		List<FormatoPaquete.Tema> temario = o.temario() == null ? List.of() : o.temario();
+		for (int i = 0; i < temario.size(); i++) {
+			FormatoPaquete.Tema t = temario.get(i);
+			String clave = o.clave() + "#" + i;
+			jdbc.sql("SELECT id, titulo, descripcion FROM tema WHERE oposicion_id = ? AND orden = ? AND eliminado = 0"
+					+ " ORDER BY id LIMIT 1").params(opo, i + 1).query().listOfRows().stream().findFirst().ifPresent(f -> {
+						long id = ((Number) f.get("id")).longValue();
+						if (!cargador.yaAplicada(CargadorPaquete.TEMA, clave, id, t)
+								&& CargadorPaquete.temaDistinto((String) f.get("titulo"), (String) f.get("descripcion"), t)) {
+							informe.temasModificados++;
+						}
+					});
+		}
+		for (FormatoPaquete.Convocatoria c : o.todasLasConvocatorias()) {
+			String nombre = o.titulo() + ": " + c.titulo();
+			String clave = CargadorPaquete.claveConvocatoria(o.clave(), c.titulo());
+			Optional<Long> conv = cargador.idConvocatoria(opo, c.titulo());
+			if (conv.isEmpty()) {
+				if (cargador.registro(CargadorPaquete.CONVOCATORIA, clave).isEmpty()) {
+					informe.convocatoriasNuevas.add(nombre);
+				}
+			} else if (!cargador.yaAplicada(CargadorPaquete.CONVOCATORIA, clave, conv.get(), c)
+					&& (cargador.datosDistintos(convocatorias.obtener(conv.get(), false), c)
+							|| cargador.temarioDistinto(conv.get(), c.indicesTemas(temario.size())))) {
+				informe.convocatoriasModificadas.add(nombre);
+			}
+		}
 	}
 
 	/** Correspondencias del paquete para comparar sus preguntas con la base de datos. */
@@ -233,18 +278,20 @@ class AnalizadorPaquete {
 
 	private void examen(Examen e, Oposicion o, Set<String> oposicionesNuevas, Set<String> conErrores, Informe informe) {
 		String elemento = "Examen «" + e.titulo() + "»";
-		if (o == null || o.convocatoria() == null) {
-			informe.errores.add(new IncidenciaPaquete(elemento, "Su oposición no está en el paquete o no tiene convocatoria."));
+		Optional<FormatoPaquete.Convocatoria> convocatoria = o == null ? Optional.empty() : o.convocatoria(e.convocatoria());
+		if (convocatoria.isEmpty()) {
+			informe.errores.add(new IncidenciaPaquete(elemento, "Su oposición o su convocatoria no está en el paquete."));
 			return;
 		}
+		String titulo = convocatoria.get().titulo();
 		boolean existe = false;
-		if (!oposicionesNuevas.contains(o.clave())) {
+		if (!oposicionesNuevas.contains(o.clave()) && !informe.convocatoriasNuevas.contains(o.titulo() + ": " + titulo)) {
 			Optional<Long> conv = id("SELECT c.id FROM convocatoria c JOIN oposicion o ON o.id = c.oposicion_id"
 					+ " WHERE o.titulo = ? AND c.titulo = ? AND o.eliminado = 0 AND c.eliminado = 0 LIMIT 1",
-					o.titulo(), o.convocatoria().titulo());
+					o.titulo(), titulo);
 			if (conv.isEmpty()) {
 				informe.errores.add(new IncidenciaPaquete(elemento,
-						"No existe la convocatoria «" + o.convocatoria().titulo() + "» de «" + o.titulo() + "»."));
+						"No existe la convocatoria «" + titulo + "» de «" + o.titulo() + "»."));
 				return;
 			}
 			existe = contar("SELECT COUNT(*) FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ? AND eliminado = 0",

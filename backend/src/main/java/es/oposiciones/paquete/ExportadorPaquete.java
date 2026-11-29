@@ -39,9 +39,10 @@ import tools.jackson.databind.json.JsonMapper;
  * <li>las preguntas globales, públicas y activas que gestionan los paquetes: las que tienen clave
  * y las creadas por el sistema o por administradores (a estas se les asigna una clave
  * {@code PREG-<id>}, que queda registrada para que al reimportarlas se reconozcan);</li>
- * <li>los exámenes oficiales de la convocatoria más reciente de cada oposición exportada, con sus
- * preguntas en orden;</li>
- * <li>las oposiciones (con su temario y esa convocatoria), normas y categorías a las que remiten,
+ * <li>los exámenes oficiales de las convocatorias de cada oposición exportada, con sus preguntas en
+ * orden;</li>
+ * <li>las oposiciones (con su temario y sus convocatorias, cada una con su temario), normas y
+ * categorías a las que remiten,
  * y las plantillas públicas del sistema cuyas reglas se pueden expresar con lo exportado.</li>
  * </ul>
  * Con una oposición, solo sus preguntas y exámenes; pero se incluyen todas las oposiciones a las
@@ -85,18 +86,18 @@ class ExportadorPaquete {
 		List<Long> elegidas = oposicionId == null
 				? jdbc.sql("SELECT id FROM oposicion WHERE eliminado = 0 ORDER BY id").query(Long.class).list()
 				: jdbc.sql("SELECT id FROM oposicion WHERE id = ? AND eliminado = 0").param(oposicionId).query(Long.class).list();
-		Map<Long, Long> convocatoriaDe = new LinkedHashMap<>();
+		Map<Long, List<Long>> convocatoriasDe = new LinkedHashMap<>();
 		for (long o : elegidas) {
-			jdbc.sql("""
+			convocatoriasDe.put(o, jdbc.sql("""
 					SELECT id FROM convocatoria WHERE oposicion_id = ? AND eliminado = 0
-					 ORDER BY fecha_convocatoria DESC, id DESC LIMIT 1""").param(o).query(Long.class).optional()
-					.ifPresent(c -> convocatoriaDe.put(o, c));
+					 ORDER BY fecha_convocatoria, id""").param(o).query(Long.class).list());
 		}
-		List<Map<String, Object>> examenes = convocatoriaDe.isEmpty() ? List.of() : jdbc.sql("""
-				SELECT e.*, c.oposicion_id, t.codigo AS tipo FROM examen_oficial e
+		List<Long> idsConvocatorias = convocatoriasDe.values().stream().flatMap(List::stream).toList();
+		List<Map<String, Object>> examenes = idsConvocatorias.isEmpty() ? List.of() : jdbc.sql("""
+				SELECT e.*, c.oposicion_id, c.titulo AS convocatoria_titulo, t.codigo AS tipo FROM examen_oficial e
 				  JOIN convocatoria c ON c.id = e.convocatoria_id JOIN cat_tipo_examen t ON t.id = e.tipo_examen_id
 				 WHERE e.convocatoria_id IN (:convocatorias) AND e.eliminado = 0 ORDER BY e.id""")
-				.param("convocatorias", convocatoriaDe.values()).query().listOfRows();
+				.param("convocatorias", idsConvocatorias).query().listOfRows();
 		Set<Long> enExamenes = new LinkedHashSet<>();
 		Map<Long, List<Map<String, Object>>> preguntasDeExamen = new HashMap<>();
 		for (Map<String, Object> e : examenes) {
@@ -134,7 +135,7 @@ class ExportadorPaquete {
 		Map<Long, FilaTema> temaPorId = new HashMap<>();
 		List<Oposicion> oposicionesPaquete = new ArrayList<>();
 		for (long o : oposiciones) {
-			Oposicion op = oposicion(o, convocatoriaDe.get(o), claveOposicion, temaPorId, avisos);
+			Oposicion op = oposicion(o, convocatoriasDe.getOrDefault(o, List.of()), claveOposicion, temaPorId, avisos);
 			if (op != null) {
 				oposicionesPaquete.add(op);
 			}
@@ -201,8 +202,8 @@ class ExportadorPaquete {
 				json.writerWithDefaultPrettyPrinter().writeValueAsBytes(paquete), preguntas.size(), avisos);
 	}
 
-	private Oposicion oposicion(long id, Long convocatoria, Map<Long, String> claves, Map<Long, FilaTema> temaPorId,
-			List<String> avisos) {
+	private Oposicion oposicion(long id, List<Long> convocatorias, Map<Long, String> claves,
+			Map<Long, FilaTema> temaPorId, List<String> avisos) {
 		Optional<Map<String, Object>> fila = jdbc.sql("""
 				SELECT o.titulo, o.descripcion, n.codigo AS nivel FROM oposicion o
 				  JOIN cat_nivel_oposicion n ON n.id = o.nivel_id WHERE o.id = ? AND o.eliminado = 0""")
@@ -228,11 +229,29 @@ class ExportadorPaquete {
 			temaPorId.put(t.id(), normalizado);
 			temario.add(new Tema(null, i + 1, t.titulo(), t.descripcion()));
 		}
+		List<Convocatoria> lista = convocatorias.stream().map(c -> convocatoria(c, temaPorId, temario.size(), avisos)).toList();
 		return new Oposicion(clave, (String) fila.get().get("titulo"), (String) fila.get().get("nivel"),
-				(String) fila.get().get("descripcion"), temario, convocatoria == null ? null : convocatoria(convocatoria));
+				(String) fila.get().get("descripcion"), temario, null, lista.isEmpty() ? null : lista);
 	}
 
-	private Convocatoria convocatoria(long id) {
+	private Convocatoria convocatoria(long id, Map<Long, FilaTema> temaPorId, int temario, List<String> avisos) {
+		List<long[]> filas = jdbc.sql("""
+				SELECT tema_id, numero_orden FROM convocatoria_tema WHERE convocatoria_id = ? ORDER BY numero_orden, id""")
+				.param(id).query((rs, n) -> new long[] { rs.getLong(1), rs.getLong(2) }).list();
+		List<Integer> indices = new ArrayList<>();
+		boolean seguidos = true;
+		for (int i = 0; i < filas.size(); i++) {
+			FilaTema t = temaPorId.get(filas.get(i)[0]);
+			if (t == null) {
+				continue;
+			}
+			indices.add(t.orden() - 1);
+			seguidos &= filas.get(i)[1] == indices.size();
+		}
+		if (!seguidos) {
+			avisos.add("El temario de la convocatoria " + id + " no está numerado de 1 en 1: el paquete lo numera por su posición.");
+		}
+		boolean completo = indices.equals(java.util.stream.IntStream.range(0, temario).boxed().toList());
 		List<EnlacePeticion> enlaces = jdbc.sql("""
 				SELECT e.titulo, e.url, t.codigo FROM convocatoria_enlace e JOIN cat_tipo_enlace t ON t.id = e.tipo_enlace_id
 				 WHERE e.convocatoria_id = ? ORDER BY e.orden, e.id""").param(id)
@@ -242,11 +261,12 @@ class ExportadorPaquete {
 				 WHERE d.convocatoria_id = ? ORDER BY d.orden, d.id""").param(id)
 				.query((rs, n) -> new DatoPeticion(rs.getString(1), rs.getString(2))).list();
 		return jdbc.sql("""
-				SELECT titulo, fecha_convocatoria, enlace_boe, plazas_convocadas, plazas_discapacidad
+				SELECT titulo, fecha_convocatoria, enlace_boe, plazas_convocadas, plazas_discapacidad, promocion_interna
 				  FROM convocatoria WHERE id = ?""").param(id)
 				.query((rs, n) -> new Convocatoria(rs.getString(1),
 						rs.getDate(2) == null ? null : rs.getDate(2).toLocalDate(), rs.getString(3),
-						(Integer) rs.getObject(4), (Integer) rs.getObject(5), enlaces, datos)).single();
+						(Integer) rs.getObject(4), (Integer) rs.getObject(5), rs.getBoolean(6) ? Boolean.TRUE : null,
+						enlaces, datos, completo ? null : indices)).single();
 	}
 
 	/** Datos de cada pregunta (versión actual, opciones, fundamentos, categorías y temas). */
@@ -350,7 +370,8 @@ class ExportadorPaquete {
 				.query((rs, n) -> new Seccion(rs.getString(2), rs.getString(3), rs.getBoolean(4),
 						porSeccion.getOrDefault(rs.getInt(1), List.of())))
 				.list();
-		return new Examen(claveOposicion.get(largo(e.get("oposicion_id"))), (String) e.get("titulo"),
+		return new Examen(claveOposicion.get(largo(e.get("oposicion_id"))), (String) e.get("convocatoria_titulo"),
+				(String) e.get("titulo"),
 				(String) e.get("descripcion"), (String) e.get("tipo"),
 				e.get("fecha") == null ? null : ((java.sql.Date) e.get("fecha")).toLocalDate(),
 				(Integer) e.get("duracion_minutos"), (BigDecimal) e.get("puntos_acierto"), (BigDecimal) e.get("puntos_fallo"),

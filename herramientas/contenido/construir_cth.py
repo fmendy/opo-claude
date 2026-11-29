@@ -339,7 +339,27 @@ datos['plantillas'] = [
               [regla(oposicion='AUXLI', n=40)], 40, fallo=0.3333),
     plantilla('Simulacro Administrativo del Estado', '40 preguntas del Cuerpo General Administrativo sorteadas en cada intento.',
               [regla(oposicion='ADVOLI', n=40)], 40, fallo=0.3333),
-]
+    plantilla('Simulacro Administrativo del Estado: primera parte del ejercicio único',
+              '70 preguntas con el peso de la primera parte del ejercicio de 2026 (BOE-A-2026-24839): 40 de los bloques I a V '
+              '(Constitución, organización del Estado, transparencia y protección de datos, atención al ciudadano, Derecho '
+              'administrativo, contratos, igualdad, empleo público y gestión financiera) y 30 de informática básica y ofimática '
+              '(Windows 11 y Microsoft 365). 70 minutos; cada error descuenta un tercio.',
+              [regla('Derecho constitucional', n=5), regla('Organización del Estado', n=6), regla('Unión Europea', n=1),
+               regla('Transparencia y protección de datos', n=3), regla('Atención al ciudadano y administración electrónica', n=3),
+               regla('Derecho administrativo', n=6), regla('Contratación pública y subvenciones', n=4), regla('Igualdad', n=1),
+               regla('Empleo público', n=7), regla('Gestión financiera', n=4), regla('Ofimática e informática', n=30)],
+              70, fallo=0.3333),
+] + [plantilla(f'Administrativo del Estado: test del bloque {b} ({nombre})',
+               f'{sum(n)} preguntas del bloque {b} del programa del Cuerpo General Administrativo, repartidas entre sus '
+               f'{len(n)} temas. Cada error descuenta un tercio.',
+               [regla(tema_=['ADVOLI', desde + i], n=k) for i, k in enumerate(n)], sum(n), fallo=0.3333)
+     for b, nombre, desde, n in [
+         ('I', 'organización del Estado y de la Administración pública', 0, [3, 3, 3, 3, 3, 2, 3, 3, 3, 2, 2]),
+         ('II', 'organización de oficinas públicas', 11, [5, 5, 5, 5]),
+         ('III', 'Derecho administrativo general', 15, [4, 5, 6, 5, 3, 3, 4]),
+         ('IV', 'gestión de personal', 22, [3, 3, 3, 4, 4, 4, 3, 3, 3]),
+         ('V', 'gestión financiera', 31, [4, 4, 4, 4, 4, 4]),
+         ('VI', 'informática básica y ofimática', 37, [4, 4, 4, 4, 4, 4, 4, 4])]]
 
 DESTINO.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 

@@ -202,6 +202,8 @@ function DetallePaquete({ id, cerrar }: { id: number; cerrar: () => void }) {
         <Incidencias titulo={t('adminPaquetes.errores')} lista={d.diferencias?.errores} peligro />
         <Incidencias titulo={t('adminPaquetes.avisos')} lista={d.diferencias?.avisos} />
         <ListaNombres titulo={t('adminPaquetes.oposicionesNuevas')} nombres={d.diferencias?.oposicionesNuevas} />
+        <ListaNombres titulo={t('adminPaquetes.convocatoriasNuevas')} nombres={d.diferencias?.convocatoriasNuevas} />
+        <ListaNombres titulo={t('adminPaquetes.convocatoriasModificadas')} nombres={d.diferencias?.convocatoriasModificadas} />
         <ListaNombres titulo={t('adminPaquetes.normasNuevas')} nombres={d.diferencias?.normasNuevas} />
         <ListaNombres titulo={t('adminPaquetes.categoriasNuevas')} nombres={d.diferencias?.categoriasNuevas} />
         <ListaNombres titulo={t('adminPaquetes.examenesNuevos')} nombres={d.diferencias?.examenesNuevos} />

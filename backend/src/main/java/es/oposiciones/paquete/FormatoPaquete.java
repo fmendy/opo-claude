@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
@@ -57,18 +58,54 @@ public final class FormatoPaquete {
 	public record Categoria(String nombre, String descripcion, List<List<Object>> temas) {
 	}
 
-	/** Oposición con su temario (en orden) y la convocatoria a la que pertenecen sus exámenes. */
+	/**
+	 * Oposición con su temario base (en orden) y sus convocatorias: {@code convocatorias} o, en los
+	 * paquetes anteriores, una sola {@code convocatoria}.
+	 */
 	public record Oposicion(String clave, String titulo, String nivel, String descripcion, List<Tema> temario,
-			Convocatoria convocatoria) {
+			Convocatoria convocatoria, List<Convocatoria> convocatorias) {
+
+		/** @return las convocatorias del paquete (la lista o la única), en orden */
+		public List<Convocatoria> todasLasConvocatorias() {
+			if (convocatorias != null && !convocatorias.isEmpty()) {
+				return convocatorias;
+			}
+			return convocatoria == null ? List.of() : List.of(convocatoria);
+		}
+
+		/**
+		 * @param titulo título de la convocatoria; {@code null}, la primera
+		 * @return la convocatoria con ese título
+		 */
+		public Optional<Convocatoria> convocatoria(String titulo) {
+			List<Convocatoria> todas = todasLasConvocatorias();
+			if (titulo == null) {
+				return todas.stream().findFirst();
+			}
+			return todas.stream().filter(c -> titulo.equals(c.titulo())).findFirst();
+		}
 	}
 
 	/** Tema; en la base de datos se guardan el título, la descripción y la posición en el temario. */
 	public record Tema(String bloque, int numero, String titulo, String descripcion) {
 	}
 
-	/** Convocatoria (se crea junto con la oposición). */
+	/**
+	 * Convocatoria de la oposición, identificada por su título. {@code temas} son los índices de los
+	 * temas del temario base en el orden de su programa (el número oficial es la posición + 1); si
+	 * falta, es el temario base completo.
+	 */
 	public record Convocatoria(String titulo, LocalDate fecha, String enlaceBoe, Integer plazas,
-			Integer plazasDiscapacidad, List<EnlacePeticion> enlaces, List<DatoPeticion> datos) {
+			Integer plazasDiscapacidad, Boolean promocionInterna, List<EnlacePeticion> enlaces, List<DatoPeticion> datos,
+			List<Integer> temas) {
+
+		/**
+		 * @param temario temas del temario base
+		 * @return índices de los temas de esta convocatoria, en orden
+		 */
+		public List<Integer> indicesTemas(int temario) {
+			return temas == null ? java.util.stream.IntStream.range(0, temario).boxed().toList() : temas;
+		}
 	}
 
 	/**
@@ -87,8 +124,11 @@ public final class FormatoPaquete {
 		}
 	}
 
-	/** Examen oficial de la convocatoria de su oposición; las reservas van al banco. */
-	public record Examen(String oposicion, String titulo, String descripcion, String tipo, LocalDate fecha,
+	/**
+	 * Examen oficial de una convocatoria de su oposición ({@code convocatoria}: su título; si falta,
+	 * la primera); las reservas van al banco.
+	 */
+	public record Examen(String oposicion, String convocatoria, String titulo, String descripcion, String tipo, LocalDate fecha,
 			Integer duracionMinutos, BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco,
 			Integer supuestosAResolver, String enlaceCuestionario, String enlacePlantilla, List<Seccion> secciones,
 			List<Pregunta> reservas) {
@@ -116,7 +156,8 @@ public final class FormatoPaquete {
 	/**
 	 * Comprueba la estructura que el cargador necesita para no confundir elementos:
 	 * <ul>
-	 * <li>oposiciones con clave y título, sin claves repetidas;</li>
+	 * <li>oposiciones con clave y título, sin claves repetidas; sus convocatorias, con título no
+	 * repetido y temas del temario base;</li>
 	 * <li>cada pregunta (del banco, de un examen o de reserva) tiene clave; si una clave se repite,
 	 * la entrada es idéntica (la misma pregunta usada en dos sitios), y dos claves distintas no
 	 * tienen el mismo contenido (serían la misma pregunta en la base de datos).</li>
@@ -133,6 +174,19 @@ public final class FormatoPaquete {
 			}
 			if (!oposiciones.add(o.clave())) {
 				throw new IllegalArgumentException("La clave de oposición " + o.clave() + " está repetida");
+			}
+			int temario = o.temario() == null ? 0 : o.temario().size();
+			Set<String> titulos = new HashSet<>();
+			for (Convocatoria c : o.todasLasConvocatorias()) {
+				if (vacio(c.titulo()) || !titulos.add(c.titulo())) {
+					throw new IllegalArgumentException("La oposición " + o.clave() + " tiene una convocatoria sin título o repetida");
+				}
+				List<Integer> indices = c.indicesTemas(temario);
+				if (indices.stream().anyMatch(i -> i == null || i < 0 || i >= temario)
+						|| new HashSet<>(indices).size() != indices.size()) {
+					throw new IllegalArgumentException("La convocatoria «" + c.titulo() + "» de " + o.clave()
+							+ " remite a temas que no existen o repetidos");
+				}
 			}
 		}
 		Map<String, Pregunta> porClave = new HashMap<>();

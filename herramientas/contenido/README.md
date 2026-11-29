@@ -79,3 +79,47 @@ revisión manual):
 
 `Extraer.java` se ejecuta con el JAR de OpenPDF del repositorio Maven local:
 `java -cp <openpdf.jar> Extraer.java entrada.pdf salida.txt`.
+
+# Preguntas del Cuerpo General Administrativo (`ADVOLI`)
+
+Mismo método que el CTH, con las fuentes en `preguntas/advo/*.json` (un fichero por tema: `iii_03.json` es el tema 3
+del bloque III del programa de 2026, anexo III de la Resolución de 24 de noviembre de 2026, BOE-A-2026-24839) y
+claves `ADVO-<fichero>-<número>`. El campo de tema es `t` con el código «bloque-número» (`"III-3"`); el resto del
+formato es el del CTH. Sin ley (ofimática, archivo, Agenda 2030) se pone la explicación en `x`.
+
+```bash
+python extraer_api.py descargas descargas/preceptos_boe.json <BOE-ids de normas.py>   # texto vigente del BOE
+python extraer_ue.py descargas/preceptos_boe.json descargas/preceptos.json           # + RGPD, TUE y TFUE
+python claves.py preguntas/advo/<fichero>.json      # claves de las preguntas nuevas
+python verificar.py advo                            # comprueba y escribe preguntas/verificadas_advo.json
+python construir_advo.py                            # quita las ADVO-… del JSON y las vuelve a añadir
+```
+
+- `extraer_ue.py` añade las normas que no están en la API de legislación consolidada: el RGPD (texto de la web del
+  BOE, `doc.php?id=DOUE-L-2016-80807`) y las versiones consolidadas del TUE y del TFUE (DOUE C 202 de 7 de junio de
+  2016, copia en PDF del BOE pasada a texto con `pdftotext`). Las claves de ley son `RGPD`, `TUE` y `TFUE`.
+- Las preguntas de los Tratados no tienen identificador del BOE: se cargan sin norma enlazada y con la cita literal
+  en la explicación («Lo establece el artículo 14 del Tratado de la Unión Europea (versión consolidada…)»).
+- `verificar.py` también rechaza opciones que el backend consideraría iguales (sin tildes, comillas ni signos).
+- `construir_advo.py` asigna a cada tema la categoría que ya lo agrupa en el JSON (o la de su bloque) y, si una
+  pregunta repite el contenido de otra ya presente, le añade el tema en lugar de duplicarla. Ejecútalo después de
+  `construir_cth.py` (que reescribe las plantillas y el CTH, no las preguntas ADVO).
+
+# Convocatorias del INAP (`construir_inap.py`)
+
+Genera la parte de las cinco oposiciones del INAP (Auxiliar, Administrativo, Gestión, TAI y GSI) que depende de las
+convocatorias, a partir de `fuentes/inap2026_programas.json` (programas de los diez anexos de la Resolución de 24 de
+noviembre de 2026, BOE-A-2026-24839, extraídos del texto del BOE) y `fuentes/inap_documentos.json` (enlaces de la sede
+del INAP: normas específicas de 2026 y, de 2025, plantillas definitivas, aprobados y puntuaciones mínimas). Plazas,
+tasas y estructura de cada proceso están en el diccionario `CUERPOS` del script, tomados de los anexos.
+
+- Temario base: cada tema del programa de 2026 se empareja con uno existente (por posición en Auxiliar y
+  Administrativo; por parecido del texto en los demás, con `fijos` para los casos dudosos). Si cambió la redacción, se
+  actualiza; los temas nuevos van al final para no mover de tema las preguntas existentes.
+- Convocatorias de cada oposición: la de 2025 (con su temario de entonces), la de ingreso libre de 2026 (orden
+  oficial de su programa) y la de promoción interna de 2026 (los temas del temario base que contienen cada epígrafe de
+  su programa propio).
+
+Orden de ejecución: `construir_cth.py` (CTH y plantillas), `construir_inap.py` y `construir_advo.py` (preguntas del
+Administrativo y su llamamiento extraordinario de 2025, de `fuentes/advo25_extraordinario.json`). Con las mismas
+entradas, la secuencia da siempre el mismo fichero.

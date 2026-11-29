@@ -54,31 +54,40 @@ docker compose up --build
 cargan, si faltan:
 
 - Cinco oposiciones de la Administración General del Estado (Auxiliar C2, Administrativo C1, Gestión A2, Técnicos
-  Auxiliares de Informática C1 y Gestión de Sistemas e Informática A2) con su temario oficial (221 temas), la
-  convocatoria de 2025 (BOE-A-2025-26262) y los ejercicios del INAP del 23 de mayo de 2026 con la plantilla definitiva.
+  Auxiliares de Informática C1 y Gestión de Sistemas e Informática A2) con su temario oficial (224 temas, con la
+  redacción del programa de 2026) y tres convocatorias cada una: la de 2025 (BOE-A-2025-26262, con las plantillas
+  definitivas, los aprobados y las puntuaciones mínimas publicados) y las de ingreso libre y promoción interna de 2026
+  (BOE-A-2026-24839), cada una con su temario. Exámenes del INAP: los del 23 de mayo de 2026 (Auxiliar y
+  Administrativo, modelo A) y el llamamiento extraordinario del Administrativo del 24 de julio de 2026, con la
+  plantilla definitiva.
 - El **Cuerpo Técnico de Hacienda** (A2) con su programa completo (87 temas en cuatro bloques), la convocatoria de la
   AEAT de 2025 (BOE-A-2025-27149: 446 plazas de acceso libre) y los dos primeros ejercicios de 11 de abril de 2026,
   con la plantilla definitiva: turno libre (96 preguntas válidas) y promoción interna, acceso R (98).
-- 29 normas, 17 categorías y 930 preguntas en el banco: 176 de las oposiciones del INAP y 754 del Cuerpo Técnico de
+- 63 normas, 17 categorías y 3 280 preguntas en el banco: 2 350 propias del Cuerpo General Administrativo (los 45
+  temas del programa de 2026, verificadas contra el texto vigente de cada norma; las de ofimática, sobre Windows 11 y
+  Microsoft 365, llevan una explicación), 176 de las demás oposiciones del INAP y 754 del Cuerpo Técnico de
   Hacienda (238 de Derecho civil, 111 de Derecho mercantil, 85 de Derecho constitucional y administrativo, 212 de
   Derecho tributario —Ley General Tributaria, IRPF, IVA, Sociedades, Transmisiones, Sucesiones, Patrimonio, Ley
   General Presupuestaria y tasas—, 90 de Economía y 18 de Contabilidad y matemática financiera; otras dos coinciden con preguntas del INAP y se
   comparten). Cada pregunta con fundamento legal cita literalmente el artículo vigente que la
   respalda (comprobado contra el texto consolidado de la API de datos abiertos del BOE) y enlaza a él.
-- Doce plantillas públicas de simulacro que sortean preguntas en cada intento (por ejemplo, el primer ejercicio del
-  Cuerpo Técnico de Hacienda con 100 preguntas, o tests de Constitución, Derecho administrativo y empleo público).
+- Diecinueve plantillas públicas de simulacro que sortean preguntas en cada intento (por ejemplo, el primer ejercicio
+  del Cuerpo Técnico de Hacienda con 100 preguntas, la primera parte del ejercicio del Administrativo con 70, un test por
+  cada bloque del programa del Administrativo, o tests de Constitución, Derecho administrativo y empleo público).
 
 Los usuarios de prueba (`demo-admin`…) solo se crean si además existe el acceso de desarrollo. Fuente:
 `backend/src/main/resources/demo/datos-demostracion.json`.
 
-Cada pregunta del fichero lleva una **clave estable** (`INAP-0001`, `CTH-irpf-01-007`, `CTH-TL2026-035`…) que no
+Cada pregunta del fichero lleva una **clave estable** (`INAP-0001`, `CTH-irpf-01-007`, `ADVO-iii-03-012`…) que no
 depende de su texto. Al arrancar, el cargador busca cada pregunta por su clave (tabla `clave_contenido`): si su
 entrada ha cambiado desde la última carga, modifica esa misma pregunta con el servicio normal (versión nueva si cambia
 el contenido, metadatos si no; queda auditado) en lugar de crear otra, y si no ha cambiado no la toca. Las preguntas
 cargadas antes de existir las claves se adoptan por su contenido; las eliminadas o retiradas por moderación no se
 modifican. Así, una corrección del fichero llega a una instalación existente con solo desplegar y reiniciar. Los
 exámenes y las plantillas se siguen creando una sola vez (por título), pero las correcciones de las preguntas de un
-examen sí se aplican.
+examen sí se aplican. Los temas y las convocatorias también tienen clave (`ADVOLI#17`, `ADVOLI|Ingreso libre.
+Convocatoria 2026`): si su entrada cambia en el fichero se ponen al día (texto del tema; datos, enlaces y temario de la
+convocatoria) y, si no cambia, se respetan las ediciones hechas en la aplicación.
 
 **Paquetes de contenido** (`/admin/paquetes`): ese fichero es un *paquete de contenido*, y la administración puede
 subir otros sin desplegar. Al subirlo se analiza y se muestra qué crearía y qué cambiaría (pregunta a pregunta y campo
@@ -248,6 +257,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Preguntas obsoletas | — | Marca `obsoleta` (con motivo) que pone el autor o un administrador desde el editor cuando la respuesta se basa en normativa no vigente (además de la revisión de vigencia automática, que solo avisa). Dejan de salir en la práctica, el repaso, las plantillas, los exámenes aleatorios y los recuentos, pero siguen en el examen oficial al que pertenecen con el aviso «Normativa no vigente» (web y PDF). Se puede deshacer | Los exámenes oficiales se conservan tal como fueron |
 | Pruebas de extremo a extremo | Playwright | `frontend/e2e` (`npm run e2e`) contra la pila de desarrollo (`docker compose up`): necesitan los usuarios de prueba del perfil `dev`. Recorren la práctica y un examen sin cuenta, el catálogo y la ficha de oposiciones, el pie, un examen en modo estudio de un opositor, la empresa, el contacto hasta la bandeja de administración, los enlaces de interés, el acceso denegado a administración, que la cabecera quepa y la vista de móvil. En local usan el Edge instalado (sin descargar navegadores); en CI, el trabajo `e2e` levanta la pila con Docker y usa Chromium. Cada papel entra una vez por ejecución por el límite de 10 accesos por minuto | No se ejecutan contra producción (no hay acceso sin Telegram) |
 | Documentación | manual de operación | `docs/manual-operacion.md` (despliegue con `-f docker-compose.yml`, HTTPS y IP real detrás de un proxy, primer administrador, Telegram por webhook, actualizaciones, copias con `mysqldump`, vigilancia, tareas nocturnas, límites, secretos e incidentes) y `docs/guia-usuario.md`, guía por papel con capturas generada con Playwright (`npm run guia`), descargable en PDF desde el pie; además guía de instalación (local, preproducción, producción), guía de desarrollo e informe de pruebas. En preproducción, `OPO_DATOS_DEMO=true` carga el contenido de demostración con el perfil `prod` | Una sola fuente para la guía en Markdown y en PDF; capturas reales y repetibles |
+| Varias convocatorias por oposición en el contenido inicial | una convocatoria | `convocatorias` (lista) en cada oposición del paquete, con `promocionInterna` y su temario como índices del temario base; cada examen indica su `convocatoria`. Temas y convocatorias con clave y huella en `clave_contenido` | La convocatoria de 2026 trae ingreso libre y promoción interna; hay que mantener la de 2025 (sus exámenes cuelgan de ella) y actualizar sus datos |
+| Temario al cambiar el programa | — | Los temas nuevos del programa de 2026 se añaden al final del temario base y cada convocatoria lleva su orden oficial; los que desaparecen siguen en el base y en la convocatoria de 2025 | Las preguntas cuelgan de los temas por posición; reordenar el temario las movería de tema |
+| Temario de promoción interna | programa propio | La convocatoria de promoción interna reúne los temas del temario base que cubren los epígrafes de su programa (se indica en sus datos) | Así se practica con las preguntas del temario base; crear temas aparte los dejaría sin preguntas |
+| Preguntas de los Tratados de la UE | fundamento con norma del BOE | Sin norma enlazada: la cita literal del artículo (versión consolidada del DOUE C 202 de 7 de junio de 2016, verificada) va en la explicación | Los Tratados no tienen identificador del BOE y la norma lo exige |
 | Contenido inicial | — | Oposiciones, temarios, convocatorias, normas, categorías, preguntas, exámenes oficiales y plantillas cargados por `DatosDemostracion` desde un JSON idempotente. Además de las oposiciones del INAP, el Cuerpo Técnico de Hacienda: programa del BOE-A-2025-27149, 756 preguntas propias redactadas a partir del material oficial de apoyo de la AEAT (con permiso de uso) y verificadas contra el texto consolidado vigente de cada norma, y los primeros ejercicios de 2026 (turno libre y promoción interna) sin las preguntas anuladas. Las preguntas de Economía no citan norma: llevan una explicación. Se puede cargar en producción con `OPO_DATOS_DEMO=true`, que ya no crea los usuarios de prueba | Que los usuarios tengan material para estudiar desde el primer día |
 | Usuarios de prueba | — | En el perfil `dev`, `UsuariosDemostracion` crea `demo-admin`, `demo-empresa` (propietario de «Academia Demo», verificada) y `demo-opositor`; `/entrar` tiene un botón para cada uno (solo con Vite en desarrollo) | Probar los tres papeles sin Telegram |
 | Solo administradores | `/admin/**` | Además de la regla de URL y `@PreAuthorize`, `SoloAdministradoresTest` recorre todos los endpoints `/api/v1/admin/**` registrados (401 anónimo, 403 opositor y empresa) y `Rutas.test.ts` exige `RutaProtegida rol="ADMINISTRADOR"` en cada ruta `admin…` | Cubre automáticamente lo que se añada después |
@@ -256,7 +269,9 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 
 **Resumen:** las seis fases del plan (0–5) y las mejoras del portal están terminadas, fusionadas en `main` y
 publicadas en GitHub (versión 0.6.0), junto con los paquetes de contenido (claves estables, importación con vista
-previa y exportación). La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
+previa y exportación). En la rama `convocatoria-2026`: la convocatoria de 2026 del INAP (BOE-A-2026-24839) para los
+cinco cuerpos, con ingreso libre y promoción interna, la puesta al día de las de 2025, 2 350 preguntas nuevas del Cuerpo
+General Administrativo, su llamamiento extraordinario de 2025 y siete plantillas nuevas. La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
 pruebas del backend con MySQL real (cobertura mínima del 80 % en servicios), las del frontend y las de extremo a
 extremo con Playwright sobre la pila de Docker, y construye las imágenes.
 

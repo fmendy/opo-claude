@@ -1,13 +1,13 @@
 # Informe de pruebas
 
 Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.6.0
-(14 de noviembre de 2026). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+(29 de noviembre de 2026, rama `convocatoria-2026`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 122 pruebas en 39 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (94,9 % en servicios) y 76,9 % de ramas |
+| Integración del backend | 123 pruebas en 39 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,8 % de líneas (95,3 % en servicios) y 76,8 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
 | Unitarias del frontend | 56 pruebas en 24 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge). Encontraron 2 fallos, ya corregidos |
@@ -37,23 +37,23 @@ falso.
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
 | Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
 | Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
-| Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios, las 930 preguntas, los cuatro exámenes oficiales y las doce plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
-| Paquetes de contenido | `PaquetesTest` (3) | Exportar e importar en la misma instalación no cambia nada; la vista previa detecta la pregunta modificada campo a campo, la nueva y la errónea sin cambiar nada; al aplicar se actualiza la misma pregunta, la nueva queda a nombre del sistema y la revisión lleva el paquete y el administrador; rechazo de ficheros no válidos y solo para administradores |
+| Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios y sus 16 convocatorias (la de 2025 y las de ingreso libre y promoción interna de 2026 de los cuerpos del INAP), las 3 280 preguntas, los cinco exámenes oficiales y las diecinueve plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
+| Paquetes de contenido | `PaquetesTest` (4) | Exportar e importar en la misma instalación no cambia nada; varias convocatorias por oposición (una de promoción interna con parte del temario y un examen que cuelga de ella), puesta al día de temas y convocatorias cuando cambia el paquete y respeto de lo editado después en la aplicación; la vista previa detecta la pregunta modificada campo a campo, la nueva y la errónea sin cambiar nada; al aplicar se actualiza la misma pregunta, la nueva queda a nombre del sistema y la revisión lleva el paquete y el administrador; rechazo de ficheros no válidos y solo para administradores |
 | Contrato | `ContratoOpenApiTest` (1) | Exportación del contrato OpenAPI |
 
 ### Cobertura (JaCoCo)
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 93,6 % (5 877 de 6 279) |
+| Líneas, total | 92,8 % (6 745 de 7 267) |
 | Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 95,3 % |
-| Ramas | 78,5 % |
-| Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioTema` 85 %, `ServicioConvocatoria` 86 %, `ServicioBot` 87 % |
+| Ramas | 76,8 % |
+| Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioConvocatoria` 85 %, `ServicioBot` 87 %, `ServicioPaquetes` 89 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 
-La suite completa tarda unos 4 minutos. Lo más lento son las clases que arrancan una
-configuración propia de la aplicación o mueven volumen: `ContenidoOficialTest` (65 s),
-`DatosDemostracionTest` (57 s, carga todos los datos de demostración), `LimitesTest` (48 s, con los
+La suite completa tarda unos 8 minutos. Lo más lento son las clases que arrancan una
+configuración propia de la aplicación o mueven volumen: `DatosDemostracionTest` (unos 4,5 minutos: carga
+las 3 280 preguntas del contenido inicial), `ContenidoOficialTest` (65 s), `LimitesTest` (48 s, con los
 límites activados) e `ImportacionTest` (38 s, importa 1 000 preguntas).
 
 ## 3. Contrato de la API
