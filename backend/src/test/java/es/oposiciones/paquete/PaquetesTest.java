@@ -174,7 +174,8 @@ class PaquetesTest extends PruebaIntegracion {
 				.andExpect(jsonPath("$.diferencias.resumen.convocatoriasNuevas").value(2))
 				.andExpect(jsonPath("$.diferencias.resumen.examenesNuevos").value(1))
 				.andExpect(jsonPath("$.diferencias.resumen.errores").value(0)).andReturn().getResponse().getContentAsString();
-		aplicarSinErrores(admin, vista);
+		// Oposición, 3 temas, 2 convocatorias, la pregunta del examen y el examen
+		assertThat(JsonPath.<Integer>read(aplicarSinErrores(admin, vista), "$.resultado.creados")).isEqualTo(8);
 
 		long opo = jdbc.sql("SELECT id FROM oposicion WHERE titulo = ?").param(titulo).query(Long.class).single();
 		long idInterna = jdbc.sql("SELECT id FROM convocatoria WHERE oposicion_id = ? AND titulo = ?")
@@ -213,12 +214,13 @@ class PaquetesTest extends PruebaIntegracion {
 				.andExpect(jsonPath("$.diferencias.resumen.temasModificados").value(0));
 	}
 
-	private void aplicarSinErrores(Sesion admin, String vista) throws Exception {
+	private String aplicarSinErrores(Sesion admin, String vista) throws Exception {
 		long id = ((Number) JsonPath.read(vista, "$.paquete.id")).longValue();
 		con(admin, post("/api/v1/admin/paquetes/{id}/aplicar", id)).andExpect(status().isAccepted());
 		String resultado = esperar(admin, id);
 		assertThat(JsonPath.<String>read(resultado, "$.paquete.estado")).isEqualTo("APLICADO");
 		assertThat(JsonPath.<List<Object>>read(resultado, "$.resultado.errores")).isEmpty();
+		return resultado;
 	}
 
 	/** «número:orden del tema en el temario base» del temario de una convocatoria. */

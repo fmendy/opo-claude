@@ -237,7 +237,10 @@ public class CargadorPaquete {
 		paquete.oposiciones().forEach(o -> porClave.put(o.clave(), o));
 		for (Examen e : paquete.examenes()) {
 			try {
-				recuento.creados += examen(e, porClave.get(e.oposicion()), refs, reglas, recuento);
+				// En dos pasos: examen() también suma al recuento (sus preguntas) y «creados += examen()»
+				// leería el valor anterior y perdería esas sumas
+				int examenNuevo = examen(e, porClave.get(e.oposicion()), refs, reglas, recuento);
+				recuento.creados += examenNuevo;
 			} catch (ErrorNegocio ex) {
 				recuento.error("Examen «" + e.titulo() + "»", ex.getMessage());
 			}

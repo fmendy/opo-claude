@@ -2232,6 +2232,101 @@
      ]
     },
     {
+     "titulo": "Promoción interna. Convocatoria 2025",
+     "fecha": "2025-12-22",
+     "enlaceBoe": "https://www.boe.es/boe/dias/2025/12/22/pdfs/BOE-A-2025-26262.pdf",
+     "plazas": 6178,
+     "plazasDiscapacidad": 433,
+     "promocionInterna": true,
+     "enlaces": [
+      {
+       "titulo": "Resolución de 18 de diciembre de 2025 (BOE-A-2025-26262)",
+       "url": "https://www.boe.es/boe/dias/2025/12/22/pdfs/BOE-A-2025-26262.pdf",
+       "tipo": "BOE"
+      },
+      {
+       "titulo": "Normas específicas y programa (anexo de la convocatoria)",
+       "url": "https://sede.inap.gob.es/sites/sede/files/public/2025-12/ADVOPI.pdf",
+       "tipo": "BASES"
+      },
+      {
+       "titulo": "Página del proceso selectivo en la sede del INAP",
+       "url": "https://sede.inap.gob.es/es/procedimientos-y-servicios/seleccion/procesos-selectivos-de-cuerpos-y-escalas-generales/cuerpo-general-administrativo-de-la-administracion-del-estado-promocion-interna-convocatoria-2025",
+       "tipo": "WEB_OFICIAL"
+      },
+      {
+       "titulo": "Código electrónico del BOE con la normativa del temario",
+       "url": "https://boe.es/biblioteca_juridica/codigos/codigo.php?id=442",
+       "tipo": "TEMARIO"
+      },
+      {
+       "titulo": "Resolución por la que se aprueba la relación de opositores que han superado el ejercicio único",
+       "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-09/report_Resoluci%C3%B3n%20superan%20ejercicio%20%C3%BAnico%20ADVO-P.pdf",
+       "tipo": "OTRO"
+      },
+      {
+       "titulo": "Plantilla definitiva modelo A",
+       "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-09/Plantilla%20respuestas%20ADVO-P_MODELO%20A.pdf",
+       "tipo": "OTRO"
+      },
+      {
+       "titulo": "Plantilla definitiva modelo B",
+       "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-09/Plantilla%20respuestas%20ADVO-P_MODELO%20B.pdf",
+       "tipo": "OTRO"
+      },
+      {
+       "titulo": "Nota informativa puntuaciones mínimas",
+       "url": "https://sede.inap.gob.es/sites/sede/files/public/2026-09/PUNTUACIONES%20MINIMAS%20EJER%20UNICO%20ADVO%20PI.pdf",
+       "tipo": "OTRO"
+      }
+     ],
+     "datos": [
+      {
+       "tipo": "TITULACION",
+       "valor": "Título de Bachiller o Técnico (artículo 76 del EBEP). Además, dos años de servicio activo como personal funcionario de cuerpos o escalas del subgrupo C2 o como personal laboral fijo de los grupos previstos en el anexo IV."
+      },
+      {
+       "tipo": "PLAZO_SOLICITUD",
+       "valor": "Del 23 de diciembre de 2025 al 22 de enero de 2026, ambos inclusive (inscripción en el Punto de Acceso General: https://ips.redsara.es/IPSC/secure/buscarConvocatorias)."
+      },
+      {
+       "tipo": "FASES",
+       "valor": "Concurso-oposición. Ejercicio único de 90 minutos: un cuestionario de hasta 50 preguntas (cada error descuenta un cuarto) y un supuesto práctico de 15 preguntas a elegir entre dos (cada pregunta vale 3 puntos y cada error descuenta un cuarto); de 0 a 100 puntos, 50 para superarlo. Después, valoración de méritos. Ejercicio celebrado el 23 de mayo de 2026."
+      },
+      {
+       "tipo": "OTRO",
+       "valor": "Puntuación directa mínima para superar el ejercicio (sistema general y cupo de la norma común 13): 28,50 sobre una máxima de 95 (aciertos descontados los errores), equivalente a 50 puntos."
+      },
+      {
+       "tipo": "OTRO",
+       "valor": "Programa propio de promoción interna de 17 temas (ver las normas específicas). En esta aplicación, su temario reúne los 21 temas del temario base que cubren sus epígrafes, para practicar con sus preguntas."
+      }
+     ],
+     "temas": [
+      15,
+      16,
+      17,
+      18,
+      5,
+      6,
+      14,
+      21,
+      22,
+      26,
+      23,
+      24,
+      25,
+      27,
+      29,
+      31,
+      32,
+      33,
+      35,
+      34,
+      36
+     ]
+    },
+    {
      "titulo": "Ingreso libre. Convocatoria 2026",
      "fecha": "2026-11-26",
      "enlaceBoe": "https://www.boe.es/boe/dias/2026/11/26/pdfs/BOE-A-2026-24839.pdf",
@@ -108545,6 +108640,2509 @@
      ]
     }
    ]
+  },
+  {
+   "oposicion": "ADVOLI",
+   "convocatoria": "Promoción interna. Convocatoria 2025",
+   "titulo": "Ejercicio único de promoción interna del 23 de mayo de 2026 (modelo A)",
+   "descripcion": "Ejercicio único de la convocatoria de promoción interna de 2025 (Resolución de 18 de diciembre de 2025, BOE-A-2025-26262, anexo IV), modelo A, celebrado el 23 de mayo de 2026, con la plantilla definitiva del INAP. 90 minutos: un cuestionario de 50 preguntas y un supuesto práctico de 15 preguntas a elegir entre dos. Cada error descuenta un cuarto de un acierto. En el proceso real cada pregunta del supuesto vale 3 puntos y cada una del cuestionario 1; aquí todas valen lo mismo. Según la plantilla definitiva se anularon: 23 de la primera parte, que se sustituyen por las de reserva.",
+   "tipo": "TEST",
+   "fecha": "2026-05-23",
+   "duracionMinutos": 90,
+   "puntosAcierto": 1,
+   "puntosFallo": 0.25,
+   "puntosBlanco": 0,
+   "supuestosAResolver": 1,
+   "enlaceCuestionario": "https://sede.inap.gob.es/sites/sede/files/public/2026-05/Cuestionario-ADVO-P-ModeloA.pdf",
+   "enlacePlantilla": "https://sede.inap.gob.es/sites/sede/files/public/2026-09/Plantilla%20respuestas%20ADVO-P_MODELO%20A.pdf",
+   "secciones": [
+    {
+     "titulo": "Primera parte",
+     "enunciado": "Cuestionario de 50 preguntas sobre el programa de promoción interna: Derecho administrativo general, gestión de personal y gestión financiera.",
+     "obligatorio": true,
+     "preguntas": [
+      {
+       "numeroOriginal": "1",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-1",
+        "tipo": "TEST",
+        "enunciado": "Señale la respuesta correcta en relación con artículo el 2 del Código Civil:",
+        "opciones": [
+         "Las leyes entrarán en vigor a los quince días de su completa publicación en el Boletín Oficial del Estado, si en ellas no se dispone otra cosa.",
+         "Las leyes entrarán en vigor a los veinte días de su completa publicación en el Boletín Oficial del Estado, si en ellas no se dispone otra cosa.",
+         "Las leyes entrarán en vigor a los treinta días de su completa publicación en el Boletín Oficial del Estado, si en ellas no se dispone otra cosa.",
+         "Las leyes entrarán en vigor al día siguente de su completa publicación en el Boletín Oficial del Estado, si en ellas no se dispone otra cosa."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 1",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          15
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "2",
+       "pregunta": {
+        "clave": "ADVOLI-2026-017",
+        "tipo": "TEST",
+        "enunciado": "Conforme al artículo 48 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, son anulables los actos de la Administración:",
+        "opciones": [
+         "Contrarios al ordenamiento jurídico por los que se adquieren facultades o derechos cuando se carezca de los requisitos esenciales para su adquisición.",
+         "Los dictados por órgano manifiestamente incompetente por razón de la materia o del territorio.",
+         "Que incurran en cualquier infracción del ordenamiento jurídico, incluso la desviación de poder.",
+         "Los dictados prescindiendo total y absolutamente del procedimiento legalmente establecido."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 17",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ],
+         [
+          "AUXLI",
+          10
+         ]
+        ],
+        "soloEnExamen": false,
+        "norma": "L39",
+        "articulo": "art. 48",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a48"
+       }
+      },
+      {
+       "numeroOriginal": "3",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-3",
+        "tipo": "TEST",
+        "enunciado": "Conforme al artículo 35 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿qué actos administrativos serán motivados, con sucinta referencia de hechos y fundamentos de derecho?",
+        "opciones": [
+         "Los actos que continúen con el criterio seguido en actuaciones precedentes.",
+         "Las peticiones de informes o dictámenes complementarios en el procedimiento administrativo.",
+         "Los actos que afecten a derechos e intereses fundamentales.",
+         "Los acuerdos de ampliación de plazos."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 3",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          16
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "4",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-4",
+        "tipo": "TEST",
+        "enunciado": "Señale la respuesta correcta en relación con el inicio de un procedimiento por denuncia regulada en el artículo 62 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:",
+        "opciones": [
+         "Las denuncias deberán expresar la identidad de la persona o personas que las presentan y el relato de los hechos que se ponen en conocimiento de la Administración.",
+         "Cuando la denuncia invocara un perjuicio en el patrimonio de las Administraciones Públicas la no iniciación del procedimiento podrá no ser motivada y se notificará a los denunciantes la decisión de si se ha iniciado o no el procedimiento.",
+         "Cuando el denunciante haya participado en la comisión de una infracción, el órgano competente para resolver el procedimiento podrá eximir al denunciante del pago de la multa que le correspondería cuando el denunciante facilite elementos de prueba que aporten un valor añadido significativo respecto de aquellos de los que se disponga.",
+         "La presentación de una denuncia confiere, por sí sola, la condición de interesado en el procedimiento."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 4",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "5",
+       "pregunta": {
+        "clave": "ADVOLI-2026-018",
+        "tipo": "TEST",
+        "enunciado": "Conforme al artículo 114 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, ponen fin a la vía administrativa:",
+        "opciones": [
+         "Las resoluciones que acuerden la aplicación de medidas provisionales.",
+         "Los actos emanados de los órganos directivos con nivel de Subdirector General, en relación con las competencias que tengan atribuidas en materia de personal.",
+         "Las resoluciones de órganos administrativos, salvo que una disposición legal o reglamentaria disponga lo contrario.",
+         "Los acuerdos, pactos, convenios o contratos que tengan la consideración de finalizadores del procedimiento."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 18",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ],
+         [
+          "AUXLI",
+          10
+         ]
+        ],
+        "soloEnExamen": false,
+        "norma": "L39",
+        "articulo": "art. 114",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a114"
+       }
+      },
+      {
+       "numeroOriginal": "6",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-6",
+        "tipo": "TEST",
+        "enunciado": "Señale la respuesta correcta en relación con las medidas provisionales en un procedimiento administrativo reguladas en el artículo 56 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas:",
+        "opciones": [
+         "Iniciado el procedimiento, el órgano administrativo competente para resolver, podrá adoptar, de oficio o a instancia de parte y de forma motivada, las medidas provisionales que estime oportunas para asegurar la eficacia de la resolución que pudiera recaer, si existiesen elementos de juicio suficientes para ello, de acuerdo con los principios de proporcionalidad, efectividad y menor onerosidad.",
+         "Iniciado el procedimiento, el órgano administrativo competente para iniciar o instruir el procedimiento, podrá adoptar, de oficio y de forma motivada, las medidas provisionales que estime oportunas para asegurar la eficacia de la resolución que pudiera recaer, si existiesen elementos de juicio suficientes para ello, de acuerdo con los principios de proporcionalidad, eficiencia y menor onerosidad.",
+         "Antes de la iniciación del procedimiento administrativo, el órgano competente para resolver, de oficio o a instancia de parte, en los casos de emergencia, adoptará de forma motivada las medidas provisionales que resulten menos onerosas y proporcionadas.",
+         "Antes de la iniciación del procedimiento administrativo, el órgano competente para resolver, podrá adoptar, a instancia de parte, cuado sea necesario para asegurar la protección de los derechos e intereses de los implicados, las medidas provisionales que resulten precisas."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 6",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "7",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-7",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 118 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones públicas, ¿de qué plazo disponen los interesados en un procedimiento de recurso para formular alegaciones y presentar documentos, en el caso de que hayan de tenerse en cuenta nuevos hechos o documentos no recogidos en el expediente originario?",
+        "opciones": [
+         "De un plazo no inferior a diez días ni superior a quince.",
+         "De un plazo de quince días.",
+         "De un plazo de diez días.",
+         "De un plazo no inferior a cinco días ni superior a diez."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 7",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "8",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-8",
+        "tipo": "TEST",
+        "enunciado": "En el caso de interponer un recurso de alzada ante el órgano que dictó el acto, ¿en qué plazo deberá remitirlo al órgano competente para resolver, conforme al artículo 121 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas?",
+        "opciones": [
+         "En el plazo de cinco días.",
+         "En el plazo de diez días.",
+         "En el plazo de quince días.",
+         "En el plazo de un mes."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 8",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "9",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-9",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 44 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, serán susceptibles de recurso especial en materia de contratación:",
+        "opciones": [
+         "Los pliegos de los contratos de obras que pretendan concertar las Administraciones Públicas cuyo valor estimado sea superior a un millón de euros.",
+         "Los anuncios de licitación de los contratos de obras que pretendan concertar las Administraciones Públicas cuyo valor estimado sea superior a un millón de euros.",
+         "Los anuncios de licitación de los contratos de suministro que pretendan concertar las Administraciones Públicas cuyo valor estimado sea superior a cincuenta mil euros.",
+         "Los pliegos de los contratos de servicios que pretendan concertar las Administraciones Públicas cuyo valor estimado sea superior a cien mil euros."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 9",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "10",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-10",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 102 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, en el precio del contrato:",
+        "opciones": [
+         "Se entenderá incluido el importe a abonar en concepto de Impuesto sobre el Valor Añadido, que en todo caso se indicará como partida independiente.",
+         "Se entenderá incluido el importe a abonar en concepto de Impuesto sobre el Valor Añadido, que se podrá indicar como partida independiente.",
+         "No se entenderá incluido el importe a abonar en concepto de Impuesto sobre el Valor Añadido.",
+         "Se entenderá incluido el importe a abonar en concepto de Impuesto sobre el Valor Añadido, salvo en los contratos de concesión de obras, en los que no se entiende incluido."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 10",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "11",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-11",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con el artículo 99 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, señale la respuesta correcta con respecto al objeto del contrato:",
+        "opciones": [
+         "En ningún caso se podrá limitar el número de lotes para los que un mismo candidato o licitador puede presentar oferta.",
+         "El objeto de los contratos del sector público deberá ser indeterminado.",
+         "Podrá fraccionarse un contrato con la finalidad de disminuir la cuantía del mismo y eludir así los requisitos de publicidad o los relativos al procedimiento de adjudicación que correspondan.",
+         "Podrá reservar alguno o algunos de los lotes para Centros Especiales de Empleo o para empresas de inserción."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 11",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "12",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-12",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con los artículos 25 y 26 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, señale cuál de los siguientes contratos tendrá carácter administrativo:",
+        "opciones": [
+         "Los celebrados por entidades del sector público que, siendo poder adjudicador, no reúnan la condición de Administraciones Públicas.",
+         "Los celebrados por entidades del sector público que no reúnan la condición de poder adjudicador.",
+         "Los que celebren las Administraciones Públicas que tengan por objeto la creación e interpretación artística.",
+         "Los que celebren las Administraciones Públicas cuyo objeto sea adquisición de energía primaria o energía transformada."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 12",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "13",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-13",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 24 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, frente a toda resolución expresa o presunta en materia de acceso a la información pública podrá interponerse:",
+        "opciones": [
+         "Una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa.",
+         "Una reclamación ante el órgano competente para resolver, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa.",
+         "Una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía administrativa ante el órgano competente para resolver.",
+         "Una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía administrativa ante el órgano superior jerárquico al competente para resolver."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 13",
+        "categorias": [
+         "Transparencia y protección de datos"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          6
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "14",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-14",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 25 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, en el ámbito de la Administración General del Estado las disposiciones del Título II de Buen Gobierno se aplicarán:",
+        "opciones": [
+         "A los Altos Cargos.",
+         "A todos los funcionarios de carrera.",
+         "Al personal eventual.",
+         "A todos los empleados públicos."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 14",
+        "categorias": [
+         "Transparencia y protección de datos"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          6
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "15",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-15",
+        "tipo": "TEST",
+        "enunciado": "¿Cuál es el plazo máximo en el que se debe resolver la solicitud de acceso a la información pública de acuerdo con el artículo 20 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno?",
+        "opciones": [
+         "Dos meses desde la recepción de la solicitud por el órgano competente para resolver. Transcurrido este plazo sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido desestimada.",
+         "Un mes desde la recepción de la solicitud por el órgano competente para resolver. Transcurrido este plazo sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido desestimada.",
+         "Dos meses desde la recepción de la solicitud por el órgano competente para resolver. Transcurrido este plazo sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido estimada.",
+         "Un mes desde la recepción de la solicitud por el órgano competente para resolver. Transcurrido este plazo sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido estimada."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 15",
+        "categorias": [
+         "Transparencia y protección de datos"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          6
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "16",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-16",
+        "tipo": "TEST",
+        "enunciado": "¿Cuándo estará el responsable del tratamiento obligado a bloquear los datos de acuerdo con el artículo 32 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales?",
+        "opciones": [
+         "Cuando hayan sido obtenidos mediante medios ilícitos.",
+         "Cuando se ejerza el derecho de portabilidad.",
+         "En los supuestos de oposición al tratamiento de datos.",
+         "Cuando proceda a su rectificación o supresión."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 16",
+        "categorias": [
+         "Transparencia y protección de datos"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          14
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "17",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-17",
+        "tipo": "TEST",
+        "enunciado": "¿Cuál de las siguientes es una infracción considerada grave en el artículo 73 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales?",
+        "opciones": [
+         "La contratación por un encargado del tratamiento de otros encargados sin contar con la autorización previa del responsable, o sin haberle informado sobre los cambios producidos en la subcontratación cuando fueran legalmente exigibles.",
+         "La utilización de los datos para una finalidad que no sea compatible con la finalidad para la cual fueron recogidos, sin contar con el consentimiento del afectado o con una base legal para ello.",
+         "La resistencia u obstrucción del ejercicio de la función inspectora por la autoridad de protección de datos competente.",
+         "El incumplimiento de la obligación de informar al afectado, cuando así lo haya solicitado, de los destinatarios a los que se hayan comunicado los datos personales rectificados, suprimidos o respecto de los que se ha limitado el tratamiento."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 17",
+        "categorias": [
+         "Transparencia y protección de datos"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          14
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "18",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-18",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 38 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿quién aprueba los códigos de conducta?",
+        "opciones": [
+         "Los códigos de conducta serán aprobados por los responsables y encargados del tratamiento ante la Agencia Española de Protección de Datos.",
+         "Los códigos de conducta serán aprobados por la Agencia Española de Protección de Datos o, en su caso, por la autoridad autonómica de protección de datos competente.",
+         "Los códigos de conducta serán aprobados por el Ministerio de Justicia, a propuesta de la Agencia Española de Protección de Datos.",
+         "Los códigos de conducta serán aprobados por la Agencia Española de Protección de datos o, en su caso, por el Comité Europeo de Protección de Datos."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 18",
+        "categorias": [
+         "Transparencia y protección de datos"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          14
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "19",
+       "pregunta": {
+        "clave": "ADVOLI-2026-023",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 5 de la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, los poderes públicos:",
+        "opciones": [
+         "Fomentarán el reconocimiento institucional y la participación en los actos conmemorativos de la lucha por la igualdad real y efectiva de las personas LGTBI.",
+         "Podrán adoptar las medidas necesarias para limitar la diversidad en materia de orientación sexual de las personas LGTBI.",
+         "Podrán adoptar las medidas necesarias para poner en valor la identidad cultural y religiosa de las personas LGTBI.",
+         "Podrán adoptar las medidas necesarias para poner en valor la identidad racial y cultural de las personas LGTBI."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 23",
+        "categorias": [
+         "Igualdad"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          21
+         ],
+         [
+          "AUXLI",
+          15
+         ]
+        ],
+        "soloEnExamen": false
+       }
+      },
+      {
+       "numeroOriginal": "20",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-20",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 7 de la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, constituye acoso por razón de sexo:",
+        "opciones": [
+         "Cualquier situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.",
+         "Cualquier comportamiento, verbal o físico, de naturaleza sexual que tenga el propósito o produzca el efecto de atentar contra la dignidad de una persona, en particular cuando se crea un entorno intimidatorio, degradante u ofensivo.",
+         "Cualquier comportamiento de naturaleza sexual que tenga como propósito o produzca el efecto de tratar a una persona de manera menos favorable que otra en situación comparable.",
+         "Cualquier comportamiento realizado en función del sexo de una persona, con el propósito o el efecto de atentar contra su dignidad y de crear un entorno intimidatorio, degradante u ofensivo."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 20",
+        "categorias": [
+         "Igualdad"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          21
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "21",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-21",
+        "tipo": "TEST",
+        "enunciado": "Según la Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia, ¿quién acordará la cuantía de una prestación económica de asistencia personal?",
+        "opciones": [
+         "El Gobierno, mediante Real Decreto-ley.",
+         "El Consejo Territorial del Sistema para la Autonomía y Atención a la Dependencia.",
+         "El Consejo Territorial de Servicios Sociales y Atención a la Dependencia.",
+         "El Ministro de Derechos Sociales, Consumo y Agenda 2030."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 21",
+        "categorias": [
+         "Igualdad"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          21
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "22",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-22",
+        "tipo": "TEST",
+        "enunciado": "Según la Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres, señale la respuesta correcta en relación con las medidas de igualdad en el empleo para la Administración General del Estado y en los organismos públicos vinculados o dependientes de ella:",
+        "opciones": [
+         "Cuando el periodo de vacaciones coincida con una incapacidad temporal derivada del embarazo, parto o lactancia natural, o con el permiso de maternidad, o con su ampliación por lactancia, la empleada pública tendrá derecho a disfrutar las vacaciones en fecha distinta, siempre y cuando no haya terminado el año natural al que correspondan.",
+         "La aprobación de convocatorias de pruebas selectivas para el acceso al empleo público deberá acompañarse de un informe de impacto de género, salvo en casos de urgencia y siempre sin perjuicio de la prohibición de discriminación por razón de sexo.",
+         "Se otorgará preferencia, durante dos años, en la adjudicación de plazas para participar en los cursos de formación a quienes se hayan incorporado al servicio activo procedentes del permiso de maternidad o paternidad.",
+         "El Gobierno aprobará anualmente un Plan para la Igualdad entre mujeres y hombres en la Administración General del Estado y en los organismos públicos vinculados o dependientes de ella."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 22",
+        "categorias": [
+         "Igualdad"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          21
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "R1 (anulada la 23)",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-R1",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con la Regla 83 de la Orden del Ministerio de Economía y Hacienda, de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado, en la tramitación de subvenciones nominativas:",
+        "opciones": [
+         "Una vez publicada la convocatoria de la subvención, el Servicio gestor formulará un documento RC que se remitirá a la oficina de contabilidad.",
+         "Una vez dictado el acuerdo de concesión por el órgano competente, el Servicio gestor formulará un documento AD o ADOK que se remitirá a la oficina de contabilidad, junto con el citado acuerdo de concesión.",
+         "Una vez efectuada la propuesta de concesión de la correspondiente subvención, el Servicio gestor formulará un documento AD que se remitirá a la oficina de contabilidad, junto con la citada propuesta de concesión.",
+         "No es necesario formular ningún documento contable, ya que las subvenciones nominativas aparecen con tal carácter en las Leyes de Presupuestos Generales del Estado o en las disposiciones en virtud de las cuales hayan de ser otorgadas."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta R1 (anulada la 23)",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          33
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "24",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-24",
+        "tipo": "TEST",
+        "enunciado": "El artículo 11 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, establece que:",
+        "opciones": [
+         "En función de la duración del contrato el personal laboral podrá ser fijo, por tiempo indefinido, temporal o eventual.",
+         "La condición de personal eventual podrá constituir mérito para el acceso a la Función Pública o para la promoción interna.",
+         "Los procedimientos de selección del personal laboral serán públicos, rigiéndose en todo caso por los principios de igualdad, mérito y capacidad.",
+         "Los procedimientos de selección del personal laboral temporal se regirán por el principio de celeridad, teniendo por finalidad atender razones expresamente justificadas de confianza."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 24",
+        "categorias": [
+         "Organización del Estado"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          29
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "25",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-25",
+        "tipo": "TEST",
+        "enunciado": "Conforme al artículo 54 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, es un principio de conducta de los empleados públicos:",
+        "opciones": [
+         "Desempeñar las tareas correspondientes a su puesto de trabajo con austeridad y cumpliendo la jornada y el horario establecidos.",
+         "Obedecer las instrucciones y órdenes profesionales de los superiores, salvo que constituyan una infracción manifiesta del ordenamiento jurídico, en cuyo caso las pondrán inmediatamente en conocimiento de los órganos de inspección procedentes.",
+         "Informar a los ciudadanos sobre cualquier materia o asunto, y facilitar el ejercicio de sus derechos y el cumplimiento de sus obligaciones.",
+         "Observar las normas sobre protección del medio ambiente."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 25",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          26
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "26",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-26",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con el artículo 10 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, se podrá nombrar personal funcionario interino cuando se dé alguna de las siguientes circunstancias:",
+        "opciones": [
+         "La ejecución de programas de carácter temporal, que no podrán tener una duración superior a dos años, ampliable hasta doce meses más por las leyes de Función Pública que se dicten en desarrollo de este Estatuto.",
+         "El exceso o acumulación de tareas por plazo máximo de doce meses, dentro de un periodo de dieciocho meses.",
+         "La existencia de plazas vacantes, cuando no sea posible su cobertura por funcionarios de carrera, por un máximo de cuatro años.",
+         "La sustitución transitoria de los titulares, durante el tiempo estrictamente necesario."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 26",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          24
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "27",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-27",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 108 del Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo.",
+        "opciones": [
+         "En la oferta de empleo público se reservará un porcentaje no inferior al siete por ciento de las plazas convocadas para ser cubiertas entre personas con discapacidad siempre que superen las pruebas selectivas, y acrediten su discapacidad y la compatibilidad con el desempeño de las tareas, de forma que progresivamente se alcance el dos por ciento de los efectivos totales de la Administración del Estado.",
+         "En la oferta de empleo público se reservará un porcentaje no inferior al siete por ciento de las plazas convocadas para ser cubiertas entre personas con discapacidad siempre que superen las pruebas selectivas, y acrediten su discapacidad y la compatibilidad con el desempeño de las tareas, de forma que progresivamente se alcance el tres por ciento de los efectivos totales de la Administración del Estado.",
+         "En la oferta de empleo público se reservará un porcentaje no inferior al diez por ciento de las plazas convocadas para ser cubiertas entre personas con discapacidad siempre que superen las pruebas selectivas, y acrediten su discapacidad y la compatibilidad con el desempeño de las tareas, de forma que progresivamente se alcance el tres por ciento de los efectivos totales de la Administración del Estado.",
+         "En la oferta de empleo público se reservará un porcentaje no inferior al diez por ciento de las plazas convocadas para ser cubiertas entre personas con discapacidad siempre que superen las pruebas selectivas, y acrediten su discapacidad y la compatibilidad con el desempeño de las tareas, de forma que progresivamente se alcance el dos por ciento de los efectivos totales de la Administración del Estado."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 27",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          22
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "28",
+       "pregunta": {
+        "clave": "ADVOLI-2026-025",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 56 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, para poder participar en los procesos selectivos será necesario:",
+        "opciones": [
+         "Poseer nacionalidad española en todo caso.",
+         "Conocimiento de la lengua oficial y cooficial del territorio en el que se encuentre la Administración convocante.",
+         "Tener cumplidos dieciséis años y no exceder, en su caso, de la edad máxima de jubilación forzosa.",
+         "Tener cumplidos dieciocho años y no exceder, en su caso, de la edad máxima de jubilación forzosa."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 25",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          23
+         ],
+         [
+          "ADVOLI",
+          24
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": false,
+        "norma": "EBEP",
+        "articulo": "art. 56",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a56"
+       }
+      },
+      {
+       "numeroOriginal": "29",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-29",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 55 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público:",
+        "opciones": [
+         "Todos los ciudadanos tienen derecho al acceso al empleo público de acuerdo con los principios constitucionales de igualdad, mérito y capacidad.",
+         "Todos los ciudadanos tienen derecho al acceso al empleo público de acuerdo con los principios constitucionales de justicia, igualdad y mérito.",
+         "Todos los ciudadanos tienen derecho al acceso al empleo público de acuerdo con los principios constitucionales de igualdad, justicia y capacidad.",
+         "Todos los ciudadanos tienen derecho al acceso al empleo público de acuerdo con los principios constitucionales de igualdad, mérito y justicia."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 29",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          23
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "30",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-30",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 3 del Real Decreto 365/1995, de 10 de marzo, por el que se aprueba el Reglamento de Situaciones Administrativas de los Funcionarios Civiles de la Administración General del Estado, los funcionarios de carrera se hallan en situación de servicio activo:",
+        "opciones": [
+         "Cuando acceden a la condición de Diputado o Senador.",
+         "Cuando se encuentren en comisión de servicios.",
+         "Cuando sean transferidos a una comunidad autónoma permanecerán en servicio activo en la Administración General del Estado.",
+         "Cuando estén en expectativa de destino."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 30",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          25
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "31",
+       "pregunta": {
+        "clave": "ADVOLI-2026-029",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 122 del Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo, la carrera profesional horizontal:",
+        "opciones": [
+         "La carrera profesional horizontal tendrá carácter voluntario. En cada grupo o subgrupo de personal funcionario existirán cuatro tramos.",
+         "La carrera profesional horizontal tendrá carácter voluntario. En cada grupo o subgrupo de personal funcionario existirán cinco tramos.",
+         "La carrera profesional horizontal tendrá carácter obligatorio. En cada grupo o subgrupo de personal funcionario existirán cuatro tramos.",
+         "La carrera profesional horizontal tendrá carácter obligatorio. En cada grupo o subgrupo de personal funcionario existirán cinco tramos."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 29",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          26
+         ],
+         [
+          "AUXLI",
+          13
+         ]
+        ],
+        "soloEnExamen": false
+       }
+      },
+      {
+       "numeroOriginal": "32",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-32",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 89 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, en relación con la excedencia voluntaria por interés particular:",
+        "opciones": [
+         "Quienes se encuentren en esta excedencia no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos, pero sí computa a efectos de trienios y derechos en el régimen de Seguridad Social que les sea de aplicación.",
+         "Quienes se encuentren en esta excedencia no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos y trienios, pero sí computa a efectos de derechos en el régimen de Seguridad Social que les sea de aplicación.",
+         "Quienes se encuentren en esta excedencia no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos, trienios y derechos en el régimen de Seguridad Social que les sea de aplicación.",
+         "Quienes se encuentren en esta excedencia no devengarán retribuciones, pero sí será computable el tiempo que permanezcan en tal situación a efectos de ascensos, trienios y derechos en el régimen de Seguridad Social que les sea de aplicación."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 32",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          25
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "33",
+       "pregunta": {
+        "clave": "ADVOLI-2026-030",
+        "tipo": "TEST",
+        "enunciado": "¿Qué actividades están exceptuadas del régimen de incompatibilidades de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas?",
+        "opciones": [
+         "La participación en Tribunales calificadores de pruebas selectivas para ingreso en las Administraciones Públicas.",
+         "El desempeño de un puesto de trabajo en la esfera docente como profesor universitario asociado en régimen de dedicación no superior a la de tiempo parcial.",
+         "La participación superior al 10 por 100 en el capital de las empresas o sociedades.",
+         "El desempeño de cargos de todo orden en empresas concesionarias del sector público, cualquiera que sea la configuración jurídica de aquellas."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 30",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          27
+         ]
+        ],
+        "soloEnExamen": false
+       }
+      },
+      {
+       "numeroOriginal": "34",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-34",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 97 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el Texto Refundido de la Ley del Estatuto Básico del Empleado Público, ¿cuándo prescriben las sanciones impuestas por faltas graves?",
+        "opciones": [
+         "Al año.",
+         "A los tres años.",
+         "A los seis meses.",
+         "A los dos años."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 34",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          27
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "35",
+       "pregunta": {
+        "clave": "ADVOLI-2026-026",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 62 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, la condición de funcionario de carrera se adquiere, además de por la superación del proceso selectivo, por el cumplimiento del siguiente requisito:",
+        "opciones": [
+         "No se exige ningún requisito adicional.",
+         "Superar un reconocimiento médico que excluya padecer una enfermedad infectocontagiosa.",
+         "Presentar el certificado de penales.",
+         "La toma de posesión dentro del plazo señalado."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 26",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          23
+         ],
+         [
+          "ADVOLI",
+          24
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": false,
+        "norma": "EBEP",
+        "articulo": "art. 62",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719#a62"
+       }
+      },
+      {
+       "numeroOriginal": "36",
+       "pregunta": {
+        "clave": "ADVOLI-2026-032",
+        "tipo": "TEST",
+        "enunciado": "Conforme al artículo 2 del IV Convenio Único para el personal laboral de la Administración General del Estado, quedan excluidos del ámbito de aplicación del Convenio el personal laboral que preste servicios en:",
+        "opciones": [
+         "La Agencia Española de Protección de Datos.",
+         "El Museo Nacional Centro de Arte Reina Sofía.",
+         "La Agencia de Información y Control Alimentarios.",
+         "El personal laboral que presta servicios en el exterior."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 32",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          29
+         ]
+        ],
+        "soloEnExamen": false
+       }
+      },
+      {
+       "numeroOriginal": "37",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-37",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el sistema de clasificación del personal laboral del IV Convenio Único del Personal Laboral de la Administración General del Estado, ¿qué agrupa una familia profesional?",
+        "opciones": [
+         "Las aptitudes profesionales, las titulaciones y el contenido general de la prestación laboral que se corresponde con las mismas.",
+         "El conjunto de titulaciones, cualificaciones, profesiones, oficios y ocupaciones atendiendo a criterios de afinidad de la competencia profesional.",
+         "El conjunto de tareas, funciones y actividades propias del puesto de trabajo.",
+         "El conjunto de prestaciones laborales que sean altamente cualificadas y para las que se requiera el título de Doctor."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 37",
+        "categorias": [
+         "Organización del Estado"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          29
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "38",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-38",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 40 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria:",
+        "opciones": [
+         "En los créditos para operaciones corrientes se distinguirán los gastos de personal, los gastos corrientes en bienes y servicios, los gastos financieros y las transferencias corrientes.",
+         "En los créditos para operaciones de capital se distinguirán los gastos financieros y las transferencias de capital.",
+         "En los créditos para operaciones financieras se distinguirán las de gastos financieros y las de pasivos financieros.",
+         "La clasificación económica agrupará los créditos por capítulos separando las operaciones corrientes, las de capital, las financieras, las no financieras y el Fondo de Contingencia de ejecución presupuestaria."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 38",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "39",
+       "pregunta": {
+        "clave": "ADVOLI-2026-034",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 37 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, señale la respuesta correcta en relación con el proyecto de Ley de los Presupuestos Generales del Estado:",
+        "opciones": [
+         "El Gobierno deberá presentar ante el Congreso de los Diputados los Presupuestos Generales del Estado al menos seis meses antes de la expiración de los del año anterior.",
+         "Corresponderá al Ministro de la Presidencia elevar al acuerdo del Gobierno el anteproyecto de la Ley de Presupuestos Generales del Estado.",
+         "Será remitido a las Cortes Generales antes del día 1 de octubre del año anterior al que se refiera.",
+         "Corresponderá al Ministro de Hacienda aprobar el anteproyecto de la Ley de Presupuestos Generales del Estado."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 34",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          31
+         ],
+         [
+          "ADVOLI",
+          32
+         ],
+         [
+          "AUXLI",
+          14
+         ]
+        ],
+        "soloEnExamen": false,
+        "norma": "LGP",
+        "articulo": "art. 37",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a37"
+       }
+      },
+      {
+       "numeroOriginal": "40",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-40",
+        "tipo": "TEST",
+        "enunciado": "Señale la respuesta correcta en relación con el principio de estabilidad presupuestaria, según el artículo 11 de la Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera:",
+        "opciones": [
+         "Excepcionalmente, el Estado y las comunidades autónomas podrán incurrir en déficit estructural en caso de catástrofes naturales, recesión económica grave o situaciones de emergencia extraordinaria que escapen al control de las Administraciones Públicas y perjudiquen considerablemente su situación financiera o su sostenibilidad económica o social, apreciadas por la mayoría simple de los miembros del Congreso de los Diputados.",
+         "La variación del gasto computable de la Administración Central, de las comunidades autónomas y de las corporaciones locales, no podrá superar la tasa de referencia de crecimiento del Producto Interior Bruto a largo plazo de la economía española.",
+         "Las corporaciones locales deberán mantener una posición de equilibrio o superávit presupuestario.",
+         "La elaboración, aprobación y ejecución de los Presupuestos y demás actuaciones que afecten a los gastos o ingresos de las Administraciones Públicas y demás entidades que forman parte del sector público se someterá al principio de sostenibilidad financiera."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 40",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          31
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "41",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-41",
+        "tipo": "TEST",
+        "enunciado": "De acuerdo con el artículo 135 de la Constitución Española de 1978, ¿cuándo podrán superarse los límites de déficit estructural y de volumen de deuda pública?",
+        "opciones": [
+         "En caso de tiempos de guerra, robos tumultuosos o alteraciones graves del orden público.",
+         "Cuando sean apreciados por la mayoría absoluta de los miembros de las Cortes Generales.",
+         "En caso de catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria.",
+         "En ningún caso el Estado y las comunidades autónomas podrán incurrir en un déficit estructural que supere los márgenes establecidos."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 41",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          31
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "42",
+       "pregunta": {
+        "clave": "ADVOLI-2026-035",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con el artículo 58 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, ¿mediante qué se financiarán las incorporaciones de crédito que afecten al presupuesto del Estado?",
+        "opciones": [
+         "Baja en el Fondo de Contingencia o baja en otros créditos de operaciones no financieras.",
+         "Baja en el Fondo de Contingencia o baja en otros créditos de operaciones no financieras o remanente de tesorería al fin del ejercicio anterior.",
+         "Baja en el Fondo de Contingencia o remanente de tesorería al fin del ejercicio anterior, o con mayores ingresos sobre los previstos inicialmente.",
+         "Baja en el Fondo de Contingencia, o con mayores ingresos sobre los previstos inicialmente."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 35",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ],
+         [
+          "AUXLI",
+          14
+         ]
+        ],
+        "soloEnExamen": false,
+        "norma": "LGP",
+        "articulo": "art. 58",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-21614#a58"
+       }
+      },
+      {
+       "numeroOriginal": "43",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-43",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 50 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria señale la respuesta correcta en relación con el Fondo de Contingencia de ejecución presupuestaria:",
+        "opciones": [
+         "Se dotará por importe del tres por ciento del total de gastos para operaciones no financieras, excluidos los destinados a financiar a las comunidades autónomas y entidades locales en aplicación de sus respectivos sistemas de financiación y consignados en una sección presupuestaria independiente de dicho presupuesto.",
+         "Se dotará por importe del dos por ciento del total de gastos para operaciones no financieras, excluidos los destinados a financiar a las comunidades autónomas y entidades locales en aplicación de sus respectivos sistemas de financiación y consignados en una sección presupuestaria independiente de dicho presupuesto.",
+         "Se dotará por importe del dos por ciento del total de gastos para operaciones no financieras, incluidos los destinados a financiar a las comunidades autónomas y entidades locales en aplicación de sus respectivos sistemas de financiación y consignados en una sección presupuestaria independiente de dicho presupuesto.",
+         "Se dotará por importe del dos por ciento del total de gastos para operaciones financieras, excluidos los destinados a financiar a las comunidades autónomas y entidades locales en aplicación de sus respectivos sistemas de financiación y consignados en una sección presupuestaria independiente de dicho presupuesto."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 43",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "44",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-44",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con el artículo 8 de la Ley 31/2022, de 23 de diciembre, de los Presupuestos Generales del Estado para el año 2023, presupuesto prorrogado para 2026, ¿a qué nivel de especificación se vinculará el siguiente crédito 162.00 \"Formación y perfeccionamiento del personal\" en un Organismo Autónomo?",
+        "opciones": [
+         "Capítulo.",
+         "Artículo.",
+         "Concepto.",
+         "Al nivel que corresponda conforme a su concreta clasificación económica."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 44",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "45",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-45",
+        "tipo": "TEST",
+        "enunciado": "Conforme al artículo 77 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, se considera pago indebido:",
+        "opciones": [
+         "El que se realiza por error material, aritmético o de hecho, en favor de la Administración con respecto a dicho pago.",
+         "El que se realiza por error material, aritmético o de hecho, en favor de persona en quien no concurra derecho alguno de cobro frente a la Administración con respecto a dicho pago o en cuantía que excede de la consignada en el acto o documento que reconoció el derecho del acreedor.",
+         "El que se realiza por error material, aritmético o de hecho, en favor de persona en quien concurre derecho de cobro frente a la Administración con respecto a dicho pago o en cuantía que excede de la consignada en el acto o documento que reconoció el derecho del acreedor.",
+         "El que se realiza por error material o aritmético, en favor de persona en quien concurre derecho de cobro frente a la Administración con respecto a dicho pago o en cuantía que no excede de la consignada en el acto o documento que reconoció el derecho del acreedor."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 45",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          33
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "46",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-46",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con el artículo 47 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, ¿quién podrá acordar la modificación de las limitaciones de los porcentajes de los compromisos de gastos plurianuales?",
+        "opciones": [
+         "El Tribunal de Cuentas.",
+         "El Gobierno.",
+         "El Ministro de Hacienda.",
+         "Las Cortes Generales."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 46",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "47",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-47",
+        "tipo": "TEST",
+        "enunciado": "Con respecto a lo dispuesto en el artículo 74 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, sobre las facultades de aprobar y comprometer el gasto correspondientes a los Ministros, indique cuál de las siguientes respuestas es la correcta:",
+        "opciones": [
+         "Podrán desconcentrarse mediante real decreto acordado en Consejo de Ministros o ser objeto de delegación en los términos establecidos reglamentariamente.",
+         "El compromiso de gasto se podrá desconcentrar mediante real decreto acordado en Consejo de Ministros o ser objeto de delegación en los términos establecidos reglamentariamente, pero la aprobación del gasto no se podrá desconcentrar ni ser objeto de delegación.",
+         "Podrán desconcentrarse mediante real decreto acordado en Consejo de Ministros, pero no ser objeto de delegación.",
+         "La aprobación del gasto se podrá desconcentrar mediante real decreto acordado en Consejo de Ministros o ser objeto de delegación en los términos establecidos reglamentariamente, pero el compromiso de gasto no se podrá desconcentrar ni ser objeto de delegación."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 47",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          33
+         ]
+        ]
+       }
+      },
+      {
+       "numeroOriginal": "48",
+       "pregunta": {
+        "clave": "ADVOLI-2026-038",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 10 del Real Decreto 640/1987, de 8 de mayo, sobre pagos librados «a justificar», ¿cuándo deberán justificar los Cajeros pagadores la aplicación de las cantidades recibidas?",
+        "opciones": [
+         "Dentro del mes siguiente a la inversión de las mismas y en todo caso en el plazo de tres meses desde la percepción de los correspondientes fondos.",
+         "Como mínimo en las primeras quincenas de los meses de enero, abril, julio y octubre.",
+         "Dentro del mes siguiente a la inversión de las mismas y en todo caso en el plazo de seis meses desde la percepción de los correspondientes fondos.",
+         "Dentro de los tres meses siguientes a la inversión de las mismas y en todo caso en el plazo de seis meses desde la percepción de los correspondientes fondos."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 38",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          35
+         ]
+        ],
+        "soloEnExamen": false
+       }
+      },
+      {
+       "numeroOriginal": "49",
+       "pregunta": {
+        "clave": "ADVOLI-2026-037",
+        "tipo": "TEST",
+        "enunciado": "Según el artículo 23 de la Ley 30/1984, de 2 de agosto, de medidas para la reforma de la Función Pública, señale la respuesta correcta en relación con los conceptos retributivos:",
+        "opciones": [
+         "En el caso de que un funcionario preste sus servicios sucesivamente en diferentes Cuerpos, Escalas, Clases o Categorías de distinto grupo de clasificación, tendrá derecho a seguir percibiendo los trienios devengados en los grupos anteriores.",
+         "Las pagas extraordinarias, que serán de dos al año por un importe mínimo cada una de ellas de una mensualidad del sueldo, se devengarán los meses de junio y diciembre.",
+         "Cuando un funcionario cambie de adscripción a grupo antes de completar un trienio, la fracción de tiempo transcurrido se considerará como tiempo de servicios prestados en el anterior grupo.",
+         "El complemento específico está destinado a retribuir el especial rendimiento, la actividad extraordinaria y el interés o iniciativa con que el funcionario desempeñe su trabajo."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 37",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          34
+         ],
+         [
+          "AUXLI",
+          13
+         ]
+        ],
+        "soloEnExamen": false
+       }
+      },
+      {
+       "numeroOriginal": "50",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-50",
+        "tipo": "TEST",
+        "enunciado": "De conformidad con el artículo 23 del Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público, ¿cuáles de las siguientes son retribuciones básicas?",
+        "opciones": [
+         "El sueldo asignado a cada Subgrupo o Grupo de clasificación profesional y los trienios.",
+         "El sueldo asignado a cada Subgrupo o Grupo de clasificación profesional, los trienios y el complemento de destino.",
+         "El sueldo asignado a cada Subgrupo o Grupo de clasificación profesional, los trienios y el complemento específico.",
+         "El sueldo asignado a cada Subgrupo o Grupo de clasificación profesional, los trienios, el complemento específico y las gratificaciones extraordinarias."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta 50",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          34
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Supuesto I",
+     "enunciado": "Doña Clara Hevia presenta ante la Confederación Hidrográfica del Duero una solicitud de autorización de obras en un terreno de su propiedad situado en zona de policía de cauces, y en septiembre de 2025, la Confederación Hidrográfica resuelve autorizar a Doña Clara Hevia a construir una vivienda unifamiliar con garaje ubicada en dicha zona de policía de cauces de la margen derecha d el río Tormes, en el término municipal de Barco de Ávila.\n\nCon posterioridad, en octubre de ese año, tras un ciclo de varias borrascas, el Agente Medioambiental del Organismo encargado de la supervisión de esa zona comprueba el estado de inundación de los terrenos, y elabora un informe que pone de manifiesto la existencia de errores en el estudio hidrológico aportado en el expediente de autorización, concluyendo que la zona de futura construcció n de la vivienda es inundable.\n\nTras recibir el informe, la Confederación Hidrográfica inicia un procedimiento para dejar sin efecto la autorización otorgada.\n\nLa Secretaría General de la Confederación Hidrográfica decide iniciar un expediente de contratación para mejorar la accesibilidad del edificio que alberga la sede del Registro.\n\nAdemás, la Confederación Hidrográfica quiere contratar el mantenimiento de los ascensores del edificio por un importe de 100.000 €, no pudiendo este gasto demorarse. No existe crédito en otras partidas presupuestarias y el crédito inicial del capítulo afectado del presupuesto de gastos del organismo, que no es ampliable, es de 85.000 €.\n\nA su vez, don Eduardo Merino, Jefe de Negociado y funcionario del Cuerpo General Administrativo de la Administración General del Estado, que pronto será padre de su primer hijo, acaba de ver en la página web del INAP que ha sido una de las personas aspirantes que ha superado el proceso selectivo de acceso, por promoción interna, al Cuerpo de Gestión de la Administración Civil del Estado.\n\nInmediatamente le va a comunicar la noticia a Doña Elisa Sanz, Secretaria General de la Confederación, quien le felicita a la vez que le informa que en breve dejará su puesto para irse a vivir a Madrid al resultar adjudicataria de un puesto obtenido en un procedimiento de libre designación.\n\nSe plantean las siguientes cuestiones:",
+     "obligatorio": false,
+     "preguntas": [
+      {
+       "numeroOriginal": "1",
+       "pregunta": {
+        "clave": "ADVOLI-2026-071",
+        "tipo": "TEST",
+        "enunciado": "La Confederación Hidrográfica realiza una notificación a Doña Clara Hevia, en referencia a la autorización de vivienda en la zona de policía de cauces, indicándole la falta de firma en la solicitud y requiriéndole que aporte la firma o acredite la autenticidad de su voluntad expresada por cualquier medio, con indicación de que, si así no lo hiciera:",
+        "opciones": [
+         "Se considerará que renuncia a su derecho.",
+         "Se la tendrá por desistida de su petición.",
+         "Procederá la caducidad del expediente.",
+         "Se procederá a la suspensión del procedimiento."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 1",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ],
+         [
+          "AUXLI",
+          10
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "2",
+       "pregunta": {
+        "clave": "ADVOLI-2026-072",
+        "tipo": "TEST",
+        "enunciado": "Doña Clara Hevia recibe la notificación de subsanación de su solicitud de autorización el martes, 3 de junio de 2025. Teniendo en cuenta el plazo previsto en el artículo 68 de la Ley 39/2015, de 1 de octubre, de Régimen Jurídico del Sector Público y que no hay días festivos en el mes de junio, ¿cuál sería el último día del plazo para poder presentar la documentación?",
+        "opciones": [
+         "Lunes, 16 de junio.",
+         "Martes, 17 de junio.",
+         "Lunes, 23 de junio.",
+         "Martes, 24 de junio."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 2",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ],
+         [
+          "AUXLI",
+          10
+         ]
+        ],
+        "soloEnExamen": true,
+        "norma": "L39",
+        "articulo": "art. 68",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a68"
+       }
+      },
+      {
+       "numeroOriginal": "3",
+       "pregunta": {
+        "clave": "ADVOLI-2026-073",
+        "tipo": "TEST",
+        "enunciado": "Comprobado el riesgo de inundación de los terrenos, ¿qué vía tiene la Confederación Hidrográfica para dejar sin efecto la resolución de autorización de construcción de la vivienda en zona de policía de cauces otorgada a favor de Doña Clara Hevia?",
+        "opciones": [
+         "La declaración de oficio de la anulabilidad de la autorización.",
+         "La revocación de la autorización.",
+         "La rectificación de errores.",
+         "La declaración de lesividad de la autorización."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 3",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ],
+         [
+          "AUXLI",
+          10
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "4",
+       "pregunta": {
+        "clave": "ADVOLI-2026-075",
+        "tipo": "TEST",
+        "enunciado": "Si transcurridos seis meses desde el inicio del procedimiento el Organismo no le notifica resolución alguna, ¿qué puede entender Doña Clara Hevia?",
+        "opciones": [
+         "Que el procedimiento ha caducado.",
+         "Que la Administración desiste del procedimiento.",
+         "Que se produce la prescripción de la autorización.",
+         "Que se desestima su solicitud de autorización."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 5",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          17
+         ],
+         [
+          "AUXLI",
+          10
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "5",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-S1-5",
+        "tipo": "TEST",
+        "enunciado": "¿Qué tipo de contrato de los previstos en el artículo 12.1 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público es el de mejora de la accesibilidad del edificio que alberga la sede del Registro, si lo que se pretende es construir una rampa lateral en la escalinata de acceso?",
+        "opciones": [
+         "Contrato de obras.",
+         "Contrato de concesión de obras.",
+         "Contrato privado.",
+         "Contrato de servicios."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 5",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "6",
+       "pregunta": {
+        "clave": "ADVOLI-2026-077",
+        "tipo": "TEST",
+        "enunciado": "El órgano de contratación fija el valor estimado del contrato de mejora de accesibilidad en 143.000 euros. ¿Debe el Organismo entender que es un contrato sujeto a regulación armonizada?",
+        "opciones": [
+         "No, porque su valor estimado es inferior a 5.404.000 euros.",
+         "No, porque el valor estimado no supera el importe de 216.000 euros.",
+         "Sí, porque su valor estimado es superior a 140.000 euros.",
+         "Sí, porque, aunque no supera el umbral del valor estimado, es adjudicado por un Organismo Autónomo de la Administración General del Estado."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 7",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "7",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-S1-7",
+        "tipo": "TEST",
+        "enunciado": "Al inicio del expediente de contratación de mejora de accesibilidad, ¿qué documento contable deberá expedir el servicio gestor?",
+        "opciones": [
+         "Documento RC.",
+         "Documento A.",
+         "Documento AD.",
+         "Documento ADOK."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 7",
+        "categorias": [
+         "Derecho administrativo"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          33
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "8",
+       "pregunta": {
+        "clave": "ADVOLI-2026-078",
+        "tipo": "TEST",
+        "enunciado": "Conforme a lo dispuesto en la Resolución de 20 de enero de 2014, de la Dirección General de Presupuestos, por la que se establecen los códigos que definen la clasificación económica, ¿con cargo a qué capítulo, artículo, concepto y subconcepto, en su caso, se abonará la ejecución del contrato de mejora de accesibilidad?",
+        "opciones": [
+         "162.00",
+         "226.02",
+         "450",
+         "630"
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 8",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "9",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-S1-9",
+        "tipo": "TEST",
+        "enunciado": "La Confederación Hidrográfica decide adjudicar el contrato mediante un procedimiento abierto simplificado. ¿Dónde se deberá publicar el anuncio de licitación, según lo dispuesto por el artículo 159 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público?",
+        "opciones": [
+         "En el Diario Oficial de la Unión Europea, en el Boletín Oficial del Estado y en el de la provincia de Valladolid.",
+         "En el Boletín Oficial del Estado y en el Boletín Oficial de Castilla y León.",
+         "En el Boletín Oficial del Estado y en el perfil del contratante de la Confederación Hidrográfica del Duero.",
+         "Únicamente en el perfil del contratante de la Confederación Hidrográfica del Duero."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 9",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "10",
+       "pregunta": {
+        "clave": "ADVOLI-2026-080",
+        "tipo": "TEST",
+        "enunciado": "Finalmente el contrato de mejora de accesibilidad se adjudica a la empresa “Soluciones ADAPTA, S.L.” por importe de 120.000 euros (IVA excluido). ¿Cuál será la cuantía de la garantía definitiva del contrato?",
+        "opciones": [
+         "7.250 euros.",
+         "7.150 euros.",
+         "6.000 euros.",
+         "3.600 euros."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 10",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "11",
+       "pregunta": {
+        "clave": "ADVOLI-2026-081",
+        "tipo": "TEST",
+        "enunciado": "¿Quién tendrá la competencia para autorizar el suplemento de crédito de 15.000 € para hacer frente a la insuficiencia del crédito debido a la contratación del mantenimiento de los ascensores?",
+        "opciones": [
+         "La Presidenta de la Confederación Hidrográfica.",
+         "El Ministro de Hacienda.",
+         "El Consejo de Ministros.",
+         "Las Cortes Generales."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 11",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ],
+         [
+          "AUXLI",
+          14
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "12",
+       "pregunta": {
+        "clave": "ADVOLI-2026-082",
+        "tipo": "TEST",
+        "enunciado": "¿Cómo se financiará dicho suplemento?",
+        "opciones": [
+         "Con el remanente de tesorería al fin del ejercicio anterior que no haya sido aplicado en el presupuesto del organismo o con baja en otros créditos de operaciones no financieras.",
+         "Con el remanente de tesorería al fin del ejercicio anterior que no haya sido aplicado en el presupuesto del organismo, o con mayores ingresos sobre los previstos.",
+         "Con el Fondo de Contingencia o con mayores ingresos sobre los previstos.",
+         "Con el Fondo de Contingencia o con baja en otros créditos de operaciones no financieras."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 12",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ],
+         [
+          "AUXLI",
+          14
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "13",
+       "pregunta": {
+        "clave": "ADVOLI-2026-084",
+        "tipo": "TEST",
+        "enunciado": "Don Eduardo Merino quiere saber qué grado tiene consolidado antes de ser nombrado funcionario en prácticas del Cuerpo de Gestión de la Administración Civil del Estado. Si tomó posesión de su primer destino como funcionario de carrera en un puesto de Jefe de Negociado, nivel 16, el 12 de marzo de 2021 y el 1 de abril de 2023 pasa a ocupar un puesto de Jefe de Sección, nivel 20, en comisión de servicios, ¿qué grado personal tendrá consolidado en enero de 2026, si aún continúa en comisión de servicios?",
+        "opciones": [
+         "El grado 16.",
+         "El grado 18.",
+         "El grado 20.",
+         "No ha consolidado el grado."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 14",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          23
+         ],
+         [
+          "ADVOLI",
+          24
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "14",
+       "pregunta": {
+        "clave": "ADVOLI-2026-085",
+        "tipo": "TEST",
+        "enunciado": "Don Eduardo Merino superó con éxito el proceso selectivo en el Cuerpo de Gestión de la Administración Civil del Estado, por el turno de promoción interna. El día de la toma de posesión, ¿qué tipo excedencia deberá solicitar en el Cuerpo General Administrativo?",
+        "opciones": [
+         "Una excedencia incentivada.",
+         "Una excedencia voluntaria por interés particular.",
+         "Una excedencia voluntaria por prestación de servicios en el sector público.",
+         "Una excedencia forzosa."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 15",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          25
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "15",
+       "pregunta": {
+        "clave": "ADVOLI-2026-086",
+        "tipo": "TEST",
+        "enunciado": "El 9 marzo de 2026 se publica en el Boletín Oficial del Estado el nombramiento de Don Eduardo Merino como funcionario de carrera del Cuerpo de Gestión de la Administración Civil del Estado. ¿De qué plazo dispondrá para tomar posesión si no cambia de lugar de residencia?",
+        "opciones": [
+         "10 días hábiles.",
+         "15 días naturales.",
+         "15 días hábiles.",
+         "Un mes."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto I, pregunta 16",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          25
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Supuesto II",
+     "enunciado": "El Ministerio para la Transformación Digital y de la Función Pública quiere realizar un contrato de servicios cuyo objeto sería el reconocimiento médico de su personal por un valor estimado de 90.000 € por un año con prórroga.\n\nDebido al incremento de los salarios públicos dispuesto en el Real Decreto-ley 14/2025, por el que se aprueban medidas urgentes en materia de retribuciones en el ámbito del sector público, existe una insuficiencia de crédito en el capítulo 1 de este Ministerio.\n\nEl Instituto Nacional de Administración Pública (INAP) organismo autónomo adscrito al Ministerio para la Transformación Digital y de la Función Pública a través de la Secretaría de Estado de Función Pública, quiere realizar un gasto con cargo al subconcepto 226.07 pero el crédito es insuficiente, por lo que ese gasto se financia desde el Ministerio para la Transformación Digital y de la Función Pública mediante incremento en la aplicación presupuestaria 33.101.921O.227.06 del INAP.\n\nEl gasto con cargo al subconcepto 226.07 es necesario para llevar a cabo un convenio de colaboración con la Universidad Complutense de Madrid con el objeto de celebrar un proceso selectivo de personal laboral del Instituto Nacional de las Artes Escénicas y de la Música (INAEM).\n\nDoña Carmen Pérez, funcionaria del INAP, que ocupa un puesto obtenido por concurso, quiere participar en otro concurso del Ministerio para la Transformación Digital y de la Función Pública para ocupar una plaza en el Gabinete de la Secretaría de Estado de Función Pública. Además, se ha casado con un funcionario del Ministerio de Hacienda en octubre de 2025 y está embarazada de 4 meses.\n\nSe plantean las siguientes cuestiones:",
+     "obligatorio": false,
+     "preguntas": [
+      {
+       "numeroOriginal": "1",
+       "pregunta": {
+        "clave": "ADVOLI-2026-091",
+        "tipo": "TEST",
+        "enunciado": "Sabiendo el tipo y el importe del contrato del reconocimiento médico, ¿cuál sería el procedimiento de licitación más adecuado y ágil para este tipo de contrato?",
+        "opciones": [
+         "Procedimiento negociado.",
+         "Procedimiento restringido.",
+         "Procedimiento abierto simplificado.",
+         "Procedimiento abierto simplificado abreviado del artículo 159.6. de la Ley de Contratos del Sector Público."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 1",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "2",
+       "pregunta": {
+        "clave": "ADVOLI-2026-092",
+        "tipo": "TEST",
+        "enunciado": "¿Qué se ha tenido en cuenta para el cálculo del valor estimado de 90.000 euros en el contrato del reconocimiento médico considerando que la duración es de un año prorrogable por otro?",
+        "opciones": [
+         "El importe total sin el Impuesto sobre el Valor Añadido, sin prórrogas.",
+         "El importe total con el Impuesto sobre el Valor Añadido, con prórrogas.",
+         "El importe total con el Impuesto sobre el Valor Añadido, sin prórrogas.",
+         "El importe total sin el Impuesto sobre el Valor Añadido, con prórrogas."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 2",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "3",
+       "pregunta": {
+        "clave": "ADVOLI-2026-094",
+        "tipo": "TEST",
+        "enunciado": "La empresa \"RECONOCIMIENTOS RÁPIDOS S.L.\" está interesada en saber quiénes pueden ser adjudicatarios en la licitación del reconocimiento médico. Señale la respuesta correcta:",
+        "opciones": [
+         "Las personas jurídicas solo podrán ser adjudicatarias de contratos cuyas prestaciones estén comprendidas dentro de los fines, objeto o ámbito de actividad que les sean propios.",
+         "Las personas naturales solo podrán ser adjudicatarias de contratos cuyas prestaciones estén comprendidas dentro de los fines, objeto o ámbito de actividad que les sean propios.",
+         "Solo pueden ser adjudicatarios públicos las personas naturales o jurídicas españolas.",
+         "No puede ser adjudicatario quién hubiera participado previamente en la elaboración de las especificaciones técnicas o de los documentos preparatorios del contrato o hubieran asesorado al órgano de contratación."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 4",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "4",
+       "pregunta": {
+        "clave": "ADVOLI-2026-095",
+        "tipo": "TEST",
+        "enunciado": "¿Qué duración máxima podría tener el contrato de servicios como el de reconocimiento médico del enunciado?",
+        "opciones": [
+         "Cuatro años, incluyendo las posibles prórrogas.",
+         "Cinco años, incluyendo las posibles prórrogas.",
+         "Cuatro años, excluyendo las posibles prórrogas.",
+         "Cinco años, excluyendo las posibles prórrogas."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 5",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "5",
+       "pregunta": {
+        "clave": "ADVOLI-2026-097",
+        "tipo": "TEST",
+        "enunciado": "Por causa imputable a la empresa \"RECONOCIMIENTOS RÁPIDOS S.L.\", adjudicataria del contrato, no se formaliza el contrato, ¿qué importe se exigirá a la empresa en concepto de penalidad?",
+        "opciones": [
+         "Cinco por ciento del presupuesto base de licitación, IVA excluido, que se hará efectivo en primer lugar contra la garantía provisional, si se hubiera constituido.",
+         "Tres por ciento del presupuesto base de licitación, IVA excluido, que se hará efectivo en primer lugar contra la garantía provisional, si se hubiera constituido.",
+         "Cinco por ciento del presupuesto base de licitación, IVA excluido, que se hará efectivo en primer lugar contra la garantía definitiva, si se hubiera constituido.",
+         "Tres por ciento del presupuesto base de licitación, IVA excluido, que se hará efectivo en primer lugar contra la garantía definitiva, si se hubiera constituido."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 7",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "6",
+       "pregunta": {
+        "clave": "ADVOLI-2026-098",
+        "tipo": "TEST",
+        "enunciado": "Finalmente, el contrato se formaliza con la empresa \"SIENDO SALUDABLE S.L.\", y comienza su ejecución. En diciembre de 2025 se reconoció una obligación económica, el ejercicio donde comprometió el gasto y el pago material se realizó en 2026, ¿a qué ejercicio se imputó contablemente y qué documento contable se expidió con el reconocimiento de la obligación?",
+        "opciones": [
+         "2025 - Documento OK.",
+         "2026 - Documento D.",
+         "2025 - Documento D.",
+         "2026 - Documento OK."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 8",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "7",
+       "pregunta": {
+        "clave": "ADVOLI-2026-099",
+        "tipo": "TEST",
+        "enunciado": "El Ministerio quiere que se ejecute la prórroga del contrato en 2026, ¿qué actuación tendrá que realizar?",
+        "opciones": [
+         "Ninguna, porque puede producirse la prórroga por el consentimiento tácito de las partes.",
+         "Se tendrá que acordar por el órgano de contratación y será obligatoria para el empresario, siempre que su preaviso se produzca al menos con dos meses de antelación según lo indicado en los pliegos.",
+         "Se tendrá que acordar por el órgano de contratación y será potestativa para el empresario, sin obligación de realizar ningún preaviso.",
+         "Se tendrá que acordar por el órgano de contratación y será potestativa para el empresario, siempre que su preaviso se produzca al menos con dos meses de antelación según lo indicado en los pliegos."
+        ],
+        "correcta": 1,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 9",
+        "categorias": [
+         "Contratación pública y subvenciones"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          18
+         ],
+         [
+          "ADVOLI",
+          36
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "8",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-S2-8",
+        "tipo": "TEST",
+        "enunciado": "El crédito consignado en el capítulo 1 debido a los incrementos de las retribuciones del personal es insuficiente, por lo que se realiza una transferencia de créditos del capítulo 2 al capítulo 1. ¿Quién es el competente para autorizar la anterior transferencia según la Ley 47/2003, de 26 de noviembre, General Presupuestaria?",
+        "opciones": [
+         "El Ministro para la Transformación Digital y de la Función Pública sin necesidad de previo informe favorable de la Intervención Delegada.",
+         "El Ministro para la Transformación Digital y de la Función Pública previo informe favorable de la Intervención Delegada.",
+         "El Ministro de Hacienda.",
+         "No se puede realizar esta transferencia de crédito."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 8",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "9",
+       "pregunta": {
+        "clave": "ADVOLI-2026-101",
+        "tipo": "TEST",
+        "enunciado": "¿Qué modificación presupuestaria le corresponde realizar al INAP que incrementa los créditos como consecuencia de la realización de determinados ingresos superiores a los contemplados en el presupuesto inicial por la aportación realizada del Ministerio para la Transformación Digital y de la Función Pública al INAP?",
+        "opciones": [
+         "Crédito extraordinario.",
+         "Ampliación de crédito.",
+         "Generación de crédito.",
+         "Suplemento de crédito."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 11",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ],
+         [
+          "AUXLI",
+          14
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "10",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-S2-10",
+        "tipo": "TEST",
+        "enunciado": "¿Quién es el órgano competente para aprobar la anterior modificación presupuestaria?",
+        "opciones": [
+         "El Gobierno.",
+         "El Ministro de Hacienda.",
+         "El Presidente del Organismo Autónomo pudiendo ser avocada la competencia por el Ministro para la Transformación Digital y de la Función Pública.",
+         "El Presidente del Organismo Autónomo sin que pueda ser avocada la competencia por el Ministro para la Transformación Digital y de la Función Pública."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 10",
+        "categorias": [
+         "Gestión financiera"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          32
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "11",
+       "pregunta": {
+        "clave": "ADVOLI-2026-105",
+        "tipo": "TEST",
+        "enunciado": "El proceso selectivo que se va a celebrar en el INAEM es para el grupo profesional E2, ¿qué titulación será exigida para el ingreso en dicho grupo?",
+        "opciones": [
+         "Título de Bachiller o Técnico o equivalentes.",
+         "Título de Graduado en Educación Secundaria Obligatoria.",
+         "Título Profesional Básico o equivalentes.",
+         "Sin titulación prevista en el sistema educativo."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 15",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          29
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "12",
+       "pregunta": {
+        "clave": "ADVOLI-2025PI-S2-12",
+        "tipo": "TEST",
+        "enunciado": "Para participar en el concurso del Ministerio para la Transformación Digital y de la Función Pública, ¿cuánto debe haber permanecido en el puesto de trabajo obtenido con carácter definitivo la señora Carmen Pérez?",
+        "opciones": [
+         "Un mínimo de dos años desde la fecha en la que termine el plazo de presentación de las solicitudes de participación.",
+         "Un mínimo de dos años desde de la fecha de publicación de la convocatoria.",
+         "Sin ninguna limitación por razón de la Secretaría de Estado en donde presta servicio.",
+         "Un mínimo de un año desde la fecha en la que termine el plazo de presentación de las solicitudes de participación."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 12",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          26
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "13",
+       "pregunta": {
+        "clave": "ADVOLI-2026-108",
+        "tipo": "TEST",
+        "enunciado": "¿En qué plazo máximo se deberá resolver el concurso al que se quiere presentar la señora Carmen Pérez?",
+        "opciones": [
+         "Tres meses contados desde el día siguiente al de la iniciación de la presentación de solicitudes, salvo que la propia convocatoria establezca otro distinto.",
+         "Tres meses contados desde el día siguiente al de la finalización del de la presentación de solicitudes, salvo que la propia convocatoria establezca otro distinto.",
+         "Dos meses contados desde el día siguiente al de la iniciación de la presentación de solicitudes, salvo que la propia convocatoria establezca otro distinto.",
+         "Dos meses contados desde el día siguiente al de la finalización del de la presentación de solicitudes, salvo que la propia convocatoria establezca otro distinto."
+        ],
+        "correcta": 3,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 18",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          26
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "14",
+       "pregunta": {
+        "clave": "ADVOLI-2026-109",
+        "tipo": "TEST",
+        "enunciado": "Finalmente se publica en BOE la Resolución de la Subsecretaría por la que se resuelve el concurso del Ministerio para la Transformación Digital y de la Función Pública y Carmen Pérez no resulta adjudicataria de ningún puesto. ¿Podría interponer algún recurso contra esta Resolución?",
+        "opciones": [
+         "Sí, podrá interponer, con carácter potestativo, recurso de reposición ante la Subsecretaria, en el plazo de un mes desde su publicación, o bien, recurso contencioso-administrativo, en el plazo de dos meses desde su publicación.",
+         "Únicamente podrá interponer recurso contencioso-administrativo, en el plazo de dos meses desde su publicación.",
+         "Sí, podrá interponer recurso de alzada ante el titular del Ministerio para la Transformación Digital y de la Función Pública en el plazo de un mes.",
+         "No, no cabe recurso alguno."
+        ],
+        "correcta": 0,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 19",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          26
+         ],
+         [
+          "AUXLI",
+          12
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      },
+      {
+       "numeroOriginal": "15",
+       "pregunta": {
+        "clave": "ADVOLI-2026-110",
+        "tipo": "TEST",
+        "enunciado": "¿Qué duración máxima tendrá el permiso por nacimiento al que podrá acceder Carmen Pérez tras el nacimiento de su hijo o hija?",
+        "opciones": [
+         "Diecinueve semanas, de las cuales podrán disfrutarse seis semanas ininterrumpidas inmediatamente posteriores al parto, no serán obligatorias y habrán de disfrutarse a jornada completa.",
+         "Diecisiete semanas, de las cuales podrán disfrutarse seis semanas ininterrumpidas inmediatamente posteriores al parto, no serán obligatorias y habrán de disfrutarse a jornada completa.",
+         "Diecinueve semanas, de las cuales dos semanas pueden disfrutarse hasta que el hijo o la hija cumpla los ocho años.",
+         "Diecisiete semanas, de las cuales dos semanas pueden disfrutarse hasta que el hijo o la hija cumpla los ocho años."
+        ],
+        "correcta": 2,
+        "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (modelo A).",
+        "origen": "OFICIAL",
+        "detalleOrigen": "INAP · Cuerpo General Administrativo · ingreso libre, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Supuesto II, pregunta 20",
+        "categorias": [
+         "Empleo público"
+        ],
+        "temas": [
+         [
+          "ADVOLI",
+          26
+         ],
+         [
+          "AUXLI",
+          13
+         ]
+        ],
+        "soloEnExamen": true
+       }
+      }
+     ]
+    }
+   ],
+   "reservas": [
+    {
+     "clave": "ADVOLI-2025PI-R2",
+     "tipo": "TEST",
+     "enunciado": "De acuerdo con la regla 42 de la Orden del Ministerio de Economía y Hacienda, de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado, en la tramitación anticipada de expedientes de contratación:",
+     "opciones": [
+      "Una vez autorizado el gasto, el Servicio gestor expedirá un documento A de “ejercicio corriente” y un documento A de ''ejercicios posteriores'' en el que se detallará la distribución por anualidades del gasto que se aprueba con cargo a presupuestos futuros.",
+      "Una vez autorizado el gasto, el Servicio gestor expedirá un documento A de ''ejercicios posteriores\" en el que se detallará la distribución por anualidades del gasto que se aprueba con cargo a presupuestos futuros.",
+      "Una vez autorizado el gasto, el Servicio gestor expedirá un documento A de \"ejercicio corriente” y un documento A de ''tramitación anticipada'' en el que se detallará la distribución por anualidades del gasto que se aprueba con cargo a presupuestos futuros.",
+      "Una vez autorizado el gasto, el Servicio gestor expedirá un documento A de ''tramitación anticipada'' en el que se detallará la distribución por anualidades del gasto que se aprueba con cargo a presupuestos futuros."
+     ],
+     "correcta": 3,
+     "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+     "origen": "OFICIAL",
+     "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta R2",
+     "categorias": [
+      "Derecho administrativo"
+     ],
+     "temas": [
+      [
+       "ADVOLI",
+       33
+      ]
+     ]
+    },
+    {
+     "clave": "ADVOLI-2025PI-R3",
+     "tipo": "TEST",
+     "enunciado": "Según el artículo 7 de la Orden del Ministerio de Economía y Hacienda, de 1 de febrero de 1996, por la que se aprueban los documentos contables a utilizar por la Administración General del Estado, cuando el Gobierno acuerde la no disponibilidad de todo o parte de un crédito consignado en el Presupuesto de Gastos, la Dirección General de Presupuestos expedirá:",
+     "opciones": [
+      "Documento RC-102.",
+      "Documento RC negativo.",
+      "Documento A.",
+      "Documento A negativo."
+     ],
+     "correcta": 0,
+     "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+     "origen": "OFICIAL",
+     "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta R3",
+     "categorias": [
+      "Derecho administrativo"
+     ],
+     "temas": [
+      [
+       "ADVOLI",
+       33
+      ]
+     ]
+    },
+    {
+     "clave": "ADVOLI-2025PI-R4",
+     "tipo": "TEST",
+     "enunciado": "De conformidad con la Orden del Ministerio de Economía y Hacienda, de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado, indique la respuesta correcta respecto a la tramitación anticipada de los expedientes de gasto:",
+     "opciones": [
+      "Podrá iniciarse en un ejercicio anterior a aquel en el que vaya a comenzar la ejecución de dicho gasto.",
+      "Podrá iniciarse en un ejercicio posterior a aquel en el que vaya a comenzar la ejecución de dicho gasto.",
+      "Podrá iniciarse en un ejercicio anterior a aquel en el que vaya a comenzar la aprobación de dicho gasto.",
+      "Podrá iniciarse en un ejercicio posterior a aquel en el que vaya a comenzar la aprobación de dicho gasto."
+     ],
+     "correcta": 0,
+     "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+     "origen": "OFICIAL",
+     "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta R4",
+     "categorias": [
+      "Derecho administrativo"
+     ],
+     "temas": [
+      [
+       "ADVOLI",
+       33
+      ]
+     ]
+    },
+    {
+     "clave": "ADVOLI-2025PI-R5",
+     "tipo": "TEST",
+     "enunciado": "De conformidad con el artículo 43 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, ¿a qué nivel se especificarán los gastos de personal en los presupuestos del Estado?",
+     "opciones": [
+      "Capítulo.",
+      "Artículo.",
+      "Concepto.",
+      "Subconcepto."
+     ],
+     "correcta": 1,
+     "explicacion": "Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).",
+     "origen": "OFICIAL",
+     "detalleOrigen": "INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A · Primera parte, pregunta R5",
+     "categorias": [
+      "Gestión financiera"
+     ],
+     "temas": [
+      [
+       "ADVOLI",
+       32
+      ]
+     ]
+    }
+   ]
   }
  ],
  "plantillas": [
@@ -109308,6 +111906,296 @@
      ],
      "oposicion": null,
      "numPreguntas": 4
+    }
+   ]
+  },
+  {
+   "titulo": "Simulacro Auxiliar Administrativo del Estado: promoción interna 2026",
+   "descripcion": "40 preguntas del programa de promoción interna de 2026 (informática básica y ofimática: Windows 11 y Microsoft 365), 5 de cada uno de sus 8 temas. 60 minutos; cada error descuenta un cuarto, como en el ejercicio único.",
+   "duracionMinutos": 60,
+   "puntosAcierto": 1,
+   "puntosFallo": 0.25,
+   "puntosBlanco": 0,
+   "reglas": [
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      20
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      21
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      22
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      23
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      24
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      25
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      26
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "AUXLI",
+      27
+     ],
+     "oposicion": null,
+     "numPreguntas": 5
+    }
+   ]
+  },
+  {
+   "titulo": "Simulacro Administrativo del Estado: promoción interna 2026 (cuestionario)",
+   "descripcion": "50 preguntas del programa de promoción interna de 2026 (Derecho administrativo general, gestión de personal y gestión financiera), repartidas entre los temas del temario base que lo cubren, como la primera parte del ejercicio único. 60 minutos; cada error descuenta un cuarto.",
+   "duracionMinutos": 60,
+   "puntosAcierto": 1,
+   "puntosFallo": 0.25,
+   "puntosBlanco": 0,
+   "reglas": [
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      15
+     ],
+     "oposicion": null,
+     "numPreguntas": 3
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      16
+     ],
+     "oposicion": null,
+     "numPreguntas": 3
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      17
+     ],
+     "oposicion": null,
+     "numPreguntas": 3
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      18
+     ],
+     "oposicion": null,
+     "numPreguntas": 3
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      5
+     ],
+     "oposicion": null,
+     "numPreguntas": 3
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      6
+     ],
+     "oposicion": null,
+     "numPreguntas": 3
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      14
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      44
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      21
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      22
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      26
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      23
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      24
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      25
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      27
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      29
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      31
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      32
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      33
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      35
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      34
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
+    },
+    {
+     "categoria": null,
+     "tema": [
+      "ADVOLI",
+      36
+     ],
+     "oposicion": null,
+     "numPreguntas": 2
     }
    ]
   }

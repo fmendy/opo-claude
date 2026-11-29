@@ -11,6 +11,9 @@ export interface ReglaEditable {
   numPreguntas: number
 }
 
+/** Reglas como máximo en una plantilla aleatoria (igual que `PlantillaDtos.MAXIMO_REGLAS` del backend). */
+export const MAXIMO_REGLAS = 30
+
 export const reglaVacia = (): ReglaEditable => ({ ambito: 'oposicion', oposicionId: null, temaId: null, categoriaId: null, numPreguntas: 10 })
 
 /** Regla lista para enviar, o null si está incompleta. */
