@@ -51,10 +51,12 @@ falso.
 | Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioConvocatoria` 85 %, `ServicioBot` 87 %, `ServicioPaquetes` 89 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 
-La suite completa tarda unos 8 minutos. Lo más lento son las clases que arrancan una
-configuración propia de la aplicación o mueven volumen: `DatosDemostracionTest` (unos 4,5 minutos: carga
-las 3 280 preguntas del contenido inicial), `ContenidoOficialTest` (65 s), `LimitesTest` (48 s, con los
-límites activados) e `ImportacionTest` (38 s, importa 1 000 preguntas).
+La suite completa tarda unos 5 minutos. El MySQL de las pruebas guarda los datos en memoria y no
+espera a escribir en disco en cada commit (`TestcontainersConfiguration`), lo que la hace bastante más rápida
+sin cambiar lo que se prueba. Lo más lento son las clases que arrancan una configuración propia de la
+aplicación o mueven volumen: `DatosDemostracionTest` (unos 2 minutos: carga las 3 280 preguntas del contenido
+inicial, cada una en su transacción), `ImportacionTest` (49 s, importa 1 000 preguntas),
+`ContenidoOficialTest` (42 s) y `LimitesTest` (18 s, con los límites activados).
 
 ## 3. Contrato de la API
 

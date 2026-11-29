@@ -83,10 +83,15 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
-      - name: Esperar a la aplicación
+      # El backend responde antes de terminar de cargar el contenido inicial (se aplica al arrancar,
+      # en una base vacía tarda unos minutos): se espera también a la línea de resumen de la carga.
+      - name: Esperar a la aplicación y al contenido inicial
         run: |
-          for i in $(seq 1 120); do
-            curl -fs http://localhost:5173/api/v1/enlaces > /dev/null && exit 0
+          for i in $(seq 1 180); do
+            if curl -fs http://localhost:5173/api/v1/enlaces > /dev/null \
+               && docker compose logs backend 2>&1 | grep -q "Datos de demostración:"; then
+              exit 0
+            fi
             sleep 5
           done
           docker compose logs --tail 200 backend frontend-dev

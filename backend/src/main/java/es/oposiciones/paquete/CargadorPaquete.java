@@ -148,8 +148,13 @@ public class CargadorPaquete {
 	private record Estado(long version, long estadoId) {
 	}
 
-	/** Ids de normas (por clave), categorías (por nombre) y temas ({@code clave#índice}). */
-	private record Referencias(Map<String, Long> normas, Map<String, Long> categorias, Map<String, Long> temas) {
+	/**
+	 * Ids de normas (por clave), categorías (por nombre) y temas ({@code clave#índice}); las claves de
+	 * pregunta ya registradas, leídas una vez al empezar y puestas al día durante la carga, y si hay
+	 * preguntas del sistema sin clave que adoptar (en una instalación nueva no las hay y no se buscan).
+	 */
+	private record Referencias(Map<String, Long> normas, Map<String, Long> categorias, Map<String, Long> temas,
+			Map<String, Registro> claves, boolean hayAdoptables) {
 	}
 
 	/** Contadores y errores de una carga. */
@@ -216,7 +221,14 @@ public class CargadorPaquete {
 			}
 		}
 
-		Referencias refs = new Referencias(idNorma, idCategoria, idTema);
+		Map<String, Registro> claves = new HashMap<>();
+		jdbc.sql("SELECT clave, entidad_id, huella FROM clave_contenido WHERE tipo = 'PREGUNTA'")
+				.query((rs, n) -> claves.put(rs.getString(1), new Registro(rs.getLong(2), rs.getString(3)))).list();
+		boolean hayAdoptables = id("""
+				SELECT p.id FROM pregunta p WHERE p.autor_id = 1 AND p.eliminado = 0
+				   AND NOT EXISTS (SELECT 1 FROM clave_contenido k WHERE k.tipo = 'PREGUNTA' AND k.entidad_id = p.id)
+				 LIMIT 1""").isPresent();
+		Referencias refs = new Referencias(idNorma, idCategoria, idTema, claves, hayAdoptables);
 		for (Pregunta p : paquete.preguntas()) {
 			recuento.contar(pregunta(p, refs, reglas, recuento).cambio());
 		}
@@ -456,17 +468,17 @@ public class CargadorPaquete {
 
 	private Resultado aplicarPregunta(Pregunta p, Referencias refs) {
 		String huella = huella(p);
-		Optional<Registro> registro = registro(p.clave());
+		Optional<Registro> registro = Optional.ofNullable(refs.claves().get(p.clave()));
 		if (registro.isEmpty()) {
-			Optional<Long> adoptable = adoptable(p);
+			Optional<Long> adoptable = refs.hayAdoptables() ? adoptable(p) : Optional.empty();
 			if (adoptable.isEmpty()) {
 				long id = preguntas.crear(peticion(p, refs, null)).id();
-				guardarClave(PREGUNTA, p.clave(), id, huella);
+				registrar(refs, p.clave(), id, huella);
 				return new Resultado(id, Cambio.NUEVA);
 			}
 			// Huella vacía: la pregunta adoptada se pone al día con el paquete a continuación
 			registro = Optional.of(new Registro(adoptable.get(), ""));
-			guardarClave(PREGUNTA, p.clave(), adoptable.get(), "");
+			registrar(refs, p.clave(), adoptable.get(), "");
 		}
 		long id = registro.get().id();
 		if (registro.get().huella().equals(huella)) {
@@ -476,11 +488,11 @@ public class CargadorPaquete {
 				.param(id).query((rs, n) -> new Estado(rs.getLong(1), rs.getLong(2))).optional();
 		if (estado.isEmpty() || estado.get().estadoId() == EstadoPregunta.RETIRADA.id()) {
 			LOG.info("Paquete de contenido: la pregunta {} ({}) está eliminada o retirada; no se actualiza", id, p.clave());
-			guardarClave(PREGUNTA, p.clave(), id, huella);
+			registrar(refs, p.clave(), id, huella);
 			return new Resultado(id, Cambio.IGUAL);
 		}
 		long version = preguntas.modificar(id, peticion(p, refs, estado.get().version())).version();
-		guardarClave(PREGUNTA, p.clave(), id, huella);
+		registrar(refs, p.clave(), id, huella);
 		// El servicio no toca nada si la pregunta ya coincide con el paquete (p. ej. al adoptarla)
 		return new Resultado(id, version == estado.get().version() ? Cambio.IGUAL : Cambio.ACTUALIZADA);
 	}
@@ -493,13 +505,6 @@ public class CargadorPaquete {
 		return Tokens.hash(json.writeValueAsString(p));
 	}
 
-	/**
-	 * @param clave clave de pregunta
-	 * @return pregunta registrada con esa clave y la huella de la última entrada aplicada
-	 */
-	private Optional<Registro> registro(String clave) {
-		return registro(PREGUNTA, clave);
-	}
 
 	Optional<Registro> registro(String tipo, String clave) {
 		return jdbc.sql("SELECT entidad_id, huella FROM clave_contenido WHERE tipo = ? AND clave = ?")
@@ -516,6 +521,12 @@ public class CargadorPaquete {
 				 WHERE v.hash_normalizado = ? AND p.eliminado = 0 AND p.autor_id = 1
 				   AND NOT EXISTS (SELECT 1 FROM clave_contenido k WHERE k.tipo = 'PREGUNTA' AND k.entidad_id = p.id)
 				 ORDER BY p.id LIMIT 1""", NormalizadorPregunta.hash(p.enunciado(), p.opciones()));
+	}
+
+	/** Guarda la clave de una pregunta y la anota en el índice de la carga en curso. */
+	private void registrar(Referencias refs, String clave, long id, String huella) {
+		guardarClave(PREGUNTA, clave, id, huella);
+		refs.claves().put(clave, new Registro(id, huella));
 	}
 
 	private void guardarClave(String tipo, String clave, long id, String huella) {

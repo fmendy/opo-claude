@@ -12,7 +12,7 @@ Monorepo: `backend/` (Java 21, Spring Boot 4.1, MySQL 8.4, Flyway, Hibernate Env
 
 ## Commands
 
-Backend (run from `backend/`; on Windows use `mvnw.cmd`). Tests need Docker running (Testcontainers starts a real `mysql:8.4`; on this machine Docker Desktop is a per-user install: `%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`); the full suite takes ~8 min (it imports a large CSV and loads the whole demo data, ~3 300 questions).
+Backend (run from `backend/`; on Windows use `mvnw.cmd`). Tests need Docker running (Testcontainers starts a real `mysql:8.4`; on this machine Docker Desktop is a per-user install: `%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe`); the full suite takes ~5 min (it imports a large CSV and loads the whole demo data, ~3 300 questions; the test MySQL runs on tmpfs without per-commit flushes).
 
 ```bash
 ./mvnw verify                                   # all tests + JaCoCo check (≥80 % line coverage on Servicio* classes; fails the build)
