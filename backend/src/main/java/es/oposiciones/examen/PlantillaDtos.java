@@ -18,6 +18,12 @@ import jakarta.validation.constraints.Size;
  */
 public final class PlantillaDtos {
 
+	/**
+	 * Reglas como máximo en una plantilla o examen aleatorio: una por tema permite sortear el
+	 * programa de promoción interna del Cuerpo General Administrativo (22 temas).
+	 */
+	public static final int MAXIMO_REGLAS = 30;
+
 	/** Máximo de preguntas de un examen hecho por un usuario. */
 	public static final int MAXIMO_PREGUNTAS = 200;
 
@@ -57,7 +63,7 @@ public final class PlantillaDtos {
 			String visibilidad,
 			Boolean aleatoria,
 			@Size(max = MAXIMO_PREGUNTAS) List<@NotNull Long> preguntaIds,
-			@Size(max = 20) List<@Valid ReglaPeticion> reglas,
+			@Size(max = MAXIMO_REGLAS) List<@Valid ReglaPeticion> reglas,
 			@Min(1) @Max(600) Integer duracionMinutos,
 			@DecimalMin("0") BigDecimal puntosAcierto,
 			@DecimalMin("0") BigDecimal puntosFallo,
@@ -80,7 +86,7 @@ public final class PlantillaDtos {
 	 * @param visibilidad          visibilidad de esa plantilla
 	 */
 	public record ExamenAleatorio(@Size(max = 300) String titulo,
-			@NotEmpty @Size(max = 20) List<@Valid ReglaPeticion> reglas,
+			@NotEmpty @Size(max = MAXIMO_REGLAS) List<@Valid ReglaPeticion> reglas,
 			@Min(1) @Max(600) Integer duracionMinutos,
 			@DecimalMin("0") BigDecimal puntosAcierto,
 			@DecimalMin("0") BigDecimal puntosFallo,

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { Entrada, Selector } from '@/componentes/ui/formulario'
-import { reglaVacia, type Ambito, type ReglaEditable } from '@/lib/reglas'
+import { MAXIMO_REGLAS, reglaVacia, type Ambito, type ReglaEditable } from '@/lib/reglas'
 
 /** «N preguntas de esta oposición, tema o categoría», tantas filas como se quiera. */
 export function EditorReglas({ reglas, cambiar }: { reglas: ReglaEditable[]; cambiar: (r: ReglaEditable[]) => void }) {
@@ -71,7 +71,7 @@ export function EditorReglas({ reglas, cambiar }: { reglas: ReglaEditable[]; cam
         ))}
       </ol>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Boton variante="secundario" tamano="sm" type="button" onClick={() => cambiar([...reglas, reglaVacia()])} disabled={reglas.length >= 20}>
+        <Boton variante="secundario" tamano="sm" type="button" onClick={() => cambiar([...reglas, reglaVacia()])} disabled={reglas.length >= MAXIMO_REGLAS}>
           <Plus /> {t('examenes.anadirRegla')}
         </Boton>
         <p className="text-sm font-semibold">{t('examenes.totalPreguntas', { count: total })}</p>
