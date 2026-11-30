@@ -127,9 +127,10 @@ public final class ConvocatoriaDtos {
 	 *
 	 * @param bloque bloque o parte del programa (opcional)
 	 * @param numero número del tema en el programa
-	 * @param titulo título oficial del tema
+	 * @param titulo  título oficial del tema
+	 * @param temaIds ids de los temas del temario base de la oposición que lo cubren (opcional)
 	 */
 	public record PuntoPrograma(@Size(max = 300) String bloque, @NotBlank @Size(max = 20) String numero,
-			@NotBlank @Size(max = 5000) String titulo) {
+			@NotBlank @Size(max = 5000) String titulo, @Size(max = 50) List<Long> temaIds) {
 	}
 }

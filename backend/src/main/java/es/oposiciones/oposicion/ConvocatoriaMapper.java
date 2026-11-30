@@ -50,5 +50,7 @@ public interface ConvocatoriaMapper {
 	 * @param p tema del programa oficial
 	 * @return DTO
 	 */
-	PuntoPrograma aDto(ConvocatoriaPrograma p);
+	default PuntoPrograma aDto(ConvocatoriaPrograma p) {
+		return new PuntoPrograma(p.getBloque(), p.getNumero(), p.getTitulo(), p.getTemaIds().stream().sorted().toList());
+	}
 }

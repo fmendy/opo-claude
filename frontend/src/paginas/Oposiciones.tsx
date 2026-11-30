@@ -11,6 +11,7 @@ import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCatalogo } from '@/lib/catalogos'
 
 type Convocatoria = components['schemas']['ConvocatoriaDto']
+type TemaFicha = components['schemas']['TemaFicha']
 const fecha = (iso?: string | null) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString('es-ES', { dateStyle: 'long' }) : null)
 
 /** Catálogo público de oposiciones, con búsqueda por nombre y filtros por nivel y categoría. */
@@ -178,7 +179,7 @@ export function FichaOposicion() {
           <ul className="space-y-3">
             {convocatorias.map((c) => (
               <li key={c.id}>
-                <Edicion convocatoria={c} />
+                <Edicion convocatoria={c} oposicionId={o.id!} temas={temas} />
               </li>
             ))}
           </ul>
@@ -270,7 +271,7 @@ export function FichaOposicion() {
   )
 }
 
-function Edicion({ convocatoria: c }: { convocatoria: Convocatoria }) {
+function Edicion({ convocatoria: c, oposicionId, temas }: { convocatoria: Convocatoria; oposicionId: number; temas: TemaFicha[] }) {
   const { t } = useTranslation()
   const enlaces = [...(c.enlaceBoe ? [{ titulo: t('oposiciones.enlaceBoe'), url: c.enlaceBoe, tipoNombre: 'BOE' }] : []), ...(c.enlaces ?? [])]
   return (
@@ -302,7 +303,7 @@ function Edicion({ convocatoria: c }: { convocatoria: Convocatoria }) {
           </div>
         ))}
       </dl>
-      {(c.programa ?? []).length > 0 && <ProgramaOficial programa={c.programa ?? []} />}
+      {(c.programa ?? []).length > 0 && <ProgramaOficial programa={c.programa ?? []} oposicionId={oposicionId} temas={temas} />}
       {enlaces.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label={t('oposiciones.enlaces')}>
           {enlaces.map((e) => (
@@ -320,8 +321,18 @@ function Edicion({ convocatoria: c }: { convocatoria: Convocatoria }) {
 }
 
 /** Programa oficial de la convocatoria tal como se publica, agrupado por bloques (plegado). */
-function ProgramaOficial({ programa }: { programa: NonNullable<Convocatoria['programa']> }) {
+function ProgramaOficial({
+  programa,
+  oposicionId,
+  temas,
+}: {
+  programa: NonNullable<Convocatoria['programa']>
+  oposicionId: number
+  temas: TemaFicha[]
+}) {
   const { t } = useTranslation()
+  // Número de cada tema en el temario base (su posición) y sus preguntas, para enlazar la práctica
+  const base = new Map(temas.map((x, i) => [x.id!, { numero: i + 1, titulo: x.titulo ?? '', preguntas: x.preguntas ?? 0 }]))
   const bloques: { bloque: string | undefined; temas: typeof programa }[] = []
   for (const tema of programa) {
     const ultimo = bloques.at(-1)
@@ -339,12 +350,53 @@ function ProgramaOficial({ programa }: { programa: NonNullable<Convocatoria['pro
             {b.temas.map((tema) => (
               <li key={`${b.bloque ?? ''}-${tema.numero}`} className="flex gap-2">
                 <span className="shrink-0 font-semibold tabular-nums">{tema.numero}.</span>
-                <span>{tema.titulo}</span>
+                <span className="min-w-0">
+                  <span className="block">{tema.titulo}</span>
+                  <CubiertoPor temaIds={tema.temaIds ?? []} base={base} oposicionId={oposicionId} />
+                </span>
               </li>
             ))}
           </ol>
         </div>
       ))}
     </details>
+  )
+}
+
+/** Temas del temario base que cubren un tema del programa oficial, con enlace a practicarlos juntos. */
+function CubiertoPor({
+  temaIds,
+  base,
+  oposicionId,
+}: {
+  temaIds: number[]
+  base: Map<number, { numero: number; titulo: string; preguntas: number }>
+  oposicionId: number
+}) {
+  const { t } = useTranslation()
+  const cubiertos = temaIds
+    .map((id) => ({ id, ...base.get(id) }))
+    .filter((x): x is { id: number; numero: number; titulo: string; preguntas: number } => x.numero !== undefined)
+    .sort((a, b) => a.numero - b.numero)
+  if (cubiertos.length === 0) return null
+  const preguntas = cubiertos.reduce((n, x) => n + x.preguntas, 0)
+  const enlace = `/practicar?oposicionId=${oposicionId}${cubiertos.map((x) => `&temaId=${x.id}`).join('')}`
+  return (
+    <span className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-xs text-texto-suave">
+      <span>
+        {t('oposiciones.cubiertoPor', { count: cubiertos.length })}{' '}
+        {cubiertos.map((x, i) => (
+          <span key={x.id} title={x.titulo}>
+            {i > 0 && ', '}
+            {x.numero}
+          </span>
+        ))}
+      </span>
+      {preguntas > 0 && (
+        <Link to={enlace} className="font-semibold text-marca underline">
+          {t('oposiciones.practicarProgramaN', { count: preguntas })}
+        </Link>
+      )}
+    </span>
   )
 }

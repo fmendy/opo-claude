@@ -5,6 +5,7 @@ import java.time.Clock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.Map;
 
 import org.springframework.context.event.EventListener;
@@ -137,8 +138,8 @@ public class ServicioExamenOficial {
 	}
 
 	/**
-	 * Cambia solo la puntuación propia de las secciones indicadas (los paquetes de contenido la
-	 * ponen al día en exámenes ya creados). Las que no cambian no se tocan.
+	 * Cambia solo el enunciado y la puntuación propia de las secciones indicadas (los paquetes de
+	 * contenido los ponen al día en exámenes ya creados). Las que no cambian no se tocan.
 	 *
 	 * @param id         examen
 	 * @param puntuacion por sección
@@ -155,6 +156,11 @@ public class ServicioExamenOficial {
 							"El examen no tiene la sección " + p.numero() + "."));
 			if (p.puntosAcierto() != null && p.puntosAcierto().compareTo(BigDecimal.ZERO) <= 0) {
 				throw ErrorNegocio.reglaIncumplida("puntos-acierto", "Los puntos por acierto deben ser mayores que cero.");
+			}
+			String enunciado = TextoSeguro.exigir(Textos.limpiar(p.enunciado()), "enunciado");
+			if (!Objects.equals(s.getEnunciado(), enunciado)) {
+				s.setEnunciado(enunciado);
+				cambia = true;
 			}
 			if (!igual(s.getPuntosAcierto(), p.puntosAcierto()) || !igual(s.getPuntosFallo(), p.puntosFallo())
 					|| !igual(s.getPuntosBlanco(), p.puntosBlanco())) {

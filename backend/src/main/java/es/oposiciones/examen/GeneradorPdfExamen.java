@@ -9,6 +9,8 @@ import java.nio.charset.CharsetEncoder;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.function.Consumer;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -17,6 +19,7 @@ import org.openpdf.text.Chunk;
 import org.openpdf.text.Document;
 import org.openpdf.text.Element;
 import org.openpdf.text.Font;
+import org.openpdf.text.Image;
 import org.openpdf.text.PageSize;
 import org.openpdf.text.Paragraph;
 import org.openpdf.text.Phrase;
@@ -26,6 +29,8 @@ import org.openpdf.text.pdf.PdfPCell;
 import org.openpdf.text.pdf.PdfPTable;
 import org.openpdf.text.pdf.PdfPageEventHelper;
 import org.openpdf.text.pdf.PdfWriter;
+
+import es.oposiciones.contenido.ServicioImagenes;
 
 /**
  * Paquete PDF de un examen (plan §7.2): el examen, la hoja de respuestas en blanco y la
@@ -51,7 +56,13 @@ final class GeneradorPdfExamen {
 	}
 
 	/** Todo lo que se imprime. */
-	record Cuaderno(String titulo, List<String> cabecera, List<String> instrucciones, List<SeccionCuaderno> secciones) {
+	record Cuaderno(String titulo, List<String> cabecera, List<String> instrucciones, List<SeccionCuaderno> secciones,
+			Map<String, byte[]> imagenes) {
+
+		/** Sin imágenes. */
+		Cuaderno(String titulo, List<String> cabecera, List<String> instrucciones, List<SeccionCuaderno> secciones) {
+			this(titulo, cabecera, instrucciones, secciones, Map.of());
+		}
 	}
 
 	private static final String LETRAS = "abcdef";
@@ -115,7 +126,7 @@ final class GeneradorPdfExamen {
 					d.add(t);
 				}
 				if (s.enunciado() != null) {
-					enunciado(d, s.enunciado());
+					enunciado(d, s.enunciado(), c.imagenes());
 				}
 				// Una fila por pregunta en una tabla que no parte filas: cada pregunta queda entera en una página
 				PdfPTable preguntas = new PdfPTable(1);
@@ -321,10 +332,15 @@ final class GeneradorPdfExamen {
 	}
 
 	/** Enunciado de una sección: párrafos y, si los hay, tablas Markdown ({@code | a | b |}). */
-	private static void enunciado(Document d, String texto) {
+	private static void enunciado(Document d, String texto, Map<String, byte[]> imagenes) {
 		List<String> tabla = new ArrayList<>();
 		for (String linea : (texto + "\n").split("\n", -1)) {
 			String l = linea.strip();
+			Matcher imagen = ServicioImagenes.REFERENCIA.matcher(l);
+			if (imagen.matches()) {
+				imagen(d, imagenes.get(imagen.group(2)), imagen.group(1));
+				continue;
+			}
 			if (l.startsWith("|")) {
 				tabla.add(l);
 				continue;
@@ -338,6 +354,25 @@ final class GeneradorPdfExamen {
 				p.setSpacingAfter(4);
 				d.add(p);
 			}
+		}
+	}
+
+	/** Imagen a lo ancho de la página (como mucho, media página de alto); sin datos, su descripción. */
+	private static void imagen(Document d, byte[] datos, String descripcion) {
+		try {
+			if (datos == null) {
+				throw new IOException("sin datos");
+			}
+			Image i = Image.getInstance(datos);
+			i.scaleToFit(d.getPageSize().getWidth() - d.leftMargin() - d.rightMargin(), d.getPageSize().getHeight() / 2);
+			i.setAlignment(Element.ALIGN_CENTER);
+			i.setSpacingBefore(4);
+			i.setSpacingAfter(6);
+			d.add(i);
+		} catch (IOException | RuntimeException e) {
+			Paragraph p = new Paragraph(texto("[Imagen: " + descripcion + "]"), PEQUENA);
+			p.setSpacingAfter(4);
+			d.add(p);
 		}
 	}
 

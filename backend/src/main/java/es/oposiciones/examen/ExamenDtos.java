@@ -86,14 +86,15 @@ public final class ExamenDtos {
 	 * @param version   versión leída del examen
 	 */
 	/**
-	 * Puntuación propia de una sección (para poner al día un examen ya creado sin tocar lo demás).
+	 * Enunciado y puntuación propia de una sección (para poner al día un examen ya creado sin tocar lo demás).
 	 *
 	 * @param numero        sección (su orden en el examen)
+	 * @param enunciado     enunciado de la sección
 	 * @param puntosAcierto puntos por acierto ({@code null}: los del examen)
 	 * @param puntosFallo   puntos por fallo ({@code null}: los del examen)
 	 * @param puntosBlanco  puntos por blanco ({@code null}: los del examen)
 	 */
-	public record PuntuacionSeccion(int numero, BigDecimal puntosAcierto, BigDecimal puntosFallo,
+	public record PuntuacionSeccion(int numero, String enunciado, BigDecimal puntosAcierto, BigDecimal puntosFallo,
 			BigDecimal puntosBlanco) {
 	}
 

@@ -5,19 +5,23 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.TestPropertySource;
@@ -28,15 +32,16 @@ import com.jayway.jsonpath.JsonPath;
 import es.oposiciones.PruebaIntegracion;
 import es.oposiciones.catalogo.CodigoRol;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
-import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.paquete.FormatoPaquete.Convocatoria;
 import es.oposiciones.paquete.FormatoPaquete.Examen;
+import es.oposiciones.paquete.FormatoPaquete.Imagen;
 import es.oposiciones.paquete.FormatoPaquete.Oposicion;
 import es.oposiciones.paquete.FormatoPaquete.Paquete;
 import es.oposiciones.paquete.FormatoPaquete.Pregunta;
 import es.oposiciones.paquete.FormatoPaquete.PreguntaNumerada;
 import es.oposiciones.paquete.FormatoPaquete.Seccion;
 import es.oposiciones.paquete.FormatoPaquete.Tema;
+import es.oposiciones.paquete.FormatoPaquete.TemaPrograma;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Con el contenido inicial cargado (mismas propiedades que DatosDemostracionTest: comparten contexto). */
@@ -161,23 +166,37 @@ class PaquetesTest extends PruebaIntegracion {
 				null, List.of(new EnlacePeticion("BOE", "https://www.boe.es/a", "BOE")), List.of(), null, null);
 		Convocatoria interna = new Convocatoria("Promoción interna " + s, LocalDate.of(2026, 11, 26), null, 50, 5, true,
 				List.of(), List.of(), List.of(0, 2),
-				List.of(new PuntoPrograma("I. Bloque propio", "1", "Primer tema oficial " + s), new PuntoPrograma(null, "2", "Segundo")));
+				List.of(new TemaPrograma("I. Bloque propio", "1", "Primer tema oficial " + s, List.of(0, 2)),
+						new TemaPrograma(null, "2", "Segundo", null)));
 		Pregunta pregunta = new Pregunta("PRU-EX-" + s, "TEST", "¿Qué prueba el examen de promoción interna " + s + "?",
 				List.of("Que cuelga de su convocatoria", "Nada", "El PDF", "El repaso"), 0, "Prueba.", null, null, null, "OFICIAL",
 				null, List.of(), List.of(List.of(clave, 2)), null);
+		// Una captura del cuestionario, citada en el enunciado de la sección
+		String claveImagen = "prueba-" + s.toLowerCase();
+		byte[] png = png();
+		Imagen imagen = new Imagen(claveImagen, "image/png", "Captura de prueba", Base64.getEncoder().encodeToString(png));
 		Examen examen = new Examen(clave, interna.titulo(), "Ejercicio de prueba " + s, null, "TEST", LocalDate.of(2027, 5, 1),
 				60, BigDecimal.ONE, BigDecimal.ZERO, BigDecimal.ZERO, null, null, null,
-				List.of(new Seccion("Cuestionario", null, true, List.of(new PreguntaNumerada("1", pregunta)), null, null, null)), List.of());
+				List.of(new Seccion("Cuestionario", "Mira la captura:\n\n![Captura de prueba](imagen:" + claveImagen + ")", true,
+						List.of(new PreguntaNumerada("1", pregunta)), null, null, null)), List.of());
 		String titulo = "Oposición de prueba " + s;
 
 		String vista = subir(admin, "convocatorias.json", json.writeValueAsBytes(new Paquete(List.of(), List.of(),
 				List.of(new Oposicion(clave, titulo, "A2", null, temario, null, List.of(libre, interna))), List.of(),
-				List.of(examen), List.of()))).andExpect(status().isOk())
+				List.of(examen), List.of(), List.of(imagen)))).andExpect(status().isOk())
 				.andExpect(jsonPath("$.diferencias.resumen.convocatoriasNuevas").value(2))
 				.andExpect(jsonPath("$.diferencias.resumen.examenesNuevos").value(1))
 				.andExpect(jsonPath("$.diferencias.resumen.errores").value(0)).andReturn().getResponse().getContentAsString();
-		// Oposición, 3 temas, 2 convocatorias, la pregunta del examen y el examen
-		assertThat(JsonPath.<Integer>read(aplicarSinErrores(admin, vista), "$.resultado.creados")).isEqualTo(8);
+		// Imagen, oposición, 3 temas, 2 convocatorias, la pregunta del examen y el examen
+		assertThat(JsonPath.<Integer>read(aplicarSinErrores(admin, vista), "$.resultado.creados")).isEqualTo(9);
+
+		// La imagen se sirve sin sesión, con caché y ETag; la desconocida es 404
+		String etag = mvc.perform(get("/api/v1/imagenes/{clave}", claveImagen)).andExpect(status().isOk())
+				.andExpect(header().string(HttpHeaders.CONTENT_TYPE, "image/png"))
+				.andExpect(content().bytes(png)).andReturn().getResponse().getHeader(HttpHeaders.ETAG);
+		mvc.perform(get("/api/v1/imagenes/{clave}", claveImagen).header(HttpHeaders.IF_NONE_MATCH, etag))
+				.andExpect(status().isNotModified());
+		mvc.perform(get("/api/v1/imagenes/{clave}", "no-existe-" + claveImagen)).andExpect(status().isNotFound());
 
 		long opo = jdbc.sql("SELECT id FROM oposicion WHERE titulo = ?").param(titulo).query(Long.class).single();
 		long idInterna = jdbc.sql("SELECT id FROM convocatoria WHERE oposicion_id = ? AND titulo = ?")
@@ -189,7 +208,27 @@ class PaquetesTest extends PruebaIntegracion {
 		mvc.perform(get("/api/v1/convocatorias/{id}", idInterna)).andExpect(status().isOk())
 				.andExpect(jsonPath("$.programa[*].numero").value(org.hamcrest.Matchers.contains("1", "2")))
 				.andExpect(jsonPath("$.programa[0].bloque").value("I. Bloque propio"))
-				.andExpect(jsonPath("$.programa[1].bloque").doesNotExist());
+				.andExpect(jsonPath("$.programa[1].bloque").doesNotExist())
+				.andExpect(jsonPath("$.programa[0].temaIds").value(org.hamcrest.Matchers.contains(
+						temaId(opo, 1).intValue(), temaId(opo, 3).intValue())))
+				.andExpect(jsonPath("$.programa[1].temaIds").isEmpty());
+
+		// El PDF del examen lleva la captura (si no, saldría su descripción entre corchetes)
+		long idExamen = jdbc.sql("SELECT id FROM examen_oficial WHERE titulo = ?").param(examen.titulo()).query(Long.class).single();
+		jdbc.sql("UPDATE examen_oficial SET publicado = 1 WHERE id = ?").param(idExamen).update();
+		mvc.perform(get("/api/v1/examenes/oficiales/{id}/pdf", idExamen)).andExpect(status().isOk());
+
+		// En la administración, un tema de otra oposición se rechaza y un PUT sin programa lo conserva
+		String conv = con(admin, get("/api/v1/admin/convocatorias/{id}", idInterna)).andReturn().getResponse().getContentAsString();
+		int version = JsonPath.read(conv, "$.version");
+		con(admin, put("/api/v1/admin/convocatorias/{id}", idInterna).contentType(MediaType.APPLICATION_JSON).content(
+				"{\"titulo\":\"" + interna.titulo() + "\",\"promocionInterna\":true,\"version\":" + version
+						+ ",\"programa\":[{\"numero\":\"1\",\"titulo\":\"Otro\",\"temaIds\":[" + Long.MAX_VALUE + "]}]}"))
+				.andExpect(status().isUnprocessableContent()).andExpect(jsonPath("$.codigo").value("tema-de-otra-oposicion"));
+		con(admin, put("/api/v1/admin/convocatorias/{id}", idInterna).contentType(MediaType.APPLICATION_JSON).content(
+				"{\"titulo\":\"" + interna.titulo() + "\",\"promocionInterna\":true,\"plazasConvocadas\":50,"
+						+ "\"plazasDiscapacidad\":5,\"version\":" + version + "}"))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.programa.length()").value(2));
 		assertThat(jdbc.sql("SELECT convocatoria_id FROM examen_oficial WHERE titulo = ?").param(examen.titulo())
 				.query(Long.class).single()).isEqualTo(idInterna);
 
@@ -228,6 +267,18 @@ class PaquetesTest extends PruebaIntegracion {
 		assertThat(JsonPath.<String>read(resultado, "$.paquete.estado")).isEqualTo("APLICADO");
 		assertThat(JsonPath.<List<Object>>read(resultado, "$.resultado.errores")).isEmpty();
 		return resultado;
+	}
+
+	private Long temaId(long oposicion, int orden) {
+		return jdbc.sql("SELECT id FROM tema WHERE oposicion_id = ? AND orden = ?").params(oposicion, orden).query(Long.class).single();
+	}
+
+	/** Un PNG pequeño de verdad (lo lee el generador de PDF). */
+	private static byte[] png() throws java.io.IOException {
+		java.awt.image.BufferedImage i = new java.awt.image.BufferedImage(4, 3, java.awt.image.BufferedImage.TYPE_INT_RGB);
+		java.io.ByteArrayOutputStream salida = new java.io.ByteArrayOutputStream();
+		javax.imageio.ImageIO.write(i, "png", salida);
+		return salida.toByteArray();
 	}
 
 	/** «número:orden del tema en el temario base» del temario de una convocatoria. */

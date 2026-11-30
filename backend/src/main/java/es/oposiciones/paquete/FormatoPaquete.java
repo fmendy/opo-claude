@@ -10,9 +10,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import es.oposiciones.contenido.ServicioImagenes;
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
-import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.pregunta.NormalizadorPregunta;
 
 /**
@@ -29,16 +29,35 @@ public final class FormatoPaquete {
 
 	/** El paquete completo; las listas que falten se tratan como vacías. */
 	public record Paquete(List<Norma> normas, List<Categoria> categorias, List<Oposicion> oposiciones,
-			List<Pregunta> preguntas, List<Examen> examenes, List<Plantilla> plantillas) {
+			List<Pregunta> preguntas, List<Examen> examenes, List<Plantilla> plantillas, List<Imagen> imagenes) {
+
+		/** Sin imágenes. */
+		public Paquete(List<Norma> normas, List<Categoria> categorias, List<Oposicion> oposiciones,
+				List<Pregunta> preguntas, List<Examen> examenes, List<Plantilla> plantillas) {
+			this(normas, categorias, oposiciones, preguntas, examenes, plantillas, List.of());
+		}
 
 		/** Con las listas que falten como vacías. */
 		public Paquete {
+			imagenes = imagenes == null ? List.of() : imagenes;
 			normas = normas == null ? List.of() : normas;
 			categorias = categorias == null ? List.of() : categorias;
 			oposiciones = oposiciones == null ? List.of() : oposiciones;
 			preguntas = preguntas == null ? List.of() : preguntas;
 			examenes = examenes == null ? List.of() : examenes;
 			plantillas = plantillas == null ? List.of() : plantillas;
+		}
+	}
+
+	/**
+	 * Imagen que citan los enunciados de las secciones con {@code ![texto](imagen:clave)}: clave estable,
+	 * tipo MIME, texto alternativo y contenido en Base64.
+	 */
+	public record Imagen(String clave, String tipo, String texto, String datos) {
+
+		/** @return el contenido decodificado */
+		public byte[] bytes() {
+			return java.util.Base64.getDecoder().decode(datos);
 		}
 	}
 
@@ -87,6 +106,13 @@ public final class FormatoPaquete {
 		}
 	}
 
+	/**
+	 * Tema del programa oficial de una convocatoria: bloque, número y título tal como se publican y
+	 * {@code temas}, los índices de los temas del temario base que lo cubren (opcional).
+	 */
+	public record TemaPrograma(String bloque, String numero, String titulo, List<Integer> temas) {
+	}
+
 	/** Tema; en la base de datos se guardan el título, la descripción y la posición en el temario. */
 	public record Tema(String bloque, int numero, String titulo, String descripcion) {
 	}
@@ -99,7 +125,7 @@ public final class FormatoPaquete {
 	 */
 	public record Convocatoria(String titulo, LocalDate fecha, String enlaceBoe, Integer plazas,
 			Integer plazasDiscapacidad, Boolean promocionInterna, List<EnlacePeticion> enlaces, List<DatoPeticion> datos,
-			List<Integer> temas, List<PuntoPrograma> programa) {
+			List<Integer> temas, List<TemaPrograma> programa) {
 
 		/**
 		 * @param temario temas del temario base
@@ -173,6 +199,24 @@ public final class FormatoPaquete {
 	 * @throws IllegalArgumentException con el primer problema
 	 */
 	public static void comprobar(Paquete paquete) {
+		Set<String> imagenes = new HashSet<>();
+		for (Imagen i : paquete.imagenes()) {
+			if (i.clave() == null || !ServicioImagenes.CLAVE.matcher(i.clave()).matches() || !imagenes.add(i.clave())) {
+				throw new IllegalArgumentException("Clave de imagen no válida o repetida: " + i.clave());
+			}
+			if (!ServicioImagenes.TIPOS.contains(i.tipo()) || vacio(i.texto()) || i.texto().length() > 5000 || vacio(i.datos())) {
+				throw new IllegalArgumentException("La imagen " + i.clave() + " necesita tipo (PNG, JPEG o WebP), texto (hasta 5000 caracteres) y datos");
+			}
+			byte[] datos;
+			try {
+				datos = i.bytes();
+			} catch (IllegalArgumentException e) {
+				throw new IllegalArgumentException("Los datos de la imagen " + i.clave() + " no están en Base64", e);
+			}
+			if (datos.length > ServicioImagenes.MAXIMO) {
+				throw new IllegalArgumentException("La imagen " + i.clave() + " supera los 2 MB");
+			}
+		}
 		Set<String> oposiciones = new HashSet<>();
 		for (Oposicion o : paquete.oposiciones()) {
 			if (vacio(o.clave()) || vacio(o.titulo())) {

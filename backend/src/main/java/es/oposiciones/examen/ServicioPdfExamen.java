@@ -10,6 +10,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.oposiciones.contenido.ServicioImagenes;
 import es.oposiciones.examen.GeneradorPdfExamen.Cuaderno;
 import es.oposiciones.examen.GeneradorPdfExamen.PreguntaCuaderno;
 import es.oposiciones.examen.GeneradorPdfExamen.SeccionCuaderno;
@@ -29,14 +30,17 @@ public class ServicioPdfExamen {
 
 	private final ServicioExamenOficial examenes;
 	private final ServicioPlantilla plantillas;
+	private final ServicioImagenes imagenes;
 
 	/**
 	 * @param examenes   exámenes oficiales
 	 * @param plantillas plantillas
+	 * @param imagenes   imágenes que citan los enunciados
 	 */
-	public ServicioPdfExamen(ServicioExamenOficial examenes, ServicioPlantilla plantillas) {
+	public ServicioPdfExamen(ServicioExamenOficial examenes, ServicioPlantilla plantillas, ServicioImagenes imagenes) {
 		this.examenes = examenes;
 		this.plantillas = plantillas;
+		this.imagenes = imagenes;
 	}
 
 	/**
@@ -80,7 +84,9 @@ public class ServicioPdfExamen {
 						porSeccion.get(s.getId())));
 			}
 		}
-		return GeneradorPdfExamen.paquete(new Cuaderno(e.getTitulo(), cabecera, instrucciones, secciones));
+		Map<String, byte[]> figuras = imagenes.datos(ServicioImagenes.referencias(
+				secciones.stream().map(SeccionCuaderno::enunciado).toList()));
+		return GeneradorPdfExamen.paquete(new Cuaderno(e.getTitulo(), cabecera, instrucciones, secciones, figuras));
 	}
 
 	/**
