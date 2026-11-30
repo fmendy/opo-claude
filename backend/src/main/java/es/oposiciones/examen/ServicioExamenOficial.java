@@ -137,6 +137,45 @@ public class ServicioExamenOficial {
 	}
 
 	/**
+	 * Cambia solo la puntuación propia de las secciones indicadas (los paquetes de contenido la
+	 * ponen al día en exámenes ya creados). Las que no cambian no se tocan.
+	 *
+	 * @param id         examen
+	 * @param puntuacion por sección
+	 * @return si cambió alguna
+	 */
+	@Transactional
+	@PreAuthorize("hasRole('ADMINISTRADOR')")
+	public boolean fijarPuntuacionSecciones(long id, List<ExamenDtos.PuntuacionSeccion> puntuacion) {
+		ExamenOficial e = buscar(id);
+		boolean cambia = false;
+		for (ExamenDtos.PuntuacionSeccion p : puntuacion) {
+			SeccionExamen s = e.getSecciones().stream().filter(x -> x.getNumero() == p.numero()).findFirst()
+					.orElseThrow(() -> ErrorNegocio.reglaIncumplida("seccion-inexistente",
+							"El examen no tiene la sección " + p.numero() + "."));
+			if (p.puntosAcierto() != null && p.puntosAcierto().compareTo(BigDecimal.ZERO) <= 0) {
+				throw ErrorNegocio.reglaIncumplida("puntos-acierto", "Los puntos por acierto deben ser mayores que cero.");
+			}
+			if (!igual(s.getPuntosAcierto(), p.puntosAcierto()) || !igual(s.getPuntosFallo(), p.puntosFallo())
+					|| !igual(s.getPuntosBlanco(), p.puntosBlanco())) {
+				s.setPuntosAcierto(p.puntosAcierto());
+				s.setPuntosFallo(p.puntosFallo());
+				s.setPuntosBlanco(p.puntosBlanco());
+				cambia = true;
+			}
+		}
+		if (cambia) {
+			examenes.saveAndFlush(e);
+		}
+		return cambia;
+	}
+
+	/** Igualdad de importes sin tener en cuenta la escala (3 y 3.0000). */
+	static boolean igual(BigDecimal a, BigDecimal b) {
+		return a == null ? b == null : b != null && a.compareTo(b) == 0;
+	}
+
+	/**
 	 * @param id      examen
 	 * @param version versión leída (opcional)
 	 */
@@ -257,6 +296,13 @@ public class ServicioExamenOficial {
 				s.setTipo(tipo);
 				s.setObligatorio(obligatorio);
 			}
+			if (n.puntosAcierto() != null && n.puntosAcierto().compareTo(BigDecimal.ZERO) <= 0) {
+				throw ErrorNegocio.reglaIncumplida("puntos-acierto",
+						"Los puntos por acierto de la sección «" + n.titulo().strip() + "» deben ser mayores que cero.");
+			}
+			s.setPuntosAcierto(n.puntosAcierto());
+			s.setPuntosFallo(n.puntosFallo());
+			s.setPuntosBlanco(n.puntosBlanco());
 			resultado.add(s);
 		}
 		for (SeccionExamen sobrante : actuales.values()) {
@@ -283,7 +329,8 @@ public class ServicioExamenOficial {
 	static ExamenOficialDto aDto(ExamenOficial e) {
 		List<SeccionDto> secciones = e.getSecciones().stream().map(s -> new SeccionDto(s.getId(), s.getNumero(),
 				s.getTitulo(), s.getEnunciado(), s.getTipo().name(), s.isObligatorio(),
-				(int) e.getPreguntas().stream().filter(p -> p.getSeccion() == s).count())).toList();
+				(int) e.getPreguntas().stream().filter(p -> p.getSeccion() == s).count(), s.getPuntosAcierto(),
+				s.getPuntosFallo(), s.getPuntosBlanco())).toList();
 		return new ExamenOficialDto(resumen(e), e.getDescripcion(), e.getPuntosAcierto(), e.getPuntosFallo(),
 				e.getPuntosBlanco(), e.getSupuestosAResolver(), e.isBarajarOpciones(), e.getEnlaceCuestionario(),
 				e.getEnlacePlantilla(), secciones, e.getVersion());

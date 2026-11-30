@@ -73,7 +73,8 @@ jobs:
       # La aplicación completa como en local: backend en perfil dev (datos de demostración y
       # usuarios de prueba) y Vite en :5173. Telegram desactivado.
       - run: cp .env.example .env && sed -i 's/^OPO_TELEGRAM_MODO=.*/OPO_TELEGRAM_MODO=DESACTIVADO/' .env
-      - run: docker compose up -d --build bd backend frontend-dev
+      # Las dependencias se instalan antes de levantar el compose: frontend-dev monta un volumen en
+      # frontend/node_modules y, si la carpeta no existe, Docker la crea como root y npm ci falla (EACCES)
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
@@ -83,6 +84,7 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
+      - run: docker compose up -d --build bd backend frontend-dev
       # El backend responde antes de terminar de cargar el contenido inicial (se aplica al arrancar,
       # en una base vacía tarda unos minutos): se espera también a la línea de resumen de la carga.
       - name: Esperar a la aplicación y al contenido inicial

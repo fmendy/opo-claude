@@ -545,6 +545,7 @@
       "enlacePlantilla": "Enlace a la plantilla de respuestas",
       "seccionesAyuda": "Partes del ejercicio, supuestos o tablas de datos. Las optativas se eligen al hacer el examen.",
       "seccionN": "Sección {{n}}",
+      "puntosSeccionAyuda": "Solo si esta parte puntúa distinto; si se deja vacío, la del examen.",
       "enunciadoAyuda": "Texto del supuesto o contexto común. Las tablas, en formato | columna | columna |.",
       "anadirSeccion": "Añadir sección",
       "supuestosAResolver": "Supuestos a resolver",
@@ -608,6 +609,7 @@
     "puntuacionValor": "Acierto +{{acierto}} · Error −{{fallo}} · Blanco −{{blanco}}",
     "partes": "Partes",
     "optativo": "Optativo",
+    "puntuacionSeccion": "Cada acierto, {{acierto}} puntos; cada error, −{{fallo}}",
     "instruccionSupuestos_one": "Resuelve las partes obligatorias y {{count}} de los supuestos optativos. Si no marcas cuál, se corrige el que más preguntas tenga respondidas.",
     "instruccionSupuestos_other": "Resuelve las partes obligatorias y {{count}} de los supuestos optativos. Si no marcas cuáles, se corrigen los que más preguntas tengan respondidas.",
     "cuestionarioOriginal": "Cuestionario original",
@@ -1368,7 +1370,7 @@
     "descartar": "Descartar",
     "aplicando": "Aplicando el paquete… Esta pantalla se actualiza sola.",
     "resultado": "Resultado",
-    "resultadoTexto": "Se crearon {{creados}} elementos y se actualizaron {{actualizadas}} preguntas.",
+    "resultadoTexto": "Se crearon {{creados}} elementos y se actualizaron {{actualizadas}}.",
     "erroresAlAplicar": "Elementos que no se pudieron aplicar"
   }
 }

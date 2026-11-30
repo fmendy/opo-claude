@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { TextoConTablas } from '@/componentes/examen/TextoConTablas'
 import { Boton } from '@/componentes/ui/boton'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
-import { LETRAS, type PreguntaIntento, type Respuestas, type Seccion } from '@/lib/examenes'
+import { formatearPuntos, LETRAS, type PreguntaIntento, type Respuestas, type Seccion } from '@/lib/examenes'
 import { cn } from '@/lib/utils'
 
 export interface PropsHojaExamen {
@@ -58,6 +58,14 @@ function BloqueSeccion({ seccion, ...props }: PropsHojaExamen & { seccion: Secci
             {seccion.titulo}
           </h2>
           {optativa && <Etiqueta>{t('examenes.optativo')}</Etiqueta>}
+          {seccion.puntosAcierto != null && (
+            <Etiqueta>
+              {t('examenes.puntuacionSeccion', {
+                acierto: formatearPuntos(seccion.puntosAcierto),
+                fallo: formatearPuntos(seccion.puntosFallo ?? 0),
+              })}
+            </Etiqueta>
+          )}
         </div>
         {seccion.enunciado && (
           <details open={(seccion.enunciado?.length ?? 0) < 4000}>

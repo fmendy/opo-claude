@@ -127,6 +127,12 @@ Auxiliar y del Administrativo, con una regla por tema de su temario.
 Orden de ejecución: `construir_cth.py` (CTH y plantillas), `construir_inap.py` y `construir_advo.py` (preguntas del
 Administrativo y sus ejercicios oficiales). Con las mismas entradas, la secuencia da siempre el mismo fichero.
 
+**Lo normal es no llamarlos a mano, sino con `python construir.py`**: verifica las preguntas del CTH y del
+Administrativo (y para si hay errores), ejecuta los tres constructores en orden y hace una segunda pasada para
+comprobar que el fichero no cambia (si cambia, algún constructor arrastra datos de la ejecución anterior). Con
+`--desde-git` parte del JSON del último commit, lo que descarta lo generado después, pero también cualquier edición a
+mano del JSON que no esté en un commit.
+
 # Ejercicios oficiales del INAP (`extraer_examen_inap.py`)
 
 ```bash

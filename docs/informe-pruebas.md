@@ -7,7 +7,7 @@ Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de 
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 123 pruebas en 39 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,8 % de líneas (95,3 % en servicios) y 76,8 % de ramas |
+| Integración del backend | 124 pruebas en 39 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (95,0 % en servicios) y 76,6 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
 | Unitarias del frontend | 56 pruebas en 24 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge). Encontraron 2 fallos, ya corregidos |
@@ -31,7 +31,7 @@ falso.
 | Acceso y seguridad | `AccesoTest` (3), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo» |
 | Contenido | `ContenidoOficialTest` (4), `PreguntasTest` (5), `VigenciaYDuplicadosTest` (2), `NormalizadorPreguntaTest` (4), `BarajadorOpcionesTest` (3) | Oposiciones, temario, convocatorias, permisos sobre preguntas, versiones, una sola opción correcta, vigencia tras cambiar una norma, duplicados, barajado |
 | Estudio | `PracticaTest` (6), `RepasoTest` (3), `LeitnerTest` (4), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática |
-| Exámenes | `ExamenOficialTest` (3), `IntentoTest` (4), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, plantillas fijas y aleatorias, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
+| Exámenes | `ExamenOficialTest` (3), `IntentoTest` (5), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, nota con puntuación propia por sección, plantillas fijas y aleatorias, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
 | Importación | `ImportacionTest` (3), `FormatosTest` (4), `FormatosImportacionTest` (7) | CSV de 1 000 filas con errores por fila, Excel, Aiken y GIFT, exportación de ida y vuelta |
 | Moderación | `ModeracionTest` (5), `SolicitudRetiradaTest` (1) | Reportes, cola de revisión con bloqueo de fila, retirada por derechos de autor |
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
@@ -45,9 +45,9 @@ falso.
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 92,8 % (6 745 de 7 267) |
-| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 95,3 % |
-| Ramas | 76,8 % |
+| Líneas, total | 92,7 % (6 793 de 7 328) |
+| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 95,0 % |
+| Ramas | 76,6 % |
 | Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioConvocatoria` 85 %, `ServicioBot` 87 %, `ServicioPaquetes` 89 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 

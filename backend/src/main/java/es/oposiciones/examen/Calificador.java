@@ -19,7 +19,9 @@ import es.oposiciones.pregunta.PreguntaVersion;
  * Calificación de un examen, común a los intentos guardados y a los anónimos (plan §2):
  * cuentan las secciones obligatorias, las preguntas sin sección y los supuestos elegidos.
  * Si el usuario no eligió supuesto, se evalúan los que más preguntas respondidas tienen
- * (a igualdad, el primero), igual que haría un tribunal con el que se ha contestado.
+ * (a igualdad, el primero), igual que haría un tribunal con el que se ha contestado. Cada
+ * sección puntúa con su propia configuración si la tiene ({@link SeccionExamen#puntuacion});
+ * la nota es la suma de las de cada sección y de las preguntas sin sección.
  */
 final class Calificador {
 
@@ -58,6 +60,8 @@ final class Calificador {
 		int aciertos = 0;
 		int fallos = 0;
 		int blancos = 0;
+		int[] sinSeccion = new int[3];
+		BigDecimal maxima = BigDecimal.ZERO;
 		List<Boolean> resultado = new ArrayList<>();
 		for (Item i : items) {
 			boolean evaluada = i.seccion() == null || i.seccion().isObligatorio() || optativas.contains(i.seccion().getId());
@@ -65,7 +69,8 @@ final class Calificador {
 				resultado.add(null);
 				continue;
 			}
-			int[] cuenta = i.seccion() == null ? new int[3] : porSeccion.computeIfAbsent(i.seccion().getId(), s -> new int[3]);
+			int[] cuenta = i.seccion() == null ? sinSeccion : porSeccion.computeIfAbsent(i.seccion().getId(), s -> new int[3]);
+			maxima = maxima.add((i.seccion() == null ? puntuacion : i.seccion().puntuacion(puntuacion)).getPuntosAcierto());
 			if (i.elegida() == null) {
 				blancos++;
 				cuenta[2]++;
@@ -84,13 +89,16 @@ final class Calificador {
 			int[] c = porSeccion.getOrDefault(s.getId(), new int[3]);
 			boolean evaluada = s.isObligatorio() || optativas.contains(s.getId());
 			return new ResultadoSeccion(s.getId(), s.getTitulo(), evaluada, c[0], c[1], c[2],
-					evaluada ? puntuacion.nota(c[0], c[1], c[2]) : null);
+					evaluada ? s.puntuacion(puntuacion).nota(c[0], c[1], c[2]) : null);
 		}).toList();
-		int evaluables = aciertos + fallos + blancos;
-		BigDecimal maxima = puntuacion.getPuntosAcierto().multiply(BigDecimal.valueOf(evaluables))
-				.setScale(4, RoundingMode.HALF_UP);
-		return new Calificacion(new Resultado(aciertos, fallos, blancos, puntuacion.nota(aciertos, fallos, blancos),
-				maxima, tiempoSeg, desglose), optativas, resultado);
+		BigDecimal nota = puntuacion.nota(sinSeccion[0], sinSeccion[1], sinSeccion[2]);
+		for (ResultadoSeccion r : desglose) {
+			if (r.nota() != null) {
+				nota = nota.add(r.nota());
+			}
+		}
+		return new Calificacion(new Resultado(aciertos, fallos, blancos, nota.setScale(4, RoundingMode.HALF_UP),
+				maxima.setScale(4, RoundingMode.HALF_UP), tiempoSeg, desglose), optativas, resultado);
 	}
 
 	private static Set<Long> optativasEvaluadas(List<SeccionExamen> secciones, Integer aResolver, Set<Long> elegidas,

@@ -140,8 +140,12 @@ public final class FormatoPaquete {
 		}
 	}
 
-	/** Parte, supuesto o tabla de datos de un examen, con sus preguntas en orden. */
-	public record Seccion(String titulo, String enunciado, Boolean obligatorio, List<PreguntaNumerada> preguntas) {
+	/**
+	 * Parte, supuesto o tabla de datos de un examen, con sus preguntas en orden y, si puntúa distinto
+	 * que el resto del examen, su puntuación propia (lo que falte, la del examen).
+	 */
+	public record Seccion(String titulo, String enunciado, Boolean obligatorio, List<PreguntaNumerada> preguntas,
+			BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco) {
 
 		/** Con las listas que falten como vacías. */
 		public Seccion {

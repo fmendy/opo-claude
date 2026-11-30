@@ -365,10 +365,11 @@ class ExportadorPaquete {
 					.add(new PreguntaNumerada((String) f.get("numero_original"), preguntas.get(largo(f.get("pregunta_id")))));
 		}
 		List<Seccion> secciones = jdbc.sql("""
-				SELECT numero, titulo, enunciado, obligatorio FROM examen_oficial_supuesto
-				 WHERE examen_oficial_id = ? ORDER BY numero""").param(id)
+				SELECT numero, titulo, enunciado, obligatorio, puntos_acierto, puntos_fallo, puntos_blanco
+				  FROM examen_oficial_supuesto WHERE examen_oficial_id = ? ORDER BY numero""").param(id)
 				.query((rs, n) -> new Seccion(rs.getString(2), rs.getString(3), rs.getBoolean(4),
-						porSeccion.getOrDefault(rs.getInt(1), List.of())))
+						porSeccion.getOrDefault(rs.getInt(1), List.of()), sinCeros(rs.getBigDecimal(5)),
+						sinCeros(rs.getBigDecimal(6)), sinCeros(rs.getBigDecimal(7))))
 				.list();
 		return new Examen(claveOposicion.get(largo(e.get("oposicion_id"))), (String) e.get("convocatoria_titulo"),
 				(String) e.get("titulo"),
@@ -451,5 +452,10 @@ class ExportadorPaquete {
 
 	private static boolean verdadero(Object valor) {
 		return valor instanceof Boolean b ? b : valor instanceof Number n && n.intValue() != 0;
+	}
+
+	/** 3.0000 → 3, para que el paquete exportado coincida con el que se cargó. */
+	private static BigDecimal sinCeros(BigDecimal valor) {
+		return valor == null ? null : valor.stripTrailingZeros();
 	}
 }

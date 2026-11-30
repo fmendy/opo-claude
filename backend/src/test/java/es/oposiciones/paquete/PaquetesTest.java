@@ -165,7 +165,7 @@ class PaquetesTest extends PruebaIntegracion {
 				null, List.of(), List.of(List.of(clave, 2)), null);
 		Examen examen = new Examen(clave, interna.titulo(), "Ejercicio de prueba " + s, null, "TEST", LocalDate.of(2027, 5, 1),
 				60, BigDecimal.ONE, BigDecimal.ZERO, BigDecimal.ZERO, null, null, null,
-				List.of(new Seccion("Cuestionario", null, true, List.of(new PreguntaNumerada("1", pregunta)))), List.of());
+				List.of(new Seccion("Cuestionario", null, true, List.of(new PreguntaNumerada("1", pregunta)), null, null, null)), List.of());
 		String titulo = "Oposición de prueba " + s;
 
 		String vista = subir(admin, "convocatorias.json", json.writeValueAsBytes(new Paquete(List.of(), List.of(),

@@ -22,7 +22,7 @@ const pregunta = (orden: number, seccionId?: number): PreguntaIntento => ({
 const secciones = [
   { id: 1, numero: 1, titulo: 'Primera parte', obligatorio: true },
   { id: 2, numero: 2, titulo: 'Supuesto I', enunciado: 'Caso de Doña Clara.\n\n| Título | Editorial |\n|---|---|\n| Aranmanoth | Destino |', obligatorio: false },
-  { id: 3, numero: 3, titulo: 'Supuesto II', obligatorio: false },
+  { id: 3, numero: 3, titulo: 'Supuesto II', obligatorio: false, puntosAcierto: 3, puntosFallo: 0.75 },
 ]
 
 function Hoja({ alResponder }: { alResponder: (orden: number, opcion: number | null) => void }) {
@@ -50,6 +50,9 @@ describe('HojaExamen', () => {
     render(<Hoja alResponder={alResponder} />)
 
     expect(screen.getByRole('heading', { name: 'Supuesto I' })).toBeInTheDocument()
+    // Una sección que puntúa distinto lo indica; las demás, no
+    expect(screen.getByText('Cada acierto, 3 puntos; cada error, −0,75')).toBeInTheDocument()
+    expect(screen.getAllByText(/^Cada acierto/)).toHaveLength(1)
     expect(screen.getByRole('columnheader', { name: 'Editorial' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'Aranmanoth' })).toBeInTheDocument()
 
