@@ -10,6 +10,7 @@ Todos los comandos son para producción: en preproducción añade `-p opo-pre --
 ## 1. Actualizar
 
 ```bash
+# 0. Si habrá corte, avísalo antes con un aviso general (apartado 6)
 # 1. Copia de seguridad (apartado 2)
 git pull
 docker compose -f docker-compose.yml up -d --build
@@ -88,6 +89,9 @@ Desde `/admin` (el panel marca lo pendiente):
   pregunta o se retira.
 - **Empresas:** verificar, rechazar con motivo o suspender.
 - **Usuarios:** buscar cuentas por nick y suspenderlas o reactivarlas.
+- **Avisos generales:** antes de un mantenimiento o para anunciar una novedad, crea un aviso con
+  sus fechas en «Avisos generales»; se ve encima de todas las páginas, también sin sesión,
+  solo entre esas fechas. Adelantar la fecha de fin o borrarlo lo retira al momento.
 - **Derechos de autor:** aceptar (la pregunta se retira) o rechazar con motivo. Al solicitante
   se le contesta por email, fuera de la aplicación.
 - **Contacto:** leer los mensajes, responder por email si lo dejaron y marcarlos como atendidos.

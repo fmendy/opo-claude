@@ -386,6 +386,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/avisos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Modifica un aviso general */
+        put: operations["adminModificarAviso"];
+        post?: never;
+        /** Borra un aviso general */
+        delete: operations["adminEliminarAviso"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/solicitudes-retirada": {
         parameters: {
             query?: never;
@@ -1387,6 +1405,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/avisos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Todos los avisos generales */
+        get: operations["adminListarAvisos"];
+        put?: never;
+        /** Crea un aviso general */
+        post: operations["adminCrearAviso"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/solicitudes-retirada/pregunta/{id}": {
         parameters: {
             query?: never;
@@ -2264,6 +2300,23 @@ export interface paths {
         };
         /** Valores activos de un catálogo */
         get: operations["valores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/avisos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Avisos generales vigentes */
+        get: operations["avisosVigentes"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3181,6 +3234,30 @@ export interface components {
             /** Format: int64 */
             temaId?: number;
             titulo?: string;
+        };
+        PeticionAviso: {
+            texto: string;
+            importante?: boolean;
+            /** Format: date-time */
+            fechaInicio: string;
+            /** Format: date-time */
+            fechaFin: string;
+            /** Format: int64 */
+            version?: number;
+        };
+        AvisoAdminDto: {
+            /** Format: int64 */
+            id?: number;
+            texto?: string;
+            importante?: boolean;
+            /** Format: date-time */
+            fechaInicio?: string;
+            /** Format: date-time */
+            fechaFin?: string;
+            /** @enum {string} */
+            estado?: "PROGRAMADO" | "VIGENTE" | "CADUCADO";
+            /** Format: int64 */
+            version?: number;
         };
         PeticionSolicitud: {
             /** Format: int64 */
@@ -4150,6 +4227,18 @@ export interface components {
             /** Format: int32 */
             orden?: number;
         };
+        AvisoPublico: {
+            /** Format: int64 */
+            id?: number;
+            texto?: string;
+            importante?: boolean;
+            /** Format: date-time */
+            fechaInicio?: string;
+            /** Format: date-time */
+            fechaFin?: string;
+            /** Format: int64 */
+            version?: number;
+        };
         PaginaUsuarioAdminDto: {
             contenido?: components["schemas"]["UsuarioAdminDto"][];
             /** Format: int32 */
@@ -4296,6 +4385,17 @@ export interface components {
         };
         PaginaMensajeContactoDto: {
             contenido?: components["schemas"]["MensajeContactoDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        PaginaAvisoAdminDto: {
+            contenido?: components["schemas"]["AvisoAdminDto"][];
             /** Format: int32 */
             pagina?: number;
             /** Format: int32 */
@@ -5396,6 +5496,54 @@ export interface operations {
         };
     };
     adminEliminarCategoria: {
+        parameters: {
+            query?: {
+                version?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminModificarAviso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAviso"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AvisoAdminDto"];
+                };
+            };
+        };
+    };
+    adminEliminarAviso: {
         parameters: {
             query?: {
                 version?: number;
@@ -7185,6 +7333,53 @@ export interface operations {
             };
         };
     };
+    adminListarAvisos: {
+        parameters: {
+            query?: {
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaAvisoAdminDto"];
+                };
+            };
+        };
+    };
+    adminCrearAviso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAviso"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AvisoAdminDto"];
+                };
+            };
+        };
+    };
     preguntaReclamable: {
         parameters: {
             query?: never;
@@ -8382,6 +8577,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    avisosVigentes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AvisoPublico"][];
                 };
             };
         };

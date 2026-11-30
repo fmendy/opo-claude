@@ -173,6 +173,7 @@ El panel de **Administración** da acceso a cada sección y marca lo pendiente: 
 - **Revisión:** preguntas con varios reportes. Se descartan los reportes, se corrige la pregunta o se retira.
 - **Empresas:** verificar, rechazar con motivo o suspender.
 - **Usuarios:** buscar una cuenta por nick y suspenderla (con un motivo) o reactivarla. Una cuenta suspendida no puede entrar.
+- **Avisos generales:** un mensaje para todos (por ejemplo, «El sábado de 8:00 a 10:00 el servidor estará en mantenimiento») que se muestra encima de todas las páginas entre las fechas que indiques. Cada visitante puede cerrarlo.
 - **Derechos de autor:** aceptar la retirada (la pregunta deja de salir) o rechazarla con motivo.
 - **Contacto:** leer los mensajes, responder por email si lo dejaron y marcarlos como atendidos con una nota.
 

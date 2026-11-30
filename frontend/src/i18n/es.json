@@ -448,6 +448,10 @@
         "titulo": "Exámenes oficiales",
         "texto": "Partes, supuestos y preguntas de cada ejercicio."
       },
+      "avisos": {
+        "titulo": "Avisos generales",
+        "texto": "Mensajes para todos entre dos fechas (p. ej., mantenimiento)."
+      },
       "usuarios": {
         "titulo": "Usuarios",
         "texto": "Busca cuentas y suspende o reactiva el acceso."
@@ -1273,6 +1277,32 @@
     "nota": "Nota interna (opcional)",
     "marcarAtendido": "Marcar como atendido",
     "atendidoEl": "Atendido el {{fecha}}"
+  },
+  "avisos": {
+    "region": "Avisos",
+    "importante": "Importante",
+    "cerrar": "Cerrar aviso"
+  },
+  "adminAvisos": {
+    "titulo": "Avisos generales",
+    "explicacion": "Se muestran encima de todas las páginas, con o sin sesión, entre la fecha de inicio y la de fin. Cada visitante puede cerrarlo; si lo cambias, vuelve a salir.",
+    "nuevo": "Nuevo aviso",
+    "editar": "Editar",
+    "vacia": "No hay avisos.",
+    "texto": "Texto",
+    "ayudaTexto": "Sin HTML, hasta 500 caracteres. Ejemplo: «El sábado 6 de diciembre, de 8:00 a 10:00, el servidor estará en mantenimiento».",
+    "inicio": "Se muestra desde",
+    "fin": "Hasta",
+    "marcarImportante": "Importante (se destaca en rojo)",
+    "importante": "Importante",
+    "guardar": "Guardar",
+    "cancelar": "Cancelar",
+    "periodo": "Del {{inicio}} al {{fin}}",
+    "estados": {
+      "PROGRAMADO": "Programado",
+      "VIGENTE": "Vigente",
+      "CADUCADO": "Terminado"
+    }
   },
   "adminUsuarios": {
     "titulo": "Usuarios",

@@ -88,6 +88,8 @@ public class ConfiguracionSeguridad {
 						.requestMatchers(HttpMethod.GET, "/api/v1/solicitudes-retirada/pregunta/*").permitAll()
 						// Portal: enlaces de interés y formulario de contacto (limitado por IP)
 						.requestMatchers(HttpMethod.GET, "/api/v1/enlaces").permitAll()
+						// Avisos generales vigentes (se muestran también sin sesión)
+						.requestMatchers(HttpMethod.GET, "/api/v1/avisos").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/contacto").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMINISTRADOR")
 						.requestMatchers("/error").permitAll()

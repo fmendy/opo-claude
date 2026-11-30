@@ -1,15 +1,15 @@
 # Informe de pruebas
 
 Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.6.0
-(30 de noviembre de 2026, rama `mejoras-documentacion`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+(30 de noviembre de 2026, rama `avisos-generales`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 126 pruebas en 40 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,6 % de líneas (94,8 % en servicios) y 76,7 % de ramas |
+| Integración del backend | 127 pruebas en 41 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (94,8 % en servicios) y 76,7 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
-| Unitarias del frontend | 60 pruebas en 26 ficheros (Vitest y Testing Library) | Todas correctas |
+| Unitarias del frontend | 63 pruebas en 28 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge) y en la CI. Encontraron 2 fallos, ya corregidos |
 | Accesibilidad | axe-core (WCAG 2.1 A y AA) en 7 pantallas públicas, con tema claro y oscuro (14 comprobaciones) | Sin infracciones graves ni críticas |
 | Seguridad | Revisión según ASVS nivel 2, pruebas automáticas de permisos, aislamiento y límites, y auditoría de dependencias | 3 problemas corregidos; dependencias de producción sin vulnerabilidades conocidas |
@@ -37,7 +37,7 @@ falso.
 | Moderación | `ModeracionTest` (5), `SolicitudRetiradaTest` (1) | Reportes, cola de revisión con bloqueo de fila, retirada por derechos de autor |
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
 | Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
-| Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
+| Portal | `PortalTest` (3), `AvisosTest` (1) | Catálogo con filtros, ficha, enlaces de interés, contacto, avisos generales (solo los vigentes, también sin sesión; fechas, HTML, versión y permisos), preguntas obsoletas fuera de la práctica y dentro de su examen |
 | Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios y sus 20 convocatorias (las de ingreso libre y promoción interna de 2025 y 2026 de los cinco cuerpos del INAP y la de 2025 del Cuerpo Técnico de Hacienda), las 3 280 preguntas, los 15 ejercicios oficiales (13 del INAP y 2 de la AEAT) con sus imágenes y las veintiuna plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
 | Paquetes de contenido | `PaquetesTest` (4) | Exportar e importar en la misma instalación no cambia nada; varias convocatorias por oposición (una de promoción interna con parte del temario y un examen que cuelga de ella), puesta al día de temas y convocatorias cuando cambia el paquete y respeto de lo editado después en la aplicación; la vista previa detecta la pregunta modificada campo a campo, la nueva y la errónea sin cambiar nada; al aplicar se actualiza la misma pregunta, la nueva queda a nombre del sistema y la revisión lleva el paquete y el administrador; rechazo de ficheros no válidos y solo para administradores |
 | Contrato | `ContratoOpenApiTest` (1) | Exportación del contrato OpenAPI |
@@ -46,7 +46,7 @@ falso.
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 92,6 % (7 010 de 7 568) |
+| Líneas, total | 92,7 % (7 076 de 7 635) |
 | Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,8 % |
 | Ramas | 76,7 % |
 | Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioBot` 87 %, `ServicioExamenOficial` 87 %, `ServicioImagenes` 88 % |
@@ -77,8 +77,8 @@ nombre accesible, lo que de paso comprueba la accesibilidad básica.
 | Editor e importación | `EditorPregunta` (5), `Importar` (2) |
 | Cuenta y acceso | `EntrarConTelegram` (2), `Cuenta` (2), `Progreso` (2), `ListaGrupos` (2) |
 | Empresas | `Empresa` (2), `Grupo` (1), `MisGrupos` (2), `ResultadosGrupo` (1), `admin/Empresas` (1) |
-| Portal y legal | `Portal` (4), `SolicitudRetirada` (3) |
-| Administración | `admin/Paquetes` (1): subida, vista previa y aplicación; `admin/Usuarios` (1): búsqueda y suspensión con motivo |
+| Portal y legal | `Portal` (4), `AvisosGenerales` (2): se ven y se recuerdan los cerrados hasta que cambian, `SolicitudRetirada` (3) |
+| Administración | `admin/Paquetes` (1): subida, vista previa y aplicación; `admin/Usuarios` (1): búsqueda y suspensión con motivo; `admin/Avisos` (1): alta entre dos fechas |
 | Rutas | `Rutas` (1): toda ruta `admin…` exige el rol de administrador |
 
 ## 5. Extremo a extremo (Playwright)
