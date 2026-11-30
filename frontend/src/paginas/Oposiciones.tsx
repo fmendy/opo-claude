@@ -302,6 +302,7 @@ function Edicion({ convocatoria: c }: { convocatoria: Convocatoria }) {
           </div>
         ))}
       </dl>
+      {(c.programa ?? []).length > 0 && <ProgramaOficial programa={c.programa ?? []} />}
       {enlaces.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label={t('oposiciones.enlaces')}>
           {enlaces.map((e) => (
@@ -315,5 +316,35 @@ function Edicion({ convocatoria: c }: { convocatoria: Convocatoria }) {
         </ul>
       )}
     </Tarjeta>
+  )
+}
+
+/** Programa oficial de la convocatoria tal como se publica, agrupado por bloques (plegado). */
+function ProgramaOficial({ programa }: { programa: NonNullable<Convocatoria['programa']> }) {
+  const { t } = useTranslation()
+  const bloques: { bloque: string | undefined; temas: typeof programa }[] = []
+  for (const tema of programa) {
+    const ultimo = bloques.at(-1)
+    if (ultimo && ultimo.bloque === (tema.bloque ?? undefined)) ultimo.temas.push(tema)
+    else bloques.push({ bloque: tema.bloque ?? undefined, temas: [tema] })
+  }
+  return (
+    <details className="text-sm">
+      <summary className="cursor-pointer font-semibold text-marca">{t('oposiciones.programaOficial', { count: programa.length })}</summary>
+      <p className="mt-2 text-texto-suave">{t('oposiciones.programaOficialAyuda')}</p>
+      {bloques.map((b, i) => (
+        <div key={`${b.bloque ?? ''}-${i}`} className="mt-2">
+          {b.bloque && <h4 className="font-semibold">{b.bloque}</h4>}
+          <ol className="mt-1 space-y-1">
+            {b.temas.map((tema) => (
+              <li key={`${b.bloque ?? ''}-${tema.numero}`} className="flex gap-2">
+                <span className="shrink-0 font-semibold tabular-nums">{tema.numero}.</span>
+                <span>{tema.titulo}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </details>
   )
 }

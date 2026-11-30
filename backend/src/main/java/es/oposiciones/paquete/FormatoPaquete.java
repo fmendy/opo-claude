@@ -12,6 +12,7 @@ import java.util.Set;
 
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
+import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.pregunta.NormalizadorPregunta;
 
 /**
@@ -93,11 +94,12 @@ public final class FormatoPaquete {
 	/**
 	 * Convocatoria de la oposición, identificada por su título. {@code temas} son los índices de los
 	 * temas del temario base en el orden de su programa (el número oficial es la posición + 1); si
-	 * falta, es el temario base completo.
+	 * falta, es el temario base completo. {@code programa} es el programa oficial tal como se publica,
+	 * cuando no coincide con el temario base (promoción interna); si falta, no tiene.
 	 */
 	public record Convocatoria(String titulo, LocalDate fecha, String enlaceBoe, Integer plazas,
 			Integer plazasDiscapacidad, Boolean promocionInterna, List<EnlacePeticion> enlaces, List<DatoPeticion> datos,
-			List<Integer> temas) {
+			List<Integer> temas, List<PuntoPrograma> programa) {
 
 		/**
 		 * @param temario temas del temario base

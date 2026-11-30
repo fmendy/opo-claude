@@ -1,0 +1,1270 @@
+[
+ {
+  "titulo": "Primera parte",
+  "enunciado": null,
+  "preguntas": [
+   {
+    "numero": 1,
+    "enunciado": "¿Qué contenido regula el Título VIII de la Constitución Española de 1978?",
+    "opciones": [
+     "Economía y Hacienda.",
+     "De la Organización Territorial del Estado.",
+     "Del Poder Judicial.",
+     "De la reforma constitucional."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 2,
+    "enunciado": "En relación con la estructura de la Constitución Española de 1978, indique la respuesta correcta:",
+    "opciones": [
+     "Cuenta con 4 disposiciones adicionales, 9 disposiciones transitorias, 1 disposición derogatoria y 1 disposición final.",
+     "Cuenta con 9 disposiciones adicionales, 4 disposiciones transitorias, 1 disposición derogatoria y 1 disposición final.",
+     "Cuenta con 1 disposición adicional, 1 disposición transitoria, 9 disposiciones derogatorias y 4 disposiciones finales.",
+     "Cuenta con 4 disposiciones adicionales, 1 disposición transitoria, 1 disposición derogatoria y 9 disposiciones finales."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 3,
+    "enunciado": "El Preámbulo de la Constitución Española de 1978 dispone que:",
+    "opciones": [
+     "Las Cortes aprueban y el Gobierno sanciona la Constitución.",
+     "Las Cortes y el pueblo español aprueban y ratifican conjuntamente la Constitución.",
+     "Las Cortes aprueban y el pueblo español ratifica la Constitución.",
+     "Las Cortes y el Gobierno aprueban y sancionan conjuntamente la Constitución."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 4,
+    "enunciado": "¿Cuál de los siguientes derechos fundamentales NO puede ser suspendido cuando se declaren los estados de excepción o sitio, según el artículo 55.1 de la Constitución Española de 1978?",
+    "opciones": [
+     "Derecho a la vida y a la integridad física y moral.",
+     "Derecho a la libertad personal.",
+     "Derecho a la protección de la salud.",
+     "Derecho de reunión."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 5,
+    "enunciado": "De conformidad con el artículo treinta de la Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo, formulada por éste una recomendación, con ocasión de sus investigaciones, a la Dirección General del Instituto Nacional de Administración Pública, ésta vendrá obligada a responder en término no superior al de:",
+    "opciones": [
+     "Treinta días.",
+     "Un mes.",
+     "Quince días.",
+     "Tres meses."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 6,
+    "enunciado": "¿Qué institución supervisa la actividad de la Administración y defiende los derechos fundamentales de los ciudadanos?",
+    "opciones": [
+     "El Tribunal Constitucional.",
+     "El Defensor del Pueblo.",
+     "El Consejo General del Poder Judicial.",
+     "El Tribunal Supremo."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 7,
+    "enunciado": "¿Quién puede interponer un recurso de inconstitucionalidad ante el Tribunal Constitucional?",
+    "opciones": [
+     "El Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.",
+     "Cualquier ciudadano.",
+     "Un Juez o Magistrado en el ejercicio de sus funciones.",
+     "Los partidos políticos sin representación parlamentaria."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 8,
+    "enunciado": "Según el artículo 161.2 de la Constitución Española de 1978, la impugnación por el Gobierno ante el Tribunal Constitucional de las disposiciones y resoluciones adoptadas por las Comunidades Autónomas:",
+    "opciones": [
+     "Produce la suspensión de la disposición o resolución, debiendo ratificarla o levantarla el Tribunal Constitucional en un plazo máximo de 3 meses.",
+     "Produce la suspensión de la disposición o resolución, debiendo ratificarla o levantarla el Tribunal Constitucional en un plazo máximo de 5 meses.",
+     "No produce la suspensión de la disposición o resolución de la Comunidad Autónoma.",
+     "Produce la suspensión de la disposición o resolución, debiendo ratificarla o levantarla el Tribunal Constitucional en un plazo máximo de 1 mes."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 9,
+    "enunciado": "Señale cuál de los siguientes supuestos NO es susceptible de declaración de inconstitucionalidad, según el artículo 27 de la Ley Orgánica 2/1979, de 3 de octubre, del Tribunal Constitucional:",
+    "opciones": [
+     "El Reglamento del Congreso de los Diputados.",
+     "Un Tratado de Extradición suscrito por España.",
+     "El Estatuto de Autonomía de Castilla-La Mancha.",
+     "La Ordenanza fiscal reguladora del Impuesto sobre Bienes Inmuebles del Ayuntamiento de Badajoz."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 10,
+    "enunciado": "De acuerdo con lo establecido en el artículo 57 de la Constitución Española de 1978, la Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo:",
+    "opciones": [
+     "Preferido el grado anterior a los posteriores.",
+     "En la misma línea, el varón a la mujer.",
+     "En el mismo sexo, la persona de más edad a la de menos.",
+     "En el mismo grado, la persona de más edad a la de menos."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 11,
+    "enunciado": "De conformidad con lo establecido en el artículo 61 de la Constitución Española de 1978, prestará juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las Comunidades Autónomas. Indique la respuesta INCORRECTA:",
+    "opciones": [
+     "El Regente o Regentes al hacerse cargo de sus funciones, así como el de fidelidad al Rey.",
+     "El Rey, al ser proclamado ante las Cortes Generales.",
+     "El Príncipe heredero, al alcanzar la mayoría de edad, así como el de fidelidad al Rey.",
+     "Cualquier persona que en su testamento hubiese nombrado como tutor el Rey difunto."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 12,
+    "enunciado": "Según el artículo 70 de la Constitución Española de 1978, NO es causa de inelegibilidad e incompatibilidad de Diputados y Senadores:",
+    "opciones": [
+     "Ser componente del Tribunal Constitucional.",
+     "Ser Magistrado, Juez o Fiscal en activo.",
+     "Ser miembro de Juntas electorales.",
+     "Ser miembro del Gobierno."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 13,
+    "enunciado": "Según el artículo 2 del Reglamento del Congreso de los Diputados de 10 de febrero de 1982, su sesión constitutiva será presidida inicialmente por:",
+    "opciones": [
+     "El Presidente del Congreso de los Diputados saliente, asistido, en calidad de Secretarios, por los dos más jóvenes.",
+     "El Diputado electo de mayor edad de los presentes, asistido, en calidad de Secretarios, por los dos más jóvenes.",
+     "El Diputado electo más joven de los presentes, asistido, en calidad de Secretarios, por los dos de mayor edad.",
+     "El Diputado electo de mayor antigüedad en la Cámara de los presentes, asistido, en calidad de Secretario, por el más joven."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 14,
+    "enunciado": "Según el artículo 69.3 de la Constitución Española de 1978, corresponden tres senadores a las siguientes islas:",
+    "opciones": [
+     "Gran Canaria y Mallorca.",
+     "Gran Canaria, Mallorca y Menorca.",
+     "Gran Canaria, Mallorca, Menorca y Tenerife.",
+     "Gran Canaria, Mallorca y Tenerife."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 15,
+    "enunciado": "¿Cuál es el requisito principal para que una moción de censura sea válida según la Constitución Española de 1978?",
+    "opciones": [
+     "Ser presentada por el Presidente del Gobierno.",
+     "Ser adoptada por la mayoría absoluta de los miembros del Congreso de los Diputados.",
+     "Ser aprobada por el Senado.",
+     "Ser adoptada por la mayoría simple de los miembros del Congreso de los Diputados."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 16,
+    "enunciado": "Según el artículo trece de la Ley Orgánica 3/1980, de 22 de abril, del Consejo de Estado, el número mínimo de secciones del Consejo serán:",
+    "opciones": [
+     "Seis y estarán presididas por un Consejero electivo.",
+     "Ocho y estarán presididas por un Consejero permanente.",
+     "Diez y estarán presididas por un Consejero permanente.",
+     "Once y estarán presididas por un Consejero permanente."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 17,
+    "enunciado": "Según el artículo octavo de la Ley Orgánica 3/1980, de 22 de abril, del Consejo de Estado, será Consejero nato del mismo:",
+    "opciones": [
+     "El Defensor del Pueblo.",
+     "El Fiscal General del Estado.",
+     "El Presidente del Tribunal de Cuentas.",
+     "El Presidente del Consejo General del Poder Judicial."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 18,
+    "enunciado": "Según el artículo 64.bis de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, la sala de Apelación de la Audiencia Nacional conocerá:",
+    "opciones": [
+     "De los recursos de apelación que establezca esta Ley contra las resoluciones de los Juzgados Contencioso-Administrativos.",
+     "De los recursos de apelación que establezca esta Ley contra las resoluciones de la Sala de lo Penal de la Audiencia Nacional.",
+     "De los recursos de apelación que establezca esta Ley contra las resoluciones de la Sala de lo Social de la Audiencia Nacional.",
+     "De los recursos de apelación que establezca la Ley Orgánica del Poder Judicial contra las resoluciones de la Sala de lo Social de la Audiencia Nacional."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 19,
+    "enunciado": "Según el artículo 124.2 de la Constitución Española de 1978, el Ministerio Fiscal ejerce sus funciones por medio de órganos propios conforme a los principios de:",
+    "opciones": [
+     "Unidad de actuación, dependencia jerárquica, legalidad y objetividad.",
+     "Unidad de actuación, independencia, legalidad y objetividad.",
+     "Unidad de actuación, dependencia jerárquica, legalidad e imparcialidad.",
+     "Unidad de actuación, independencia jerárquica, legalidad e imparcialidad."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 20,
+    "enunciado": "Indique la respuesta correcta sobre la delegación de competencias en la Administración General del Estado, según el artículo 9 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público:",
+    "opciones": [
+     "La delegación de competencias deberá ser aprobada previamente por el órgano ministerial de quien dependa el órgano delegado.",
+     "Cuando se trate de órganos no relacionados jerárquicamente será necesaria la aprobación previa del órgano superior de quien dependa el órgano delegado si ambos pertenecen al mismo Ministerio.",
+     "Cuando se trate de órganos no relacionados jerárquicamente será necesaria la aprobación previa del superior común, si el delegante y el delegado pertenecen a diferentes Ministerios.",
+     "Las resoluciones administrativas que se adopten por delegación indicarán expresamente esta circunstancia y se considerarán dictadas por el órgano delegante."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 21,
+    "enunciado": "Según el artículo 120.4 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, cualquier cambio de adscripción a una Administración Pública, cualquiera que fuera su causa, conllevará la modificación de los estatutos del Consorcio en un plazo no superior a:",
+    "opciones": [
+     "Tres meses, desde el inicio del ejercicio presupuestario siguiente a aquel en que se produjo el cambio de adscripción.",
+     "Seis meses, desde el inicio del ejercicio presupuestario siguiente a aquel en que se produjo el cambio de adscripción.",
+     "Ocho meses, desde el inicio del ejercicio presupuestario siguiente a aquel en que se produjo el cambio de adscripción.",
+     "Diez meses, desde el inicio del ejercicio presupuestario siguiente a aquel en que se produjo el cambio de adscripción."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 22,
+    "enunciado": "¿Cuál de las siguientes entidades forma parte del sector público institucional en España y cuál es su régimen jurídico?",
+    "opciones": [
+     "Las sociedades mercantiles estatales, reguladas por el Código de Comercio.",
+     "Las entidades locales, reguladas por la Ley de Bases del Régimen Local.",
+     "Las comunidades autónomas, reguladas por sus respectivos Estatutos de Autonomía.",
+     "Las fundaciones del sector público, reguladas por la Ley de Fundaciones."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 23,
+    "enunciado": "¿Qué principio establece el artículo 139 de la Constitución Española de 1978, sobre la organización territorial del Estado?",
+    "opciones": [
+     "La igualdad de todas las Comunidades Autónomas en el ejercicio de sus competencias.",
+     "La igualdad de derechos y obligaciones de todos los españoles en cualquier parte del territorio español.",
+     "La separación y autonomía total entre las Comunidades Autónomas.",
+     "La posibilidad de secesión de las Comunidades Autónomas bajo determinadas circunstancias."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 24,
+    "enunciado": "El artículo 153 de la Constitución Española de 1978 establece que el control del ejercicio por los órganos de las Comunidades Autónomas de las funciones delegadas mencionadas en el apartado 2 del artículo 150 se ejercerá por:",
+    "opciones": [
+     "El Tribunal de Cuentas.",
+     "El Tribunal Constitucional.",
+     "El Gobierno, previo dictamen del Consejo de Estado.",
+     "El Senado."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 25,
+    "enunciado": "Según la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, las entidades locales integradas por Municipios de grandes aglomeraciones urbanas entre cuyos núcleos de población existan vinculaciones económicas y sociales que hagan necesaria la planificación conjunta y la coordinación de determinados servicios y obras, conforman:",
+    "opciones": [
+     "Una mancomunidad.",
+     "Un área metropolitana.",
+     "Una comarca.",
+     "Una pedanía."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 26,
+    "enunciado": "De conformidad con lo establecido en el artículo 141 de la Constitución Española de 1978, cualquier alteración de los límites provinciales habrá de ser aprobada por:",
+    "opciones": [
+     "Al Gobierno mediante Real Decreto.",
+     "Las respectivas Diputaciones.",
+     "Las Cortes Generales mediante ley orgánica.",
+     "Por lo propios Ayuntamientos implicados."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 27,
+    "enunciado": "De acuerdo con lo dispuesto en el artículo 25 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, los municipios ejercerán en todo caso como competencias propias, en los términos de la legislación del Estado y de las Comunidades Autónomas, en las siguientes materias:",
+    "opciones": [
+     "Turismo.",
+     "Pesca en aguas interiores.",
+     "Actuaciones en la promoción de la igualdad entre hombres y mujeres así como contra la violencia de género.",
+     "Sanidad."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 28,
+    "enunciado": "De acuerdo con el artículo 328.2 del Tratado de Funcionamiento de la Unión Europea:",
+    "opciones": [
+     "El Parlamento Europeo y, en su caso, la Comisión informarán periódicamente al Consejo y al Consejo Europeo sobre la evolución de las cooperaciones reforzadas.",
+     "El Consejo y, en su caso, el Alto Representante de la Unión para Asuntos Exteriores y Política de Seguridad informarán periódicamente al Parlamento Europeo y a la Comisión sobre la evolución de las cooperaciones reforzadas.",
+     "La Comisión y, en su caso, el Alto Representante de la Unión para Asuntos Exteriores y Política de Seguridad informarán periódicamente al Parlamento Europeo y al Consejo sobre la evolución de las cooperaciones reforzadas.",
+     "La Comisión y, en su caso, el Consejo informarán periódicamente al Parlamento Europeo y al Consejo Europeo sobre la evolución de las cooperaciones reforzadas."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 29,
+    "enunciado": "Indique la respuesta correcta en relación con las cooperaciones reforzadas:",
+    "opciones": [
+     "Podrán establecerse en cualquiera de los ámbitos contemplados en los tratados.",
+     "Los Estados miembros que deseen establecer entre sí una cooperación reforzada dirigirán al Consejo Europeo una solicitud.",
+     "En materia de política exterior y de seguridad común la solicitud se dirigirá a la Comisión.",
+     "Para establecer una cooperación reforzada deberán participar al menos nueve Estados miembros."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 30,
+    "enunciado": "De acuerdo con el artículo 48 del Tratado de la Unión Europea, ¿quiénes podrán presentar proyectos de revisión de los Tratados con arreglo a un procedimiento de revisión ordinario?",
+    "opciones": [
+     "El Gobierno de cualquier Estado miembro, el Parlamento Europeo o la Comisión.",
+     "El Gobierno de cualquier Estado miembro, el Consejo Europeo o la Comisión.",
+     "El Parlamento Europeo, la Comisión o el Consejo.",
+     "El Gobierno de cualquier Estado miembro, el Parlamento Europeo o el Banco Central Europeo."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 31,
+    "enunciado": "Las Comunidades Europeas pasaron a tener una única Comisión en virtud del:",
+    "opciones": [
+     "Tratado de Fusión del 1 de julio de 1967.",
+     "Convenio relativo a ciertas instituciones comunes del 25 de marzo de 1967.",
+     "Convenio relativo a ciertas instituciones comunes del 1 de julio de 1967.",
+     "Tratado de Fusión de Ejecutivos del 8 de abril de 1965."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 32,
+    "enunciado": "Indique la respuesta correcta sobre el Consejo Europeo, de acuerdo con el artículo 15.4 del Tratado de la Unión Europea:",
+    "opciones": [
+     "Se reunirá, salvo reunión extraordinaria, dos veces al trimestre por convocatoria de su Presidente.",
+     "Se pronunciará por consenso, excepto cuando los Tratados dispongan otra cosa.",
+     "El Presidente del Consejo Europeo podrá ejercer mandato nacional.",
+     "En caso de votación, cada miembro del Consejo Europeo actuará en nombre propio sin posibilidad de delegación."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 33,
+    "enunciado": "Indique la respuesta INCORRECTA sobre el nombramiento a la presidencia del Parlamento Europeo:",
+    "opciones": [
+     "Si después de las tres votaciones ningún candidato hubiera obtenido la mayoría absoluta de los votos emitidos, solamente se mantendrán en la cuarta votación las candidaturas de los dos diputados que hubieran obtenido en la tercera el mayor número de votos. En caso de empate, será proclamado electo el candidato de más edad.",
+     "Al elegir al presidente debe velarse, en general, por una representación equitativa de las fuerzas políticas, así como por un equilibrio geográfico y de género.",
+     "El presidente será elegido en votación secreta.",
+     "La actual presidenta del Parlamento Europeo es Ursula von der Leyen."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 34,
+    "enunciado": "Según el principio de atribución del artículo 5 del Tratado de la Unión Europea:",
+    "opciones": [
+     "La acción de la Unión ha de limitarse a los acuerdos de los Estados miembros.",
+     "La Unión actúa dentro del límite de las competencias que le atribuyen los Estados miembros en los Tratados, el resto corresponde a los Estados.",
+     "En caso de conflicto entre una norma de la Unión Europea y la de un Estado miembro debe inaplicarse la norma nacional y eliminarla del ordenamiento.",
+     "En los ámbitos que no sean competencia exclusiva, la Unión sólo intervendrá en la medida de que los objetivos de la acción pretendida no puedan ser alcanzados por los Estado miembros y puedan alcanzarse mejor a escala de la Unión."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 35,
+    "enunciado": "Indique la respuesta correcta sobre el presupuesto de la Unión Europea:",
+    "opciones": [
+     "El marco financiero plurianual que se establecerá para un período mínimo de cuatro años tendrá por objeto garantizar la evolución ordenada de los gastos de la Unión dentro del límite de sus recursos propios.",
+     "El Parlamento Europeo y el Consejo establecerán el presupuesto anual de la Unión por un procedimiento legislativo ordinario.",
+     "Todas las instituciones elaborarán antes del 1 de julio una previsión de sus gastos para el ejercicio presupuestario siguiente.",
+     "El actual marco financiero plurianual abarca el período 2021-2027."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 36,
+    "enunciado": "Según el artículo 5 del Tratado de la Unión Europea, el ejercicio de las competencias de la Unión se rige por principios de:",
+    "opciones": [
+     "Cooperación y equidad en la distribución de recursos.",
+     "Desarrollo sostenible y cooperación leal.",
+     "Igualdad de sus ciudadanos y solidaridad.",
+     "Subsidiariedad y proporcionalidad."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 37,
+    "enunciado": "¿Cuál de las siguientes opciones NO es uno de los criterios de convergencia adoptados en Maastricht en relación con la política económica y monetaria?",
+    "opciones": [
+     "Tener un comportamiento de los precios sostenible y con una inflación media que no exceda en más de 1,5 puntos porcentuales la tasa de los tres países de la zona del euro con mejores resultados en la materia.",
+     "No estar bajo un procedimiento de déficit excesivo en el momento del examen.",
+     "El tipo de interés a largo plazo no debe exceder en más de tres puntos porcentuales el tipo de los tres países de la zona del euro con mejores resultados en materia de estabilidad de precios.",
+     "El país debe participar en el mecanismo de tipos de cambio (MTC II) durante al menos dos años sin grandes desviaciones y, en particular, sin devaluar su moneda respecto del euro, para demostrar que el país puede gestionar su economía sin recurrir a fluctuaciones monetarias importantes."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 38,
+    "enunciado": "Según el Real Decreto 931/2017, de 27 de octubre, por el que se regula la Memoria del Análisis de Impacto Normativo, ¿qué estudios de impacto deben incluirse obligatoriamente en esta Memoria?",
+    "opciones": [
+     "El estudio impacto presupuestario y ambiental, así como otros impactos detectados que se juzguen relevantes.",
+     "El estudio ambiental y por razón de género, así como otros impactos detectados que se juzguen relevantes.",
+     "El estudio impacto presupuestario y por razón de género, así como otros impactos detectados que se juzguen relevantes.",
+     "Sólo el impacto por razón de género y los impactos detectados que se juzguen relevantes."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 39,
+    "enunciado": "De acuerdo con el balance del Sistema de Acogida Estatal de 2025 del Ministerio de Inclusión, Seguridad Social y Migraciones, en 2025 se atendió en el Sistema de Acogida Estatal a:",
+    "opciones": [
+     "Más de 124.000 personas.",
+     "Más de 200.000 personas.",
+     "Más de 60.000 personas, de los cuales la mayoría eran mujeres (72 %).",
+     "78.000 personas, principalmente de países miembros de la Unión Europea."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 40,
+    "enunciado": "Según la Ley 7/2022, de 8 de abril, de residuos y suelos contaminados para una economía circular, los municipios deberán establecer la recogida separada de:",
+    "opciones": [
+     "Únicamente papel y vidrio.",
+     "Papel, metales y plástico, sin incluir vidrio.",
+     "Papel, metales, plástico, vidrio, biorresiduos y otros flujos específicos conforme al calendario legal.",
+     "Exclusivamente residuos orgánicos antes de 2030."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 41,
+    "enunciado": "¿Quién preside la Conferencia Sectorial para la Mejora Regulatoria y el Clima de Negocios, según la Ley 20/2013, de 9 de diciembre, de garantía de la unidad de mercado?",
+    "opciones": [
+     "La persona titular de la Secretaría de Estado de Economía y Apoyo a la Empresa.",
+     "La persona titular del Ministerio de Economía, Comercio y Empresa.",
+     "La persona titular de la Secretaría de Estado de Política Territorial.",
+     "La persona titular de la Secretaría de Estado de Comercio."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 42,
+    "enunciado": "¿Cuáles son, según el Real Decreto 556/2011, de 20 de abril, para el desarrollo del Inventario Español del Patrimonio Natural y la Biodiversidad, los instrumentos de este Inventario?",
+    "opciones": [
+     "Los componentes del sistema integrado de información, los indicadores de análisis y el informe anual.",
+     "Los ecosistemas, la fauna y la flora y los espacios protegidos o de interés.",
+     "Los recursos genéticos y los recursos naturales.",
+     "Los servicios públicos competentes del Estado y de las Comunidades Autónomas."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 43,
+    "enunciado": "La Ley 7/2021, de 20 de mayo, de cambio climático y transición energética, establece una herramienta de planificación estratégica nacional que integra la política de energía y clima, y refleja la contribución de España a la consecución de los objetivos establecidos por la Unión Europea en materia de energía y clima. ¿Cuál es?",
+    "opciones": [
+     "El Plan Hidrológico Nacional.",
+     "El Plan Nacional Integrado de Energía y Clima (PNIEC).",
+     "El Plan de Rehabilitación de Viviendas Ecosostenibles.",
+     "El Plan Nacional de Eficiencia Energética de las Industrias Portuarias."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 44,
+    "enunciado": "¿Cuáles son las características de las aportaciones del Estado como fuente de financiación de la Seguridad Social?",
+    "opciones": [
+     "Son la fuente de financiación más importante y se nutren de las cotizaciones o cuotas de la Seguridad Social.",
+     "Se nutren de los recargos y de las sanciones en primer lugar y de las cotizaciones o cuotas de la Seguridad Social en segundo.",
+     "Son el recurso económico más importante de la Seguridad Social y tienen carácter finalista.",
+     "Intervienen en la función redistribuidora de los tributos y tienen carácter finalista."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 45,
+    "enunciado": "De acuerdo con la Ley 3/2023, de 28 de febrero, de Empleo, el Plan Anual para el Fomento del Empleo Digno se articulará en torno a Ejes, en los que se integrarán los objetivos en materia de políticas activas de empleo y el conjunto de los servicios y programas desarrollados por los servicios públicos de empleo. ¿Cuántos Ejes son?",
+    "opciones": [
+     "Diez.",
+     "Ocho.",
+     "Seis.",
+     "Cinco."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 46,
+    "enunciado": "¿Dónde y cuándo tuvo lugar el convenio internacional conocido como la Convención sobre el Estatuto de los Refugiados?",
+    "opciones": [
+     "En Ginebra, en 1951.",
+     "En Ginebra, en 1961.",
+     "En Bruselas, en 1951.",
+     "En Bruselas, en 1961."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 47,
+    "enunciado": "Tras la modificación introducida por la Ley 2/2025, de 29 de abril, por la que se modifican el texto refundido de la Ley del Estatuto de los Trabajadores, aprobado por el Real Decreto Legislativo 2/2015, de 23 de octubre, en materia de extinción del contrato de trabajo por incapacidad permanente de las personas trabajadoras, y el texto refundido de la Ley General de la Seguridad Social, aprobado por el Real Decreto Legislativo 8/2015, de 30 de octubre, en materia de incapacidad permanente, en el artículo 49.1 del Estatuto de los Trabajadores, la declaración de incapacidad permanente total, absoluta o gran invalidez:",
+    "opciones": [
+     "Extingue automáticamente el contrato de trabajo desde la fecha de la resolución administrativa.",
+     "Solo permite la extinción si el trabajador lo solicita expresamente.",
+     "No determina por sí misma la extinción automática del contrato, debiendo valorarse previamente la posibilidad de adaptación o recolocación.",
+     "Obliga al empresario a mantener el contrato en todo caso, aunque no exista puesto compatible."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 48,
+    "enunciado": "De acuerdo con la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, ¿por qué órgano y con qué mayoría se refrendará el nombramiento del candidato propuesto a la Presidencia del Consejo de Transparencia y Buen Gobierno?",
+    "opciones": [
+     "Las Cortes Generales, por mayoría de tres quintos.",
+     "El Congreso de los Diputados, por mayoría absoluta.",
+     "El Senado, por mayoría de dos tercios.",
+     "Las Cortes Generales, por mayoría de dos tercios."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 49,
+    "enunciado": "Según el Reglamento (UE) 2016/679, del Parlamento y del Consejo, de 27 de abril, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento general de protección de datos), ¿cómo se llama el derecho del interesado a recibir los datos personales que le incumban, que haya facilitado a un responsable del tratamiento, en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento sin que lo impida el responsable al que se los hubiera facilitado?",
+    "opciones": [
+     "De acceso.",
+     "A la portabilidad de los datos.",
+     "A la limitación del tratamiento.",
+     "De supresión o \"de olvido\"."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 50,
+    "enunciado": "Según la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, las designaciones, nombramientos y ceses de los delegados de protección de datos, se comunicarán a la Agencia Española de Protección de Datos o, en su caso, a las autoridades autonómicas de protección de datos en el plazo de:",
+    "opciones": [
+     "Diez días.",
+     "Treinta días.",
+     "Un mes.",
+     "Quince días."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 51,
+    "enunciado": "¿Qué rango tiene la Delegación del Gobierno contra la Violencia de Género?",
+    "opciones": [
+     "De Dirección General.",
+     "De Secretaría General.",
+     "De Subdirección General.",
+     "De Secretaría de Estado."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 52,
+    "enunciado": "Según la Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI, ¿qué empresas deben tener un conjunto planificado de medidas y recursos para alcanzar su igualdad real y efectiva, con un protocolo de actuación para la atención del acoso o la violencia contra ellas?",
+    "opciones": [
+     "Las que tengan más de cuarenta personas trabajadoras.",
+     "Las que tengan más de treinta personas trabajadoras.",
+     "Las que tengan más de cien personas trabajadoras.",
+     "Las que tengan más de cincuenta personas trabajadoras."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 53,
+    "enunciado": "¿Qué periodo abarca el actual plan conjunto plurianual en materia de violencia contra las mujeres, aprobado por La Conferencia Sectorial de Igualdad el 3 de marzo de 2023?",
+    "opciones": [
+     "De 2023 a 2028.",
+     "De 2024 a 2027.",
+     "De 2023 a 2027.",
+     "De 2024 a 2028."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 54,
+    "enunciado": "Según el artículo 244 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, ¿durante cuánto tiempo responde el contratista por los daños y perjuicios derivados de la ruina de una obra debido a vicios ocultos, cuando esta se produce después de la finalización del plazo de garantía? Indique el plazo a contar desde la recepción de la obra:",
+    "opciones": [
+     "Quince años.",
+     "Diez años.",
+     "Cinco años.",
+     "No hay plazo delimitado, la responsabilidad es ilimitada."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 55,
+    "enunciado": "De acuerdo con el artículo 243 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, ¿de qué plazo dispone el órgano de contratación para aprobar la certificación final de las obras ejecutadas a partir de la recepción, teniendo en cuenta que el valor del contrato estimado ha sido de 25 millones de euros y las operaciones de liquidación y medición han sido consideradas especialmente complejas?",
+    "opciones": [
+     "Tres meses improrrogables.",
+     "Tres meses, que podrá ser ampliado, siempre que no supere en ningún caso los cinco meses.",
+     "Un mes ampliable en quince días más.",
+     "Dos meses, que podrá ser ampliado, siempre que no supere en ningún caso los tres meses en total."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 56,
+    "enunciado": "Indique el organismo que elabora los índices mensuales de los precios de los componentes básicos de costes incluidos en las fórmulas tipo de revisión de precios de los contratos, de acuerdo con el artículo 103 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público:",
+    "opciones": [
+     "El Instituto Nacional de Estadística.",
+     "Las Juntas de Contratación.",
+     "El Comité Superior de Precios de Contratos del Estado.",
+     "La Secretaría de Estado de Hacienda."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 57,
+    "enunciado": "Según el artículo 247 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, ¿cómo se denomina el estudio que debe realizar la Administración concedente antes de decidir construir y explotar unas obras en régimen de concesión?",
+    "opciones": [
+     "Estudio de compatibilidad.",
+     "Estudio de viabilidad.",
+     "Estudio de eficacia económica.",
+     "Estudio de legalidad."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 58,
+    "enunciado": "De acuerdo con el artículo tercero de la Ley de 16 de diciembre de 1954 sobre expropiación forzosa, ¿con quién se entenderán, en primer lugar, las actuaciones del expediente expropiatorio?",
+    "opciones": [
+     "Con cualquier persona que se encuentre en posesión del bien expropiado, independientemente de su titularidad.",
+     "Con el propietario de la cosa o titular del derecho objeto de la expropiación.",
+     "Con el Ayuntamiento del lugar donde se encuentre el bien expropiado.",
+     "Con el arrendatario del bien objeto de la expropiación, siempre que se halle inscrito en el registro de la propiedad."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 59,
+    "enunciado": "Según el artículo 100 del Real Decreto 1372/1986, de 13 de junio, que aprueba el Reglamento de Bienes de las Entidades Locales, ¿cuál es el plazo establecido para que los bienes comunales puedan perder su carácter si no han sido disfrutados como tales?",
+    "opciones": [
+     "Cinco años.",
+     "Diez años.",
+     "Quince años.",
+     "Veinte años."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 60,
+    "enunciado": "Según la Ley 23/1982, de 16 de junio, sobre el régimen jurídico del Patrimonio Nacional, ¿qué normativa se le aplica con carácter supletorio?",
+    "opciones": [
+     "Ley 33/2003, de 3 de noviembre, del Patrimonio de las Administraciones Públicas y normas de desarrollo.",
+     "Ley del Patrimonio del Estado (Decreto 1022/1964, de 15 de abril) y normas de desarrollo.",
+     "Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas y normas de desarrollo.",
+     "Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público y normas de desarrollo."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 61,
+    "enunciado": "¿Cuál de las siguientes afirmaciones sobre la anulación de actos o disposiciones administrativas es correcta, de conformidad con el artículo 32.1 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público?",
+    "opciones": [
+     "La anulación de actos administrativos otorga siempre derecho a la indemnización.",
+     "La anulación en vía administrativa o judicial presupone automáticamente el derecho a ser indemnizado.",
+     "La anulación de actos administrativos sólo implica indemnización cuando se ha causado un daño evaluable económicamente.",
+     "La anulación en vía administrativa o por el orden jurisdiccional contencioso administrativo no presupone, por sí misma, derecho a la indemnización."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 62,
+    "enunciado": "¿A qué principio se halla sometido el procedimiento, de acuerdo con el artículo 71 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas?",
+    "opciones": [
+     "Al de simplificación administrativa.",
+     "Al de celeridad.",
+     "Al de proporcionalidad.",
+     "Al de eficiencia."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 63,
+    "enunciado": "Según los artículos 25 y siguientes de la Ley 29/1998, de la Jurisdicción Contencioso Administrativa, el recurso contencioso-administrativo NO será admisible:",
+    "opciones": [
+     "En relación con los actos expresos y presuntos de la Administración Pública que pongan fin a la vía administrativa.",
+     "En relación con los actos que se produzcan en aplicación de disposiciones de carácter general, fundándose en que tales disposiciones no son conformes a Derecho.",
+     "En relación contra la inactividad de la Administración y contra sus actuaciones materiales que constituyan via de hecho, en los términos establecidos en esta Ley.",
+     "En relación con actos que sean reproducción de otros anteriores definitivos y firmes y los confirmatorios de actos consentidos por no haber sido recurridos en tiempo y forma."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 64,
+    "enunciado": "De acuerdo con el artículo 53 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, ¿qué derecho tienen los interesados con respecto a las autoridades y al personal de las mismas?",
+    "opciones": [
+     "A su cambio en los procedimientos.",
+     "A su identificación.",
+     "A la comunicación directa con ellos.",
+     "A recibir su informe escrito sobre el estado del procedimiento."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 65,
+    "enunciado": "De acuerdo con el artículo 153.c) de la Constitución Española de 1978, ¿quién controla la actividad de las Administraciones de las Comunidades Autónomas y sus normas reglamentarias?",
+    "opciones": [
+     "El Tribunal Constitucional.",
+     "El Gobierno.",
+     "El Ministerio con competencias en política territorial.",
+     "La jurisdicción contencioso-administrativa."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 66,
+    "enunciado": "¿Cuál de los siguientes destinos NO tiene carácter definitivo?",
+    "opciones": [
+     "El primer puesto de trabajo de los funcionarios de nuevo ingreso de la Administración General del Estado, de acuerdo con las peticiones de los interesados entre los puestos ofertados a los mismos, según el orden obtenido en el proceso selectivo, siempre que reúnan los requisitos objetivos determinados para cada puesto en las relaciones de puestos de trabajo.",
+     "El puesto de trabajo al que se acceda a través de la redistribución de efectivos.",
+     "El puesto de trabajo al que se acceda en comisión de servicios de carácter voluntario en caso de urgente e inaplazable necesidad, siempre que se reúnan los requisitos establecidos para su desempeño en la relación de puestos de trabajo.",
+     "El puesto cubierto al que accede una funcionaria víctima de violencia de género cuando cumpla los requisitos para esta modalidad de movilidad, y siempre que la funcionaria ocupara con tal carácter su puesto de origen."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 67,
+    "enunciado": "De acuerdo con el artículo 10 del texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado mediante Real Decreto Legislativo 5/2015, de 30 de octubre, ¿en cuál de las siguientes circunstancias se permite el nombramiento de personal funcionario interino?",
+    "opciones": [
+     "Existencia de plazas vacantes, cuando no sea posible su cobertura por funcionarios de carrera, por un máximo de un año.",
+     "Ejecución de programas de carácter temporal, que no podrán tener una duración superior a tres meses, ampliables hasta un mes más por las leyes de Función Pública que se dicten en desarrollo de este Estatuto.",
+     "Exceso o acumulación de tareas por plazo máximo de tres años, dentro de un periodo de cinco años.",
+     "Sustitución transitoria de los titulares, durante el tiempo estrictamente necesario."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 68,
+    "enunciado": "Conforme al texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado mediante Real Decreto Legislativo 5/2015, de 30 de octubre, ¿cuál de los siguientes es un derecho individual de los empleados públicos ejercido colectivamente?",
+    "opciones": [
+     "Derecho a la libre asociación profesional.",
+     "Derecho a la libertad sindical.",
+     "Derecho a participar en la consecución de los objetivos atribuidos a la unidad donde preste sus servicios y a ser informado por sus superiores de las tareas a desarrollar.",
+     "Derecho a la defensa jurídica y protección de la Administración Pública en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones o cargos públicos."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 69,
+    "enunciado": "De acuerdo con el texto Refundido de la Ley del Estatuto Básico del Empleado Público, aprobado mediante Real Decreto Legislativo 5/2015, de 30 de octubre, ¿qué funcionarios públicos tendrán permiso por el tiempo indispensable para la realización de exámenes prenatales y técnicas de preparación al parto?",
+    "opciones": [
+     "Todos los funcionarios y funcionarias públicas.",
+     "Todas las funcionarias públicas.",
+     "Solo las funcionarias públicas embarazadas, que pueda transferirse su ejercicio al otro progenitor, adoptante, guardador o acogedor.",
+     "Solo las funcionarias embarazadas y las personas funcionarias trans gestantes."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 70,
+    "enunciado": "Los procedimientos de selección de personal serán públicos:",
+    "opciones": [
+     "Cuando se trate de personal funcionario, de carrera o interino, o de personal laboral.",
+     "Cuando se trate de personal funcionario de carrera o personal laboral, y potestativamente cuando se trate de personal interino.",
+     "Cuando se trate de personal funcionario, pero no cuando se trate de personal laboral, ya que por convenio colectivo puede excluirse el requisito de la publicidad en la selección.",
+     "Cuando se trate de personal funcionario, de carrera o interino, de personal laboral o de personal eventual."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 71,
+    "enunciado": "La cobertura de carácter provisional en puestos de personal directivo público profesional en la Administración del Estado:",
+    "opciones": [
+     "Sólo es posible mientras se resuelve la convocatoria de libre designación, por una duración máxima de seis meses.",
+     "Sólo es posible por razones extraordinarias debidamente motivadas por necesidades del servicio.",
+     "Sólo es posible mientras se resuelve la convocatoria de libre designación, por una duración máxima de doce meses.",
+     "No cabe en ningún caso."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 72,
+    "enunciado": "De acuerdo con el Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo, las convocatorias para el acceso al empleo público:",
+    "opciones": [
+     "Deberán ejecutarse en el plazo máximo de tres años desde su publicación, y las respectivas fases de oposición en dos años, salvo causa justificada.",
+     "Deberán ejecutarse en el plazo máximo de tres años desde su publicación, y las respectivas fases de oposición en un año, salvo causa justificada.",
+     "Deberán ejecutarse en el plazo máximo de dos años desde su publicación, y las respectivas fases de oposición en esos dos años, salvo causa justificada.",
+     "Deberán ejecutarse en el plazo máximo de dos años desde su publicación, y las respectivas fases de oposición en un año, salvo causa justificada."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 73,
+    "enunciado": "De acuerdo con el artículo 58 del Real Decreto 364/1995, de 10 de marzo, por el que se aprueba el Reglamento General de Ingreso del Personal al servicio de la Administración general del Estado y de Provisión de Puestos de Trabajo y Promoción Profesional de los Funcionarios Civiles de la Administración general del Estado, los funcionarios cesados en un puesto de libre designación:",
+    "opciones": [
+     "Serán adscritos provisionalmente a un puesto de trabajo correspondiente a su Cuerpo o Escala no inferior en más de dos niveles al de su grado personal en el mismo municipio, excepto cuando se trate del cese de funcionarios destinados en el exterior, en tanto no obtengan otro con carácter definitivo, con efectos del día siguiente al de la fecha del cese.",
+     "Serán adscritos provisionalmente a un puesto de trabajo correspondiente a su Cuerpo o Escala de nivel igual o superior al de su grado personal en el mismo municipio, excepto cuando se trate del cese de funcionarios destinados en el exterior, en tanto no obtengan otro con carácter definitivo, con efectos del día siguiente al de la fecha del cese.",
+     "Serán adscritos provisionalmente a un puesto de trabajo correspondiente a su Cuerpo o Escala no inferior en más de dos niveles al de su grado personal en el mismo departamento ministerial, en tanto no obtengan otro con carácter definitivo, con efectos del día siguiente al de la fecha del cese.",
+     "Serán adscritos provisionalmente a un puesto de trabajo correspondiente a su Cuerpo o Escala no inferior en más de dos niveles al del puesto del que cesan, en tanto no obtengan otro con carácter definitivo, con efectos del día siguiente al de la fecha del cese."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 74,
+    "enunciado": "A efectos de consolidación de grado, el tiempo prestado en comisión de servicios:",
+    "opciones": [
+     "No será computable para consolidar el grado correspondiente al puesto desempeñado, en ningún caso.",
+     "No será computable para consolidar el grado correspondiente al puesto desempeñado, excepto cuando el puesto desempeñado en comisión de servicios fuera de más de dos niveles superior al correspondiente al grado en proceso de consolidación.",
+     "Será computable para consolidar el grado correspondiente al puesto desempeñado, siempre que se obtenga con carácter definitivo dicho puesto u otro de igual o superior nivel.",
+     "Será computable para consolidar el grado correspondiente al puesto desempeñado, aun cuando el puesto fuera de nivel inferior al correspondiente al grado en proceso de consolidación."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 75,
+    "enunciado": "De acuerdo con el artículo 108 del Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo, la oferta de empleo público incluirá:",
+    "opciones": [
+     "Un porcentaje no inferior al veinte por ciento de las plazas de acceso libre para promoción interna.",
+     "Un porcentaje no inferior al treinta por ciento de las plazas de acceso libre para promoción interna.",
+     "Un porcentaje no inferior al diez por ciento de las plazas de acceso libre para promoción interna.",
+     "Un porcentaje no inferior al cinco por ciento de las plazas de acceso libre para promoción interna."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 76,
+    "enunciado": "De acuerdo con el artículo 127 del Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo, el plazo máximo de presentación de solicitudes en los procedimientos de libre designación del personal directivo público será de:",
+    "opciones": [
+     "Diez días naturales desde la publicación de la convocatoria.",
+     "Quince días naturales desde la publicación de la convocatoria.",
+     "Veinte días naturales desde la publicación de la convocatoria.",
+     "Treinta días naturales desde la publicación de la convocatoria."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 77,
+    "enunciado": "¿Cuál de las siguientes NO es una situación administrativa del personal al servicio de las administraciones públicas?",
+    "opciones": [
+     "Excedencia.",
+     "Comisión de servicios.",
+     "Servicios especiales.",
+     "Servicio activo."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 78,
+    "enunciado": "De acuerdo con la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, será requisito necesario para autorizar la compatibilidad de actividades públicas el que la cantidad total percibida por ambos puestos o actividades no supere la remuneración prevista en los Presupuestos Generales del Estado para el cargo de Director General, ni supere la correspondiente al principal, estimada en régimen de dedicación ordinaria, incrementada en:",
+    "opciones": [
+     "Un 40 por 100, para los funcionarios del grupo A o personal de nivel equivalente.",
+     "Un 30 por 100, para los funcionarios del grupo A o personal de nivel equivalente.",
+     "Un 50 por 100, para los funcionarios del grupo A o personal de nivel equivalente.",
+     "Un 80 por 100, para los funcionarios del grupo A o personal de nivel equivalente."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 79,
+    "enunciado": "Según el Real Decreto 462/2002, de 24 de mayo, sobre indemnizaciones por razón del servicio, ¿cuál es la duración máxima de una comisión de servicios con derecho a indemnización?",
+    "opciones": [
+     "Toda comisión con derecho a indemnización, salvo casos excepcionales, no durará más de un mes en territorio nacional y de tres en el extranjero.",
+     "Toda comisión con derecho a indemnización, salvo casos excepcionales, no durará más de quince días en territorio nacional y de un mes en el extranjero.",
+     "Toda comisión con derecho a indemnización, salvo casos excepcionales, no durará más de tres meses en territorio nacional y de uno en el extranjero.",
+     "Toda comisión con derecho a indemnización, salvo casos excepcionales, no durará más de un mes, tanto en territorio nacional como en el extranjero."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 80,
+    "enunciado": "De acuerdo con el Real Decreto 462/2002, de 24 de mayo, sobre indemnizaciones por razón del servicio, en las comisiones cuya duración sea superior a veinticuatro horas:",
+    "opciones": [
+     "En el día de salida se podrán percibir gastos de manutención pero no gastos de alojamiento, salvo que la hora fijada para iniciar la comisión sea anterior a las diez horas, en que se percibirá el 100 por 100 de dichos gastos, porcentaje que se reducirá al 50 por 100 cuando dicha hora de salida sea posterior a las doce horas pero anterior a las dieciocho horas.",
+     "En el día de salida no se podrán percibir gastos de alojamiento ni de manutención, salvo que la hora fijada para concluir la comisión sea posterior a las catorce horas, en cuyo caso se percibirá, con carácter general, únicamente el 50 por 100 de los gastos de manutención.",
+     "En el día de salida se podrán percibir gastos de alojamiento pero no gastos de manutención, salvo que la hora fijada para iniciar la comisión sea anterior a las catorce horas, en que se percibirá el 100 por 100 de dichos gastos, porcentaje que se reducirá al 50 por 100 cuando dicha hora de salida sea posterior a las catorce horas pero anterior a las veintidós horas.",
+     "En los días intermedios entre los de salida y regreso se percibirán dietas al 75 por 100."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 81,
+    "enunciado": "¿Cuáles son los sistemas selectivos de personal laboral fijo?",
+    "opciones": [
+     "Concurso-oposición o concurso de valoración de méritos.",
+     "Concurso de valoración de méritos.",
+     "Oposición, concurso-oposición o concurso de valoración de méritos.",
+     "Concurso-oposición."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 82,
+    "enunciado": "NO está incluido en el ámbito de aplicación del IV Convenio colectivo único para el personal laboral de la Administración General del Estado, registrado y publicado mediante Resolución de 13 de mayo de 2019, de la Dirección General de Trabajo:",
+    "opciones": [
+     "El personal laboral que presta servicios en el Museo Nacional Centro de Arte Reina Sofía.",
+     "El personal laboral que presta servicios en la Agencia Española de Protección de Datos.",
+     "El personal laboral que presta servicios en el Consejo de Seguridad Nuclear.",
+     "El personal laboral que presta servicios en el exterior."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 83,
+    "enunciado": "¿Cuál es la duración del mandato de los miembros de las Juntas de Personal y de los Delegados de Personal?",
+    "opciones": [
+     "Cuatro años, con posibilidad de reelección.",
+     "Cuatro años, sin posibilidad de reelección.",
+     "Dos años, con posibilidad de reelección.",
+     "Dos años, sin posiblidad de reelección."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 84,
+    "enunciado": "¿Cuál de las siguientes materias está excluida de la obligatoriedad de negociación en su ámbito respectivo, en relación con las competencias de cada Administración Pública y con el alcance que legalmente proceda en cada caso?",
+    "opciones": [
+     "La aplicación del incremento de las retribuciones del personal al servicio de las Administraciones Públicas que se establezca en la Ley de Presupuestos Generales del Estado y de las comunidades autónomas.",
+     "La regulación del ejercicio de los derechos de los ciudadanos y de los usuarios de los servicios públicos, así como el procedimiento de formación de los actos y disposiciones administrativas.",
+     "Las normas que fijen los criterios y mecanismos generales en materia de evaluación del desempeño.",
+     "Los criterios generales sobre ofertas de empleo público."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 85,
+    "enunciado": "¿A través de qué norma se establece la estructura de los órganos de gobierno, administración y representación de la Mutualidad General de Funcionarios Civiles del Estado (MUFACE)?",
+    "opciones": [
+     "Real Decreto 35/1982.",
+     "Real Decreto 624/2014.",
+     "Real Decreto 462/2021.",
+     "Real Decreto 577/1997."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 86,
+    "enunciado": "¿Cuál de los siguientes NO tiene consideración de estado o situación determinante de incapacidad temporal en el régimen especial de la Seguridad Social de los funcionarios civiles del Estado?",
+    "opciones": [
+     "Permiso o licencia por parto, adopción o acogimiento, tanto preadoptivo como permanente o simple, y de paternidad por el nacimiento, acogimiento o adopción de un hijo.",
+     "Enfermedad.",
+     "Accidente.",
+     "Períodos de observación en caso de enfermedad profesional."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 87,
+    "enunciado": "De acuerdo con el texto refundido de la Ley de clases pasivas del Estado, aprobado mediante Real Decreto Legislativo 670/1987, de 30 de abril, ¿a cuál de los siguientes sujetos corresponde el reconocimiento de derechos pasivos y la concesión de las prestaciones de clases pasivas?",
+    "opciones": [
+     "A la Mutualidad General de Funcionarios Civiles del Estado (MUFACE).",
+     "Al Ministerio con competencia en materia de Hacienda.",
+     "A la Intervención General de la Administración del Estado (IGAE).",
+     "Al Instituto Nacional de la Seguridad Social (INSS)."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 88,
+    "enunciado": "De acuerdo con el artículo 113 del Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo, el acceso a plazas reservadas a personas con discapacidad intelectual se llevará a cabo mediante la convocatoria de pruebas selectivas específicas e independientes siempre que las personas con discapacidad intelectual:",
+    "opciones": [
+     "Tengan reconocido un grado de discapacidad igual o superior al treinta y tres por cien.",
+     "Tengan reconocido un grado de discapacidad igual o superior al cuarenta y dos por cien.",
+     "Tengan reconocido un grado de discapacidad igual o superior al cincuenta y uno por cien.",
+     "Tengan reconocido un grado de discapacidad igual o superior al sesenta por cien."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 89,
+    "enunciado": "¿Qué mayoría es necesaria en el Congreso de los Diputados para la aprobación de los Presupuestos Generales del Estado?",
+    "opciones": [
+     "Mayoría simple.",
+     "Mayoría absoluta.",
+     "Mayoría de dos tercios.",
+     "Mayoría de tres quintos."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 90,
+    "enunciado": "De conformidad con lo dispuesto en el artículo 2 de la Ley Orgánica 2/2012, de 27 de abril, de estabilidad presupuestaria y sostenibilidad financiera, ¿quién conforma el sector Administraciones Públicas?",
+    "opciones": [
+     "La Administración central, que comprende el Estado y los organismos de la administración central; las Comunidades Autónomas y las Corporaciones Locales.",
+     "La Administración central, que comprende el Estado; las Comunidades Autónomas y las Administraciones de Seguridad Social.",
+     "La Administración central, que comprende el Estado y los organismos de la administración central; las Corporaciones Locales y las Administraciones de Seguridad Social.",
+     "La Administración central, que comprende el Estado y los organismos de la administración central; las Comunidades Autónomas; las Corporaciones Locales y las Administraciones de Seguridad Social."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 91,
+    "enunciado": "En la clasificación por programas de gasto, ¿qué tienen por objeto los programas finalistas?",
+    "opciones": [
+     "La ejecución de una actividad que se perfecciona por su propia realización, sin que sea posible proceder a una cuantificación material de objetivos.",
+     "La asignación de objetivos cuantificables e indicadores de ejecución mensurables.",
+     "La administración de los recursos necesarios para la ejecución de actividades generales de ordenación, regulación y planificación.",
+     "El apoyo a un programa finalista."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 92,
+    "enunciado": "¿Qué principio presupuestario implica que los Presupuestos Generales del Estado deben incluir la totalidad de los ingresos y gastos del sector público estatal?",
+    "opciones": [
+     "Principio de especialidad.",
+     "Principio de anualidad.",
+     "Principio de universalidad.",
+     "Principio de transparencia."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 93,
+    "enunciado": "¿De qué plazo improrrogable dispone el Tribunal de Cuentas para emitir su informe sobre los anteproyectos de ley y los proyectos de disposiciones reglamentarias sobre su régimen jurídico o el ejercicio de sus funciones fiscalizadora y jurisdiccional, de conformidad con el artículo 22 de la Ley 15/2014, de 16 de septiembre, de racionalización del Sector Público y otras medidas de reforma administrativa?",
+    "opciones": [
+     "Diez días. Si en la orden de remisión se hiciere constar la urgencia del informe, el plazo será de cinco días.",
+     "Sesenta días. Si en la orden de remisión se hiciere constar la urgencia del informe, el plazo será de treinta días.",
+     "Dos meses. Si en la orden de remisión se hiciere constar la urgencia del informe, el plazo será de diez días.",
+     "Treinta días. Si en la orden de remisión se hiciere constar la urgencia del informe, el plazo será de quince días."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 94,
+    "enunciado": "En virtud del artículo 35 del Real Decreto 2188/1995, de 28 de diciembre, por el que se desarrolla el régimen del control interno ejercido por la Intervención General de la Administración del Estado, señale la respuesta correcta sobre las formas de ejercicio de su control financiero:",
+    "opciones": [
+     "Se ejercerá mediante auditorías u otras técnicas de control.",
+     "Únicamente se ejercerá mediante auditorías, que serán realizadas por la IGAE bajo el mandato del Tribunal de Cuentas.",
+     "Únicamente se ejercerá mediante auditorías externas.",
+     "El citado R.D. 2188/1995 no indica nada al respecto de auditorías. La IGAE podrá utilizar los medios que libremente decida, sin sujeción a otras normativas."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 95,
+    "enunciado": "Indique cómo se denominan los documentos utilizados en las operaciones de desglose de las aplicaciones presupuestarias, de acuerdo con la Orden de 1 de febrero de 1996 por la que se aprueban los documentos contables a utilizar por la Administración General del Estado:",
+    "opciones": [
+     "Documento de desglose.",
+     "Documento de información contable de aplicaciones presupuestarias.",
+     "No se utilizan documentos contables en esas operaciones.",
+     "Estos documentos carecen de denominación específica."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 96,
+    "enunciado": "Según la Ley 47/2003, de 26 de noviembre, General Presupuestaria, ¿cuál es el límite máximo de la cuantía global de los anticipos de caja fija imputables a los créditos del artículo 23 “indemnizaciones por razón del servicio” en cada ministerio?",
+    "opciones": [
+     "7% del total de créditos del capítulo 2.",
+     "10% del total de créditos del capítulo destinado a gastos corrientes en bienes y servicios.",
+     "14% del total de créditos del capítulo 2.",
+     "20% del total de créditos del capítulo destinado a gastos corrientes en bienes y servicios."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 97,
+    "enunciado": "De acuerdo con la Ley 47/2003, de 26 de noviembre, General Presupuestaria, ¿cuál de las siguientes fuentes NO constituye un ingreso público en el marco de los Presupuestos Generales del Estado?",
+    "opciones": [
+     "Impuestos directos.",
+     "Contribuciones de seguridad social.",
+     "Multas y sanciones administrativas.",
+     "Préstamos entre entidades privadas."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 98,
+    "enunciado": "¿Cómo se denominan las aportaciones de las administraciones públicas a los planes de pensiones de empleo de sus empleados públicos, de acuerdo con el Texto Refundido de la Ley del Estatuto Básico del Empleado Público, aprobado mediante Real Decreto Legislativo 5/2015, de 30 de octubre?",
+    "opciones": [
+     "Retribuciones básicas.",
+     "Retribuciones complementarias.",
+     "Indemnizaciones.",
+     "Retribuciones diferidas."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 99,
+    "enunciado": "De conformidad con el artículo 30 del texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado mediante Real Decreto Legislativo 5/2015, de 30 de octubre, señale la afirmación correcta sobre la deducción de retribuciones del personal incluido en su ámbito de aplicación:",
+    "opciones": [
+     "Sin perjuicio de la sanción disciplinaria que pueda corresponder, la parte de jornada no realizada dará lugar a la deducción proporcional de haberes, que no tendrá carácter sancionador.",
+     "La parte de jornada no realizada no lleva consigo una deducción proporcional de haberes; exclusivamente implica sanción disciplinaria.",
+     "Sin perjuicio de la sanción disciplinaria que pueda corresponder, la parte de jornada no realizada dará lugar a la deducción proporcional de haberes, que tendrá carácter sancionador.",
+     "La deducción de retribuciones a los empleados públicos está explícitamente prohibida por la Directiva de Ejecución (UE) 2024/3010 de la Comisión, de 29 de noviembre de 2024."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 100,
+    "enunciado": "Indique la afirmación correcta sobre la percepción de la indemnización por residencia en el territorio nacional de los funcionarios incluidos en el ámbito de aplicación de la Ley 30/1984, de 2 de agosto, de medidas para la reforma de la Función Pública, según el anexo XV de la Resolución de 25 de mayo de 2010, de la Secretaría de Estado de Hacienda y Presupuestos:",
+    "opciones": [
+     "La indemnización por residencia comprende catorce mensualidades, con repercusión en pagas extraordinarias.",
+     "La indemnización por residencia comprende once mensualidades. Se descuenta un mes por normativa de permisos, licencias y vacaciones.",
+     "La indemnización por residencia comprende doce mensualidades, sin repercusión en pagas extraordinarias.",
+     "La indemnización por residencia comprende catorce mensualidades, sin repercusión en pagas extraordinarias al prorratearse en las doce nóminas ordinarias anuales."
+    ],
+    "correcta": 2,
+    "anulada": false
+   }
+  ],
+  "reservas": [
+   {
+    "numero": 1,
+    "enunciado": "De acuerdo con el artículo 68 de la Ley Orgánica 4/2000, de 11 de enero, sobre derechos y libertades de los extranjeros en España y su integración social, indique el órgano a través del cual se asegurará la adecuada coordinación de las actuaciones que desarrollen las Administraciones Públicas en materia de inmigración:",
+    "opciones": [
+     "Comisión Laboral Tripartita de Inmigración.",
+     "El Foro para la Integración Social de los Inmigrantes.",
+     "Comisión bilateral de Cooperación en materia de Inmigración.",
+     "Conferencia Sectorial de Inmigración."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 2,
+    "enunciado": "De acuerdo con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, indique la respuesta correcta en relación con la Dirección Electrónica Habilitada única:",
+    "opciones": [
+     "En el supuesto de que se produzca una incidencia técnica que imposibilite su funcionamiento ordinario se deberán ampliar los plazos tanto vencidos como no vencidos para comparecer y acceder a las notificaciones emitidas.",
+     "La Dirección Electrónica Habilitada única se aloja en la sede electrónica del Portal de la Transparencia de la Administración General del Estado.",
+     "El acuse de la comparecencia a una notificación realizada a través de la Dirección Electrónica Habilitada única contendrá, como mínimo, la persona destinataria, la fecha y hora en la que se produjo la puesta a disposición y la fecha y hora del acceso a su contenido o del rechazo.",
+     "La Dirección Electrónica Habilitada única es el sistema de información para la notificación electrónica."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 3,
+    "enunciado": "Las cartas de servicios NO contendrán como compromisos de calidad:",
+    "opciones": [
+     "Niveles o estándares de calidad que se ofrecen.",
+     "Medidas que aseguren la igualdad de género.",
+     "Estudios de análisis de la demanda.",
+     "Indicadores utilizados para la evaluación de la calidad."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 4,
+    "enunciado": "¿Qué ocurre con las plazas del cupo de reserva para personas con discapacidad que no se cubren?",
+    "opciones": [
+     "Si las plazas reservadas y que han sido cubiertas por las personas con discapacidad no alcanzaran la tasa del tres por ciento de las plazas convocadas, las plazas no cubiertas se acumularán al cupo del cinco por ciento de la oferta siguiente, con un límite máximo del 10 por ciento.",
+     "Si las plazas reservadas y que han sido cubiertas por las personas con discapacidad no alcanzaran la tasa del cincuenta por ciento de las plazas convocadas, las plazas no cubiertas se acumularán al cupo del diez por ciento de la oferta siguiente, con un límite máximo del 10 por ciento.",
+     "Si las plazas reservadas y que han sido cubiertas por las personas con discapacidad no alcanzaran la tasa del tres por ciento de las plazas convocadas, las plazas no cubiertas no serán acumulables a la oferte siguiente.",
+     "Si las plazas reservadas y que han sido cubiertas por las personas con discapacidad no alcanzaran la tasa del cinco por ciento de las plazas convocadas, las plazas no cubiertas se acumularán al cupo del diez por ciento de la oferta siguiente, con un límite máximo del 50 por ciento."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 5,
+    "enunciado": "Según lo dispuesto en la Ley Orgánica 6/1985, del Poder Judicial, respecto del tiempo hábil para las actuaciones judiciales, contempla que:",
+    "opciones": [
+     "Serán inhábiles los días del mes de julio y agosto para todas las actuaciones judiciales, excepto las que se declaren urgentes por las leyes procesales.",
+     "Son horas hábiles desde las siete de la mañana a las siete de la tarde, salvo que la ley disponga lo contrario.",
+     "Los plazos procesales se computarán con arreglo a lo dispuesto en el Código Civil. En los señalados por días quedarán incluidos los inhábiles.",
+     "Serán inhábiles todos los días desde el 24 de diciembre hasta el 6 de enero del año siguiente, ambos inclusive, para todas las actuaciones judiciales, excepto las que se declaren urgentes por las leyes procesales."
+    ],
+    "correcta": 3,
+    "anulada": false
+   }
+  ]
+ }
+]

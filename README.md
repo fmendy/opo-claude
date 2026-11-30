@@ -55,11 +55,12 @@ cargan, si faltan:
 
 - Cinco oposiciones de la Administración General del Estado (Auxiliar C2, Administrativo C1, Gestión A2, Técnicos
   Auxiliares de Informática C1 y Gestión de Sistemas e Informática A2) con su temario oficial (224 temas, con la
-  redacción del programa de 2026) y tres convocatorias cada una: la de 2025 (BOE-A-2025-26262, con las plantillas
-  definitivas, los aprobados y las puntuaciones mínimas publicados) y las de ingreso libre y promoción interna de 2026
-  (BOE-A-2026-24839), cada una con su temario; el Administrativo tiene además la de promoción interna de 2025.
-  Exámenes del INAP con la plantilla definitiva: los del 23 de mayo de 2026 (Auxiliar y Administrativo, modelo A, y la
-  promoción interna del Administrativo) y el llamamiento extraordinario del Administrativo del 24 de julio de 2026.
+  redacción del programa de 2026) y cuatro convocatorias cada una: las de ingreso libre y promoción interna de 2025
+  (BOE-A-2025-26262, con las plantillas definitivas, los aprobados y las puntuaciones mínimas publicados) y las de
+  2026 (BOE-A-2026-24839), cada una con su temario; las de promoción interna muestran además su programa oficial tal
+  como se publica. Trece ejercicios del INAP con la plantilla definitiva, celebrados el 23 de mayo de 2026 (ingreso
+  libre y promoción interna de los cinco cuerpos; de Gestión y GSI, el primer ejercicio) y en el llamamiento
+  extraordinario del 24 de julio de 2026 (Administrativo, TAI y Gestión).
 - El **Cuerpo Técnico de Hacienda** (A2) con su programa completo (87 temas en cuatro bloques), la convocatoria de la
   AEAT de 2025 (BOE-A-2025-27149: 446 plazas de acceso libre) y los dos primeros ejercicios de 11 de abril de 2026,
   con la plantilla definitiva: turno libre (96 preguntas válidas) y promoción interna, acceso R (98).
@@ -262,6 +263,9 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 | Temario al cambiar el programa | — | Los temas nuevos del programa de 2026 se añaden al final del temario base y cada convocatoria lleva su orden oficial; los que desaparecen siguen en el base y en la convocatoria de 2025 | Las preguntas cuelgan de los temas por posición; reordenar el temario las movería de tema |
 | Temario de promoción interna | programa propio | La convocatoria de promoción interna reúne los temas del temario base que cubren los epígrafes de su programa (se indica en sus datos) | Así se practica con las preguntas del temario base; crear temas aparte los dejaría sin preguntas |
 | Reglas de una plantilla aleatoria | — | Hasta 30 (antes 20) | Una regla por tema permite sortear el programa de promoción interna del Administrativo (22 temas) |
+| Programa oficial de una convocatoria | temario numerado | Además de `convocatoria_tema` (temas del temario base), `convocatoria_programa` (V28) guarda el programa tal como se publica (bloque, número y título); la ficha lo muestra plegado. Lo carga el paquete (`programa` de cada convocatoria); el editor de convocatorias no lo toca (`programa` ausente en el PUT = se conserva) | En promoción interna un tema del programa abarca varios del temario base y al revés: no cabe en una fila por tema |
+| Etiquetas en preguntas de HTML o XML | sin HTML en los textos | Los ejercicios oficiales de informática citan etiquetas («<div>»): el generador inserta tras cada «<» un separador invisible (U+2060), el PDF lo quita y la regla de `TextoSeguro` no cambia | Conservar el texto oficial sin abrir una excepción a la regla de seguridad |
+| Tema de las preguntas de los ejercicios oficiales | — | En el Administrativo, por reglas revisadas a mano; en Auxiliar (promoción interna), TAI, Gestión y GSI, automático (`construir_examenes_inap.py`: parecido con el epígrafe y con las preguntas que ya tienen ese tema; acierta el tema exacto en torno al 60 %) | Revisar a mano unas 900 preguntas no compensaba; el tema solo afecta a estadísticas y prácticas por tema |
 | Puntuación de un examen oficial | por examen | Por examen y, opcionalmente, por sección (`examen_oficial_supuesto.puntos_*`, V27); la nota es la suma de la de cada sección | En la promoción interna del Administrativo cada pregunta del supuesto vale 3 y cada una del cuestionario 1. La sección se lee al corregir (el intento copia solo la puntuación del examen) |
 | Preguntas de los Tratados de la UE | fundamento con norma del BOE | Sin norma enlazada: la cita literal del artículo (versión consolidada del DOUE C 202 de 7 de junio de 2016, verificada) va en la explicación | Los Tratados no tienen identificador del BOE y la norma lo exige |
 | Contenido inicial | — | Oposiciones, temarios, convocatorias, normas, categorías, preguntas, exámenes oficiales y plantillas cargados por `DatosDemostracion` desde un JSON idempotente. Además de las oposiciones del INAP, el Cuerpo Técnico de Hacienda: programa del BOE-A-2025-27149, 756 preguntas propias redactadas a partir del material oficial de apoyo de la AEAT (con permiso de uso) y verificadas contra el texto consolidado vigente de cada norma, y los primeros ejercicios de 2026 (turno libre y promoción interna) sin las preguntas anuladas. Las preguntas de Economía no citan norma: llevan una explicación. Se puede cargar en producción con `OPO_DATOS_DEMO=true`, que ya no crea los usuarios de prueba | Que los usuarios tengan material para estudiar desde el primer día |
@@ -272,10 +276,10 @@ tras cambiar la API, ejecuta `./mvnw test` y luego `npm run api:generar`. La CI 
 
 **Resumen:** las seis fases del plan (0–5) y las mejoras del portal están terminadas, fusionadas en `main` y
 publicadas en GitHub (versión 0.6.0), junto con los paquetes de contenido (claves estables, importación con vista
-previa y exportación). En la rama `convocatoria-2026`: la convocatoria de 2026 del INAP (BOE-A-2026-24839) para los
+previa y exportación), y también la convocatoria de 2026 del INAP (BOE-A-2026-24839) para los
 cinco cuerpos, con ingreso libre y promoción interna, la puesta al día de las de 2025, 2 350 preguntas nuevas del Cuerpo
 General Administrativo, su llamamiento extraordinario y su ejercicio de promoción interna de 2025, y nueve
-plantillas nuevas (entre ellas, simulacros de promoción interna de 2026 del Auxiliar y del Administrativo). La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
+plantillas nuevas (entre ellas, simulacros de promoción interna de 2026 del Auxiliar y del Administrativo), la puntuación por sección y `construir.py`. En la rama `examenes-inap-2025`: las convocatorias de promoción interna de 2025 de los demás cuerpos, nueve ejercicios oficiales más del INAP (TAI, Gestión, GSI y la promoción interna de Auxiliar) y el programa oficial de cada convocatoria de promoción interna en la ficha. La integración continua (`.github/workflows/ci.yml`) compila y ejecuta las
 pruebas del backend con MySQL real (cobertura mínima del 80 % en servicios), las del frontend y las de extremo a
 extremo con Playwright sobre la pila de Docker, y construye las imágenes.
 

@@ -124,11 +124,16 @@ tasas y estructura de cada proceso están en el diccionario `CUERPOS` del script
 `fuentes/inap2025_programas.json`, del BOE-A-2025-26262) y las plantillas de simulacro de promoción interna de 2026 del
 Auxiliar y del Administrativo, con una regla por tema de su temario.
 
-Orden de ejecución: `construir_cth.py` (CTH y plantillas), `construir_inap.py` y `construir_advo.py` (preguntas del
-Administrativo y sus ejercicios oficiales). Con las mismas entradas, la secuencia da siempre el mismo fichero.
+`construir_inap.py` añade también las convocatorias de promoción interna de 2025 de los demás cuerpos (anexos II,
+VI, VIII y X) y, en las de promoción interna, el `programa` oficial tal como se publica (bloque, número y título), que
+la ficha muestra aparte del temario base.
+
+Orden de ejecución: `construir_cth.py` (CTH y plantillas), `construir_inap.py`, `construir_advo.py` (preguntas del
+Administrativo y sus ejercicios oficiales) y `construir_examenes_inap.py` (ejercicios de 2025 de los demás cuerpos).
+Con las mismas entradas, la secuencia da siempre el mismo fichero.
 
 **Lo normal es no llamarlos a mano, sino con `python construir.py`**: verifica las preguntas del CTH y del
-Administrativo (y para si hay errores), ejecuta los tres constructores en orden y hace una segunda pasada para
+Administrativo (y para si hay errores), ejecuta los cuatro constructores en orden y hace una segunda pasada para
 comprobar que el fichero no cambia (si cambia, algún constructor arrastra datos de la ejecución anterior). Con
 `--desde-git` parte del JSON del último commit, lo que descarta lo generado después, pero también cualquier edición a
 mano del JSON que no esté en un commit.
@@ -148,3 +153,20 @@ parte van al banco, el tema de cada pregunta lo asignan unas reglas (con correcc
 pregunta que ya está en el fichero (por ejemplo, un supuesto repetido en otro ejercicio) se reutiliza con sus temas.
 Fuentes: `advo25_extraordinario.json` (llamamiento extraordinario del 24/07/2026) y `advo25_pi.json` (promoción
 interna, 23/05/2026).
+
+El extractor admite cuestionarios de una sola parte sin encabezado, opciones a dos columnas en cualquier orden y
+plantillas a dos columnas con cualquier separación (comprueba que la numeración de cada parte sea correlativa). Las
+plantillas del ejercicio de TAI de ingreso libre y de su llamamiento extraordinario son imágenes sin texto: están
+transcritas a mano en `fuentes/tai25_libre_plantilla.txt` y `fuentes/tai25_libre_extraordinario_plantilla.txt`, que
+el extractor acepta en lugar del PDF.
+
+`construir_examenes_inap.py` (lista `EXAMENES`) convierte las fuentes de 2025 de los demás cuerpos en exámenes de su
+convocatoria de 2025: `tai25_libre.json`, `tai25_libre_extraordinario.json`, `tai25_pi.json`, `gace25_libre.json`,
+`gace25_libre_extraordinario.json`, `gace25_pi.json`, `gsi25_libre.json`, `gsi25_pi.json` y `aux25_pi.json` (de
+Gestión y GSI, solo el primer ejercicio, de test). Las anuladas se sustituyen por las de reserva como en el
+Administrativo. El tema de cada pregunta es automático: el más parecido entre los de su convocatoria, comparando
+raíces de palabras con su epígrafe y con las preguntas del fichero que ya tienen ese tema (medido contra el banco,
+acierta el tema exacto en torno al 60 % de las veces; no está revisado a mano). En el de promoción interna de
+Auxiliar, las preguntas 21 a 40 se refieren a capturas de Word, Excel, Access y Outlook que solo están en el PDF:
+van en bloques cuyo enunciado remite al cuestionario oficial y son solo de examen. Las etiquetas de las preguntas de
+HTML y XML llevan un separador invisible (U+2060) tras «<», para que la aplicación no las tome por HTML.

@@ -49,11 +49,13 @@ public final class ConvocatoriaDtos {
 	 * @param promocionInterna   si es de promoción interna
 	 * @param enlaces            enlaces de interés
 	 * @param datos              datos de interés
+	 * @param programa           programa oficial tema a tema, tal como se publica (vacío si no se ha cargado)
 	 * @param version            versión para concurrencia optimista
 	 */
 	public record ConvocatoriaDto(Long id, Long oposicionId, String oposicionTitulo, String titulo,
 			LocalDate fechaConvocatoria, String enlaceBoe, Integer plazasConvocadas, Integer plazasDiscapacidad,
-			boolean promocionInterna, List<EnlaceDto> enlaces, List<DatoDto> datos, Long version) {
+			boolean promocionInterna, List<EnlaceDto> enlaces, List<DatoDto> datos, List<PuntoPrograma> programa,
+			Long version) {
 	}
 
 	/**
@@ -85,6 +87,7 @@ public final class ConvocatoriaDtos {
 	 * @param promocionInterna   si es de promoción interna (por defecto no)
 	 * @param enlaces            enlaces de interés
 	 * @param datos              datos de interés
+	 * @param programa           programa oficial; si falta ({@code null}) se deja el que tenga
 	 * @param version            versión leída (obligatoria al modificar)
 	 */
 	public record ConvocatoriaPeticion(
@@ -97,6 +100,7 @@ public final class ConvocatoriaDtos {
 			Boolean promocionInterna,
 			@Size(max = 30) List<@Valid EnlacePeticion> enlaces,
 			@Size(max = 30) List<@Valid DatoPeticion> datos,
+			@Size(max = 200) List<@Valid PuntoPrograma> programa,
 			Long version) {
 	}
 
@@ -116,5 +120,16 @@ public final class ConvocatoriaDtos {
 	 * @param valor valor
 	 */
 	public record DatoPeticion(@NotBlank String tipo, @NotNull @NotBlank @Size(max = 5000) String valor) {
+	}
+
+	/**
+	 * Tema del programa oficial de una convocatoria (entrada y salida).
+	 *
+	 * @param bloque bloque o parte del programa (opcional)
+	 * @param numero número del tema en el programa
+	 * @param titulo título oficial del tema
+	 */
+	public record PuntoPrograma(@Size(max = 300) String bloque, @NotBlank @Size(max = 20) String numero,
+			@NotBlank @Size(max = 5000) String titulo) {
 	}
 }

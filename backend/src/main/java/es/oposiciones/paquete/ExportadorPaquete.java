@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
+import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.paquete.FormatoPaquete.Categoria;
 import es.oposiciones.paquete.FormatoPaquete.Convocatoria;
 import es.oposiciones.paquete.FormatoPaquete.Examen;
@@ -260,13 +261,16 @@ class ExportadorPaquete {
 				SELECT t.codigo, d.valor FROM convocatoria_dato d JOIN cat_tipo_dato_convocatoria t ON t.id = d.tipo_dato_id
 				 WHERE d.convocatoria_id = ? ORDER BY d.orden, d.id""").param(id)
 				.query((rs, n) -> new DatoPeticion(rs.getString(1), rs.getString(2))).list();
+		List<PuntoPrograma> programa = jdbc.sql("""
+				SELECT bloque, numero, titulo FROM convocatoria_programa WHERE convocatoria_id = ? ORDER BY orden, id""")
+				.param(id).query((rs, n) -> new PuntoPrograma(rs.getString(1), rs.getString(2), rs.getString(3))).list();
 		return jdbc.sql("""
 				SELECT titulo, fecha_convocatoria, enlace_boe, plazas_convocadas, plazas_discapacidad, promocion_interna
 				  FROM convocatoria WHERE id = ?""").param(id)
 				.query((rs, n) -> new Convocatoria(rs.getString(1),
 						rs.getDate(2) == null ? null : rs.getDate(2).toLocalDate(), rs.getString(3),
 						(Integer) rs.getObject(4), (Integer) rs.getObject(5), rs.getBoolean(6) ? Boolean.TRUE : null,
-						enlaces, datos, completo ? null : indices)).single();
+						enlaces, datos, completo ? null : indices, programa.isEmpty() ? null : programa)).single();
 	}
 
 	/** Datos de cada pregunta (versión actual, opciones, fundamentos, categorías y temas). */

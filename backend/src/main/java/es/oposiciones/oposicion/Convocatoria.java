@@ -24,7 +24,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Convocatoria de una oposición. Sus enlaces y datos de interés forman parte de ella y se
+ * Convocatoria de una oposición. Sus enlaces, datos de interés y programa oficial forman parte de ella y se
  * sustituyen completos al editarla; el temario numerado se gestiona en el módulo
  * {@code contenido} ({@code convocatoria_tema}).
  */
@@ -68,6 +68,10 @@ public class Convocatoria extends EntidadBorrable {
 	@OrderBy("orden ASC, id ASC")
 	@OneToMany(mappedBy = "convocatoria", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<ConvocatoriaDato> datos = new ArrayList<>();
+
+	@OrderBy("orden ASC, id ASC")
+	@OneToMany(mappedBy = "convocatoria", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<ConvocatoriaPrograma> programa = new ArrayList<>();
 
 	/**
 	 * @param oposicion oposición convocada

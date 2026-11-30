@@ -37,6 +37,7 @@ import es.oposiciones.examen.ServicioExamenOficial;
 import es.oposiciones.examen.ServicioPlantilla;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaDto;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaPeticion;
+import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.oposicion.OposicionPeticion;
 import es.oposiciones.oposicion.ServicioConvocatoria;
 import es.oposiciones.oposicion.ServicioOposicion;
@@ -356,7 +357,9 @@ public class CargadorPaquete {
 				|| !actual.enlaces().stream().map(e -> List.of(e.titulo(), e.url(), e.tipo())).toList()
 						.equals(lista(c.enlaces()).stream().map(e -> List.of(e.titulo().strip(), e.url().strip(), e.tipo())).toList())
 				|| !actual.datos().stream().map(d -> List.of(d.tipo(), d.valor())).toList()
-						.equals(lista(c.datos()).stream().map(d -> List.of(d.tipo(), d.valor().strip())).toList());
+						.equals(lista(c.datos()).stream().map(d -> List.of(d.tipo(), d.valor().strip())).toList())
+				|| !actual.programa().equals(lista(c.programa()).stream()
+						.map(t -> new PuntoPrograma(Textos.limpiar(t.bloque()), t.numero().strip(), t.titulo().strip())).toList());
 	}
 
 	/**
@@ -413,7 +416,7 @@ public class CargadorPaquete {
 				return;
 			}
 			long conv = convocatorias.crear(new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(),
-					c.plazas(), c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), null)).id();
+					c.plazas(), c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), lista(c.programa()), null)).id();
 			temas.fijarTemarioConvocatoria(conv, numerados);
 			recuento.creados++;
 			guardarClave(CONVOCATORIA, clave, conv, huella);
@@ -427,7 +430,7 @@ public class CargadorPaquete {
 		boolean cambia = datosDistintos(actual, c);
 		if (cambia) {
 			convocatorias.modificar(conv, new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(), c.plazas(),
-					c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), actual.version()));
+					c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), lista(c.programa()), actual.version()));
 		}
 		if (temarioDistinto(conv, indices)) {
 			temas.fijarTemarioConvocatoria(conv, numerados);

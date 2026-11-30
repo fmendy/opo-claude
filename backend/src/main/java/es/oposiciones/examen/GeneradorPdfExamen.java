@@ -408,7 +408,8 @@ final class GeneradorPdfExamen {
 		if (s == null) {
 			return "";
 		}
-		String limpio = s.replace("**", "").replace("__", "").replace("`", "").replace('−', '-');
+		// U+2060 (separador invisible) evita que «<div>» en una pregunta de HTML se tome por una etiqueta
+		String limpio = s.replace("**", "").replace("__", "").replace("`", "").replace('−', '-').replace("\u2060", "");
 		CharsetEncoder cp1252 = Charset.forName("windows-1252").newEncoder();
 		StringBuilder r = new StringBuilder(limpio.length());
 		limpio.codePoints().forEach(cp -> {
