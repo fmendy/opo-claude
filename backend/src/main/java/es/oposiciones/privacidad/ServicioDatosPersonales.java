@@ -70,6 +70,8 @@ public class ServicioDatosPersonales {
 				  FROM plan_estudio p JOIN convocatoria c ON c.id = p.convocatoria_id
 				  JOIN plan_estudio_tema e ON e.plan_id = p.id JOIN tema t ON t.id = e.tema_id
 				 WHERE p.usuario_id = :usuario ORDER BY p.id, e.semana, e.orden""");
+		APARTADOS.put("avisos", """
+				SELECT plazos, plan_semanal, fecha_modificacion FROM preferencia_aviso WHERE usuario_id = :usuario""");
 		APARTADOS.put("medallas", """
 				SELECT m.codigo, mu.fecha_obtencion FROM medalla_usuario mu JOIN cat_medalla m ON m.id = mu.medalla_id
 				 WHERE mu.usuario_id = :usuario ORDER BY mu.fecha_obtencion""");
@@ -144,23 +146,71 @@ public class ServicioDatosPersonales {
 	public byte[] csv() {
 		ByteArrayOutputStream salida = new ByteArrayOutputStream();
 		try (ZipOutputStream zip = new ZipOutputStream(salida, StandardCharsets.UTF_8)) {
-			for (var apartado : datos().entrySet()) {
-				zip.putNextEntry(new ZipEntry(apartado.getKey() + ".csv"));
-				zip.write(new byte[] { (byte) 0xEF, (byte) 0xBB, (byte) 0xBF });
-				OutputStreamWriter escritor = new OutputStreamWriter(zip, StandardCharsets.UTF_8);
-				List<String> columnas = columnas(apartado.getKey(), apartado.getValue());
-				CSVPrinter csv = new CSVPrinter(escritor, CSVFormat.DEFAULT.builder().setDelimiter(';')
-						.setHeader(columnas.toArray(String[]::new)).get());
-				for (Map<String, Object> fila : apartado.getValue()) {
-					csv.printRecord(columnas.stream().map(fila::get).toList());
-				}
-				csv.flush();
-				zip.closeEntry();
-			}
+			escribirCsv(zip, datos());
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
 		return salida.toByteArray();
+	}
+
+	/**
+	 * Los datos (en JSON o en un CSV por apartado) y, junto a ellos, {@code index.html}: una página que
+	 * se abre sin conexión y los muestra por apartados, con buscador. La página lleva los datos dentro
+	 * (un navegador no deja que un fichero local lea otro), escapados para que ningún texto del usuario
+	 * pueda cerrar el bloque en que van, y los pinta siempre como texto.
+	 *
+	 * @param csv si los datos van en CSV (si no, en JSON)
+	 * @return ZIP con los datos y el visor
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public byte[] conVisor(boolean csv) {
+		Map<String, List<Map<String, Object>>> datos = datos();
+		ByteArrayOutputStream salida = new ByteArrayOutputStream();
+		try (ZipOutputStream zip = new ZipOutputStream(salida, StandardCharsets.UTF_8)) {
+			if (csv) {
+				escribirCsv(zip, datos);
+			} else {
+				zip.putNextEntry(new ZipEntry("mis-datos.json"));
+				zip.write(json.rebuild().enable(SerializationFeature.INDENT_OUTPUT).build().writeValueAsBytes(datos));
+				zip.closeEntry();
+			}
+			zip.putNextEntry(new ZipEntry("index.html"));
+			zip.write(visor(datos).getBytes(StandardCharsets.UTF_8));
+			zip.closeEntry();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		return salida.toByteArray();
+	}
+
+	/** Página del visor con los datos incrustados. */
+	String visor(Map<String, List<Map<String, Object>>> datos) {
+		String plantilla;
+		try (var entrada = new org.springframework.core.io.ClassPathResource("privacidad/visor-datos.html").getInputStream()) {
+			plantilla = new String(entrada.readAllBytes(), StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		// «<» escapado: ningún texto puede cerrar el <script> que contiene los datos
+		String incrustado = json.writeValueAsString(datos).replace("<", "\\u003c");
+		return plantilla.replace("/*DATOS*/", incrustado);
+	}
+
+	private void escribirCsv(ZipOutputStream zip, Map<String, List<Map<String, Object>>> datos) throws IOException {
+		for (var apartado : datos.entrySet()) {
+			zip.putNextEntry(new ZipEntry(apartado.getKey() + ".csv"));
+			zip.write(new byte[] { (byte) 0xEF, (byte) 0xBB, (byte) 0xBF });
+			OutputStreamWriter escritor = new OutputStreamWriter(zip, StandardCharsets.UTF_8);
+			List<String> columnas = columnas(apartado.getKey(), apartado.getValue());
+			CSVPrinter csv = new CSVPrinter(escritor, CSVFormat.DEFAULT.builder().setDelimiter(';')
+					.setHeader(columnas.toArray(String[]::new)).get());
+			for (Map<String, Object> fila : apartado.getValue()) {
+				csv.printRecord(columnas.stream().map(fila::get).toList());
+			}
+			csv.flush();
+			zip.closeEntry();
+		}
 	}
 
 	/** Columnas del apartado: las de la primera fila o, si está vacío, las que devuelve la consulta. */

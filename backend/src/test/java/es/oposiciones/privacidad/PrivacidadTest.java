@@ -34,6 +34,9 @@ import es.oposiciones.catalogo.CodigoRol;
  */
 class PrivacidadTest extends PruebaIntegracion {
 
+	@org.springframework.beans.factory.annotation.Autowired
+	private ServicioDatosPersonales datosPersonales;
+
 	@Autowired
 	private JdbcClient jdbc;
 
@@ -91,7 +94,31 @@ class PrivacidadTest extends PruebaIntegracion {
 		}
 		assertThat(ficheros).contains("cuenta.csv", "respuestas.csv", "marcadores.csv", "grupos.csv");
 		assertThat(respuestas).contains("pregunta_id").contains(String.valueOf(pregunta));
+		// Con visor: ZIP con los datos y una página que los muestra sin conexión
+		for (String formato : List.of("JSON", "CSV")) {
+			byte[] conVisor = mvc.perform(get("/api/v1/cuenta/exportacion").param("formato", formato).param("visor", "true")
+					.header(HttpHeaders.AUTHORIZATION, ana.bearer())).andExpect(status().isOk())
+					.andExpect(header().string(HttpHeaders.CONTENT_DISPOSITION, org.hamcrest.Matchers.containsString(".zip")))
+					.andReturn().getResponse().getContentAsByteArray();
+			java.util.Map<String, String> entradas = new java.util.LinkedHashMap<>();
+			try (ZipInputStream entrada = new ZipInputStream(new ByteArrayInputStream(conVisor))) {
+				for (ZipEntry e = entrada.getNextEntry(); e != null; e = entrada.getNextEntry()) {
+					entradas.put(e.getName(), new String(entrada.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+				}
+			}
+			assertThat(entradas).containsKey("index.html").containsKey(formato.equals("JSON") ? "mis-datos.json" : "respuestas.csv");
+			assertThat(entradas.get("index.html")).contains("rgpd-exp-" + s).doesNotContain("/*DATOS*/");
+		}
 		mvc.perform(get("/api/v1/cuenta/exportacion")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void el_visor_no_deja_que_un_texto_cierre_el_bloque_de_datos() {
+		String html = datosPersonales.visor(java.util.Map.of("notas",
+				List.of(java.util.Map.of("texto", "</script><img src=x onerror=alert(1)>"))));
+		String escapado = "\\" + "u003c"; // la secuencia escapada, no el carácter
+		assertThat(html).doesNotContain("</script><img").contains(escapado + "/script>" + escapado + "img");
+		assertThat(html.indexOf("</script>")).isGreaterThan(html.indexOf(escapado + "img"));
 	}
 
 	@Test

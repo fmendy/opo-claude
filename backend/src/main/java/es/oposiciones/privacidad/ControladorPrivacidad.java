@@ -48,17 +48,20 @@ public class ControladorPrivacidad {
 
 	/**
 	 * @param formato JSON (por defecto) o CSV (ZIP con un fichero por apartado)
+	 * @param visor   si se añade {@code index.html}, que muestra los datos de forma legible (siempre ZIP)
 	 * @return fichero descargable con todos mis datos
 	 */
 	@GetMapping("/exportacion")
-	@Operation(operationId = "exportarMisDatos", summary = "Descarga todos mis datos (JSON o ZIP de CSV)")
-	public ResponseEntity<byte[]> exportar(@RequestParam(defaultValue = "JSON") String formato) {
+	@Operation(operationId = "exportarMisDatos", summary = "Descarga todos mis datos (JSON o ZIP de CSV, con visor si se pide)")
+	public ResponseEntity<byte[]> exportar(@RequestParam(defaultValue = "JSON") String formato,
+			@RequestParam(defaultValue = "false") boolean visor) {
 		boolean csv = "CSV".equalsIgnoreCase(formato);
-		String nombre = "mis-datos-" + LocalDate.now() + (csv ? ".zip" : ".json");
+		boolean zip = csv || visor;
+		String nombre = "mis-datos-" + LocalDate.now() + (zip ? ".zip" : ".json");
 		return ResponseEntity.ok()
 				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(nombre).build().toString())
-				.contentType(csv ? MediaType.parseMediaType("application/zip") : MediaType.APPLICATION_JSON)
-				.body(csv ? datos.csv() : datos.json());
+				.contentType(zip ? MediaType.parseMediaType("application/zip") : MediaType.APPLICATION_JSON)
+				.body(visor ? datos.conVisor(csv) : csv ? datos.csv() : datos.json());
 	}
 
 	/**
