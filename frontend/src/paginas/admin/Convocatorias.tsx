@@ -106,6 +106,8 @@ function EditorConvocatoria({
   const [plazas, setPlazas] = useState(convocatoria?.plazasConvocadas?.toString() ?? '')
   const [discapacidad, setDiscapacidad] = useState(convocatoria?.plazasDiscapacidad?.toString() ?? '')
   const [promocion, setPromocion] = useState(convocatoria?.promocionInterna ?? false)
+  const [inicioSolicitud, setInicioSolicitud] = useState(convocatoria?.inicioSolicitud ?? '')
+  const [finSolicitud, setFinSolicitud] = useState(convocatoria?.finSolicitud ?? '')
   const [enlaces, setEnlaces] = useState<Enlace[]>(
     (convocatoria?.enlaces ?? []).map((e) => ({ titulo: e.titulo ?? '', url: e.url ?? '', tipo: e.tipo ?? 'OTRO' })),
   )
@@ -131,6 +133,8 @@ function EditorConvocatoria({
         plazasConvocadas: numero(plazas),
         plazasDiscapacidad: numero(discapacidad),
         promocionInterna: promocion,
+        inicioSolicitud: inicioSolicitud || undefined,
+        finSolicitud: finSolicitud || undefined,
         enlaces: enlaces.filter((e) => e.titulo.trim() || e.url.trim()),
         datos: datos.filter((d) => d.valor.trim()),
         programa: programa
@@ -189,6 +193,14 @@ function EditorConvocatoria({
         <Campo etiqueta={t('admin.enlaceBoe')}>
           <Entrada type="url" maxLength={500} placeholder="https://www.boe.es/…" value={enlaceBoe} onChange={(e) => setEnlaceBoe(e.target.value)} />
         </Campo>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Campo etiqueta={t('admin.inicioSolicitud')}>
+            <Entrada type="date" value={inicioSolicitud} onChange={(e) => setInicioSolicitud(e.target.value)} />
+          </Campo>
+          <Campo etiqueta={t('admin.finSolicitud')} ayuda={t('admin.plazoAyuda')}>
+            <Entrada type="date" min={inicioSolicitud || undefined} value={finSolicitud} onChange={(e) => setFinSolicitud(e.target.value)} />
+          </Campo>
+        </div>
         <Casilla etiqueta={t('admin.promocionInterna')} checked={promocion} onChange={(e) => setPromocion(e.target.checked)} />
 
         <fieldset className="space-y-2">

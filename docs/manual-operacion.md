@@ -68,10 +68,12 @@ estaban aplicando: se cierran con lo que llegó a crearse y basta con volver a s
 
 | Tarea | Cuándo | Qué hace | Configuración |
 |---|---|---|---|
+| Avisos de plazos (Telegram) | 09:00 hora de Madrid | A quien los ha activado: el día que se abre el plazo de una convocatoria de sus oposiciones, tres días antes del cierre y el último día | `OPO_AVISOS_CRON_PLAZOS` |
+| Recordatorio del plan (Telegram) | Lunes, 08:00 hora de Madrid | A quien lo ha activado: los temas de la semana de su plan de estudio y los atrasados | `OPO_AVISOS_CRON_PLAN` |
 | Dificultad | 03:30 hora de Madrid | Reclasifica las preguntas con 30 respuestas o más | `opo.dificultad.*` |
 | Conservación | 04:15 UTC | Borra tokens caducados de más de 30 días, pasa a ABANDONADO los exámenes empezados y nunca corregidos de más de 30 días y borra la IP de la auditoría de más de 365 días | `OPO_RETENCION_TOKENS_DIAS`, `OPO_RETENCION_INTENTOS_DIAS`, `OPO_RETENCION_IP_AUDITORIA_DIAS` |
 
-Las dos son idempotentes. Con una sola instancia del backend no hace falta coordinarlas; con
+Todas son idempotentes (los avisos enviados quedan anotados y no se repiten). Con una sola instancia del backend no hace falta coordinarlas; con
 varias, se ejecutarían en cada una (habría que añadir un bloqueo distribuido).
 
 ## 5. Límites de peticiones
@@ -101,7 +103,10 @@ Desde `/admin` (el panel marca lo pendiente):
 - **Contenido oficial:** oposiciones, temario, convocatorias (con sus datos y enlaces, que se ven
   en la ficha pública), categorías, exámenes oficiales y enlaces de interés del pie. Cuando el
   tribunal publique la puntuación mínima de un ejercicio, anótala en su editor («Nota mínima para
-  superarlo», o la de cada parte): los opositores verán si con su nota lo habrían superado.
+  superarlo», o la de cada parte): los opositores verán si con su nota lo habrían superado. En cada
+  convocatoria, anota también el **plazo de solicitud** (primer y último día): la web dice si está
+  abierto y los opositores que lo han pedido reciben el aviso por Telegram. En las convocatorias de
+  2026 del INAP falta el último día: complétalo cuando el INAP lo publique.
 - **Paquetes de contenido:** para cargar contenido preparado fuera (por ejemplo, preguntas nuevas
   generadas con `herramientas/contenido`) sin desplegar, súbelo en «Paquetes de contenido»: la vista
   previa dice qué crearía y qué cambiaría sin tocar nada; revisa los errores y los cambios campo a

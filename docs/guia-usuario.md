@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.6.0 · 30 de noviembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.7.0 · 30 de noviembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -88,6 +88,8 @@ En **Contacta con nosotros** puedes enviar dudas, sugerencias o errores. Sin cue
 
 Con cuenta, el inicio es tu panel: la **racha** de días seguidos, el **objetivo diario** de preguntas, tus últimos exámenes y tu progreso por oposición.
 
+En la ficha de cada oposición y en el inicio verás si el **plazo de solicitud** de su convocatoria está abierto y cuántos días quedan.
+
 La primera vez te pregunta **qué oposición preparas** (se puede cambiar en «Mi cuenta» o con el botón «La preparo» de cada ficha). Con eso, la práctica empieza por tu oposición, el catálogo de exámenes muestra solo los tuyos y tus oposiciones salen primero en el inicio.
 
 ![Panel del opositor.](capturas/11-panel.jpg)
@@ -97,7 +99,7 @@ Al practicar con cuenta, bajo cada pregunta puedes **marcarla**, escribir una **
 
 ### Repaso
 
-El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas o las marcadas. En **Guardadas** están tus marcadas y tus notas.
+El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas, las marcadas o **las que más te cuestan** (en las que tardas al menos una vez y media tu tiempo medio). Las estadísticas por tema dan también tu tiempo medio por pregunta. En **Guardadas** están tus marcadas y tus notas.
 
 ![Repaso de hoy.](capturas/12-repaso.jpg)
 *Repaso de hoy.*
@@ -105,6 +107,8 @@ El **repaso** usa repetición espaciada: cada pregunta que respondes entra en un
 ### Plan de estudio
 
 En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuánto has practicado cada uno y un botón para practicarlos juntos; márcalos cuando los estudies. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana.
+
+En **Mi cuenta → Avisos por Telegram** puedes pedir que te avisemos cuando se abra el plazo de solicitud de tus oposiciones (y tres días antes de que cierre y el último día) y que cada lunes te recordemos los temas de la semana de tu plan. Por defecto no se envía ninguno; necesitas tener Telegram vinculado.
 
 ### Exámenes con cuenta
 
@@ -143,7 +147,7 @@ En **Mis grupos** aceptas las invitaciones de tu academia, ves los exámenes que
 ![Mis grupos.](capturas/17-mis-grupos.jpg)
 *Mis grupos.*
 
-En **Mi cuenta** puedes descargar todos tus datos (JSON o CSV) y borrar la cuenta. Al borrarla se eliminan tus datos personales y se conservan, sin tu nombre, las respuestas que alimentan las estadísticas generales.
+En **Mi cuenta** puedes descargar todos tus datos (JSON o CSV) y borrar la cuenta. La descarga es un ZIP con tus datos y una página, `index.html`, que los muestra ordenados y con buscador al abrirla en el navegador, sin conexión. Al borrarla se eliminan tus datos personales y se conservan, sin tu nombre, las respuestas que alimentan las estadísticas generales.
 
 ![Mi cuenta: tus datos y borrar la cuenta.](capturas/18-cuenta.jpg)
 *Mi cuenta: tus datos y borrar la cuenta.*

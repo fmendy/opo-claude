@@ -143,6 +143,10 @@ const GUIA: Seccion[] = [
           },
           {
             texto:
+              'En la ficha de cada oposición y en el inicio verás si el **plazo de solicitud** de su convocatoria está abierto y cuántos días quedan.',
+          },
+          {
+            texto:
               'La primera vez te pregunta **qué oposición preparas** (se puede cambiar en «Mi cuenta» o con el botón «La preparo» de cada ficha). Con eso, la práctica empieza por tu oposición, el catálogo de exámenes muestra solo los tuyos y tus oposiciones salen primero en el inicio.',
           },
           { captura: '11-panel', pie: 'Panel del opositor.' },
@@ -157,7 +161,7 @@ const GUIA: Seccion[] = [
         bloques: [
           {
             texto:
-              'El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas o las marcadas. En **Guardadas** están tus marcadas y tus notas.',
+              'El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas, las marcadas o **las que más te cuestan** (en las que tardas al menos una vez y media tu tiempo medio). Las estadísticas por tema dan también tu tiempo medio por pregunta. En **Guardadas** están tus marcadas y tus notas.',
           },
           { captura: '12-repaso', pie: 'Repaso de hoy.' },
         ],
@@ -168,6 +172,10 @@ const GUIA: Seccion[] = [
           {
             texto:
               'En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuánto has practicado cada uno y un botón para practicarlos juntos; márcalos cuando los estudies. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana.',
+          },
+          {
+            texto:
+              'En **Mi cuenta → Avisos por Telegram** puedes pedir que te avisemos cuando se abra el plazo de solicitud de tus oposiciones (y tres días antes de que cierre y el último día) y que cada lunes te recordemos los temas de la semana de tu plan. Por defecto no se envía ninguno; necesitas tener Telegram vinculado.',
           },
         ],
       },
@@ -222,7 +230,7 @@ const GUIA: Seccion[] = [
           { captura: '17-mis-grupos', pie: 'Mis grupos.' },
           {
             texto:
-              'En **Mi cuenta** puedes descargar todos tus datos (JSON o CSV) y borrar la cuenta. Al borrarla se eliminan tus datos personales y se conservan, sin tu nombre, las respuestas que alimentan las estadísticas generales.',
+              'En **Mi cuenta** puedes descargar todos tus datos (JSON o CSV) y borrar la cuenta. La descarga es un ZIP con tus datos y una página, `index.html`, que los muestra ordenados y con buscador al abrirla en el navegador, sin conexión. Al borrarla se eliminan tus datos personales y se conservan, sin tu nombre, las respuestas que alimentan las estadísticas generales.',
           },
           { captura: '18-cuenta', pie: 'Mi cuenta: tus datos y borrar la cuenta.' },
         ],

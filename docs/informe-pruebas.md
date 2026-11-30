@@ -1,15 +1,15 @@
 # Informe de pruebas
 
-Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.6.0
-(30 de noviembre de 2026, rama `mi-oposicion-y-plan`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.7.0
+(30 de noviembre de 2026, rama `plazos-avisos-tiempos`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 131 pruebas en 43 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (94,6 % en servicios) y 76,6 % de ramas |
+| Integración del backend | 134 pruebas en 44 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,6 % de líneas (94,4 % en servicios) y 76,5 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
-| Unitarias del frontend | 68 pruebas en 31 ficheros (Vitest y Testing Library) | Todas correctas |
+| Unitarias del frontend | 70 pruebas en 32 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge) y en la CI. Encontraron 2 fallos, ya corregidos |
 | Accesibilidad | axe-core (WCAG 2.1 A y AA) en 7 pantallas públicas, con tema claro y oscuro (14 comprobaciones) | Sin infracciones graves ni críticas |
 | Seguridad | Revisión según ASVS nivel 2, pruebas automáticas de permisos, aislamiento y límites, y auditoría de dependencias | 3 problemas corregidos; dependencias de producción sin vulnerabilidades conocidas |
@@ -29,14 +29,14 @@ falso.
 
 | Área | Clases (pruebas) | Qué cubren |
 |---|---|---|
-| Acceso y seguridad | `AccesoTest` (3), `UsuariosAdminTest` (2), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo»; suspensión de cuentas (sin sesión ni acceso nuevo, auditada con su motivo; no a uno mismo ni a otro administrador) |
+| Acceso y seguridad | `AccesoTest` (3), `UsuariosAdminTest` (2), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5), `AvisosProgramadosTest` (1) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo»; plazos de solicitud con fechas y avisos programados (solo a quien los activa, con Telegram y la oposición elegida, sin repetirse); suspensión de cuentas (sin sesión ni acceso nuevo, auditada con su motivo; no a uno mismo ni a otro administrador) |
 | Contenido | `ContenidoOficialTest` (4), `PreguntasTest` (5), `VigenciaYDuplicadosTest` (2), `NormalizadorPreguntaTest` (4), `BarajadorOpcionesTest` (3) | Oposiciones, temario, convocatorias, permisos sobre preguntas, versiones, una sola opción correcta, vigencia tras cambiar una norma, duplicados, barajado |
-| Estudio | `PracticaTest` (6), `PlanEstudioTest` (2), `RepasoTest` (3), `LeitnerTest` (4), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática, «mis oposiciones» y plan de estudio (reparto por semanas, marcar temas, nuevo reparto al cambiar la fecha, aislamiento entre usuarios y exportación) |
+| Estudio | `PracticaTest` (6), `PlanEstudioTest` (2), `RepasoTest` (4), `LeitnerTest` (4), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, las que más le cuestan por tiempo de respuesta, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática, «mis oposiciones» y plan de estudio (reparto por semanas, marcar temas, nuevo reparto al cambiar la fecha, aislamiento entre usuarios y exportación) |
 | Exámenes | `ExamenOficialTest` (3), `SimulacroYNotaMinimaTest` (2), `IntentoTest` (5), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, nota con puntuación propia por sección, plantillas fijas y aleatorias, simulacro con la estructura por temas de un ejercicio oficial, nota mínima del ejercicio y de cada parte, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
 | Importación | `ImportacionTest` (3), `FormatosTest` (4), `FormatosImportacionTest` (7) | CSV de 1 000 filas con errores por fila, cierre al arrancar de una importación interrumpida por un reinicio, Excel, Aiken y GIFT, exportación de ida y vuelta |
 | Moderación | `ModeracionTest` (5), `SolicitudRetiradaTest` (1) | Reportes, cola de revisión con bloqueo de fila, retirada por derechos de autor |
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
-| Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
+| Privacidad | `PrivacidadTest` (4), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV (también en ZIP con el visor `index.html`, que no deja que un texto cierre el bloque de datos), baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
 | Portal | `PortalTest` (3), `AvisosTest` (1) | Catálogo con filtros, ficha, enlaces de interés, contacto, avisos generales (solo los vigentes, también sin sesión; fechas, HTML, versión y permisos), preguntas obsoletas fuera de la práctica y dentro de su examen |
 | Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios y sus 20 convocatorias (las de ingreso libre y promoción interna de 2025 y 2026 de los cinco cuerpos del INAP y la de 2025 del Cuerpo Técnico de Hacienda), las 3 280 preguntas, los 15 ejercicios oficiales (13 del INAP y 2 de la AEAT) con sus imágenes y las veintiuna plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
 | Paquetes de contenido | `PaquetesTest` (4) | Exportar e importar en la misma instalación no cambia nada; varias convocatorias por oposición (una de promoción interna con parte del temario y un examen que cuelga de ella), puesta al día de temas y convocatorias cuando cambia el paquete y respeto de lo editado después en la aplicación; la vista previa detecta la pregunta modificada campo a campo, la nueva y la errónea sin cambiar nada; al aplicar se actualiza la misma pregunta, la nueva queda a nombre del sistema y la revisión lleva el paquete y el administrador; rechazo de ficheros no válidos y solo para administradores |
@@ -46,9 +46,9 @@ falso.
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 92,7 % (7 297 de 7 875) |
-| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,6 % |
-| Ramas | 76,6 % |
+| Líneas, total | 92,6 % (7 426 de 8 020) |
+| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,4 % |
+| Ramas | 76,5 % |
 | Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioBot` 87 %, `ServicioExamenOficial` 87 %, `ServicioImagenes` 88 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 
@@ -74,7 +74,7 @@ nombre accesible, lo que de paso comprueba la accesibilidad básica.
 |---|---|
 | Práctica y preguntas | `TarjetaPregunta` (6), `MetadatosPregunta` (3), `AccionesPersonales` (1), `FormularioReporte` (2), `ListaSeleccion` (1), `repaso` (2) |
 | Exámenes | `HojaExamen` (6), `BuscadorPreguntas` (1), `ResultadoExamen` (3): nota mínima del ejercicio y por partes |
-| Plan y mis oposiciones | `Plan` (1): semanas, atrasados y marcar un tema; `MisOposiciones` (1): «La preparo» |
+| Plan, plazos y mis oposiciones | `plazos` (2): plazo por abrir, abierto, último día, cerrado y sin fecha de fin; `Plan` (1): semanas, atrasados y marcar un tema; `MisOposiciones` (1): «La preparo» |
 | Editor e importación | `EditorPregunta` (5), `Importar` (2) |
 | Cuenta y acceso | `EntrarConTelegram` (2), `Cuenta` (2), `Progreso` (2), `ListaGrupos` (2) |
 | Empresas | `Empresa` (2), `Grupo` (1), `MisGrupos` (2), `ResultadosGrupo` (1), `admin/Empresas` (1) |

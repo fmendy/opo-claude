@@ -30,9 +30,11 @@ public final class ConvocatoriaDtos {
 	 * @param fechaConvocatoria fecha de publicación
 	 * @param plazasConvocadas  plazas
 	 * @param promocionInterna  si es de promoción interna
+	 * @param inicioSolicitud   primer día del plazo de solicitud ({@code null}: no se conoce)
+	 * @param finSolicitud      último día del plazo, incluido ({@code null}: no se conoce)
 	 */
 	public record ConvocatoriaResumen(Long id, Long oposicionId, String titulo, LocalDate fechaConvocatoria,
-			Integer plazasConvocadas, boolean promocionInterna) {
+			Integer plazasConvocadas, boolean promocionInterna, LocalDate inicioSolicitud, LocalDate finSolicitud) {
 	}
 
 	/**
@@ -47,6 +49,8 @@ public final class ConvocatoriaDtos {
 	 * @param plazasConvocadas   plazas
 	 * @param plazasDiscapacidad plazas reservadas a discapacidad
 	 * @param promocionInterna   si es de promoción interna
+	 * @param inicioSolicitud    primer día del plazo de solicitud ({@code null}: no se conoce)
+	 * @param finSolicitud       último día del plazo, incluido ({@code null}: no se conoce)
 	 * @param enlaces            enlaces de interés
 	 * @param datos              datos de interés
 	 * @param programa           programa oficial tema a tema, tal como se publica (vacío si no se ha cargado)
@@ -54,8 +58,8 @@ public final class ConvocatoriaDtos {
 	 */
 	public record ConvocatoriaDto(Long id, Long oposicionId, String oposicionTitulo, String titulo,
 			LocalDate fechaConvocatoria, String enlaceBoe, Integer plazasConvocadas, Integer plazasDiscapacidad,
-			boolean promocionInterna, List<EnlaceDto> enlaces, List<DatoDto> datos, List<PuntoPrograma> programa,
-			Long version) {
+			boolean promocionInterna, LocalDate inicioSolicitud, LocalDate finSolicitud, List<EnlaceDto> enlaces,
+			List<DatoDto> datos, List<PuntoPrograma> programa, Long version) {
 	}
 
 	/**
@@ -85,6 +89,8 @@ public final class ConvocatoriaDtos {
 	 * @param plazasConvocadas   plazas
 	 * @param plazasDiscapacidad plazas reservadas a discapacidad
 	 * @param promocionInterna   si es de promoción interna (por defecto no)
+	 * @param inicioSolicitud    primer día del plazo de solicitud
+	 * @param finSolicitud       último día del plazo de solicitud, incluido
 	 * @param enlaces            enlaces de interés
 	 * @param datos              datos de interés
 	 * @param programa           programa oficial; si falta ({@code null}) se deja el que tenga
@@ -98,6 +104,8 @@ public final class ConvocatoriaDtos {
 			@Min(0) Integer plazasConvocadas,
 			@Min(0) Integer plazasDiscapacidad,
 			Boolean promocionInterna,
+			LocalDate inicioSolicitud,
+			LocalDate finSolicitud,
 			@Size(max = 30) List<@Valid EnlacePeticion> enlaces,
 			@Size(max = 30) List<@Valid DatoPeticion> datos,
 			@Size(max = 200) List<@Valid PuntoPrograma> programa,

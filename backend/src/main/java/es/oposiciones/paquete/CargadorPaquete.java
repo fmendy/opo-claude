@@ -371,6 +371,8 @@ public class CargadorPaquete {
 				|| !Objects.equals(actual.plazasConvocadas(), c.plazas())
 				|| !Objects.equals(actual.plazasDiscapacidad(), c.plazasDiscapacidad())
 				|| actual.promocionInterna() != Boolean.TRUE.equals(c.promocionInterna())
+				|| !Objects.equals(actual.inicioSolicitud(), c.inicioSolicitud())
+				|| !Objects.equals(actual.finSolicitud(), c.finSolicitud())
 				|| !actual.enlaces().stream().map(e -> List.of(e.titulo(), e.url(), e.tipo())).toList()
 						.equals(lista(c.enlaces()).stream().map(e -> List.of(e.titulo().strip(), e.url().strip(), e.tipo())).toList())
 				|| !actual.datos().stream().map(d -> List.of(d.tipo(), d.valor())).toList()
@@ -454,7 +456,8 @@ public class CargadorPaquete {
 				return;
 			}
 			long conv = convocatorias.crear(new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(),
-					c.plazas(), c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), programa(o, c, idTema), null)).id();
+					c.plazas(), c.plazasDiscapacidad(), interna, c.inicioSolicitud(), c.finSolicitud(), c.enlaces(), c.datos(),
+					programa(o, c, idTema), null)).id();
 			temas.fijarTemarioConvocatoria(conv, numerados);
 			recuento.creados++;
 			guardarClave(CONVOCATORIA, clave, conv, huella);
@@ -468,7 +471,8 @@ public class CargadorPaquete {
 		boolean cambia = datosDistintos(actual, c);
 		if (cambia) {
 			convocatorias.modificar(conv, new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(), c.plazas(),
-					c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), programa(o, c, idTema), actual.version()));
+					c.plazasDiscapacidad(), interna, c.inicioSolicitud(), c.finSolicitud(), c.enlaces(), c.datos(),
+					programa(o, c, idTema), actual.version()));
 		}
 		if (temarioDistinto(conv, indices)) {
 			temas.fijarTemarioConvocatoria(conv, numerados);
