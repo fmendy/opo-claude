@@ -60,7 +60,6 @@ demostración):
 | API y Swagger UI | http://localhost:8080/swagger-ui.html |
 | Adminer (base de datos; servidor `bd`, usuario `root`) | http://localhost:8081 |
 | MySQL desde el IDE | `localhost:3307` (cámbialo con `OPO_PUERTO_BD`) |
-| Mailpit | http://localhost:8025 |
 
 **Entrar:** en http://localhost:5173/entrar, los botones *Entrar como administrador / empresa /
 opositor* (usuarios `demo-admin`, `demo-empresa` con la academia verificada «Academia Demo» y
@@ -82,7 +81,7 @@ cd frontend && npm ci && npm run dev      # http://localhost:5173 con proxy de /
 ### Comprobar la instalación
 
 ```bash
-cd backend && ./mvnw verify               # ~4 min; necesita Docker (Testcontainers)
+cd backend && ./mvnw verify               # ~5 min; necesita Docker (Testcontainers)
 cd frontend && npm test && npm run typecheck && npm run lint
 cd frontend && npm run e2e                # con la pila arrancada
 ```
@@ -178,7 +177,7 @@ openssl rand -hex 32         # OPO_TELEGRAM_SECRETO_WEBHOOK
 | `OPO_TELEGRAM_MODO` | Sí | `WEBHOOK` |
 | `OPO_TELEGRAM_URL_WEBHOOK` | Sí | `https://tu-dominio/api/v1/telegram/webhook` |
 | `OPO_TELEGRAM_SECRETO_WEBHOOK` | Sí | Hexadecimal aleatorio |
-| `OPO_DATOS_DEMO` | No | `true` carga el contenido inicial: seis oposiciones con temario y convocatorias (las del INAP con la de 2025 y las de ingreso libre y promoción interna de 2026), 3 280 preguntas verificadas, seis exámenes oficiales y veintiuna plantillas de simulacro. Solo crea lo que falte; no crea usuarios de prueba |
+| `OPO_DATOS_DEMO` | No | `true` carga el contenido inicial: seis oposiciones con temario y convocatorias (las del INAP con las de 2025 y 2026, de ingreso libre y promoción interna), preguntas verificadas contra el BOE, los ejercicios oficiales de 2026 y plantillas de simulacro (cifras en el informe de pruebas). Solo crea lo que falte; no crea usuarios de prueba |
 | `OPO_VERSION_POLITICA` | No | Fecha de la versión vigente de la política; subirla obliga a aceptarla de nuevo |
 | `OPO_RETENCION_*_DIAS`, `OPO_LIMITES_*` | No | Plazos de conservación y límites de peticiones (manual de operación) |
 
@@ -220,7 +219,7 @@ docker compose -f docker-compose.yml logs backend | grep -i "administrador"
 2. Quita `OPO_ADMIN_NICK` de `.env` y aplica con `docker compose -f docker-compose.yml up -d`.
 3. Comprueba «Entrar con Telegram» desde otro navegador: el bot responde y la web entra.
 4. Carga el contenido: con `OPO_DATOS_DEMO=true` en el primer arranque se crean las seis
-   oposiciones (cinco del INAP y el Cuerpo Técnico de Hacienda) con su temario, convocatoria,
+   oposiciones (cinco del INAP y el Cuerpo Técnico de Hacienda) con su temario, convocatorias,
    preguntas verificadas, exámenes oficiales y plantillas de simulacro. El resto se mantiene desde la
    administración (oposiciones, convocatorias, normas, categorías, enlaces de interés y exámenes
    oficiales) y con el editor o las importaciones (preguntas).

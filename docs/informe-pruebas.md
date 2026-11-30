@@ -1,22 +1,23 @@
 # Informe de pruebas
 
 Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.6.0
-(29 de noviembre de 2026, rama `convocatoria-2026`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+(30 de noviembre de 2026, rama `mejoras-documentacion`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 124 pruebas en 39 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (95,0 % en servicios) y 76,6 % de ramas |
+| Integración del backend | 126 pruebas en 40 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,6 % de líneas (94,8 % en servicios) y 76,7 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
-| Unitarias del frontend | 56 pruebas en 24 ficheros (Vitest y Testing Library) | Todas correctas |
-| Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge). Encontraron 2 fallos, ya corregidos |
+| Unitarias del frontend | 60 pruebas en 26 ficheros (Vitest y Testing Library) | Todas correctas |
+| Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge) y en la CI. Encontraron 2 fallos, ya corregidos |
+| Accesibilidad | axe-core (WCAG 2.1 A y AA) en 7 pantallas públicas, con tema claro y oscuro (14 comprobaciones) | Sin infracciones graves ni críticas |
 | Seguridad | Revisión según ASVS nivel 2, pruebas automáticas de permisos, aislamiento y límites, y auditoría de dependencias | 3 problemas corregidos; dependencias de producción sin vulnerabilidades conocidas |
 | Carga | 20 000 preguntas, 2 000 usuarios y 1 millón de respuestas; 50 y 200 usuarios simultáneos | Con 50: mediana de 6–40 ms y p95 por debajo de 70 ms, sin errores. Con 200: sin errores |
 | Revisión manual | Cada fase revisada en Edge (escritorio y móvil, tema claro y oscuro) | Ajustes de interfaz aplicados en cada fase |
 
-Lo que falta por probar (apartado 10): accesibilidad automática, otros navegadores, carga en un
-servidor de producción y una prueba de intrusión externa.
+Lo que falta por probar (apartado 10): accesibilidad de las pantallas con sesión, otros navegadores,
+carga en un servidor de producción y una prueba de intrusión externa.
 
 ## 2. Integración del backend
 
@@ -28,16 +29,16 @@ falso.
 
 | Área | Clases (pruebas) | Qué cubren |
 |---|---|---|
-| Acceso y seguridad | `AccesoTest` (3), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo» |
+| Acceso y seguridad | `AccesoTest` (3), `UsuariosAdminTest` (2), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo»; suspensión de cuentas (sin sesión ni acceso nuevo, auditada con su motivo; no a uno mismo ni a otro administrador) |
 | Contenido | `ContenidoOficialTest` (4), `PreguntasTest` (5), `VigenciaYDuplicadosTest` (2), `NormalizadorPreguntaTest` (4), `BarajadorOpcionesTest` (3) | Oposiciones, temario, convocatorias, permisos sobre preguntas, versiones, una sola opción correcta, vigencia tras cambiar una norma, duplicados, barajado |
 | Estudio | `PracticaTest` (6), `RepasoTest` (3), `LeitnerTest` (4), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática |
 | Exámenes | `ExamenOficialTest` (3), `IntentoTest` (5), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, nota con puntuación propia por sección, plantillas fijas y aleatorias, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
-| Importación | `ImportacionTest` (3), `FormatosTest` (4), `FormatosImportacionTest` (7) | CSV de 1 000 filas con errores por fila, Excel, Aiken y GIFT, exportación de ida y vuelta |
+| Importación | `ImportacionTest` (3), `FormatosTest` (4), `FormatosImportacionTest` (7) | CSV de 1 000 filas con errores por fila, cierre al arrancar de una importación interrumpida por un reinicio, Excel, Aiken y GIFT, exportación de ida y vuelta |
 | Moderación | `ModeracionTest` (5), `SolicitudRetiradaTest` (1) | Reportes, cola de revisión con bloqueo de fila, retirada por derechos de autor |
 | Empresas | `EmpresasTest` (1), `GruposTest` (2), `AislamientoEmpresasTest` (3), `FavoritasYAsignacionesTest` (1), `EstadisticasGrupoTest` (1), `IdentificadorFiscalTest` (2) | Verificación, grupos e invitaciones, **aislamiento entre empresas** (preguntas, categorías, plantillas y resultados de otra empresa responden 404), estadísticas solo de preguntas propias y desde el alta, NIF/NIE/CIF |
 | Privacidad | `PrivacidadTest` (3), `RetencionTest` (2) | Consentimiento versionado, exportación JSON y CSV, baja con anonimización (también en el historial de auditoría), plazos de conservación, cabeceras y actuator |
 | Portal | `PortalTest` (3) | Catálogo con filtros, ficha, enlaces de interés, contacto, preguntas obsoletas fuera de la práctica y dentro de su examen |
-| Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios y sus 17 convocatorias (la de 2025 y las de ingreso libre y promoción interna de 2026 de los cuerpos del INAP, y la de promoción interna de 2025 del Administrativo), las 3 280 preguntas, los seis exámenes oficiales y las veintiuna plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
+| Contenido inicial | `DatosDemostracionTest` (4) | Las seis oposiciones con sus temarios y sus 20 convocatorias (las de ingreso libre y promoción interna de 2025 y 2026 de los cinco cuerpos del INAP y la de 2025 del Cuerpo Técnico de Hacienda), las 3 280 preguntas, los 15 ejercicios oficiales (13 del INAP y 2 de la AEAT) con sus imágenes y las veintiuna plantillas pasan todas las validaciones y se cargan una sola vez; la ficha del Cuerpo Técnico de Hacienda y su simulacro de 100 preguntas funcionan; una pregunta corregida en el fichero actualiza la misma pregunta (versión nueva, sin duplicarla), una carga sin cambios no toca nada, una pregunta sin clave se adopta por su contenido y las claves del fichero son coherentes |
 | Paquetes de contenido | `PaquetesTest` (4) | Exportar e importar en la misma instalación no cambia nada; varias convocatorias por oposición (una de promoción interna con parte del temario y un examen que cuelga de ella), puesta al día de temas y convocatorias cuando cambia el paquete y respeto de lo editado después en la aplicación; la vista previa detecta la pregunta modificada campo a campo, la nueva y la errónea sin cambiar nada; al aplicar se actualiza la misma pregunta, la nueva queda a nombre del sistema y la revisión lleva el paquete y el administrador; rechazo de ficheros no válidos y solo para administradores |
 | Contrato | `ContratoOpenApiTest` (1) | Exportación del contrato OpenAPI |
 
@@ -45,10 +46,10 @@ falso.
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 92,7 % (6 793 de 7 328) |
-| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 95,0 % |
-| Ramas | 76,6 % |
-| Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioConvocatoria` 85 %, `ServicioBot` 87 %, `ServicioPaquetes` 89 % |
+| Líneas, total | 92,6 % (7 010 de 7 568) |
+| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,8 % |
+| Ramas | 76,7 % |
+| Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioBot` 87 %, `ServicioExamenOficial` 87 %, `ServicioImagenes` 88 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 
 La suite completa tarda unos 5 minutos. El MySQL de las pruebas guarda los datos en memoria y no
@@ -77,6 +78,7 @@ nombre accesible, lo que de paso comprueba la accesibilidad básica.
 | Cuenta y acceso | `EntrarConTelegram` (2), `Cuenta` (2), `Progreso` (2), `ListaGrupos` (2) |
 | Empresas | `Empresa` (2), `Grupo` (1), `MisGrupos` (2), `ResultadosGrupo` (1), `admin/Empresas` (1) |
 | Portal y legal | `Portal` (4), `SolicitudRetirada` (3) |
+| Administración | `admin/Paquetes` (1): subida, vista previa y aplicación; `admin/Usuarios` (1): búsqueda y suspensión con motivo |
 | Rutas | `Rutas` (1): toda ruta `admin…` exige el rol de administrador |
 
 ## 5. Extremo a extremo (Playwright)
@@ -96,6 +98,7 @@ del perfil `dev`:
 | Contacto | El mensaje de un anónimo llega a la bandeja de administración y se atiende |
 | Enlaces de interés | El administrador crea una categoría y un enlace, aparecen en el pie y los borra |
 | Móvil | Barra inferior, oposiciones desde el pie y sin desbordamiento horizontal |
+| Accesibilidad | axe-core en inicio, práctica, oposiciones, exámenes, contacto, entrar y privacidad, con tema claro y oscuro; falla con infracciones graves o críticas |
 
 **Fallos que encontró**, que las pruebas unitarias no veían porque simulan la API:
 
@@ -104,8 +107,7 @@ del perfil `dev`:
 2. Con todas las secciones del administrador, la cabecera no cabía a 1280 px y el botón de
    salir quedaba fuera.
 
-Se ejecutan en local con Edge y en la CI con Chromium, levantando la pila con Docker. La primera
-ejecución en GitHub está pendiente de comprobar.
+Se ejecutan en local con Edge y en la CI con Chromium, levantando la pila con Docker.
 
 ## 6. Seguridad
 
@@ -135,8 +137,9 @@ ejecución en GitHub está pendiente de comprobar.
 - `npm audit`: 0 vulnerabilidades en las dependencias de producción. Hay 6 (2 bajas y 4
   moderadas) en herramientas de compilación del PWA (`workbox-build` → `glob`/`minimatch`), que
   no llegan a lo que se despliega.
-- Maven: sin análisis de vulnerabilidades (OWASP Dependency-Check necesita descargar su base de
-  datos). Dependabot avisa de actualizaciones en ambos.
+- Maven: OWASP Dependency-Check cada semana en `.github/workflows/dependencias.yml` (falla con
+  CVSS 7 o más en dependencias de ejecución), junto con `npm audit --omit=dev`. Dependabot avisa
+  de actualizaciones en ambos.
 
 **Incidencia operativa:** el token del bot de Telegram se compartió durante el desarrollo
 (nunca se ha subido al repositorio). Hay que regenerarlo antes de publicar.
@@ -192,11 +195,10 @@ citan norma: se contrastaron con el material oficial de apoyo de la AEAT.
 
 | Laguna | Riesgo | Recomendación |
 |---|---|---|
-| Accesibilidad automática (axe, Lighthouse) | Fallos de contraste o de ARIA que no detectan las pruebas por rol | Añadir `@axe-core/playwright` a los recorridos e2e; revisión con lector de pantalla |
+| Accesibilidad de las pantallas con sesión | axe solo revisa las públicas (cada papel entra una vez por ejecución) | Añadir axe a los recorridos con sesión de `usuarios.e2e.ts`; revisión con lector de pantalla |
 | Firefox y Safari | Diferencias de CSS o de PWA | Añadir proyectos `firefox` y `webkit` a Playwright |
 | Carga en un servidor real | Las cifras del portátil no son las de producción | Repetir `carga/` en preproducción con el tamaño esperado |
 | Prueba de intrusión externa y DAST | Fallos que no detecta una revisión interna | OWASP ZAP contra preproducción antes de abrir; auditoría externa si se manejan muchos datos |
-| Dependencias de Java | Vulnerabilidades sin detectar | OWASP Dependency-Check en la CI |
+| Análisis semanal de dependencias | Sin `NVD_API_KEY`, la descarga de la base del NVD es muy lenta | Crear el secreto en GitHub y revisar la primera ejecución |
 | Telegram real | El cliente HTTP real no está en las pruebas automáticas | Prueba manual del inicio de sesión y los avisos en preproducción con un bot propio |
 | Restaurar una copia de seguridad | Copias que no se pueden restaurar | Simulacro de restauración periódico |
-| Primera ejecución del trabajo e2e en la CI | Diferencias entre el entorno de GitHub y el local | Revisar la pestaña Actions tras la próxima subida |
