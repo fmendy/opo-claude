@@ -1,0 +1,58 @@
+name: Dependencias
+
+# Vulnerabilidades conocidas en las dependencias, una vez por semana y a mano. Va aparte de la CI
+# porque OWASP Dependency-Check descarga la base de datos del NVD (varios minutos la primera vez).
+# Con el secreto NVD_API_KEY (gratuito: https://nvd.nist.gov/developers/request-an-api-key) la
+# descarga es mucho más rápida.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java:
+    name: Backend (OWASP Dependency-Check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/owasp/dependency-check-data
+          key: nvd-${{ github.run_id }}
+          restore-keys: nvd-
+      # Falla con CVSS 7 o más en dependencias de ejecución (no en las de pruebas)
+      - run: >-
+          ./mvnw -B org.owasp:dependency-check-maven:12.1.0:check
+          -DfailBuildOnCVSS=7 -DskipTestScope=true -Dformats=HTML,JSON
+          -DossindexAnalyzerEnabled=false -DassemblyAnalyzerEnabled=false
+          -DnvdApiKey=${{ secrets.NVD_API_KEY }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: informe-dependencias-java
+          path: backend/target/dependency-check-report.*
+
+  npm:
+    name: Frontend (npm audit, solo producción)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      # Las herramientas de compilación (p. ej. workbox-build) no llegan a lo que se despliega
+      - run: npm audit --omit=dev --audit-level=high
