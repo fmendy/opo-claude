@@ -47,7 +47,7 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -75,7 +75,7 @@ jobs:
       - run: cp .env.example .env && sed -i 's/^OPO_TELEGRAM_MODO=.*/OPO_TELEGRAM_MODO=DESACTIVADO/' .env
       # Las dependencias se instalan antes de levantar el compose: frontend-dev monta un volumen en
       # frontend/node_modules y, si la carpeta no existe, Docker la crea como root y npm ci falla (EACCES)
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
