@@ -180,6 +180,8 @@ otra; las nuevas se añaden en su área.
 | Enlaces de interés | — | Pie de página con enlaces agrupados por categoría (BOE, códigos electrónicos, leyes básicas, INAP, empleo público, recursos), sembrados en V22; la administración crea, edita, ordena, oculta y categoriza enlaces y categorías (`/admin/enlaces`). Solo URLs http/https. Con Envers | — |
 | Contacto | — | «Contacta con nosotros» (`/contacto`, con o sin cuenta; sin cuenta, el email es obligatorio para poder responder): el mensaje llega a una bandeja de la administración (`/admin/contacto`, aviso de pendientes en el panel, como la cola de revisión) que lo marca atendido con una nota interna; la respuesta se da fuera de la aplicación. 5 por hora. Sin Envers: es un dato personal que se exporta y se borra con la cuenta | Sin servicio de correo propio |
 
+| Avisos generales | — | La administración publica en `/admin/avisos` un texto (sin HTML, hasta 500 caracteres, opcionalmente «importante») entre una fecha de inicio y otra de fin; la web lo muestra encima de todas las páginas, con o sin sesión (`GET /api/v1/avisos`, público). Cada visitante puede cerrarlo y queda cerrado en su navegador (`localStorage`) mientras el aviso no cambie de versión. Con Envers | Avisar de mantenimientos o novedades a todos sin depender de Telegram, que solo tienen los usuarios registrados que lo vinculan |
+
 ## Contenido inicial y paquetes
 
 | Tema | Plan | Decisión | Motivo |

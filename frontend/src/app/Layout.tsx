@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { api } from '@/api/cliente'
 import { tieneRol, useSesion } from '@/auth/sesion'
+import { AvisosGenerales } from '@/componentes/AvisosGenerales'
 import { Consentimiento } from '@/componentes/Consentimiento'
 import { PiePagina } from '@/componentes/PiePagina'
 import { Boton } from '@/componentes/ui/boton'
@@ -114,6 +115,7 @@ export function Layout() {
       </header>
 
       <main id="contenido" className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 pt-6 md:pb-10">
+        <AvisosGenerales />
         {pedirConsentimiento ? <Consentimiento version={cuenta.data?.versionPolitica ?? ''} /> : <Outlet />}
         {/* Cada página nueva empieza arriba; volver atrás recupera la posición */}
         <ScrollRestoration />
