@@ -10,7 +10,7 @@ sus alumnos. Monorepo con el backend (API REST, Spring Boot) y el frontend (Reac
 | Quién | Qué puede hacer |
 |---|---|
 | Cualquier visitante | Consultar el catálogo de oposiciones (convocatorias, temario, programa oficial), practicar preguntas al azar, hacer exámenes oficiales y simulacros públicos (se corrigen sin guardar nada), descargarlos en PDF con soluciones y ver los avisos generales |
-| Opositor (entra con Telegram) | Practicar con filtros por oposición, tema o categoría; repaso con repetición espaciada; marcadores y notas; exámenes en modo estudio o simulacro con tiempo y guardado automático; estadísticas, racha y medallas; crear e importar sus preguntas; reportar errores; unirse a los grupos de una academia; descargar o borrar sus datos |
+| Opositor (entra con Telegram) | Elegir las oposiciones que prepara y seguir un plan de estudio semanal hasta la fecha del examen; practicar con filtros por oposición, tema o categoría; repaso con repetición espaciada; marcadores y notas; exámenes en modo estudio o simulacro con tiempo y guardado automático, simulacros con la estructura de un ejercicio oficial y comparación con su nota mínima publicada; estadísticas, racha y medallas; crear e importar sus preguntas; reportar errores; unirse a los grupos de una academia; descargar o borrar sus datos |
 | Empresa (academia verificada) | Gestores, grupos e invitaciones; preguntas, categorías y plantillas propias; exámenes asignados a un grupo con plazo; estadísticas del grupo limitadas a sus preguntas; ranking opcional |
 | Administración | Moderación, contenido oficial (oposiciones, temario, convocatorias, normas, exámenes), paquetes de contenido, empresas, retiradas por derechos de autor, contacto, enlaces del pie, dificultad, suspensión de cuentas y avisos generales |
 
@@ -124,8 +124,8 @@ Las reglas de arquitectura, base de datos, auditoría y API, y cómo añadir una
 Las seis fases del plan (0–5) están terminadas y fusionadas en `main` (el historial por bloques está en git), junto
 con las mejoras posteriores: catálogo de oposiciones, enlaces de interés, contacto, paquetes de contenido, las
 convocatorias de 2025 y 2026 del INAP con su programa oficial, los ejercicios oficiales de 2026, la puntuación por
-sección, las imágenes en los enunciados, la suspensión de cuentas y los avisos generales programados desde la
-administración. La integración continua
+sección, las imágenes en los enunciados, la suspensión de cuentas, los avisos generales programados desde la
+administración, «mis oposiciones», el plan de estudio, el simulacro como el oficial y la nota mínima de los ejercicios. La integración continua
 (`.github/workflows/ci.yml`) compila y ejecuta las pruebas del backend con MySQL real (cobertura mínima del 80 % en
 servicios), las del frontend y las de extremo a extremo con Playwright sobre la pila de Docker, y construye las
 imágenes; `dependencias.yml` revisa cada semana las vulnerabilidades conocidas de las dependencias.

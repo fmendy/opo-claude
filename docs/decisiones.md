@@ -46,6 +46,7 @@ otra; las nuevas se añaden en su área.
 | `intento_examen` | auditoría en todas las tablas | Sin Envers (como `respuesta_usuario`) | Datos de uso de gran volumen; la configuración se copia al intento al empezar |
 | `plantilla_examen_pregunta_aud` | — | V12 añade `orden` a la clave primaria | Envers registra cada pregunta con su posición: al reordenar, la misma pregunta se da de baja y de alta en la misma revisión |
 | `repaso_pregunta` | auditoría en todas las tablas | Sin columnas de auditoría ni Envers | Datos de uso de gran volumen, como `respuesta_usuario` |
+| `usuario_oposicion`, `plan_estudio`, `plan_estudio_tema` | auditoría en todas las tablas | Sin Envers, con SQL (V31) | Preferencias y datos de uso personales, como `preferencia_progreso`: se exportan y se borran con la cuenta |
 
 ## Preguntas
 
@@ -83,6 +84,9 @@ otra; las nuevas se añaden en su área.
 | Racha, objetivo y medallas | — | Se calculan al consultar `GET /api/v1/progreso` a partir de `respuesta_usuario`, `intento_examen` y `repaso_pregunta`; solo se guardan las preferencias (`preferencia_progreso`) y las medallas conseguidas (`medalla_usuario`), sin Envers. La racha cuenta días con alguna respuesta y sigue viva hasta que acaba el día | No hace falta un proceso aparte ni tocar el registro de respuestas; datos personales de uso |
 | Progreso por oposición | barra de progreso | Preguntas visibles sueltas de test de la oposición acertadas al menos una vez, sobre el total | Distinto del porcentaje de acierto de las estadísticas: mide cuánto del banco se ha cubierto |
 
+| Mis oposiciones | — | El usuario elige las oposiciones que prepara (hasta 10; `GET`/`PUT /api/v1/mis-oposiciones`): el inicio se lo pregunta la primera vez y las pone primero, la práctica empieza por la primera (con un botón por cada una para cambiar) y el catálogo de exámenes filtra por ellas por defecto. Se cambian en «Mi cuenta» o con «La preparo» en la ficha | Centrar la aplicación en lo que estudia cada uno sin obligarle a filtrar cada vez |
+| Plan de estudio | — | `/plan`: el temario de una convocatoria (en su orden oficial) se reparte por semanas desde la actual hasta la del examen, dejando N semanas finales de repaso (2 por defecto); el usuario marca los temas estudiados y ve cuánto ha practicado cada uno (todas sus respuestas a preguntas del tema). Cambiar la fecha reparte de nuevo solo lo pendiente desde la semana actual. Uno por convocatoria, como mucho 10 | Un calendario realista que se adapta si cambia la fecha o uno se retrasa, sin perder lo ya estudiado |
+
 ## Moderación y derechos de autor
 
 | Tema | Plan | Decisión | Motivo |
@@ -108,6 +112,9 @@ otra; las nuevas se añaden en su área.
 | Idempotency-Key | en la corrección | Opcional: repetir con la misma clave devuelve el mismo resultado; corregir de nuevo con otra clave (o sin clave) es 409 | Un reintento de red no debe corregir dos veces ni duplicar estadísticas |
 | Exámenes sin sesión | el intento vive en el navegador | `GET /examenes/oficiales/{id}/preguntas` y `POST /examenes/oficiales/{id}/corregir` con la versión mostrada de cada pregunta; limitados a 10 por hora e IP | Corregir en el servidor sin guardar nada y sin facilitar el volcado del banco |
 | Intento sin sesión en el navegador | — | `localStorage` (`opo-examen-sin-sesion:<tipo>:<id>`) guarda preguntas, respuestas y resultado; sin almacenamiento (modo privado) dura lo que la página | Poder recargar o volver sin perder el examen |
+
+| Nota mínima de un ejercicio oficial | — | `examen_oficial.nota_minima` y, si se exige por partes, `examen_oficial_supuesto.nota_minima` (V31), en la escala de la aplicación (aciertos descontados los errores). Al corregir, el resultado dice si se habría superado (la nota del ejercicio y la de cada parte evaluada, redondeadas a dos decimales como se publican) y cuánto falta. Solo con notas publicadas: en el contenido inicial, las del Administrativo de 2025 (31,67 en la primera parte y 12,67 en el supuesto; 28,50 en promoción interna). Se editan en el editor del examen y viajan en los paquetes | Comparar con el aprobado real, no con una regla general; para los demás ejercicios no se ha publicado o no se conoce y no se inventa |
+| Simulacro como el oficial | — | `POST /examenes/oficiales/{id}/simulacro` (con sesión): cada pregunta de test de las partes obligatorias se sustituye por otra del banco de su mismo tema (si no hay bastantes, de la oposición), en el mismo orden, sin repetir las del propio ejercicio y con su puntuación. Los supuestos optativos y las preguntas que solo tienen sentido con su enunciado se omiten y el tiempo se reduce en proporción. No queda vinculado al ejercicio (es un examen aleatorio) | Practicar con la estructura real sin repetir el mismo cuestionario; un supuesto no se puede generar a partir de preguntas sueltas |
 
 ## Plantillas y exámenes aleatorios
 

@@ -12,6 +12,7 @@ import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
 import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
+import { useMisOposiciones } from '@/lib/misOposiciones'
 import { aCorreccion } from '@/lib/repaso'
 
 type PreguntaPractica = components['schemas']['PreguntaPractica']
@@ -45,13 +46,29 @@ function filtrosDeUrl(p: URLSearchParams): Filtros {
   }
 }
 
-/** Práctica con preguntas aleatorias (plan §7.1). */
+/**
+ * Práctica con preguntas aleatorias (plan §7.1). Los enlaces de las estadísticas, la ficha y el plan
+ * la abren ya filtrada (?oposicionId=&temaId=&categoriaId=); sin filtros en la dirección, empieza
+ * por la primera de «mis oposiciones».
+ */
 export function Practicar() {
   const { t } = useTranslation()
   const usuario = useSesion((s) => s.usuario)
   const [parametros] = useSearchParams()
-  // Los enlaces de las estadísticas y de la ficha abren la práctica ya filtrada (?oposicionId=&temaId=&categoriaId=)
-  const [filtros, setFiltros] = useState<Filtros>(() => filtrosDeUrl(parametros))
+  const mias = useMisOposiciones()
+  if (usuario && mias.isPending) {
+    return <div aria-busy="true" aria-label={t('comun.cargando')} className="mx-auto h-80 max-w-2xl animate-pulse rounded-tarjeta bg-superficie-2" />
+  }
+  const deUrl = filtrosDeUrl(parametros)
+  const sinFiltros = deUrl.oposicionId === null && deUrl.temaIds.length === 0 && deUrl.categoriaIds.length === 0 && deUrl.grupoId === null
+  const inicial = sinFiltros && mias.data?.length ? { ...deUrl, oposicionId: mias.data[0]!.id! } : deUrl
+  return <PracticarCon inicial={inicial} mias={mias.data ?? []} />
+}
+
+function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number; titulo?: string }[] }) {
+  const { t } = useTranslation()
+  const usuario = useSesion((s) => s.usuario)
+  const [filtros, setFiltros] = useState<Filtros>(inicial)
   const [verFiltros, setVerFiltros] = useState(false)
   const [pregunta, setPregunta] = useState<PreguntaPractica | null>(null)
   // Cambia en cada pregunta servida: la tarjeta se reinicia aunque se repita la misma pregunta.
@@ -128,6 +145,22 @@ export function Practicar() {
         />
       ) : (
         <ResumenFiltros filtros={filtros} abrir={() => setVerFiltros(true)} />
+      )}
+
+      {!verFiltros && mias.length > 1 && (
+        <div role="group" aria-label={t('misOposiciones.titulo')} className="flex flex-wrap gap-2">
+          {mias.map((o) => (
+            <Boton
+              key={o.id}
+              tamano="sm"
+              variante={filtros.oposicionId === o.id && filtros.temaIds.length === 0 ? 'principal' : 'secundario'}
+              aria-pressed={filtros.oposicionId === o.id && filtros.temaIds.length === 0}
+              onClick={() => setFiltros({ ...SIN_FILTROS, oposicionId: o.id! })}
+            >
+              {o.titulo}
+            </Boton>
+          ))}
+        </div>
       )}
 
       {!usuario && (

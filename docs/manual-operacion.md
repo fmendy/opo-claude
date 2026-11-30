@@ -99,7 +99,9 @@ Desde `/admin` (el panel marca lo pendiente):
   la citan. El autor la corrige, confirma que sigue vigente o la marca como **obsoleta** (deja de
   salir fuera de su examen oficial, donde sale con un aviso).
 - **Contenido oficial:** oposiciones, temario, convocatorias (con sus datos y enlaces, que se ven
-  en la ficha pública), categorías, exámenes oficiales y enlaces de interés del pie.
+  en la ficha pública), categorías, exámenes oficiales y enlaces de interés del pie. Cuando el
+  tribunal publique la puntuación mínima de un ejercicio, anótala en su editor («Nota mínima para
+  superarlo», o la de cada parte): los opositores verán si con su nota lo habrían superado.
 - **Paquetes de contenido:** para cargar contenido preparado fuera (por ejemplo, preguntas nuevas
   generadas con `herramientas/contenido`) sin desplegar, súbelo en «Paquetes de contenido»: la vista
   previa dice qué crearía y qué cambiaría sin tocar nada; revisa los errores y los cambios campo a

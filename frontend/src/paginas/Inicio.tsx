@@ -12,6 +12,8 @@ import { formatear } from '@/lib/formato'
 import { zonaUsuario } from '@/lib/repaso'
 import { MisIntentos } from '@/componentes/examen/MisIntentos'
 import { TarjetaRacha } from '@/componentes/Motivacion'
+import { TarjetaPlan } from '@/componentes/TarjetaPlan'
+import { useMisOposiciones } from '@/lib/misOposiciones'
 import { useMisInvitaciones } from '@/lib/grupos'
 import { useProgreso } from '@/lib/progreso'
 
@@ -33,6 +35,9 @@ export function Inicio() {
     queryKey: ['examenes-oficiales', null],
     queryFn: async () => exigir(await api.GET('/api/v1/examenes/oficiales')),
   })
+  // Las oposiciones que prepara el usuario, primero y marcadas
+  const mias = new Set((useMisOposiciones().data ?? []).map((o) => o.id!))
+  const listaOposiciones = [...(oposiciones.data?.contenido ?? [])].sort((a, b) => Number(mias.has(b.id!)) - Number(mias.has(a.id!)))
   const examenesPorOposicion = new Map<number, number>()
   for (const e of examenes.data ?? []) {
     if (e.oposicionId) examenesPorOposicion.set(e.oposicionId, (examenesPorOposicion.get(e.oposicionId) ?? 0) + 1)
@@ -82,9 +87,9 @@ export function Inicio() {
           <Tarjeta className="text-fallo">{t('inicio.errorCarga')}</Tarjeta>
         ) : oposiciones.data.contenido?.length ? (
           <ul className="grid gap-4 sm:grid-cols-2">
-            {oposiciones.data.contenido.map((o) => (
+            {listaOposiciones.map((o) => (
               <li key={o.id}>
-                <TarjetaOposicion oposicion={o} examenes={examenesPorOposicion.get(o.id!) ?? 0} />
+                <TarjetaOposicion oposicion={o} examenes={examenesPorOposicion.get(o.id!) ?? 0} mia={mias.has(o.id!)} />
               </li>
             ))}
           </ul>
@@ -97,7 +102,7 @@ export function Inicio() {
 }
 
 /** Oposición con su convocatoria más reciente (plazas y plazo) y accesos a practicar o examinarse. */
-function TarjetaOposicion({ oposicion: o, examenes }: { oposicion: Oposicion; examenes: number }) {
+function TarjetaOposicion({ oposicion: o, examenes, mia }: { oposicion: Oposicion; examenes: number; mia: boolean }) {
   const { t } = useTranslation()
   const convocatorias = useQuery({
     queryKey: ['convocatorias', o.id],
@@ -113,7 +118,10 @@ function TarjetaOposicion({ oposicion: o, examenes }: { oposicion: Oposicion; ex
   return (
     <Tarjeta className="flex h-full flex-col gap-3">
       <div>
-        <Etiqueta>{o.nivelNombre}</Etiqueta>
+        <div className="flex flex-wrap gap-1.5">
+          <Etiqueta>{o.nivelNombre}</Etiqueta>
+          {mia && <Etiqueta className="bg-acento/20">{t('misOposiciones.laPreparas')}</Etiqueta>}
+        </div>
         <h3 className="mt-2 text-lg font-bold">{o.titulo}</h3>
       </div>
       {ultima ? (
@@ -182,6 +190,7 @@ function Panel() {
           </Boton>
         </Tarjeta>
       )}
+      <TarjetaPlan />
       {progreso.data && <TarjetaRacha progreso={progreso.data} enlace />}
       {(repaso.data?.total ?? 0) > 0 && (
         <Tarjeta className="flex flex-wrap items-center gap-4">

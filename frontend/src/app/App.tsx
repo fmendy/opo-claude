@@ -305,6 +305,20 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'plan',
+        lazy: async () => {
+          const { PlanesEstudio } = await import('@/paginas/Plan')
+          return { element: <RutaProtegida><PlanesEstudio /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'plan/:id',
+        lazy: async () => {
+          const { PlanEstudio } = await import('@/paginas/Plan')
+          return { element: <RutaProtegida><PlanEstudio /></RutaProtegida> }
+        },
+      },
+      {
         path: 'admin/avisos',
         lazy: async () => {
           const { AdminAvisos } = await import('@/paginas/admin/Avisos')
