@@ -66,6 +66,7 @@ function Fila({ grupo, enlace }: { grupo: Grupo; enlace: string }) {
         <span className="shrink-0 tabular-nums text-texto-suave">
           <strong className="text-texto">{formatear(pct)} %</strong> · {t('estadisticas.nRespuestas', { count: c.respuestas })}
           {media != null && <> · {t('estadisticas.mediaCorta', { valor: formatear(media) })}</>}
+          {c.tiempoMedioMs != null && <> · {t('estadisticas.tiempoCorto', { segundos: formatear(c.tiempoMedioMs / 1000) })}</>}
         </span>
       </div>
       <div className="flex items-center gap-3">

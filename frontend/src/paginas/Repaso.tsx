@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, BookmarkCheck, CalendarCheck, PartyPopper, RotateCcw, XCircle } from 'lucide-react'
+import { ArrowLeft, BookmarkCheck, CalendarCheck, Hourglass, PartyPopper, RotateCcw, XCircle } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -13,7 +13,7 @@ import { ErrorOperacion, Selector } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { aCorreccion, INTERVALOS_CAJA, zonaUsuario } from '@/lib/repaso'
 
-type Modo = 'HOY' | 'FALLADAS' | 'MARCADAS'
+type Modo = 'HOY' | 'FALLADAS' | 'MARCADAS' | 'LENTAS'
 type PreguntaRepaso = components['schemas']['PreguntaRepaso']
 
 /**
@@ -75,7 +75,7 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
   }
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Tarjeta className="flex flex-col gap-3">
           <p className="flex items-center gap-2 font-semibold text-texto-suave">
             <CalendarCheck aria-hidden className="size-5 text-marca" /> {t('repaso.hoyToca')}
@@ -101,6 +101,18 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
           <p className="font-titulo text-5xl font-extrabold">{r.marcadas}</p>
           <Boton variante="secundario" onClick={() => empezar('MARCADAS')} disabled={(r.marcadas ?? 0) === 0} className="mt-auto">
             {t('repaso.repasarMarcadas')}
+          </Boton>
+        </Tarjeta>
+        <Tarjeta className="flex flex-col gap-3">
+          <p className="flex items-center gap-2 font-semibold text-texto-suave">
+            <Hourglass aria-hidden className="size-5 text-marca" /> {t('repaso.lentas')}
+          </p>
+          <p className="font-titulo text-5xl font-extrabold">{r.lentas ?? 0}</p>
+          <p className="text-xs text-texto-suave">
+            {r.tiempoMedioMs ? t('repaso.lentasAyuda', { segundos: Math.round(r.tiempoMedioMs / 1000) }) : t('repaso.lentasSinTiempo')}
+          </p>
+          <Boton variante="secundario" onClick={() => empezar('LENTAS')} disabled={(r.lentas ?? 0) === 0} className="mt-auto">
+            {t('repaso.repasarLentas')}
           </Boton>
         </Tarjeta>
       </div>

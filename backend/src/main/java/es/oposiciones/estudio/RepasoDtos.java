@@ -30,13 +30,15 @@ public final class RepasoDtos {
 	 * @param total         preguntas en el sistema de repaso
 	 * @param cajas         preguntas en cada caja (1 a 5)
 	 * @param proximosDias  previsión de los próximos 7 días (sin hoy)
+	 * @param lentas        preguntas en las que tarda bastante más que en el resto (1,5 veces su tiempo medio)
+	 * @param tiempoMedioMs su tiempo medio por respuesta ({@code null} si no se ha medido)
 	 */
 	public record ResumenRepaso(long pendientesHoy, long falladas, long marcadas, long total, List<Long> cajas,
-			List<DiaRepaso> proximosDias) {
+			List<DiaRepaso> proximosDias, long lentas, Long tiempoMedioMs) {
 	}
 
 	/**
-	 * @param modo        HOY (por defecto), FALLADAS o MARCADAS
+	 * @param modo        HOY (por defecto), FALLADAS, MARCADAS o LENTAS (las que más le cuestan)
 	 * @param oposicionId oposición (opcional)
 	 * @param excluirIds  preguntas ya vistas en esta sesión
 	 * @param zona        zona horaria IANA del usuario (por defecto Europe/Madrid)
