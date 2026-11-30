@@ -27,9 +27,13 @@ public final class ExamenDtos {
 	 * @param enunciado   enunciado del supuesto o contexto común (tabla)
 	 * @param tipo        TEST (por defecto) o DESARROLLO
 	 * @param obligatorio si hay que resolverla siempre (por defecto sí)
+	 * @param puntosAcierto puntos por acierto de la sección (si falta, los del examen)
+	 * @param puntosFallo   puntos que descuenta cada fallo (si falta, los del examen)
+	 * @param puntosBlanco  puntos que descuenta cada blanco (si falta, los del examen)
 	 */
 	public record SeccionPeticion(@NotBlank @Size(max = 200) String titulo, @Size(max = 20_000) String enunciado,
-			String tipo, Boolean obligatorio) {
+			String tipo, Boolean obligatorio, @DecimalMin("0") BigDecimal puntosAcierto, @DecimalMin("0") BigDecimal puntosFallo,
+			@DecimalMin("0") BigDecimal puntosBlanco) {
 	}
 
 	/**
@@ -81,6 +85,18 @@ public final class ExamenDtos {
 	 * @param preguntas preguntas en orden (sustituyen a las actuales)
 	 * @param version   versión leída del examen
 	 */
+	/**
+	 * Puntuación propia de una sección (para poner al día un examen ya creado sin tocar lo demás).
+	 *
+	 * @param numero        sección (su orden en el examen)
+	 * @param puntosAcierto puntos por acierto ({@code null}: los del examen)
+	 * @param puntosFallo   puntos por fallo ({@code null}: los del examen)
+	 * @param puntosBlanco  puntos por blanco ({@code null}: los del examen)
+	 */
+	public record PuntuacionSeccion(int numero, BigDecimal puntosAcierto, BigDecimal puntosFallo,
+			BigDecimal puntosBlanco) {
+	}
+
 	public record AsignacionPreguntas(@NotNull @Size(max = 300) List<@Valid PreguntaAsignada> preguntas, Long version) {
 	}
 
@@ -92,9 +108,12 @@ public final class ExamenDtos {
 	 * @param tipo         TEST o DESARROLLO
 	 * @param obligatorio  si es obligatoria
 	 * @param numPreguntas preguntas de la sección
+	 * @param puntosAcierto puntos por acierto propios de la sección ({@code null}: los del examen)
+	 * @param puntosFallo   puntos por fallo propios ({@code null}: los del examen)
+	 * @param puntosBlanco  puntos por blanco propios ({@code null}: los del examen)
 	 */
 	public record SeccionDto(Long id, int numero, String titulo, String enunciado, String tipo, boolean obligatorio,
-			int numPreguntas) {
+			int numPreguntas, BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco) {
 	}
 
 	/**

@@ -1,5 +1,7 @@
 package es.oposiciones.examen;
 
+import java.math.BigDecimal;
+
 import org.hibernate.envers.Audited;
 
 import es.oposiciones.comun.entidad.EntidadAuditable;
@@ -47,6 +49,18 @@ public class SeccionExamen extends EntidadAuditable {
 	@Column(name = "obligatorio", nullable = false)
 	private boolean obligatorio;
 
+	/** Puntos por acierto de esta sección; {@code null}: los del examen. */
+	@Column(name = "puntos_acierto", precision = 8, scale = 4)
+	private BigDecimal puntosAcierto;
+
+	/** Puntos que descuenta cada fallo; {@code null}: los del examen. */
+	@Column(name = "puntos_fallo", precision = 8, scale = 4)
+	private BigDecimal puntosFallo;
+
+	/** Puntos que descuenta cada blanco; {@code null}: los del examen. */
+	@Column(name = "puntos_blanco", precision = 8, scale = 4)
+	private BigDecimal puntosBlanco;
+
 	/**
 	 * @param examen      examen
 	 * @param numero      orden
@@ -63,5 +77,34 @@ public class SeccionExamen extends EntidadAuditable {
 		this.enunciado = enunciado;
 		this.tipo = tipo;
 		this.obligatorio = obligatorio;
+	}
+
+	/**
+	 * @param examen puntuación del examen (o del intento, que la copia al empezar)
+	 * @return la de la sección, con los valores que no tenga tomados de {@code examen}
+	 */
+	public ConfiguracionPuntuacion puntuacion(ConfiguracionPuntuacion examen) {
+		if (puntosAcierto == null && puntosFallo == null && puntosBlanco == null) {
+			return examen;
+		}
+		BigDecimal acierto = puntosAcierto != null ? puntosAcierto : examen.getPuntosAcierto();
+		BigDecimal fallo = puntosFallo != null ? puntosFallo : examen.getPuntosFallo();
+		BigDecimal blanco = puntosBlanco != null ? puntosBlanco : examen.getPuntosBlanco();
+		return new ConfiguracionPuntuacion() {
+			@Override
+			public BigDecimal getPuntosAcierto() {
+				return acierto;
+			}
+
+			@Override
+			public BigDecimal getPuntosFallo() {
+				return fallo;
+			}
+
+			@Override
+			public BigDecimal getPuntosBlanco() {
+				return blanco;
+			}
+		};
 	}
 }

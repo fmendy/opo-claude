@@ -80,6 +80,37 @@ class IntentoTest extends PruebaIntegracion {
 	}
 
 	@Test
+	void cada_seccion_puntua_con_su_propia_puntuacion() throws Exception {
+		String leido = mvc.perform(get("/api/v1/admin/examenes-oficiales/{id}", examen)
+				.header(HttpHeaders.AUTHORIZATION, admin.bearer())).andReturn().getResponse().getContentAsString();
+		long convocatoria = ((Number) JsonPath.read(leido, "$.resumen.convocatoriaId")).longValue();
+		long version = ((Number) JsonPath.read(leido, "$.version")).longValue();
+		// Las preguntas del supuesto valen 3 y cada fallo descuenta 0,75; la primera parte, lo del examen
+		enviar(admin, put("/api/v1/admin/examenes-oficiales/{id}", examen), """
+				{"convocatoriaId":%d,"titulo":"Ejercicio","duracionMinutos":100,"puntosAcierto":1,"puntosFallo":0.5,
+				 "puntosBlanco":0,"supuestosAResolver":1,"publicado":true,"version":%d,
+				 "secciones":[{"titulo":"Primera parte"},
+				              {"titulo":"Supuesto I","enunciado":"Caso I","obligatorio":false,"puntosAcierto":3,"puntosFallo":0.75},
+				              {"titulo":"Supuesto II","enunciado":"Caso II","obligatorio":false,"puntosAcierto":3,"puntosFallo":0.75}]}"""
+				.formatted(convocatoria, version))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.secciones[0].puntosAcierto").value(nullValue()))
+				.andExpect(jsonPath("$.secciones[1].puntosAcierto").value(3));
+
+		long intento = id(enviar(usuario, post("/api/v1/intentos"), "{\"examenOficialId\":" + examen + ",\"modo\":\"SIMULACRO\"}")
+				.andExpect(status().isCreated()).andReturn().getResponse().getContentAsString());
+		guardar(usuario, intento, "{\"respuestas\":[{\"orden\":1,\"opcionId\":%d},{\"orden\":2,\"opcionId\":%d},{\"orden\":3,\"opcionId\":%d}]}"
+				.formatted(p[0][1], p[1][2], p[2][1])).andExpect(status().isOk());
+		// Primera parte: 1 − 0,5 = 0,5; supuesto I: 3. Máximo: 2 de la primera parte y 3 del supuesto
+		corregir(intento, null)
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.resultado.nota").value(3.5))
+				.andExpect(jsonPath("$.resultado.notaMaxima").value(5))
+				.andExpect(jsonPath("$.resultado.secciones[0].nota").value(0.5))
+				.andExpect(jsonPath("$.resultado.secciones[1].nota").value(3));
+	}
+
+	@Test
 	void simulacro_con_supuesto_corregido_de_forma_idempotente() throws Exception {
 		String r = enviar(usuario, post("/api/v1/intentos"), "{\"examenOficialId\":" + examen + ",\"modo\":\"SIMULACRO\"}")
 				.andExpect(status().isCreated())

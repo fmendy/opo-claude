@@ -250,7 +250,7 @@ public class ServicioPaquetes {
 					"Paquete de contenido " + id + " (" + nombre + "), aplicado por " + nick, () -> cargador.aplicar(paquete)));
 			resultado = new ResultadoPaquete(r.creados(), r.actualizadas(), r.errores(), null);
 			fin = EstadoPaquete.APLICADO;
-			LOG.info("Paquete de contenido {} aplicado: {} elementos nuevos, {} preguntas actualizadas, {} errores",
+			LOG.info("Paquete de contenido {} aplicado: {} elementos nuevos, {} actualizados, {} errores",
 					id, r.creados(), r.actualizadas(), r.errores().size());
 		} catch (RuntimeException e) {
 			LOG.error("El paquete de contenido {} se ha interrumpido", id, e);

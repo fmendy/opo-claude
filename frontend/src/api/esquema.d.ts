@@ -2929,6 +2929,9 @@ export interface components {
             enunciado?: string;
             tipo?: string;
             obligatorio?: boolean;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
         };
         ExamenOficialDto: {
             resumen?: components["schemas"]["ExamenOficialResumen"];
@@ -2975,6 +2978,9 @@ export interface components {
             obligatorio?: boolean;
             /** Format: int32 */
             numPreguntas?: number;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
         };
         AsignacionPreguntas: {
             preguntas: components["schemas"]["PreguntaAsignada"][];

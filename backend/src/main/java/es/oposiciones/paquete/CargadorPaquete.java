@@ -29,6 +29,7 @@ import es.oposiciones.examen.ExamenDtos.AsignacionPreguntas;
 import es.oposiciones.examen.ExamenDtos.ExamenOficialDto;
 import es.oposiciones.examen.ExamenDtos.ExamenOficialPeticion;
 import es.oposiciones.examen.ExamenDtos.PreguntaAsignada;
+import es.oposiciones.examen.ExamenDtos.PuntuacionSeccion;
 import es.oposiciones.examen.ExamenDtos.SeccionPeticion;
 import es.oposiciones.examen.PlantillaDtos.PlantillaPeticion;
 import es.oposiciones.examen.PlantillaDtos.ReglaPeticion;
@@ -589,8 +590,17 @@ public class CargadorPaquete {
 		for (Pregunta r : e.reservas()) {
 			recuento.contar(pregunta(r, refs, reglas, recuento).cambio());
 		}
-		if (id("SELECT id FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ? AND eliminado = 0", conv.get(),
-				e.titulo()).isPresent()) {
+		Optional<Long> existente = id("SELECT id FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ? AND eliminado = 0",
+				conv.get(), e.titulo());
+		if (existente.isPresent()) {
+			// El examen no se vuelve a crear, pero la puntuación de sus secciones sí se pone al día
+			List<PuntuacionSeccion> puntuacion = IntStream.range(0, e.secciones().size())
+					.mapToObj(n -> new PuntuacionSeccion(n + 1, e.secciones().get(n).puntosAcierto(),
+							e.secciones().get(n).puntosFallo(), e.secciones().get(n).puntosBlanco()))
+					.toList();
+			if (examenes.fijarPuntuacionSecciones(existente.get(), puntuacion)) {
+				recuento.actualizadas++;
+			}
 			return 0;
 		}
 		if (!completo) {
@@ -598,7 +608,8 @@ public class CargadorPaquete {
 			return 0;
 		}
 		List<SeccionPeticion> secciones = e.secciones().stream()
-				.map(s -> new SeccionPeticion(s.titulo(), s.enunciado(), "TEST", s.obligatorio())).toList();
+				.map(s -> new SeccionPeticion(s.titulo(), s.enunciado(), "TEST", s.obligatorio(), s.puntosAcierto(),
+						s.puntosFallo(), s.puntosBlanco())).toList();
 		ExamenOficialDto creado = examenes.crear(new ExamenOficialPeticion(conv.get(), e.titulo(), e.descripcion(),
 				e.tipo(), e.fecha(), e.duracionMinutos(), e.puntosAcierto(), e.puntosFallo(), e.puntosBlanco(),
 				e.supuestosAResolver(), false, e.enlaceCuestionario(), e.enlacePlantilla(), true, secciones, null));

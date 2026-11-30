@@ -71,7 +71,7 @@ public class DatosDemostracion implements ApplicationRunner {
 		ResultadoCarga r = ContextoSistema.comoAdministrador(() -> ContextoAuditoria.ejecutar(OrigenCambio.SISTEMA,
 				"Datos de demostración", () -> cargador.aplicar(paquete)));
 		if (r.creados() > 0 || r.actualizadas() > 0) {
-			LOG.info("Datos de demostración: {} elementos nuevos y {} preguntas actualizadas ({} oposiciones y {}"
+			LOG.info("Datos de demostración: {} elementos nuevos y {} actualizados ({} oposiciones y {}"
 					+ " preguntas en el fichero)", r.creados(), r.actualizadas(), paquete.oposiciones().size(),
 					paquete.preguntas().size());
 		}

@@ -110,7 +110,13 @@ interface SeccionEditable {
   titulo: string
   enunciado: string
   obligatorio: boolean
+  /** Puntuación propia de la sección (vacía: la del examen). */
+  acierto: string
+  fallo: string
+  blanco: string
 }
+
+const texto = (v: number | undefined) => (v === undefined || v === null ? '' : String(v))
 
 function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; alGuardar: (e: Examen) => void; alCancelar?: () => void }) {
   const { t } = useTranslation()
@@ -131,7 +137,10 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
   const [plantilla, setPlantilla] = useState(examen?.enlacePlantilla ?? '')
   const [publicado, setPublicado] = useState(r?.publicado ?? false)
   const [secciones, setSecciones] = useState<SeccionEditable[]>(
-    (examen?.secciones ?? []).map((s) => ({ titulo: s.titulo ?? '', enunciado: s.enunciado ?? '', obligatorio: s.obligatorio ?? true })),
+    (examen?.secciones ?? []).map((s) => ({
+      titulo: s.titulo ?? '', enunciado: s.enunciado ?? '', obligatorio: s.obligatorio ?? true,
+      acierto: texto(s.puntosAcierto), fallo: texto(s.puntosFallo), blanco: texto(s.puntosBlanco),
+    })),
   )
   const [guardado, setGuardado] = useState(false)
 
@@ -164,7 +173,10 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
         enlaceCuestionario: cuestionario.trim() || undefined,
         enlacePlantilla: plantilla.trim() || undefined,
         publicado,
-        secciones: secciones.map((s) => ({ titulo: s.titulo.trim(), enunciado: s.enunciado.trim() || undefined, obligatorio: s.obligatorio })),
+        secciones: secciones.map((s) => ({
+          titulo: s.titulo.trim(), enunciado: s.enunciado.trim() || undefined, obligatorio: s.obligatorio,
+          puntosAcierto: n(s.acierto), puntosFallo: n(s.fallo), puntosBlanco: n(s.blanco),
+        })),
         version: examen?.version,
       }
       return examen
@@ -268,10 +280,21 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
             <Campo etiqueta={t('examenes.enunciado')} ayuda={t('admin.examenes.enunciadoAyuda')}>
               <AreaTexto rows={3} maxLength={20000} value={s.enunciado} onChange={(e) => fijarSeccion(i, { enunciado: e.target.value })} className="font-mono text-sm" />
             </Campo>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Campo etiqueta={t('examenes.puntosAcierto')} ayuda={t('admin.examenes.puntosSeccionAyuda')}>
+                <Entrada inputMode="decimal" value={s.acierto} onChange={(e) => fijarSeccion(i, { acierto: e.target.value })} />
+              </Campo>
+              <Campo etiqueta={t('examenes.puntosFallo')}>
+                <Entrada inputMode="decimal" value={s.fallo} onChange={(e) => fijarSeccion(i, { fallo: e.target.value })} />
+              </Campo>
+              <Campo etiqueta={t('examenes.puntosBlanco')}>
+                <Entrada inputMode="decimal" value={s.blanco} onChange={(e) => fijarSeccion(i, { blanco: e.target.value })} />
+              </Campo>
+            </div>
           </div>
         ))}
         <div className="flex flex-wrap items-end gap-4">
-          <Boton type="button" variante="secundario" tamano="sm" onClick={() => setSecciones((l) => [...l, { titulo: '', enunciado: '', obligatorio: true }])}>
+          <Boton type="button" variante="secundario" tamano="sm" onClick={() => setSecciones((l) => [...l, { titulo: '', enunciado: '', obligatorio: true, acierto: '', fallo: '', blanco: '' }])}>
             <Plus /> {t('admin.examenes.anadirSeccion')}
           </Boton>
           {secciones.some((s) => !s.obligatorio) && (
