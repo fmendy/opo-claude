@@ -1829,6 +1829,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imagenes/{clave}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Imagen del contenido por su clave */
+        get: operations["obtenerImagen"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/guardadas": {
         parameters: {
             query?: never;
@@ -3081,6 +3098,7 @@ export interface components {
             bloque?: string;
             numero: string;
             titulo: string;
+            temaIds?: number[];
         };
         ConvocatoriaDto: {
             /** Format: int64 */
@@ -7676,6 +7694,30 @@ export interface operations {
             };
             header?: never;
             path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    obtenerImagen: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-None-Match"?: string;
+            };
+            path: {
+                clave: string;
+            };
             cookie?: never;
         };
         requestBody?: never;

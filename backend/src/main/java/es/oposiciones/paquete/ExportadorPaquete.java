@@ -15,9 +15,9 @@ import java.util.TreeMap;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
+import es.oposiciones.contenido.ServicioImagenes;
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
-import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.paquete.FormatoPaquete.Categoria;
 import es.oposiciones.paquete.FormatoPaquete.Convocatoria;
 import es.oposiciones.paquete.FormatoPaquete.Examen;
@@ -58,10 +58,12 @@ class ExportadorPaquete {
 
 	private final JdbcClient jdbc;
 	private final JsonMapper json;
+	private final ServicioImagenes imagenes;
 
-	ExportadorPaquete(JdbcClient jdbc, JsonMapper json) {
+	ExportadorPaquete(JdbcClient jdbc, JsonMapper json, ServicioImagenes imagenes) {
 		this.jdbc = jdbc;
 		this.json = json;
+		this.imagenes = imagenes;
 	}
 
 	/**
@@ -195,8 +197,14 @@ class ExportadorPaquete {
 					.ifPresent(categoriasPaquete::add);
 		}
 
+		// Imágenes que citan los enunciados de las secciones exportadas
+		List<FormatoPaquete.Imagen> imagenesPaquete = imagenes.leer(ServicioImagenes.referencias(examenesPaquete.stream()
+				.flatMap(e -> e.secciones().stream()).map(FormatoPaquete.Seccion::enunciado).toList())).stream()
+				.map(i -> new FormatoPaquete.Imagen(i.clave(), i.tipo(), i.textoAlternativo(),
+						java.util.Base64.getEncoder().encodeToString(i.datos())))
+				.toList();
 		Paquete paquete = new Paquete(normas, categoriasPaquete, oposicionesPaquete,
-				bancoUnico.stream().map(preguntas::get).toList(), examenesPaquete, plantillas);
+				bancoUnico.stream().map(preguntas::get).toList(), examenesPaquete, plantillas, imagenesPaquete);
 		FormatoPaquete.comprobar(paquete);
 		String sufijo = oposicionId == null ? "completo" : claveOposicion.getOrDefault(oposicionId, "oposicion-" + oposicionId);
 		return new Exportacion("paquete-contenido-" + sufijo + "-" + LocalDate.now() + ".json",
@@ -261,9 +269,9 @@ class ExportadorPaquete {
 				SELECT t.codigo, d.valor FROM convocatoria_dato d JOIN cat_tipo_dato_convocatoria t ON t.id = d.tipo_dato_id
 				 WHERE d.convocatoria_id = ? ORDER BY d.orden, d.id""").param(id)
 				.query((rs, n) -> new DatoPeticion(rs.getString(1), rs.getString(2))).list();
-		List<PuntoPrograma> programa = jdbc.sql("""
-				SELECT bloque, numero, titulo FROM convocatoria_programa WHERE convocatoria_id = ? ORDER BY orden, id""")
-				.param(id).query((rs, n) -> new PuntoPrograma(rs.getString(1), rs.getString(2), rs.getString(3))).list();
+		List<FormatoPaquete.TemaPrograma> programa = CargadorPaquete.programaActual(jdbc, id).stream()
+				.map(t -> new FormatoPaquete.TemaPrograma(t.bloque(), t.numero(), t.titulo(), t.temas().isEmpty() ? null : t.temas()))
+				.toList();
 		return jdbc.sql("""
 				SELECT titulo, fecha_convocatoria, enlace_boe, plazas_convocadas, plazas_discapacidad, promocion_interna
 				  FROM convocatoria WHERE id = ?""").param(id)

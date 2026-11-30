@@ -125,8 +125,9 @@ tasas y estructura de cada proceso están en el diccionario `CUERPOS` del script
 Auxiliar y del Administrativo, con una regla por tema de su temario.
 
 `construir_inap.py` añade también las convocatorias de promoción interna de 2025 de los demás cuerpos (anexos II,
-VI, VIII y X) y, en las de promoción interna, el `programa` oficial tal como se publica (bloque, número y título), que
-la ficha muestra aparte del temario base.
+VI, VIII y X) y, en las de promoción interna, el `programa` oficial tal como se publica (bloque, número y título) con
+los temas del temario base que cubren cada tema (`temas`: los que contienen alguno de sus epígrafes), que la ficha
+muestra aparte del temario base con un enlace para practicarlos.
 
 Orden de ejecución: `construir_cth.py` (CTH y plantillas), `construir_inap.py`, `construir_advo.py` (preguntas del
 Administrativo y sus ejercicios oficiales) y `construir_examenes_inap.py` (ejercicios de 2025 de los demás cuerpos).
@@ -164,9 +165,12 @@ el extractor acepta en lugar del PDF.
 convocatoria de 2025: `tai25_libre.json`, `tai25_libre_extraordinario.json`, `tai25_pi.json`, `gace25_libre.json`,
 `gace25_libre_extraordinario.json`, `gace25_pi.json`, `gsi25_libre.json`, `gsi25_pi.json` y `aux25_pi.json` (de
 Gestión y GSI, solo el primer ejercicio, de test). Las anuladas se sustituyen por las de reserva como en el
-Administrativo. El tema de cada pregunta es automático: el más parecido entre los de su convocatoria, comparando
-raíces de palabras con su epígrafe y con las preguntas del fichero que ya tienen ese tema (medido contra el banco,
-acierta el tema exacto en torno al 60 % de las veces; no está revisado a mano). En el de promoción interna de
-Auxiliar, las preguntas 21 a 40 se refieren a capturas de Word, Excel, Access y Outlook que solo están en el PDF:
-van en bloques cuyo enunciado remite al cuestionario oficial y son solo de examen. Las etiquetas de las preguntas de
+Administrativo. El tema de cada pregunta está revisado a mano en `fuentes/temas/<fuente>` (por sección —«Primera
+parte», «Supuesto I»… y «… R» para las reservas— y número, el índice del temario base, siempre uno de los temas de
+su convocatoria); si faltara alguna, se asigna la más parecida comparando raíces de palabras con su epígrafe y con las
+preguntas del fichero que ya tienen ese tema (acierta en torno al 60 %). En el de promoción interna de Auxiliar, las
+preguntas 21 a 40 se refieren a capturas de Word, Excel, Access y Outlook: están en `fuentes/imagenes/` (extraídas
+del PDF oficial), van en la sección `imagenes` del paquete y cada bloque las cita en su enunciado
+(`![texto alternativo](imagen:clave)`, con una descripción completa para lectores de pantalla); sus preguntas son
+solo de examen. Las etiquetas de las preguntas de
 HTML y XML llevan un separador invisible (U+2060) tras «<», para que la aplicación no las tome por HTML.

@@ -33,11 +33,12 @@ function filtrosDeUrl(p: URLSearchParams): Filtros {
     const n = Number(p.get(nombre))
     return Number.isInteger(n) && n > 0 ? n : null
   }
-  const tema = id('temaId')
   const categoria = id('categoriaId')
+  // Puede venir más de un tema (?temaId=1&temaId=2: los que cubren un tema del programa oficial)
+  const temas = p.getAll('temaId').map(Number).filter((n) => Number.isInteger(n) && n > 0)
   return {
     oposicionId: id('oposicionId'),
-    temaIds: tema ? [tema] : [],
+    temaIds: [...new Set(temas)],
     categoriaIds: categoria ? [categoria] : [],
     incluirDesarrollo: false,
     grupoId: id('grupo'),
@@ -49,7 +50,7 @@ export function Practicar() {
   const { t } = useTranslation()
   const usuario = useSesion((s) => s.usuario)
   const [parametros] = useSearchParams()
-  // Los enlaces de las estadísticas abren la práctica ya filtrada (?oposicionId=&temaId=&categoriaId=)
+  // Los enlaces de las estadísticas y de la ficha abren la práctica ya filtrada (?oposicionId=&temaId=&categoriaId=)
   const [filtros, setFiltros] = useState<Filtros>(() => filtrosDeUrl(parametros))
   const [verFiltros, setVerFiltros] = useState(false)
   const [pregunta, setPregunta] = useState<PreguntaPractica | null>(null)

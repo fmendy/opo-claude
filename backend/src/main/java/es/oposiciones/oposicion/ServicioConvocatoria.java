@@ -1,9 +1,12 @@
 package es.oposiciones.oposicion;
 
 import java.time.Clock;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,6 +34,7 @@ public class ServicioConvocatoria {
 	private final TipoDatoConvocatoriaRepositorio tiposDato;
 	private final ConvocatoriaMapper mapper;
 	private final Clock reloj;
+	private final JdbcClient jdbc;
 
 	/**
 	 * @param repositorio repositorio de convocatorias
@@ -42,13 +46,14 @@ public class ServicioConvocatoria {
 	 */
 	public ServicioConvocatoria(ConvocatoriaRepositorio repositorio, ServicioOposicion oposiciones,
 			TipoEnlaceRepositorio tiposEnlace, TipoDatoConvocatoriaRepositorio tiposDato, ConvocatoriaMapper mapper,
-			Clock reloj) {
+			Clock reloj, JdbcClient jdbc) {
 		this.repositorio = repositorio;
 		this.oposiciones = oposiciones;
 		this.tiposEnlace = tiposEnlace;
 		this.tiposDato = tiposDato;
 		this.mapper = mapper;
 		this.reloj = reloj;
+		this.jdbc = jdbc;
 	}
 
 	/**
@@ -165,11 +170,21 @@ public class ServicioConvocatoria {
 					d.valor().strip(), i));
 		}
 		if (p.programa() != null) {
+			Set<Long> temasOposicion = new HashSet<>(jdbc.sql("SELECT id FROM tema WHERE oposicion_id = ? AND eliminado = 0")
+					.param(c.getOposicion().getId()).query(Long.class).list());
+			for (PuntoPrograma t : p.programa()) {
+				if (t.temaIds() != null && !temasOposicion.containsAll(t.temaIds())) {
+					throw ErrorNegocio.reglaIncumplida("tema-de-otra-oposicion",
+							"El tema " + t.numero() + " del programa enlaza con temas que no son del temario de esta oposición.");
+				}
+			}
 			c.getPrograma().clear();
 			for (int i = 0; i < p.programa().size(); i++) {
 				PuntoPrograma t = p.programa().get(i);
-				c.getPrograma().add(new ConvocatoriaPrograma(c, Textos.limpiar(t.bloque()), t.numero().strip(),
-						t.titulo().strip(), i));
+				ConvocatoriaPrograma nuevo = new ConvocatoriaPrograma(c, Textos.limpiar(t.bloque()), t.numero().strip(),
+						t.titulo().strip(), i);
+				nuevo.setTemaIds(t.temaIds() == null ? Set.of() : new HashSet<>(t.temaIds()));
+				c.getPrograma().add(nuevo);
 			}
 		}
 	}

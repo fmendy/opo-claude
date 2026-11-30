@@ -5,18 +5,20 @@ Administrativo los genera construir_advo.py, con temas revisados a mano.
 - Cada ejercicio cuelga de su convocatoria de 2025 (ingreso libre o promoción interna, de construir_inap.py).
 - Las anuladas se sustituyen por las de reserva, por orden; las reservas sobrantes de la primera parte van al
   banco; las preguntas de los supuestos son solo de examen.
-- El tema de cada pregunta se asigna por parecido de su texto (raíces de palabras, tf-idf) con cada tema de esa
+- El tema de cada pregunta es el revisado a mano en fuentes/temas/<fuente> («sección» o «sección R» para las
+  reservas → número → índice del temario base). Si falta, se asigna por parecido de su texto (raíces de palabras, tf-idf) con cada tema de esa
   convocatoria: su epígrafe y las preguntas del fichero que ya tienen ese tema. Es una asignación automática, no
   revisada a mano: medida contra las preguntas del banco acierta el tema exacto en torno al 60 % de las veces.
 - En el ejercicio de promoción interna de Auxiliar, las preguntas 21 a 40 se refieren a capturas de Word, Excel,
-  Access y Outlook que solo están en el PDF: van en bloques cuyo enunciado remite al cuestionario oficial y son solo
-  de examen.
+  Access y Outlook del cuestionario: van en bloques cuyo enunciado incluye la captura (fuentes/imagenes, extraídas
+  del PDF oficial, en la sección «imagenes» del paquete) y son solo de examen.
 - Una pregunta que ya está en el fichero (de otro ejercicio o del banco) se reutiliza con sus temas.
 - Las preguntas de HTML o XML citan etiquetas («<div>»), que la aplicación rechaza como HTML: tras cada «<» que
   abriría una etiqueta se inserta un separador invisible (U+2060, WORD JOINER), de modo que se ve igual pero ningún
   navegador lo interpreta como HTML (el PDF lo quita). Un enunciado de menos de 10 caracteres se amplía (ENUNCIADOS).
 
 Se puede repetir: quita los exámenes que genera y los vuelve a añadir. Va después de construir_advo.py."""
+import base64
 import json
 import math
 import re
@@ -112,10 +114,10 @@ EXAMENES = [
      'descripcion': f'Ejercicio único de la convocatoria de promoción interna de 2025 ({BOE_25}, anexo II), modelo A, con la '
                     'plantilla definitiva del INAP: cuestionario de 40 preguntas de informática básica y ofimática en 60 '
                     'minutos. Cada error descuenta un cuarto de un acierto.',
-     'bloques': [(1, 20, 'Informática básica', None), (21, 25, 'Microsoft Word 365', 'un documento de Word 365'),
-                 (26, 30, 'Microsoft Excel 365', 'una hoja de cálculo de Excel 365'),
-                 (31, 35, 'Microsoft Access 365', 'la vista Diseño de una tabla de Access 365'),
-                 (36, 40, 'Microsoft Outlook 365', 'la ficha de un contacto de Outlook 365')],
+     'bloques': [(1, 20, 'Informática básica', None), (21, 25, 'Microsoft Word 365', 'aux25-pi-word'),
+                 (26, 30, 'Microsoft Excel 365', 'aux25-pi-excel'),
+                 (31, 35, 'Microsoft Access 365', 'aux25-pi-access'),
+                 (36, 40, 'Microsoft Outlook 365', 'aux25-pi-outlook')],
      'cuestionario': SEDE + '2026-05/Cuestionario%20AUX-P%20MODELO%20A.pdf',
      'plantilla': SEDE + '2026-10/PLANTILLA%20RESPUESTAS%20DEFINITIVA%20AUX-PI-ModeloA.pdf'},
 ]
@@ -129,6 +131,47 @@ ENUNCIADOS = {'LDIF es:': 'El formato LDIF es:'}
 
 def sin_etiquetas(t):
     return ETIQUETA.sub('<' + INVISIBLE, t)
+
+
+# Capturas de los cuestionarios: fichero en fuentes/imagenes, qué muestran (frase del enunciado) y texto alternativo
+IMAGENES = {
+    'aux25-pi-word': ('aux25-pi-word.png', 'un documento de Word 365', (
+        'Captura de Word 365 con la pestaña Inicio de la cinta de opciones. El documento tiene, a la izquierda, una '
+        'flecha negra gruesa y, centrado, el título «Luxación», separado del texto por más espacio que el resto de '
+        'párrafos. El primer párrafo empieza con una «E» grande que ocupa tres líneas: «Es posible que sea difícil '
+        'diferenciar entre un hueso dislocado y un hueso fracturado. Ambos se consideran situaciones de emergencia y '
+        'los primeros auxilios para tratarlos son los mismos.» A su derecha, un cuadro con borde: «La recuperación de '
+        'lesiones (en cursiva y subrayado) en los ligamentos circundantes de una articulación dislocada toma '
+        'generalmente entre 3 y 6 semanas.» Segundo párrafo: «En medicina, una dislocación es una separación de dos '
+        'huesos en el lugar donde se encuentran en la articulación. Un hueso dislocado es un hueso que ya no está en '
+        'su posición normal. Las dislocaciones generalmente son causadas por un impacto súbito a la articulación y con '
+        'frecuencia se presentan después de un golpe, una caída u otro trauma.», donde «articulación» aparece '
+        'subrayada y en azul.')),
+    'aux25-pi-excel': ('aux25-pi-excel.png', 'una hoja de cálculo de Excel 365', (
+        'Captura de Excel 365, hoja «Precio y coste», con la celda C10 seleccionada. Rango A1:F6 con bordes: '
+        'cabeceras Num, Precio, Coste, Pedido, Entregado y Demora. Fila 2: 1; 2.384,07; 1.481,94; 18/01/2024; '
+        '22-ene.-24; 4 días. Fila 3: 2; 54,99; 20,57; 05/08/2024; 11/ago/24; 6 días. Fila 4: 3; 742,35; 461,44; '
+        '13/02/2024; 14-feb.-24; 1 días. Fila 5: 4; 1.000,44; 605,65; 10/11/2024; 12-nov.-24; 2 días. Fila 6, en '
+        'negrita y con borde superior: 4; «€ 4.181,85»; «1.481,94 €»; celdas vacías; 13 días.')),
+    'aux25-pi-access': ('aux25-pi-access.jpg', 'la vista Diseño de una tabla de Access 365', (
+        'Captura de Access 365: base de datos «administración de contactos», tabla Contactos en vista Diseño (pestaña '
+        'Diseño de tabla). Panel de navegación «Todos los objetos» con Tablas (Configuración, Contactos), Consultas '
+        '(Contactos totales), Formularios (Detalles del contacto, Lista de contactos), Informes (Agenda de teléfonos, '
+        'Directorio), Macros y Módulos. Campos y tipos: ID Autonumeración (clave principal); Empresa Sí/No; Nombre, '
+        'Dirección de correo electrónico y Puesto Texto corto; Teléfono del trabajo, Teléfono particular y Teléfono '
+        'móvil Número; Número de fax, Dirección, Ciudad, Estado o provincia, Código Postal y País o región Texto corto; '
+        'Página web Hipervínculo; Notas Texto largo; Datos adjuntos Datos adjuntos; Categoría Objeto OLE; Soporte '
+        'Calculado (seleccionado). Propiedades del campo Soporte: Expresión SiInm([Empresa]=Verdadero;"Disponible";'
+        '"Consultar"); Tipo de resultado Texto corto; Formato «>»; Título Soporte; Alineación del texto Izquierda.')),
+    'aux25-pi-outlook': ('aux25-pi-outlook.png', 'la ficha de un contacto de Outlook 365', (
+        'Captura de Outlook 365 en Contactos: abierta la ficha del contacto «MANUEL SÁNCHEZ SÁNCHEZ», con la pestaña '
+        'Contacto de su cinta de opciones (grupos Acciones: Guardar y cerrar, Eliminar, Guardar y nuevo, Reenviar, '
+        'Enviar a OneNote; Mostrar: General, Detalles, Certificados, Todos los campos; Comunicar: Correo electrónico, '
+        'Reunión, Más; Nombres; Opciones; Etiquetas; Inmersivo; Actualizar; Zoom) y las pestañas Archivo, Contacto, '
+        'Insertar, Formato de texto, Revisar y Ayuda. Datos: puesto Auxiliar Administrativo, correo '
+        'manuel.sanchez@correo.es, teléfono del trabajo 911231234 y particular 666777888, y su tarjeta de '
+        'presentación a la derecha. Detrás, la ventana principal con la pestaña Inicio y el panel «Mis contactos».')),
+}
 
 
 def normal(t):
@@ -187,6 +230,7 @@ for c in datos['categorias']:
     for o, i in c['temas']:
         categoria_de.setdefault((o, i), c['nombre'])
 titulos = {(x['oposicion'], x['titulo']) for x in EXAMENES}
+datos['imagenes'] = [i for i in datos.get('imagenes', []) if i['clave'] not in IMAGENES]
 datos['examenes'] = [e for e in datos['examenes'] if (e['oposicion'], e['titulo']) not in titulos]
 claves_banco = {x['clave'] for x in EXAMENES}
 datos['preguntas'] = [p for p in datos['preguntas'] if not any(p['clave'].startswith(x) for x in claves_banco)]
@@ -211,9 +255,14 @@ for cfg in EXAMENES:
     o = por_clave[cfg['oposicion']]
     convocatoria = next(c for c in o['convocatorias'] if c['titulo'] == cfg['convocatoria'])
     tema_de = clasificador(o, list(convocatoria['temas']), ENTRENAMIENTO)
+    fichero_revisado = S / 'fuentes' / 'temas' / cfg['fuente']
+    revisados = json.load(open(fichero_revisado, encoding='utf-8')) if fichero_revisado.exists() else {}
 
-    def oficial(seccion, numero, q, clave, solo, texto_extra=''):
-        i = tema_de(q['enunciado'] + ' ' + ' '.join(q['opciones']) + ' ' + texto_extra)
+    def oficial(seccion, numero, q, clave, solo, texto_extra='', reserva=False):
+        i = revisados.get(seccion + (' R' if reserva else ''), {}).get(str(q['numero']))
+        if i is None:
+            i = tema_de(q['enunciado'] + ' ' + ' '.join(q['opciones']) + ' ' + texto_extra)
+        assert i in convocatoria['temas'], (clave, i)
         enunciado = sin_etiquetas(ENUNCIADOS.get(q['enunciado'], q['enunciado']))
         nueva = {'clave': clave, 'tipo': 'TEST', 'enunciado': enunciado, 'opciones': [sin_etiquetas(x) for x in q['opciones']],
                  'correcta': q['correcta'],
@@ -239,27 +288,35 @@ for cfg in EXAMENES:
         validas = [r for r in s_['reservas'] if not r['anulada']]
         preguntas_s = []
         for q in s_['preguntas']:
-            numero = q['numero']
+            numero, reserva = q['numero'], False
             if q['anulada'] or opciones_repetidas(q):
                 r = validas.pop(0)
                 donde = f"{q['numero']} " + ('de la primera parte' if not solo else 'del ' + s_['titulo'].replace('Supuesto', 'supuesto'))
                 (anuladas if q['anulada'] else repetidas).append(donde)
                 numero, q = (f"R{r['numero']} (anulada la {q['numero']})" if q['anulada']
                              else f"R{r['numero']} (por la {q['numero']})"), r
+                reserva = True
             clave = f"{cfg['clave']}{prefijo}{q['numero'] if isinstance(numero, int) else 'R' + str(q['numero'])}"
             preguntas_s.append({'numeroOriginal': str(numero),
-                                'pregunta': oficial(s_['titulo'], numero, q, clave, solo, s_['enunciado'] or '')})
+                                'pregunta': oficial(s_['titulo'], numero, q, clave, solo, s_['enunciado'] or '', reserva)})
         if not solo:
-            reservas += [oficial(s_['titulo'], f"R{r['numero']}", r, f"{cfg['clave']}R{r['numero']}", False) for r in validas]
+            reservas += [oficial(s_['titulo'], f"R{r['numero']}", r, f"{cfg['clave']}R{r['numero']}", False, reserva=True)
+                         for r in validas]
         if 'bloques' in cfg:
             for desde, hasta, titulo, captura in cfg['bloques']:
                 bloque = preguntas_s[desde - 1:hasta]
                 if captura:
                     for pn in bloque:
                         pn['pregunta']['soloEnExamen'] = True
+                if captura:
+                    fichero, que, alternativo = IMAGENES[captura]
+                    datos['imagenes'].append({
+                        'clave': captura, 'tipo': 'image/png' if fichero.endswith('.png') else 'image/jpeg',
+                        'texto': alternativo,
+                        'datos': base64.b64encode((S / 'fuentes' / 'imagenes' / fichero).read_bytes()).decode('ascii')})
                 secciones.append({'titulo': titulo, 'obligatorio': True, 'preguntas': bloque, 'enunciado': (
-                    f'Las preguntas {desde} a {hasta} se refieren a una captura de pantalla de {captura} que solo figura '
-                    'en el cuestionario oficial: ábrelo (enlace en la ficha del examen) para verla.') if captura else None})
+                    f'Las preguntas {desde} a {hasta} se refieren a esta captura de {que} del cuestionario oficial:\n\n'
+                    f"![{alternativo.replace('[', '(').replace(']', ')')}](imagen:{captura})") if captura else None})
             continue
         secciones.append({'titulo': s_['titulo'] if len(fuente) > 1 else 'Cuestionario',
                           'enunciado': sin_etiquetas(s_['enunciado']) if solo and s_['enunciado'] else None, 'obligatorio': not solo, 'preguntas': preguntas_s})

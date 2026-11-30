@@ -238,7 +238,7 @@
      "Word.",
      "Imagen jpg.",
      "Cookie.",
-     "Fichero de sistema. Responda las siguientes preguntas, según el ejemplo de Microsoft Word 365 mostrado en la imagen superior."
+     "Fichero de sistema."
     ],
     "correcta": 2,
     "anulada": false
@@ -253,7 +253,8 @@
      "dislocación"
     ],
     "correcta": 0,
-    "anulada": false
+    "anulada": false,
+    "intro": "Responda las siguientes preguntas, según el ejemplo de Microsoft Word 365 mostrado en la imagen superior."
    },
    {
     "numero": 22,
@@ -298,7 +299,7 @@
      "Ligadura.",
      "Letra inicial.",
      "Inicio remarcado.",
-     "Letra capital. Responda las siguientes preguntas según la imagen de la hoja de cálculo de Microsoft Excel 365, Precio y Coste."
+     "Letra capital."
     ],
     "correcta": 3,
     "anulada": false
@@ -313,7 +314,8 @@
      "=CONCAT(A2;A5)"
     ],
     "correcta": 1,
-    "anulada": false
+    "anulada": false,
+    "intro": "Responda las siguientes preguntas según la imagen de la hoja de cálculo de Microsoft Excel 365, Precio y Coste."
    },
    {
     "numero": 27,
@@ -358,7 +360,7 @@
      "=DIA.LAB(D2;E2)",
      "=E2-D2",
      "=DIAS(D2;E2)",
-     "=DIAS360(E2;D2) Responda las siguientes preguntas sobre Microsoft Access 365 según la imagen de la tabla Contactos en su Vista Diseño."
+     "=DIAS360(E2;D2)"
     ],
     "correcta": 1,
     "anulada": false
@@ -373,7 +375,8 @@
      "64 caracteres."
     ],
     "correcta": 1,
-    "anulada": false
+    "anulada": false,
+    "intro": "Responda las siguientes preguntas sobre Microsoft Access 365 según la imagen de la tabla Contactos en su Vista Diseño."
    },
    {
     "numero": 32,
@@ -418,7 +421,7 @@
      "Número.",
      "Sí/No.",
      "Autonumeración.",
-     "Objeto OLE. Responda las siguientes preguntas según la imagen superior de Microsoft Outlook 365."
+     "Objeto OLE."
     ],
     "correcta": 1,
     "anulada": false
@@ -433,7 +436,8 @@
      "Personas."
     ],
     "correcta": 3,
-    "anulada": false
+    "anulada": false,
+    "intro": "Responda las siguientes preguntas según la imagen superior de Microsoft Outlook 365."
    },
    {
     "numero": 37,

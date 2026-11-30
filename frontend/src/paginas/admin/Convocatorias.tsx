@@ -4,6 +4,7 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { api, exigir } from '@/api/cliente'
 import type { components } from '@/api/esquema'
+import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Boton } from '@/componentes/ui/boton'
 import { AreaTexto, BotonEliminar, Campo, Casilla, Entrada, ErrorOperacion, Guardado, SelectorCatalogo } from '@/componentes/ui/formulario'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
@@ -81,6 +82,12 @@ interface Dato {
   tipo: string
   valor: string
 }
+interface PuntoPrograma {
+  bloque: string
+  numero: string
+  titulo: string
+  temaIds: number[]
+}
 
 function EditorConvocatoria({
   oposicionId,
@@ -103,6 +110,14 @@ function EditorConvocatoria({
     (convocatoria?.enlaces ?? []).map((e) => ({ titulo: e.titulo ?? '', url: e.url ?? '', tipo: e.tipo ?? 'OTRO' })),
   )
   const [datos, setDatos] = useState<Dato[]>((convocatoria?.datos ?? []).map((d) => ({ tipo: d.tipo ?? 'OTRO', valor: d.valor ?? '' })))
+  const [programa, setPrograma] = useState<PuntoPrograma[]>(
+    (convocatoria?.programa ?? []).map((x) => ({ bloque: x.bloque ?? '', numero: x.numero, titulo: x.titulo, temaIds: x.temaIds ?? [] })),
+  )
+  const temario = useQuery({
+    queryKey: ['admin-temas', oposicionId],
+    queryFn: async () => exigir(await api.GET('/api/v1/admin/oposiciones/{id}/temas', { params: { path: { id: oposicionId } } })),
+  })
+  const temasBase = (temario.data ?? []).map((x) => ({ id: x.id!, nombre: x.titulo ?? '' }))
   const [guardado, setGuardado] = useState(false)
   const numero = (v: string) => (v.trim() === '' ? undefined : Number(v))
 
@@ -118,6 +133,9 @@ function EditorConvocatoria({
         promocionInterna: promocion,
         enlaces: enlaces.filter((e) => e.titulo.trim() || e.url.trim()),
         datos: datos.filter((d) => d.valor.trim()),
+        programa: programa
+          .filter((x) => x.titulo.trim())
+          .map((x) => ({ bloque: x.bloque.trim() || undefined, numero: x.numero.trim(), titulo: x.titulo.trim(), temaIds: x.temaIds })),
         version: convocatoria?.version,
       }
       return convocatoria
@@ -205,6 +223,41 @@ function EditorConvocatoria({
           })}
           <Boton type="button" tamano="sm" variante="secundario" onClick={() => setDatos([...datos, { tipo: 'TITULACION', valor: '' }])}>
             <Plus /> {t('admin.anadirDato')}
+          </Boton>
+        </fieldset>
+
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-semibold">{t('admin.programaOficial')}</legend>
+          <p className="text-xs text-texto-suave">{t('admin.ayudaProgramaOficial')}</p>
+          {programa.map((x, i) => {
+            const editar = (parcial: Partial<PuntoPrograma>) => setPrograma(programa.map((y, j) => (j === i ? { ...y, ...parcial } : y)))
+            return (
+              <div key={i} className="grid gap-2 rounded-xl border border-borde p-2 sm:grid-cols-[5rem_minmax(0,1fr)_auto]">
+                <Entrada aria-label={t('admin.numeroPrograma')} placeholder={t('admin.numeroPrograma')} maxLength={20} value={x.numero} onChange={(ev) => editar({ numero: ev.target.value })} />
+                <div className="min-w-0 space-y-2">
+                  <Entrada aria-label={t('admin.bloquePrograma')} placeholder={t('admin.bloquePrograma')} maxLength={300} value={x.bloque} onChange={(ev) => editar({ bloque: ev.target.value })} />
+                  <AreaTexto aria-label={t('admin.tituloPrograma')} rows={2} maxLength={5000} value={x.titulo} onChange={(ev) => editar({ titulo: ev.target.value })} />
+                  <ListaSeleccion
+                    titulo={t('admin.temasQueLoCubren')}
+                    textoVacio={t('admin.ningunTema')}
+                    elementos={temasBase}
+                    elegidos={x.temaIds}
+                    cambiar={(temaIds) => editar({ temaIds })}
+                  />
+                </div>
+                <QuitarFila alQuitar={() => setPrograma(programa.filter((_, j) => j !== i))} />
+              </div>
+            )
+          })}
+          <Boton
+            type="button"
+            tamano="sm"
+            variante="secundario"
+            onClick={() =>
+              setPrograma([...programa, { bloque: programa.at(-1)?.bloque ?? '', numero: String(programa.length + 1), titulo: '', temaIds: [] }])
+            }
+          >
+            <Plus /> {t('admin.anadirTemaPrograma')}
           </Boton>
         </fieldset>
 

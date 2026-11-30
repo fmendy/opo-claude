@@ -12,12 +12,14 @@ import java.util.stream.IntStream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.Tokens;
 import es.oposiciones.comun.web.Textos;
+import es.oposiciones.contenido.ServicioImagenes;
 import es.oposiciones.contenido.ContenidoDtos.CategoriaPeticion;
 import es.oposiciones.contenido.ContenidoDtos.NormaPeticion;
 import es.oposiciones.contenido.ContenidoDtos.TemaNumerado;
@@ -42,6 +44,7 @@ import es.oposiciones.oposicion.OposicionPeticion;
 import es.oposiciones.oposicion.ServicioConvocatoria;
 import es.oposiciones.oposicion.ServicioOposicion;
 import es.oposiciones.paquete.FormatoPaquete.Categoria;
+import es.oposiciones.paquete.FormatoPaquete.TemaPrograma;
 import es.oposiciones.paquete.FormatoPaquete.Convocatoria;
 import es.oposiciones.paquete.FormatoPaquete.Examen;
 import es.oposiciones.paquete.FormatoPaquete.Norma;
@@ -98,6 +101,7 @@ public class CargadorPaquete {
 	private final ServicioPregunta preguntas;
 	private final ServicioExamenOficial examenes;
 	private final ServicioPlantilla plantillas;
+	private final ServicioImagenes imagenes;
 
 	/**
 	 * @param jdbc          consultas para saber qué existe ya
@@ -110,10 +114,12 @@ public class CargadorPaquete {
 	 * @param preguntas     servicio de preguntas
 	 * @param examenes      servicio de exámenes oficiales
 	 * @param plantillas    servicio de plantillas de examen
+	 * @param imagenes      imágenes del contenido
 	 */
 	public CargadorPaquete(JdbcClient jdbc, JsonMapper json, ServicioOposicion oposiciones,
 			ServicioConvocatoria convocatorias, ServicioTema temas, ServicioCategoria categorias, ServicioNorma normas,
-			ServicioPregunta preguntas, ServicioExamenOficial examenes, ServicioPlantilla plantillas) {
+			ServicioPregunta preguntas, ServicioExamenOficial examenes, ServicioPlantilla plantillas,
+			ServicioImagenes imagenes) {
 		this.jdbc = jdbc;
 		this.json = json;
 		this.oposiciones = oposiciones;
@@ -124,6 +130,7 @@ public class CargadorPaquete {
 		this.preguntas = preguntas;
 		this.examenes = examenes;
 		this.plantillas = plantillas;
+		this.imagenes = imagenes;
 	}
 
 	/**
@@ -186,6 +193,16 @@ public class CargadorPaquete {
 		FormatoPaquete.comprobar(paquete);
 		Recuento recuento = new Recuento();
 		ReglasPaquete reglas = new ReglasPaquete(paquete);
+
+		for (FormatoPaquete.Imagen i : paquete.imagenes()) {
+			try {
+				int cambio = imagenes.guardar(i.clave(), i.tipo(), i.bytes(), i.texto().strip());
+				recuento.creados += cambio > 0 ? 1 : 0;
+				recuento.actualizadas += cambio < 0 ? 1 : 0;
+			} catch (DataAccessException e) {
+				recuento.error("Imagen " + i.clave(), "No se pudo guardar: " + e.getMostSpecificCause().getMessage());
+			}
+		}
 
 		Map<String, Long> idNorma = new HashMap<>();
 		for (Norma n : paquete.normas()) {
@@ -358,8 +375,29 @@ public class CargadorPaquete {
 						.equals(lista(c.enlaces()).stream().map(e -> List.of(e.titulo().strip(), e.url().strip(), e.tipo())).toList())
 				|| !actual.datos().stream().map(d -> List.of(d.tipo(), d.valor())).toList()
 						.equals(lista(c.datos()).stream().map(d -> List.of(d.tipo(), d.valor().strip())).toList())
-				|| !actual.programa().equals(lista(c.programa()).stream()
-						.map(t -> new PuntoPrograma(Textos.limpiar(t.bloque()), t.numero().strip(), t.titulo().strip())).toList());
+				|| !programaActual(jdbc, actual.id()).equals(lista(c.programa()).stream()
+						.map(t -> new TemaPrograma(Textos.limpiar(t.bloque()), t.numero().strip(), t.titulo().strip(),
+								lista(t.temas()).stream().sorted().toList()))
+						.toList());
+	}
+
+	/**
+	 * @param jdbc acceso a la base de datos
+	 * @param conv convocatoria
+	 * @return su programa oficial con los temas que cubre cada punto como índices del temario base
+	 */
+	static List<TemaPrograma> programaActual(JdbcClient jdbc, long conv) {
+		Map<Long, List<Integer>> temasPorPunto = new HashMap<>();
+		jdbc.sql("""
+				SELECT pt.convocatoria_programa_id, t.orden - 1 FROM convocatoria_programa_tema pt
+				  JOIN convocatoria_programa p ON p.id = pt.convocatoria_programa_id JOIN tema t ON t.id = pt.tema_id
+				 WHERE p.convocatoria_id = ? ORDER BY t.orden""").param(conv)
+				.query((rs, n) -> Map.entry(rs.getLong(1), rs.getInt(2))).list()
+				.forEach(e -> temasPorPunto.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).add(e.getValue()));
+		return jdbc.sql("SELECT id, bloque, numero, titulo FROM convocatoria_programa WHERE convocatoria_id = ? ORDER BY orden, id")
+				.param(conv).query((rs, n) -> new TemaPrograma(rs.getString(2), rs.getString(3), rs.getString(4),
+						temasPorPunto.getOrDefault(rs.getLong(1), List.of())))
+				.list();
 	}
 
 	/**
@@ -416,7 +454,7 @@ public class CargadorPaquete {
 				return;
 			}
 			long conv = convocatorias.crear(new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(),
-					c.plazas(), c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), lista(c.programa()), null)).id();
+					c.plazas(), c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), programa(o, c, idTema), null)).id();
 			temas.fijarTemarioConvocatoria(conv, numerados);
 			recuento.creados++;
 			guardarClave(CONVOCATORIA, clave, conv, huella);
@@ -430,7 +468,7 @@ public class CargadorPaquete {
 		boolean cambia = datosDistintos(actual, c);
 		if (cambia) {
 			convocatorias.modificar(conv, new ConvocatoriaPeticion(opo, c.titulo(), c.fecha(), c.enlaceBoe(), c.plazas(),
-					c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), lista(c.programa()), actual.version()));
+					c.plazasDiscapacidad(), interna, c.enlaces(), c.datos(), programa(o, c, idTema), actual.version()));
 		}
 		if (temarioDistinto(conv, indices)) {
 			temas.fijarTemarioConvocatoria(conv, numerados);
@@ -438,6 +476,13 @@ public class CargadorPaquete {
 		}
 		recuento.actualizadas += cambia ? 1 : 0;
 		guardarClave(CONVOCATORIA, clave, conv, huella);
+	}
+
+	/** Programa oficial del paquete con los índices del temario base convertidos en ids de tema. */
+	private static List<PuntoPrograma> programa(Oposicion o, Convocatoria c, Map<String, Long> idTema) {
+		return lista(c.programa()).stream().map(t -> new PuntoPrograma(t.bloque(), t.numero(), t.titulo(),
+				lista(t.temas()).stream().map(i -> idTema.get(o.clave() + "#" + i)).filter(Objects::nonNull).toList()))
+				.toList();
 	}
 
 	private static <T> List<T> lista(List<T> valores) {
@@ -596,9 +641,9 @@ public class CargadorPaquete {
 		Optional<Long> existente = id("SELECT id FROM examen_oficial WHERE convocatoria_id = ? AND titulo = ? AND eliminado = 0",
 				conv.get(), e.titulo());
 		if (existente.isPresent()) {
-			// El examen no se vuelve a crear, pero la puntuación de sus secciones sí se pone al día
+			// El examen no se vuelve a crear, pero el enunciado y la puntuación de sus secciones sí se ponen al día
 			List<PuntuacionSeccion> puntuacion = IntStream.range(0, e.secciones().size())
-					.mapToObj(n -> new PuntuacionSeccion(n + 1, e.secciones().get(n).puntosAcierto(),
+					.mapToObj(n -> new PuntuacionSeccion(n + 1, e.secciones().get(n).enunciado(), e.secciones().get(n).puntosAcierto(),
 							e.secciones().get(n).puntosFallo(), e.secciones().get(n).puntosBlanco()))
 					.toList();
 			if (examenes.fijarPuntuacionSecciones(existente.get(), puntuacion)) {

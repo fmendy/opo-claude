@@ -61,6 +61,7 @@ def cuestionario(pdf):
             for resto in partes[1:]:
                 lineas.extend(opciones_en_linea(resto))
     secciones, cur = [], None
+    intro = None  # «Responda las siguientes preguntas…»: presenta el bloque que empieza en la pregunta siguiente
     for l in lineas:
         t = PIE.sub('', l).strip()
         if t in PARTES:
@@ -78,10 +79,15 @@ def cuestionario(pdf):
             continue
         lista = cur['reservas'] if cur['en_reserva'] else cur['preguntas']
         mq = re.match(r'^(\d+)\.\s+(.*)', t)
+        if re.match(r'(?i)^responda las siguientes preguntas', t):
+            intro = t
+            continue
         mo = re.match(r'^([a-d])\)(?:\s+(.*))?$', t)
         # Las opciones se guardan por letra: en algunas maquetaciones llegan desordenadas
         if mq and (not lista or len(lista[-1]['o']) == 4) and int(mq.group(1)) == len(lista) + 1:
             lista.append({'n': int(mq.group(1)), 'e': mq.group(2), 'o': {}, 'ultima': None})
+            if intro:
+                lista[-1]['intro'], intro = intro, None
         elif mo and lista and mo.group(1) not in lista[-1]['o']:
             q = lista[-1]
             texto_opcion = mo.group(2)
@@ -92,6 +98,8 @@ def cuestionario(pdf):
                 texto_opcion = linea
             q['o'][mo.group(1)] = texto_opcion or ''
             q['ultima'] = mo.group(1)
+        elif intro is not None:
+            intro += ' ' + t  # la presentación del bloque ocupa más de una línea
         elif lista:
             if lista[-1]['ultima']:
                 lista[-1]['o'][lista[-1]['ultima']] += ' ' + t
@@ -160,7 +168,8 @@ def parrafos(lineas):
 def pregunta(q, letra):
     return {'numero': q['n'], 'enunciado': re.sub(r'\s+', ' ', q['e']).strip(),
             'opciones': [re.sub(r'\s+', ' ', o).strip() for o in q['o']],
-            'correcta': None if letra == 'ANULADA' else 'abcd'.index(letra), 'anulada': letra == 'ANULADA'}
+            'correcta': None if letra == 'ANULADA' else 'abcd'.index(letra), 'anulada': letra == 'ANULADA',
+            **({'intro': re.sub(r'\s+', ' ', q['intro']).strip()} if q.get('intro') else {})}
 
 
 if __name__ == '__main__':

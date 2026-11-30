@@ -1,9 +1,14 @@
 package es.oposiciones.oposicion;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.hibernate.envers.Audited;
 
 import es.oposiciones.comun.entidad.EntidadAuditable;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -41,6 +46,12 @@ public class ConvocatoriaPrograma extends EntidadAuditable {
 	@Column(name = "orden", nullable = false)
 	private int orden;
 
+	/** Temas del temario base de la oposición que cubren este tema del programa (ids de {@code tema}). */
+	@ElementCollection
+	@CollectionTable(name = "convocatoria_programa_tema", joinColumns = @JoinColumn(name = "convocatoria_programa_id"))
+	@Column(name = "tema_id", nullable = false)
+	private Set<Long> temaIds = new HashSet<>();
+
 	/**
 	 * @param convocatoria convocatoria propietaria
 	 * @param bloque       bloque del programa (o {@code null})
@@ -54,5 +65,13 @@ public class ConvocatoriaPrograma extends EntidadAuditable {
 		this.numero = numero;
 		this.titulo = titulo;
 		this.orden = orden;
+	}
+
+	/**
+	 * @param temaIds temas del temario base que cubren este tema
+	 */
+	public void setTemaIds(Set<Long> temaIds) {
+		this.temaIds.clear();
+		this.temaIds.addAll(temaIds);
 	}
 }

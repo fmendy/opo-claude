@@ -89,6 +89,13 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		assertThat(contar("""
 				SELECT COUNT(*) FROM examen_oficial e JOIN convocatoria c ON c.id = e.convocatoria_id
 				 WHERE e.fecha IN ('2026-05-23', '2026-07-24')""")).isEqualTo(13);
+		// Las capturas del ejercicio de promoción interna de Auxiliar se sirven y las citan sus bloques
+		assertThat(contar("SELECT COUNT(*) FROM imagen_contenido WHERE clave LIKE 'aux25-pi-%'")).isEqualTo(4);
+		assertThat(contar("SELECT COUNT(*) FROM examen_oficial_supuesto WHERE enunciado LIKE '%](imagen:aux25-pi-%'"))
+				.isEqualTo(4);
+		mvc.perform(get("/api/v1/imagenes/{clave}", "aux25-pi-word")).andExpect(status().isOk())
+				.andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+						.string("Content-Type", "image/png"));
 		// Las etiquetas de las preguntas de HTML llevan un separador invisible tras «<»
 		assertThat(contar("""
 				SELECT COUNT(*) FROM opcion_respuesta WHERE texto LIKE CONCAT('%<', UNHEX('E281A0'), 'div%')"""))
@@ -120,6 +127,9 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		mvc.perform(get("/api/v1/oposiciones/{id}/ficha", auxiliar))
 				.andExpect(jsonPath("$.convocatorias[?(@.plazasConvocadas == 475)].programa[*].numero")
 						.value(org.hamcrest.Matchers.contains("1", "2", "3", "4", "5", "6", "7", "8")))
+				// y, en cada tema, los del temario base que lo cubren (el 1 del programa, el 21 del temario base)
+				.andExpect(jsonPath("$.convocatorias[?(@.plazasConvocadas == 475)].programa[0].temaIds.length()")
+						.value(org.hamcrest.Matchers.contains(1)))
 				.andExpect(jsonPath("$.convocatorias[?(@.plazasConvocadas == 1450)].programa[*]")
 						.value(org.hamcrest.Matchers.empty()));
 

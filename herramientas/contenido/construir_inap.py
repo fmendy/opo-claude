@@ -219,15 +219,35 @@ for o in datos['oposiciones']:
         orden.append(i)
 
     # --- Programa de promoción interna: temas del temario base que cubre cada uno de sus temas ---
+    def cubiertos(t):
+        """Temas del temario base (índices) que contienen algún epígrafe de este tema del programa."""
+        temas, genericas = [], []
+        for f in [f for f in re.split(r'(?<=\.)\s+', t['texto']) if len(palabras(f)) >= 2]:
+            dentro = [k for k, lt in enumerate(libre) if contenida(f, lt['texto']) >= 0.75]
+            if len(dentro) == 1:
+                if orden[dentro[0]] not in temas:
+                    temas.append(orden[dentro[0]])
+            elif dentro:
+                # Frase que está en varios temas («Principales funciones y utilidades»): solo cuenta si no hay otra
+                genericas.append(f)
+        for f in genericas if not temas else []:
+            k, s = max(((k, contenida(f, lt['texto'])) for k, lt in enumerate(libre)), key=lambda x: x[1])
+            if orden[k] not in temas:
+                temas.append(orden[k])
+        return temas
+
     def oficial(programa):
-        """Programa oficial tal como se publica, para la ficha de la convocatoria."""
-        return [{'bloque': t['bloque'], 'numero': str(t['numero']), 'titulo': t['texto'].strip()} for t in programa]
+        """Programa oficial tal como se publica, para la ficha de la convocatoria, con los temas del temario
+        base que cubren cada uno de sus temas."""
+        return [{'bloque': t['bloque'], 'numero': str(t['numero']), 'titulo': t['texto'].strip(),
+                 **({'temas': sorted(cubiertos(t))} if cubiertos(t) else {})} for t in programa]
 
     def temas_de(programa):
+        # Temario de la convocatoria: el tema del temario base que mejor contiene cada epígrafe (más amplio que
+        # la cobertura de cada tema del programa, que descarta las frases que están en varios temas)
         temas = []
         for t in programa:
-            frases = [f for f in re.split(r'(?<=\.)\s+', t['texto']) if len(palabras(f)) >= 2]
-            for f in frases:
+            for f in [f for f in re.split(r'(?<=\.)\s+', t['texto']) if len(palabras(f)) >= 2]:
                 k, s = max(((k, contenida(f, lt['texto'])) for k, lt in enumerate(libre)), key=lambda x: x[1])
                 if s >= 0.75 and orden[k] not in temas:
                     temas.append(orden[k])
