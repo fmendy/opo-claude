@@ -2,8 +2,8 @@
 
 Cómo está hecha la aplicación y cómo añadir o cambiar algo sin romper sus reglas. Para preparar el
 entorno, mira la [guía de instalación](guia-instalacion.md#2-local). `CLAUDE.md` tiene el detalle
-técnico más fino (en inglés, pensado también para asistentes de código) y el README, las decisiones
-tomadas respecto al plan.
+técnico más fino (en inglés, pensado también para asistentes de código) y [decisiones](decisiones.md),
+los desvíos respecto al plan con su motivo.
 
 ## 1. Mapa del repositorio
 
@@ -11,8 +11,8 @@ tomadas respecto al plan.
 backend/                         API REST (Java 21, Spring Boot 4.1, MySQL 8.4)
   src/main/java/es/oposiciones/  un paquete por módulo (apartado 2)
   src/main/resources/
-    db/migration/                migraciones Flyway V1…V24
-    demo/                        datos de demostración (perfil dev)
+    db/migration/                migraciones Flyway (V1, V2…; nunca se editan las ya aplicadas)
+    demo/                        contenido inicial (generado por herramientas/contenido)
     application*.yml             configuración común, dev y prod
   src/test/java/…                pruebas de integración con MySQL real (Testcontainers)
 frontend/                        web (React 19, TypeScript, Vite, Tailwind 4, PWA)
@@ -21,10 +21,10 @@ frontend/                        web (React 19, TypeScript, Vite, Tailwind 4, PW
   src/lib/  src/i18n/es.json     lógica sin interfaz y textos
   e2e/                           Playwright: pruebas y generador de la guía de usuario
   public/guia-usuario.pdf        guía descargable desde el pie (generada)
-docs/                            instalación, operación, desarrollo, pruebas y guía de usuario
+docs/                            plan, decisiones, instalación, operación, desarrollo, pruebas y guía de usuario
 carga/                           prueba de carga (siembra SQL y script Python)
-herramientas/contenido/          scripts del contenido del Cuerpo Técnico de Hacienda (verificación contra el BOE)
-.github/workflows/ci.yml         integración continua
+herramientas/contenido/          generación del contenido inicial (INAP y Hacienda) y verificación contra el BOE
+.github/workflows/               integración continua (ci.yml) y análisis semanal de dependencias (dependencias.yml)
 ```
 
 ## 2. Arquitectura del backend
@@ -38,7 +38,7 @@ DTO (`record`).
 | `comun` | Errores (RFC 9457), seguridad (JWT, límites), paginación, utilidades |
 | `auditoria` | Historial de cambios (Envers) y su consulta |
 | `catalogo` | Tablas `cat_*` |
-| `usuario` | Usuarios, acceso (enlaces de un solo uso, Telegram), consentimiento |
+| `usuario` | Usuarios, acceso (enlaces de un solo uso, Telegram), consentimiento, suspensión desde la administración |
 | `oposicion`, `contenido` | Oposiciones, convocatorias, temario, categorías, normas |
 | `pregunta` | Preguntas con versiones, visibilidad, duplicados, vigencia |
 | `estudio` | Práctica, repaso, estadísticas, progreso, dificultad |
@@ -68,6 +68,23 @@ del que depende, el segundo publica un evento síncrono antes de borrar y el pri
 - **Permisos de empresa:** se comprueban contra la pertenencia guardada, no contra el rol del
   token, que puede tener 15 minutos de antigüedad.
 - **Concurrencia:** las modificaciones envían la `version` leída y una versión obsoleta da 409.
+- **Fechas** en UTC (JVM, JDBC y MySQL); el frontend las muestra en la zona del usuario.
+
+### Auditoría: cómo añadir una entidad
+
+1. Extiende `EntidadAuditable` (rellena `creado_por`, `fecha_creacion`, `modificado_por`,
+   `fecha_modificacion` y `version`) o `EntidadBorrable`, y anótala con `@Audited`.
+2. En la misma migración crea la tabla espejo `<tabla>_aud` (`id`, `revision_id`, `tipo_revision`
+   y las columnas auditadas, sin `version`).
+3. Si la migración siembra datos, inserta también sus filas en `<tabla>_aud` con
+   `revision_id = 1`; si no, Envers no podrá reconstruir las revisiones antiguas que las citen.
+4. Para consultarla en `/api/v1/admin/auditoria/{entidad}/{id}`, publica un bean
+   `RegistroAuditable` (ver `ConfiguracionAuditoriaOposicion`).
+5. Fuera de una petición web (importaciones, bot, tareas) o para dejar un motivo:
+   `ContextoAuditoria.ejecutar(OrigenCambio.X, motivo, () -> ...)`.
+
+Los datos de uso de gran volumen o puramente técnicos no se auditan; cada caso está en
+[decisiones](decisiones.md#auditoría-tablas-sin-historial).
 
 ## 3. Arquitectura del frontend
 
@@ -94,7 +111,7 @@ del que depende, el segundo publica un evento síncrono antes de borrar y el pri
      migración siembra filas, insértalas también en `_aud` con `revision_id = 1`.
    - Nunca edites una migración ya aplicada.
 2. **Entidad y repositorio:** `EntidadAuditable` o `EntidadBorrable` con `@Audited`. Los datos
-   de uso que no hace falta auditar van con SQL y se documentan en el README.
+   de uso que no hace falta auditar van con SQL y se documentan en [decisiones](decisiones.md).
 3. **Servicio:**
    - Permisos con `@PreAuthorize` y comprobación de propiedad.
    - Errores con `ErrorNegocio` y un `codigo` estable.
@@ -110,7 +127,7 @@ del que depende, el segundo publica un evento síncrono antes de borrar y el pri
 8. **Pantalla:** página, ruta, textos en `es.json` y prueba con Vitest. Si es un recorrido
    importante, también con Playwright.
 9. **Documentación:**
-   - Fila en «Decisiones respecto al plan» del README si te desvías del plan.
+   - Fila en [decisiones](decisiones.md), en su área, si te desvías del plan.
    - `CLAUDE.md` si cambia una regla.
    - La guía de usuario, si cambia una pantalla: edita `e2e/guia-usuario.gen.ts` y ejecuta
      `npm run guia`.
@@ -121,7 +138,7 @@ del que depende, el segundo publica un evento síncrono antes de borrar y el pri
 |---|---|---|
 | Integración del backend (HTTP real, MySQL real) | `backend/src/test` | `./mvnw verify` (incluye cobertura) o `./mvnw test -Dtest=Clase#metodo` |
 | Unitarias del frontend | `frontend/src/**/*.test.tsx` | `npm test` |
-| Extremo a extremo | `frontend/e2e/*.e2e.ts` | `npm run e2e`, con la pila arrancada |
+| Extremo a extremo y accesibilidad (axe) | `frontend/e2e/*.e2e.ts` | `npm run e2e`, con la pila arrancada |
 | Carga | `carga/` | ver `carga/README.md` |
 
 Pautas:
@@ -150,6 +167,9 @@ El análisis de lo que se ha probado está en el [informe de pruebas](informe-pr
   - frontend: contrato al día, tipos, lint, pruebas y compilación;
   - Playwright sobre la pila de Docker;
   - imágenes Docker.
+- **Vulnerabilidades** (`.github/workflows/dependencias.yml`, cada lunes y a mano): OWASP
+  Dependency-Check en el backend (falla con CVSS 7 o más; usa el secreto `NVD_API_KEY`) y
+  `npm audit` de las dependencias de producción del frontend.
 - **Versión:** la misma en `frontend/package.json` y en `backend/pom.xml`; sale en el pie.
 - **Dependencias:** Dependabot propone actualizaciones. Revisa `npm audit` y los avisos de
   Maven antes de aceptarlas.
@@ -160,8 +180,10 @@ El análisis de lo que se ha probado está en el [informe de pruebas](informe-pr
   nombres técnicos van sin tildes ni eñe (`anio`).
 - Tablas en singular y `snake_case`, catálogos `cat_*`, clave `id` BIGINT, claves foráneas
   `<tabla>_id`, booleanos `BOOLEAN`, fechas `DATETIME(6)` en UTC.
+- Capas controlador → servicio → repositorio; las entidades nunca salen por la API (DTO `record`,
+  MapStruct o un `*Mapper` escrito a mano).
 - API bajo `/api/v1`, paginación `?pagina=&tamano=&orden=campo,asc` y errores
-  `application/problem+json`.
+  `application/problem+json` (RFC 9457) con una propiedad `codigo` estable.
 - En los DTO de entrada, los opcionales usan tipos envoltorio (`Boolean`, `Integer`).
 - Frontend: utilidades y constantes fuera de los ficheros de componentes (`lib/`); el valor
   derivado se calcula al pintar, no en un `useEffect`.

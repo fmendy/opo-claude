@@ -18,6 +18,8 @@ import org.apache.commons.csv.CSVPrinter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -274,6 +276,33 @@ public class ServicioImportacion {
 				}
 			});
 			LOG.info("Importación {} terminada: {} preguntas creadas", id, importadas);
+		}
+	}
+
+	/**
+	 * Una importación que se estaba haciendo cuando se paró el servidor no terminará: queda
+	 * IMPORTADA con las preguntas que llegaron a crearse (las que tienen en su revisión de alta el
+	 * motivo de ese lote). Al volver a subir el fichero, esas se detectan como duplicadas y solo se
+	 * importa el resto.
+	 */
+	@EventListener(ApplicationReadyEvent.class)
+	void cerrarInterrumpidas() {
+		List<Long> ids = jdbc.sql("SELECT id FROM importacion_lote WHERE estado_id = ?")
+				.param(EstadoImportacion.IMPORTANDO.id()).query(Long.class).list();
+		for (long id : ids) {
+			int creadas = jdbc.sql("""
+					SELECT COUNT(DISTINCT pa.id) FROM pregunta_aud pa
+					  JOIN revision_auditoria r ON r.id = pa.revision_id
+					 WHERE pa.tipo_revision = 0 AND r.motivo LIKE ?""")
+					.param("Importación " + id + ", fila %").query(Integer.class).single();
+			ContextoAuditoria.ejecutar(OrigenCambio.SISTEMA, "Importación " + id + " interrumpida por un reinicio",
+					() -> transaccion.execute(s -> {
+						ImportacionLote l = lotes.findById(id).orElseThrow();
+						l.terminar(creadas, reloj.instant());
+						return lotes.saveAndFlush(l);
+					}));
+			LOG.warn("La importación {} se interrumpió por un reinicio: queda IMPORTADA con {} preguntas creadas", id,
+					creadas);
 		}
 	}
 

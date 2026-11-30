@@ -1,5 +1,5 @@
 # Despliegue base (tipo producción). En local, `docker compose up` añade además
-# docker-compose.override.yml (perfil dev, puertos abiertos, Mailpit y Adminer).
+# docker-compose.override.yml (perfil dev, puertos abiertos y Adminer).
 # Variables: copia .env.example a .env y ajústalas.
 name: opo
 

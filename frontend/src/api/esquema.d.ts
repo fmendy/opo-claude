@@ -1041,6 +1041,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/usuarios/{id}/suspension": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suspende o reactiva una cuenta */
+        post: operations["adminCambiarSuspension"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/temas": {
         parameters: {
             query?: never;
@@ -2247,6 +2264,23 @@ export interface paths {
         };
         /** Valores activos de un catálogo */
         get: operations["valores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/usuarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Usuarios por nick y estado */
+        get: operations["adminListarUsuarios"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3552,6 +3586,12 @@ export interface components {
         PeticionCanje: {
             token: string;
         };
+        PeticionSuspension: {
+            suspendido: boolean;
+            /** Format: int64 */
+            version: number;
+            motivo?: string;
+        };
         PeticionDecisionRetirada: {
             aceptar: boolean;
             nota?: string;
@@ -4109,6 +4149,31 @@ export interface components {
             descripcion?: string;
             /** Format: int32 */
             orden?: number;
+        };
+        PaginaUsuarioAdminDto: {
+            contenido?: components["schemas"]["UsuarioAdminDto"][];
+            /** Format: int32 */
+            pagina?: number;
+            /** Format: int32 */
+            tamano?: number;
+            /** Format: int64 */
+            totalElementos?: number;
+            /** Format: int32 */
+            totalPaginas?: number;
+        };
+        UsuarioAdminDto: {
+            /** Format: int64 */
+            id?: number;
+            nick?: string;
+            estado?: string;
+            roles?: string[];
+            telegram?: boolean;
+            /** Format: date-time */
+            ultimoAcceso?: string;
+            /** Format: date-time */
+            fechaCreacion?: string;
+            /** Format: int64 */
+            version?: number;
         };
         PaginaSolicitudDto: {
             contenido?: components["schemas"]["SolicitudDto"][];
@@ -6502,6 +6567,30 @@ export interface operations {
             };
         };
     };
+    adminCambiarSuspension: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionSuspension"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     adminCrearTema: {
         parameters: {
             query?: never;
@@ -8293,6 +8382,31 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ValorCatalogo"][];
+                };
+            };
+        };
+    };
+    adminListarUsuarios: {
+        parameters: {
+            query?: {
+                texto?: string;
+                estado?: string;
+                pagina?: number;
+                tamano?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaginaUsuarioAdminDto"];
                 };
             };
         };

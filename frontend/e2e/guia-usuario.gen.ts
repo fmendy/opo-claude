@@ -263,6 +263,7 @@ const GUIA: Seccion[] = [
             puntos: [
               '**Revisión:** preguntas con varios reportes. Se descartan los reportes, se corrige la pregunta o se retira.',
               '**Empresas:** verificar, rechazar con motivo o suspender.',
+              '**Usuarios:** buscar una cuenta por nick y suspenderla (con un motivo) o reactivarla. Una cuenta suspendida no puede entrar.',
               '**Derechos de autor:** aceptar la retirada (la pregunta deja de salir) o rechazarla con motivo.',
               '**Contacto:** leer los mensajes, responder por email si lo dejaron y marcarlos como atendidos con una nota.',
             ],

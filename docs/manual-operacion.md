@@ -59,8 +59,9 @@ plazo que fije la política de privacidad y **prueba a restaurar** de vez en cua
 | Disco | Volumen `opo_datos-bd` y la carpeta de copias |
 
 Avisos que conviene vigilar en el registro: `ERROR`, `version-obsoleta` en ráfagas, 429 en
-ráfagas (scraping) y `Sondeo de Telegram` o `setWebhook` con fallos (Telegram caído o token
-revocado).
+ráfagas (scraping), `Sondeo de Telegram` o `setWebhook` con fallos (Telegram caído o token
+revocado) y, tras un reinicio, «interrumpida por un reinicio» (importaciones o paquetes que se
+estaban aplicando: se cierran con lo que llegó a crearse y basta con volver a subir el fichero).
 
 ## 4. Tareas programadas
 
@@ -86,6 +87,7 @@ Desde `/admin` (el panel marca lo pendiente):
 - **Revisión:** preguntas con 3 reportes o más. Se descartan los reportes, se corrige la
   pregunta o se retira.
 - **Empresas:** verificar, rechazar con motivo o suspender.
+- **Usuarios:** buscar cuentas por nick y suspenderlas o reactivarlas.
 - **Derechos de autor:** aceptar (la pregunta se retira) o rechazar con motivo. Al solicitante
   se le contesta por email, fuera de la aplicación.
 - **Contacto:** leer los mensajes, responder por email si lo dejaron y marcarlos como atendidos.
@@ -109,7 +111,7 @@ Desde `/admin` (el panel marca lo pendiente):
 |---|---|
 | Se ha filtrado el token del bot | En @BotFather, `/revoke` y nuevo token; cámbialo en `.env` y `up -d` |
 | Se ha filtrado `OPO_JWT_SECRETO` | Cámbialo y reinicia el backend: los tokens de acceso firmados con la clave anterior dejan de valer (duran 15 minutos). Las sesiones se renuevan con su token de refresco, que no depende de esa clave |
-| Hay que echar a un usuario | No hay pantalla para ello: en la base de datos, `UPDATE usuario SET estado_id = 2 WHERE nick = '…'` (SUSPENDIDO). Ya no puede entrar ni renovar la sesión; el token de acceso que tenga caduca en 15 minutos como mucho |
+| Hay que echar a un usuario | En `/admin/usuarios`, búscalo por nick y pulsa «Suspender» (con un motivo, que queda en su historial). Ya no puede entrar ni renovar la sesión; el token de acceso que tenga caduca en 15 minutos como mucho. «Reactivar» lo deshace. Un administrador no se puede suspender desde ahí |
 | Petición de un usuario sobre sus datos (RGPD) | Lo hace él mismo en «Mi cuenta»: descargar sus datos y borrar la cuenta (se anonimiza). La conservación de las copias de seguridad debe constar en la política |
 | Filtración de datos personales | Notificar a la AEPD en 72 horas si procede (art. 33 RGPD) y documentarlo |
 

@@ -2,7 +2,7 @@
 # - Backend con perfil dev (acceso de desarrollo habilitado) y puerto 8080 abierto.
 # - Frontend con Vite y recarga en caliente en http://localhost:5173
 #   (la versión Nginx de producción sigue en http://localhost:8000).
-# - Mailpit (correo de pruebas) y Adminer (consulta de la BD).
+# - Adminer (consulta de la BD).
 # Para la recarga en caliente del backend, ejecútalo desde el IDE contra `docker compose up bd`.
 services:
   bd:
@@ -32,12 +32,6 @@ services:
       - "5173:5173"
     depends_on:
       - backend
-
-  correo-dev:
-    image: axllent/mailpit:v1.27
-    ports:
-      - "8025:8025"
-      - "1025:1025"
 
   adminer:
     image: adminer:5
