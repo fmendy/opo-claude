@@ -120,6 +120,24 @@ class RepasoTest extends PruebaIntegracion {
 				.andExpect(status().isOk()).andExpect(jsonPath("$.repaso").doesNotExist());
 	}
 
+	@Test
+	void las_que_mas_le_cuestan() throws Exception {
+		// Tiempo medio: (2 + 2 + 20) / 3 = 8 s; cuesta lo que llega a 1,5 veces, 12 s: solo «otra»
+		conTiempo("fallada", 2000);
+		conTiempo("acertada", 2000);
+		conTiempo("otra", 20000);
+		resumen().andExpect(jsonPath("$.lentas").value(1)).andExpect(jsonPath("$.tiempoMedioMs").value(8000));
+		siguiente("LENTAS").andExpect(status().isOk()).andExpect(jsonPath("$.pregunta.id").value(p.get("otra")[0]));
+		enviar(post("/api/v1/repaso/siguiente"), "{\"modo\":\"LENTAS\",\"oposicionId\":" + opo + ",\"excluirIds\":["
+				+ p.get("otra")[0] + "]}").andExpect(status().isNotFound()).andExpect(jsonPath("$.codigo").value("sin-preguntas"));
+	}
+
+	private void conTiempo(String n, int ms) throws Exception {
+		long[] x = p.get(n);
+		enviar(post("/api/v1/preguntas/{id}/corregir", x[0]),
+				"{\"versionId\":%d,\"opcionId\":%d,\"tiempoMs\":%d}".formatted(x[1], x[2], ms)).andExpect(status().isOk());
+	}
+
 	private ResultActions corregir(String n, boolean acierto, String origen) throws Exception {
 		long[] x = p.get(n);
 		return enviar(post("/api/v1/preguntas/{id}/corregir", x[0]), "{\"versionId\":%d,\"opcionId\":%d%s}"

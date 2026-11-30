@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { BookMarked, Building2, CalendarCheck, Download, FileUp, Trash2, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router'
 import { api, descargarFichero, exigir } from '@/api/cliente'
 import { useSesion } from '@/auth/sesion'
 import { Boton } from '@/componentes/ui/boton'
-import { Campo, Entrada, ErrorOperacion } from '@/componentes/ui/formulario'
+import { Campo, Casilla, Entrada, ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCuenta } from '@/lib/cuenta'
 import { ElegirMisOposiciones } from '@/componentes/MisOposiciones'
@@ -61,9 +61,44 @@ export function Cuenta() {
       <Link to="/empresa" className={claseEnlace}>
         <Building2 aria-hidden className="size-5 text-marca" /> {t('empresa.enlaceCuenta')}
       </Link>
+      <AvisosTelegram />
       <MisDatos />
       {cuenta.data && <BorrarCuenta nick={cuenta.data.nick ?? ''} />}
     </div>
+  )
+}
+
+/** Avisos programados por Telegram: plazos de las convocatorias de mis oposiciones y plan semanal. */
+function AvisosTelegram() {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const prefs = useQuery({ queryKey: ['preferencias-avisos'], queryFn: async () => exigir(await api.GET('/api/v1/preferencias-avisos')) })
+  const fijar = useMutation({
+    mutationFn: async (cambio: { plazos?: boolean; planSemanal?: boolean }) =>
+      exigir(
+        await api.PUT('/api/v1/preferencias-avisos', {
+          body: { plazos: cambio.plazos ?? prefs.data?.plazos ?? false, planSemanal: cambio.planSemanal ?? prefs.data?.planSemanal ?? false },
+        }),
+      ),
+    onSuccess: (p) => cliente.setQueryData(['preferencias-avisos'], p),
+  })
+  if (!prefs.data) return null
+  const p = prefs.data
+  return (
+    <Tarjeta className="space-y-3">
+      <h2 className="text-lg font-bold">{t('avisosTelegram.titulo')}</h2>
+      <p className="text-sm text-texto-suave">{t('avisosTelegram.explicacion')}</p>
+      <Casilla etiqueta={t('avisosTelegram.plazos')} checked={p.plazos ?? false} disabled={fijar.isPending} onChange={(e) => fijar.mutate({ plazos: e.target.checked })} />
+      <Casilla
+        etiqueta={t('avisosTelegram.planSemanal')}
+        checked={p.planSemanal ?? false}
+        disabled={fijar.isPending}
+        onChange={(e) => fijar.mutate({ planSemanal: e.target.checked })}
+      />
+      {!p.telegram && <p className="text-sm font-semibold text-fallo">{t('avisosTelegram.sinTelegram')}</p>}
+      {fijar.isSuccess && <p role="status" className="text-sm text-acierto">{t('avisosTelegram.guardado')}</p>}
+      <ErrorOperacion error={fijar.error} />
+    </Tarjeta>
   )
 }
 
@@ -72,7 +107,8 @@ function MisDatos() {
   const descargar = useMutation({
     mutationFn: async (formato: 'JSON' | 'CSV') => {
       const fecha = new Date().toISOString().slice(0, 10)
-      await descargarFichero(`/api/v1/cuenta/exportacion?formato=${formato}`, `mis-datos-${fecha}.${formato === 'CSV' ? 'zip' : 'json'}`)
+      // Siempre con el visor: un ZIP con los datos y un index.html que los muestra de forma clara
+      await descargarFichero(`/api/v1/cuenta/exportacion?formato=${formato}&visor=true`, `mis-datos-${fecha}-${formato.toLowerCase()}.zip`)
     },
   })
   return (

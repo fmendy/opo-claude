@@ -158,6 +158,7 @@
     "nRespuestas_one": "{{count}} respuesta",
     "nRespuestas_other": "{{count}} respuestas",
     "mediaCorta": "media {{valor}} %",
+    "tiempoCorto": "{{segundos}} s por pregunta",
     "practicarGrupo": "Practicar {{nombre}}"
   },
   "reporte": {
@@ -511,6 +512,9 @@
     "fecha": "Fecha de publicación",
     "plazas": "Plazas",
     "plazasDiscapacidad": "Reservadas discapacidad",
+    "inicioSolicitud": "Plazo de solicitud: desde",
+    "finSolicitud": "Hasta (incluido)",
+    "plazoAyuda": "Si aún no se conoce el último día, déjalo vacío: se mostrará «abierto desde».",
     "enlaceBoe": "Enlace al BOE",
     "enlaces": "Enlaces de interés",
     "textoEnlace": "Texto del enlace",
@@ -783,6 +787,11 @@
     "terminado_HOY": "¡Repaso de hoy terminado!",
     "terminado_FALLADAS": "¡No te quedan falladas!",
     "terminado_MARCADAS": "¡Has repasado todas tus marcadas!",
+    "terminado_LENTAS": "¡Has repasado las que más te cuestan!",
+    "lentas": "Las que más te cuestan",
+    "lentasAyuda": "Preguntas en las que tardas al menos una vez y media tu tiempo medio ({{segundos}} s).",
+    "lentasSinTiempo": "Aún no hay tiempos: se miden al practicar.",
+    "repasarLentas": "Repasarlas",
     "misMarcadas": "Mis marcadas",
     "repasarMarcadas": "Repasar las marcadas",
     "verGuardadas": "Ver mis marcadas y notas"
@@ -1119,7 +1128,7 @@
     "heLeido": "He leído y acepto la política de privacidad y los términos de uso",
     "aceptar": "Aceptar y continuar",
     "misDatos": "Tus datos",
-    "explicacionMisDatos": "Descarga todo lo que guardamos sobre ti: cuenta, respuestas, exámenes, repaso, marcadores, notas, grupos y empresas.",
+    "explicacionMisDatos": "Descarga todo lo que guardamos sobre ti: cuenta, respuestas, exámenes, repaso, marcadores, notas, grupos y empresas. Va en un ZIP con los datos y una página, index.html, que los muestra de forma clara al abrirla en el navegador, sin conexión.",
     "descargarJson": "Descargar (JSON)",
     "descargarCsv": "Descargar (CSV)",
     "borrarCuenta": "Borrar mi cuenta",
@@ -1312,6 +1321,23 @@
     "laPreparas": "La preparas",
     "practicarLa": "Practicar {{titulo}}",
     "soloMias": "Solo mis oposiciones"
+  },
+  "plazo": {
+    "proximo_one": "El plazo se abre el {{fecha}} (mañana)",
+    "proximo_other": "El plazo se abre el {{fecha}} (en {{count}} días)",
+    "abierto_one": "Plazo abierto hasta el {{fecha}}: queda {{count}} día",
+    "abierto_other": "Plazo abierto hasta el {{fecha}}: quedan {{count}} días",
+    "ultimoDia": "Plazo abierto: hoy es el último día",
+    "abiertoSinFin": "Plazo abierto desde el {{fecha}}",
+    "cerrado": "Plazo de solicitud cerrado"
+  },
+  "avisosTelegram": {
+    "titulo": "Avisos por Telegram",
+    "explicacion": "Elige qué te avisamos por Telegram. Los plazos son los de las convocatorias de tus oposiciones.",
+    "plazos": "Cuando se abre el plazo de solicitud, tres días antes de que cierre y el último día",
+    "planSemanal": "Cada lunes, los temas de la semana de tu plan de estudio",
+    "sinTelegram": "No tienes Telegram vinculado: para recibirlos, entra con Telegram.",
+    "guardado": "Guardado."
   },
   "plan": {
     "titulo": "Plan de estudio",

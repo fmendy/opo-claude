@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis datos</title>
+<style>
+  :root {
+    --fondo: #f7f6f2; --superficie: #ffffff; --superficie-2: #f0eee8; --borde: #e2dfd6;
+    --texto: #1c1b19; --suave: #5e5b54; --marca: #2b46b8; --marca-suave: #e3e8fb;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #121318; --superficie: #1b1d24; --superficie-2: #252833; --borde: #343846;
+      --texto: #ecebe7; --suave: #a9a7a0; --marca: #8ea3ff; --marca-suave: #262d4d;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 24px 16px 8px; max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .suave { color: var(--suave); }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
+  .barra { position: sticky; top: 0; z-index: 2; background: var(--fondo); padding: 8px 0 12px; }
+  input[type=search] { width: 100%; max-width: 420px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); font: inherit; }
+  nav ul { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  nav a { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--marca-suave); color: var(--texto); text-decoration: none; font-size: 13px; font-weight: 600; }
+  nav a.vacio { background: var(--superficie-2); color: var(--suave); font-weight: 400; }
+  section { margin-top: 20px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 18px; padding: 16px; }
+  h2 { margin: 0 0 2px; font-size: 19px; }
+  .tabla { overflow-x: auto; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--borde); vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; white-space: nowrap; border-top: 0; }
+  td { max-width: 420px; overflow-wrap: anywhere; }
+  .nulo { color: var(--suave); }
+  .aviso { margin-top: 16px; font-size: 13px; }
+  a { color: var(--marca); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mis datos</h1>
+  <p class="suave" id="resumen"></p>
+</header>
+<main>
+  <div class="barra">
+    <label for="buscar" class="suave">Buscar en todos los apartados</label><br>
+    <input type="search" id="buscar" placeholder="Por ejemplo, una fecha o un texto">
+    <nav aria-label="Apartados"><ul id="indice"></ul></nav>
+  </div>
+  <div id="apartados"></div>
+  <p class="aviso suave">Esta página se abre sin conexión: los datos van dentro de ella misma y no se envían a ningún sitio.
+    Son los mismos que el fichero de datos que la acompaña, que es el que puedes llevarte a otro servicio.</p>
+</main>
+<script id="datos" type="application/json">/*DATOS*/</script>
+<script>
+(function () {
+  'use strict';
+  var NOMBRES = {
+    cuenta: ['Cuenta', 'Tu usuario: nick, correo y fechas de alta y último acceso.'],
+    consentimientos: ['Consentimientos', 'Cuándo aceptaste cada versión de la política de privacidad.'],
+    respuestas: ['Respuestas', 'Cada pregunta que has respondido, si acertaste y cuándo.'],
+    examenes: ['Exámenes', 'Los exámenes y simulacros que has hecho.'],
+    repaso: ['Repaso', 'En qué caja de la repetición espaciada está cada pregunta y cuándo vuelve.'],
+    marcadores: ['Marcadores', 'Las preguntas que has marcado.'],
+    notas: ['Notas', 'Tus notas personales en las preguntas.'],
+    progreso: ['Preferencias de progreso', 'Racha, objetivo diario y medallas activados.'],
+    mis_oposiciones: ['Mis oposiciones', 'Las oposiciones que has dicho que preparas.'],
+    planes_estudio: ['Planes de estudio', 'Tus planes y los temas de cada semana.'],
+    avisos: ['Avisos por Telegram', 'Qué avisos has decidido recibir.'],
+    medallas: ['Medallas', 'Las medallas que has conseguido.'],
+    preguntas_propias: ['Tus preguntas', 'Las preguntas que has creado.'],
+    plantillas: ['Tus plantillas', 'Las plantillas de examen que has creado.'],
+    reportes: ['Reportes', 'Los errores que has comunicado en preguntas.'],
+    importaciones: ['Importaciones', 'Los ficheros de preguntas que has importado.'],
+    empresas: ['Empresas', 'Las academias de las que eres propietario o gestor.'],
+    grupos: ['Grupos', 'Los grupos de academias a los que perteneces.'],
+    invitaciones: ['Invitaciones', 'Las invitaciones a grupos que has recibido.'],
+    contacto: ['Mensajes de contacto', 'Lo que has enviado con «Contacta con nosotros».']
+  };
+  var datos = JSON.parse(document.getElementById('datos').textContent);
+  var apartados = document.getElementById('apartados');
+  var indice = document.getElementById('indice');
+  var nombres = Object.keys(datos);
+  var total = nombres.reduce(function (n, k) { return n + (Array.isArray(datos[k]) ? datos[k].length : 0); }, 0);
+  document.getElementById('resumen').textContent = nombres.length + ' apartados · ' + total + ' registros';
+
+  function columna(c) {
+    var s = c.replace(/_/g, ' ');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  var FECHA = /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+  function valor(v) {
+    if (v === null || v === undefined || v === '') return null;
+    if (typeof v === 'boolean') return v ? 'Sí' : 'No';
+    if (typeof v === 'number') return v.toLocaleString('es-ES');
+    if (typeof v === 'string' && FECHA.test(v)) {
+      var d = new Date(v.length === 10 ? v + 'T12:00:00' : v.replace(' ', 'T'));
+      if (!isNaN(d)) return v.length === 10 ? d.toLocaleDateString('es-ES', { dateStyle: 'long' })
+        : d.toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+    if (typeof v === 'object') return JSON.stringify(v);
+    return String(v);
+  }
+  function el(nombre, texto, clase) {
+    var e = document.createElement(nombre);
+    if (texto !== undefined && texto !== null) e.textContent = texto;
+    if (clase) e.className = clase;
+    return e;
+  }
+
+  var filas = [];
+  nombres.forEach(function (clave) {
+    var lista = Array.isArray(datos[clave]) ? datos[clave] : [];
+    var nombre = NOMBRES[clave] ? NOMBRES[clave][0] : columna(clave);
+    var id = 'apartado-' + clave;
+    var li = el('li');
+    var a = el('a', nombre + ' (' + lista.length + ')', lista.length ? '' : 'vacio');
+    a.href = '#' + id;
+    li.appendChild(a);
+    indice.appendChild(li);
+
+    var s = el('section');
+    s.id = id;
+    s.appendChild(el('h2', nombre));
+    s.appendChild(el('p', (NOMBRES[clave] ? NOMBRES[clave][1] + ' ' : '') + lista.length + ' registros.', 'suave'));
+    if (lista.length) {
+      var columnas = Object.keys(lista[0]);
+      var envoltura = el('div', null, 'tabla');
+      var tabla = el('table');
+      var cab = el('tr');
+      columnas.forEach(function (c) { var th = el('th', columna(c)); th.scope = 'col'; cab.appendChild(th); });
+      var thead = el('thead'); thead.appendChild(cab); tabla.appendChild(thead);
+      var tbody = el('tbody');
+      lista.forEach(function (fila) {
+        var tr = el('tr');
+        var texto = [];
+        columnas.forEach(function (c) {
+          var v = valor(fila[c]);
+          tr.appendChild(v === null ? el('td', '—', 'nulo') : el('td', v));
+          if (v !== null) texto.push(v);
+        });
+        tbody.appendChild(tr);
+        filas.push({ tr: tr, texto: texto.join(' ').toLowerCase(), seccion: s });
+      });
+      tabla.appendChild(tbody);
+      envoltura.appendChild(tabla);
+      s.appendChild(envoltura);
+    }
+    apartados.appendChild(s);
+  });
+
+  document.getElementById('buscar').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    var visibles = new Map();
+    filas.forEach(function (f) {
+      var ve = !q || f.texto.indexOf(q) >= 0;
+      f.tr.hidden = !ve;
+      if (ve) visibles.set(f.seccion, true);
+    });
+    Array.prototype.forEach.call(apartados.children, function (s) { s.hidden = !!q && !visibles.has(s); });
+  });
+})();
+</script>
+</body>
+</html>

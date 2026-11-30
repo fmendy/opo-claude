@@ -15,6 +15,7 @@
 Se puede repetir: con las mismas entradas el resultado es el mismo. Ejecútalo antes de construir_advo.py."""
 import json
 import re
+from datetime import date, timedelta
 import unicodedata
 from pathlib import Path
 
@@ -355,6 +356,40 @@ for o in datos['oposiciones']:
         'puntosBlanco': 0, 'reglas': [{'categoria': None, 'tema': [o['clave'], i], 'oposicion': None, 'numPreguntas': n}
                                       for i, n in zip(temas, cuantas)]})
     resumen.append(f"plantilla «{titulo}»: {sum(cuantas)} preguntas en {len(temas)} reglas")
+
+# Plazo de solicitud con fechas, sacado del propio texto del plazo. «Del 23 de diciembre de 2025 al 22 de
+# enero de 2026» da las dos fechas. «Veinte días hábiles contados desde el día siguiente al de la publicación
+# (26 de noviembre de 2026)» solo da el primer día: el último depende del calendario oficial de días
+# inhábiles y no se calcula aquí (se completa en la administración cuando el INAP lo publique).
+MESES = {m: i for i, m in enumerate(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
+                                     'septiembre', 'octubre', 'noviembre', 'diciembre'], 1)}
+
+
+def plazo_solicitud(texto):
+    m = re.match(r'Del (\d+) de (\w+)(?: de (\d{4}))? al (\d+) de (\w+) de (\d{4})', texto)
+    if m:
+        fin = date(int(m[6]), MESES[m[5]], int(m[4]))
+        inicio = date(int(m[3]) if m[3] else fin.year, MESES[m[2]], int(m[1]))
+        return inicio.isoformat(), fin.isoformat()
+    m = re.search(r'desde el día siguiente al de la publicación de la convocatoria en el BOE \((\d+) de (\w+) de (\d{4})\)',
+                  texto)
+    if m:
+        return (date(int(m[3]), MESES[m[2]], int(m[1])) + timedelta(days=1)).isoformat(), None
+    return None, None
+
+
+for o in datos['oposiciones']:
+    if o['clave'] not in CUERPOS:
+        continue
+    for conv in o.get('convocatorias', []):
+        texto = next((d['valor'] for d in conv.get('datos', []) if d['tipo'] == 'PLAZO_SOLICITUD'), '')
+        inicio, fin = plazo_solicitud(texto)
+        assert inicio, f"Plazo sin fechas en {o['clave']} «{conv['titulo']}»: {texto}"
+        conv['inicioSolicitud'] = inicio
+        if fin:
+            conv['finSolicitud'] = fin
+        else:
+            conv.pop('finSolicitud', None)
 
 # El orden de las claves de cada oposición: clave, título, nivel, descripción, temario, convocatorias
 for o in datos['oposiciones']:

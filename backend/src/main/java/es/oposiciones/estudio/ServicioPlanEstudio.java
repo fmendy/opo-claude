@@ -117,7 +117,7 @@ public class ServicioPlanEstudio {
 	public record PeticionTemaPlan(@NotNull Boolean completado) {
 	}
 
-	private record FilaPlan(long id, long convocatoriaId, String convocatoriaTitulo, long oposicionId,
+	private record FilaPlan(long id, long usuarioId, long convocatoriaId, String convocatoriaTitulo, long oposicionId,
 			String oposicionTitulo, LocalDate inicio, LocalDate examen, int repaso) {
 	}
 
@@ -142,6 +142,18 @@ public class ServicioPlanEstudio {
 	public List<PlanResumen> mios(String zona) {
 		LocalDate hoy = hoy(zona);
 		return filas("p.usuario_id = ?", UsuarioActual.id()).stream().map(f -> resumen(f, temas(f), hoy)).toList();
+	}
+
+	/**
+	 * Planes de un usuario sin pasar por la sesión (el recordatorio semanal por Telegram).
+	 *
+	 * @param usuarioId usuario
+	 * @param hoy       día de referencia
+	 * @return sus planes, del examen más próximo al más lejano
+	 */
+	@Transactional(readOnly = true)
+	public List<PlanResumen> resumenesDe(long usuarioId, LocalDate hoy) {
+		return filas("p.usuario_id = ?", usuarioId).stream().map(f -> resumen(f, temas(f), hoy)).toList();
 	}
 
 	/**
@@ -310,11 +322,11 @@ public class ServicioPlanEstudio {
 
 	private List<FilaPlan> filas(String filtro, Object... parametros) {
 		return jdbc.sql("""
-				SELECT p.id, c.id, c.titulo, o.id, o.titulo, p.fecha_inicio, p.fecha_examen, p.semanas_repaso
+				SELECT p.id, p.usuario_id, c.id, c.titulo, o.id, o.titulo, p.fecha_inicio, p.fecha_examen, p.semanas_repaso
 				  FROM plan_estudio p JOIN convocatoria c ON c.id = p.convocatoria_id JOIN oposicion o ON o.id = c.oposicion_id
 				 WHERE """ + " " + filtro + " ORDER BY p.fecha_examen, p.id").params(parametros)
-				.query((rs, i) -> new FilaPlan(rs.getLong(1), rs.getLong(2), rs.getString(3), rs.getLong(4), rs.getString(5),
-						rs.getDate(6).toLocalDate(), rs.getDate(7).toLocalDate(), rs.getInt(8)))
+				.query((rs, i) -> new FilaPlan(rs.getLong(1), rs.getLong(2), rs.getLong(3), rs.getString(4), rs.getLong(5),
+						rs.getString(6), rs.getDate(7).toLocalDate(), rs.getDate(8).toLocalDate(), rs.getInt(9)))
 				.list();
 	}
 
@@ -326,7 +338,7 @@ public class ServicioPlanEstudio {
 				  JOIN pregunta_tema pt ON pt.tema_id = e.tema_id
 				  JOIN pregunta_version v ON v.pregunta_id = pt.pregunta_id
 				  JOIN respuesta_usuario r ON r.pregunta_version_id = v.id AND r.usuario_id = ?
-				 WHERE e.plan_id = ? GROUP BY pt.tema_id""").params(UsuarioActual.id(), f.id())
+				 WHERE e.plan_id = ? GROUP BY pt.tema_id""").params(f.usuarioId(), f.id())
 				.query(rs -> {
 					respuestas.put(rs.getLong(1), new int[] { rs.getInt(2), rs.getInt(3) });
 				});

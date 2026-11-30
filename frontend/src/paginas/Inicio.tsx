@@ -16,6 +16,7 @@ import { TarjetaPlan } from '@/componentes/TarjetaPlan'
 import { useMisOposiciones } from '@/lib/misOposiciones'
 import { useMisInvitaciones } from '@/lib/grupos'
 import { useProgreso } from '@/lib/progreso'
+import { EtiquetaPlazo } from '@/componentes/EtiquetaPlazo'
 
 type Oposicion = components['schemas']['OposicionDto']
 
@@ -134,7 +135,11 @@ function TarjetaOposicion({ oposicion: o, examenes, mia }: { oposicion: Oposicio
               <Users aria-hidden className="size-4" /> {t('inicio.plazas', { count: ultima.plazasConvocadas })}
             </p>
           )}
-          {plazo && <p className="line-clamp-2 text-texto-suave">{t('inicio.plazo', { plazo: plazo.replace(/\s*\(.*$/, '') })}</p>}
+          {ultima.inicioSolicitud || ultima.finSolicitud ? (
+            <EtiquetaPlazo inicio={ultima.inicioSolicitud} fin={ultima.finSolicitud} />
+          ) : (
+            plazo && <p className="line-clamp-2 text-texto-suave">{t('inicio.plazo', { plazo: plazo.replace(/\s*\(.*$/, '') })}</p>
+          )}
         </div>
       ) : (
         o.descripcion && <p className="line-clamp-2 text-sm text-texto-suave">{o.descripcion}</p>

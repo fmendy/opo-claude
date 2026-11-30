@@ -12,6 +12,10 @@ opo:
     cron: "-"
   retencion:
     cron: "-"
+  avisos:
+    # Los avisos programados se prueban llamando a la tarea con la fecha
+    cron-plazos: "-"
+    cron-plan: "-"
   limites:
     # Solo LimitesTest los activa: el resto de pruebas hacen muchas peticiones desde la misma IP
     habilitado: false

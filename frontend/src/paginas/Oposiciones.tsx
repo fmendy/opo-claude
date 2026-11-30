@@ -10,6 +10,7 @@ import { Campo, Entrada, ErrorOperacion, Selector } from '@/componentes/ui/formu
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCatalogo } from '@/lib/catalogos'
 import { BotonMiOposicion } from '@/componentes/MisOposiciones'
+import { EtiquetaPlazo } from '@/componentes/EtiquetaPlazo'
 
 type Convocatoria = components['schemas']['ConvocatoriaDto']
 type TemaFicha = components['schemas']['TemaFicha']
@@ -282,6 +283,7 @@ function Edicion({ convocatoria: c, oposicionId, temas }: { convocatoria: Convoc
         <h3 className="font-bold">{c.titulo}</h3>
         {c.promocionInterna && <Etiqueta>{t('admin.promocionInterna')}</Etiqueta>}
       </div>
+      <EtiquetaPlazo inicio={c.inicioSolicitud} fin={c.finSolicitud} />
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
         {c.fechaConvocatoria && (
           <>

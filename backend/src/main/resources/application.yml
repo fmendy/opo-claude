@@ -70,6 +70,10 @@ logging:
     correlation: "[%X{idPeticion:-}] "
 
 opo:
+  avisos:
+    # Avisos programados por Telegram (hora de Madrid; «-» los desactiva): plazos cada mañana y plan cada lunes
+    cron-plazos: ${OPO_AVISOS_CRON_PLAZOS:0 0 9 * * *}
+    cron-plan: ${OPO_AVISOS_CRON_PLAN:0 0 8 * * MON}
   retencion:
     # Plazos de conservación (días) y hora de la limpieza nocturna; "-" la desactiva
     tokens-dias: ${OPO_RETENCION_TOKENS_DIAS:30}

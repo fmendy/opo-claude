@@ -125,7 +125,7 @@ public final class FormatoPaquete {
 	 */
 	public record Convocatoria(String titulo, LocalDate fecha, String enlaceBoe, Integer plazas,
 			Integer plazasDiscapacidad, Boolean promocionInterna, List<EnlacePeticion> enlaces, List<DatoPeticion> datos,
-			List<Integer> temas, List<TemaPrograma> programa) {
+			List<Integer> temas, List<TemaPrograma> programa, LocalDate inicioSolicitud, LocalDate finSolicitud) {
 
 		/**
 		 * @param temario temas del temario base

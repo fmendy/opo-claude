@@ -76,6 +76,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preferencias-avisos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Avisos por Telegram que quiere recibir el usuario */
+        get: operations["preferenciasAvisos"];
+        /** Cambia los avisos por Telegram que quiere recibir */
+        put: operations["fijarPreferenciasAvisos"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plantillas/{id}": {
         parameters: {
             query?: never;
@@ -2285,7 +2303,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Descarga todos mis datos (JSON o ZIP de CSV) */
+        /** Descarga todos mis datos (JSON o ZIP de CSV, con visor si se pide) */
         get: operations["exportarMisDatos"];
         put?: never;
         post?: never;
@@ -2847,6 +2865,15 @@ export interface components {
             /** Format: date-time */
             notaModificada?: string;
         };
+        PeticionPreferenciasAvisos: {
+            plazos: boolean;
+            planSemanal: boolean;
+        };
+        PreferenciasAvisos: {
+            plazos?: boolean;
+            planSemanal?: boolean;
+            telegram?: boolean;
+        };
         PlantillaPeticion: {
             titulo: string;
             descripcion?: string;
@@ -3336,6 +3363,10 @@ export interface components {
             /** Format: int32 */
             plazasDiscapacidad?: number;
             promocionInterna?: boolean;
+            /** Format: date */
+            inicioSolicitud?: string;
+            /** Format: date */
+            finSolicitud?: string;
             enlaces?: components["schemas"]["EnlacePeticion"][];
             datos?: components["schemas"]["DatoPeticion"][];
             programa?: components["schemas"]["PuntoPrograma"][];
@@ -3372,6 +3403,10 @@ export interface components {
             /** Format: int32 */
             plazasDiscapacidad?: number;
             promocionInterna?: boolean;
+            /** Format: date */
+            inicioSolicitud?: string;
+            /** Format: date */
+            finSolicitud?: string;
             enlaces?: components["schemas"]["EnlaceDto"][];
             datos?: components["schemas"]["DatoDto"][];
             programa?: components["schemas"]["PuntoPrograma"][];
@@ -4027,6 +4062,10 @@ export interface components {
             total?: number;
             cajas?: number[];
             proximosDias?: components["schemas"]["DiaRepaso"][];
+            /** Format: int64 */
+            lentas?: number;
+            /** Format: int64 */
+            tiempoMedioMs?: number;
         };
         Dia: {
             /** Format: date */
@@ -4190,6 +4229,10 @@ export interface components {
             /** Format: int32 */
             plazasConvocadas?: number;
             promocionInterna?: boolean;
+            /** Format: date */
+            inicioSolicitud?: string;
+            /** Format: date */
+            finSolicitud?: string;
         };
         OposicionCatalogo: {
             /** Format: int64 */
@@ -4796,6 +4839,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    preferenciasAvisos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreferenciasAvisos"];
+                };
+            };
+        };
+    };
+    fijarPreferenciasAvisos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionPreferenciasAvisos"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreferenciasAvisos"];
                 };
             };
         };
@@ -8837,6 +8924,7 @@ export interface operations {
         parameters: {
             query?: {
                 formato?: string;
+                visor?: boolean;
             };
             header?: never;
             path?: never;

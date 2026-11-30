@@ -71,6 +71,10 @@ public class ServicioRepaso {
 		long falladas = contar("SELECT COUNT(*) " + base + " AND r.ultimo_acierto = 0", p);
 		long marcadas = contar("SELECT COUNT(*) FROM pregunta_marcada m JOIN pregunta p ON p.id = m.pregunta_id"
 				+ " WHERE m.usuario_id = :usuario AND " + f.where(), p);
+		Lentas l = lentas(UsuarioActual.id());
+		p.put("umbral", l.umbral());
+		long lentas = contar("SELECT COUNT(*) FROM repaso_pregunta r JOIN pregunta p ON p.id = r.pregunta_id JOIN (" + TIEMPOS
+				+ ") t ON t.pregunta_id = r.pregunta_id WHERE r.usuario_id = :usuario AND t.ms >= :umbral AND " + f.where(), p);
 		List<Long> cajas = new ArrayList<>(List.of(0L, 0L, 0L, 0L, 0L));
 		jdbc.sql("SELECT r.caja, COUNT(*) " + base + " GROUP BY r.caja").params(p)
 				.query((rs, n) -> {
@@ -90,7 +94,8 @@ public class ServicioRepaso {
 				+ " AND r.proxima_revision < :finSemana").params(p).query(Timestamp.class).list()
 				.forEach(t -> porDia.merge(LocalDate.ofInstant(t.toInstant(), z), 1L, Long::sum));
 		List<DiaRepaso> dias = porDia.entrySet().stream().map(e -> new DiaRepaso(e.getKey(), e.getValue())).toList();
-		return new ResumenRepaso(pendientes, falladas, marcadas, total, cajas, dias);
+		return new ResumenRepaso(pendientes, falladas, marcadas, total, cajas, dias, lentas,
+				l.medio() == 0 ? null : Math.round(l.medio()));
 	}
 
 	/**
@@ -102,8 +107,9 @@ public class ServicioRepaso {
 	@Transactional(readOnly = true)
 	public PreguntaRepaso siguiente(PeticionRepaso peticion) {
 		String modo = peticion.modo() == null || peticion.modo().isBlank() ? "HOY" : peticion.modo().strip().toUpperCase();
-		if (!List.of("HOY", "FALLADAS", "MARCADAS").contains(modo)) {
-			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido", "El modo de repaso es HOY, FALLADAS o MARCADAS.");
+		if (!List.of("HOY", "FALLADAS", "MARCADAS", "LENTAS").contains(modo)) {
+			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido",
+					"El modo de repaso es HOY, FALLADAS, MARCADAS o LENTAS.");
 		}
 		boolean falladas = modo.equals("FALLADAS");
 		Filtro f = filtro(UsuarioActual.id(), peticion.oposicionId(), peticion.excluirIds());
@@ -113,6 +119,14 @@ public class ServicioRepaso {
 		String base;
 		String seleccion = "SELECT r.pregunta_id, r.caja ";
 		String orden;
+		if (modo.equals("LENTAS")) {
+			Lentas l = lentas(UsuarioActual.id());
+			p.put("umbral", l.umbral());
+			base = "FROM repaso_pregunta r JOIN pregunta p ON p.id = r.pregunta_id JOIN (" + TIEMPOS + ") t"
+					+ " ON t.pregunta_id = r.pregunta_id WHERE r.usuario_id = :usuario AND t.ms >= :umbral AND " + f.where();
+			orden = " ORDER BY t.ms DESC, r.id";
+			return servir(seleccion, base, orden, p, modo);
+		}
 		if (modo.equals("MARCADAS")) {
 			// Las marcadas pueden no estar aún en el repaso: entonces cuentan como caja 1
 			base = "FROM pregunta_marcada m JOIN pregunta p ON p.id = m.pregunta_id LEFT JOIN repaso_pregunta r"
@@ -142,6 +156,7 @@ public class ServicioRepaso {
 			throw new ErrorNegocio(HttpStatus.NOT_FOUND, "sin-preguntas", switch (modo) {
 				case "FALLADAS" -> "No tienes preguntas falladas pendientes.";
 				case "MARCADAS" -> "No te quedan preguntas marcadas por repasar.";
+				case "LENTAS" -> "No hay preguntas en las que tardes bastante más que en el resto.";
 				default -> "Hoy no te toca repasar nada más.";
 			});
 		}
@@ -150,6 +165,31 @@ public class ServicioRepaso {
 	}
 
 	private record Filtro(String where, Map<String, Object> parametros) {
+	}
+
+	/**
+	 * Tiempo medio del usuario en cada pregunta (milisegundos). Cada respuesta cuenta como mucho
+	 * {@value #TIEMPO_MAXIMO_MS} ms: quien deja la pregunta abierta y se va no la convierte en «lenta».
+	 */
+	private static final String TIEMPOS = "SELECT v.pregunta_id, AVG(LEAST(ru.tiempo_ms, 300000)) AS ms"
+			+ " FROM respuesta_usuario ru JOIN pregunta_version v ON v.id = ru.pregunta_version_id"
+			+ " WHERE ru.usuario_id = :usuario AND ru.tiempo_ms IS NOT NULL GROUP BY v.pregunta_id";
+
+	/** Tope de cada respuesta al calcular tiempos medios. */
+	static final int TIEMPO_MAXIMO_MS = 300_000;
+
+	/** Una pregunta «cuesta» si su tiempo medio llega a este múltiplo del tiempo medio del usuario. */
+	static final double FACTOR_LENTAS = 1.5;
+
+	/** Tiempo medio del usuario y umbral a partir del cual una pregunta le cuesta. */
+	private record Lentas(double medio, double umbral) {
+	}
+
+	private Lentas lentas(long usuario) {
+		Double medio = jdbc.sql("SELECT AVG(LEAST(tiempo_ms, " + TIEMPO_MAXIMO_MS + ")) FROM respuesta_usuario"
+				+ " WHERE usuario_id = ? AND tiempo_ms IS NOT NULL").param(usuario).query(Double.class).optional().orElse(null);
+		// Sin tiempos, ninguna pregunta puede superar el umbral
+		return medio == null ? new Lentas(0, Double.MAX_VALUE) : new Lentas(medio, medio * FACTOR_LENTAS);
 	}
 
 	private static Filtro filtro(long usuario, Long oposicionId, java.util.Collection<Long> excluir) {

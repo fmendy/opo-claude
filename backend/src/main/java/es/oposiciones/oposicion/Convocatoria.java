@@ -61,6 +61,14 @@ public class Convocatoria extends EntidadBorrable {
 	@Column(name = "promocion_interna", nullable = false)
 	private boolean promocionInterna;
 
+	/** Primer día del plazo de solicitud; {@code null}: no se conoce. */
+	@Column(name = "inicio_solicitud")
+	private LocalDate inicioSolicitud;
+
+	/** Último día del plazo de solicitud (incluido); {@code null}: no se conoce. */
+	@Column(name = "fin_solicitud")
+	private LocalDate finSolicitud;
+
 	@OrderBy("orden ASC, id ASC")
 	@OneToMany(mappedBy = "convocatoria", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<ConvocatoriaEnlace> enlaces = new ArrayList<>();

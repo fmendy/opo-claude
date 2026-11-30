@@ -154,6 +154,11 @@ public class ServicioConvocatoria {
 		c.setPlazasConvocadas(p.plazasConvocadas());
 		c.setPlazasDiscapacidad(p.plazasDiscapacidad());
 		c.setPromocionInterna(Boolean.TRUE.equals(p.promocionInterna()));
+		if (p.inicioSolicitud() != null && p.finSolicitud() != null && p.finSolicitud().isBefore(p.inicioSolicitud())) {
+			throw ErrorNegocio.reglaIncumplida("plazo-incoherente", "El plazo de solicitud no puede acabar antes de empezar.");
+		}
+		c.setInicioSolicitud(p.inicioSolicitud());
+		c.setFinSolicitud(p.finSolicitud());
 
 		c.getEnlaces().clear();
 		List<EnlacePeticion> enlaces = p.enlaces() == null ? List.of() : p.enlaces();

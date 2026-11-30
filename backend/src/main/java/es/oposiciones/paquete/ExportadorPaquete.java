@@ -273,12 +273,15 @@ class ExportadorPaquete {
 				.map(t -> new FormatoPaquete.TemaPrograma(t.bloque(), t.numero(), t.titulo(), t.temas().isEmpty() ? null : t.temas()))
 				.toList();
 		return jdbc.sql("""
-				SELECT titulo, fecha_convocatoria, enlace_boe, plazas_convocadas, plazas_discapacidad, promocion_interna
+				SELECT titulo, fecha_convocatoria, enlace_boe, plazas_convocadas, plazas_discapacidad, promocion_interna,
+				       inicio_solicitud, fin_solicitud
 				  FROM convocatoria WHERE id = ?""").param(id)
 				.query((rs, n) -> new Convocatoria(rs.getString(1),
 						rs.getDate(2) == null ? null : rs.getDate(2).toLocalDate(), rs.getString(3),
 						(Integer) rs.getObject(4), (Integer) rs.getObject(5), rs.getBoolean(6) ? Boolean.TRUE : null,
-						enlaces, datos, completo ? null : indices, programa.isEmpty() ? null : programa)).single();
+						enlaces, datos, completo ? null : indices, programa.isEmpty() ? null : programa,
+						rs.getDate(7) == null ? null : rs.getDate(7).toLocalDate(),
+						rs.getDate(8) == null ? null : rs.getDate(8).toLocalDate())).single();
 	}
 
 	/** Datos de cada pregunta (versión actual, opciones, fundamentos, categorías y temas). */
