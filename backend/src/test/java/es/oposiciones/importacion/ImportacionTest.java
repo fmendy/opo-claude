@@ -40,6 +40,9 @@ class ImportacionTest extends PruebaIntegracion {
 	@Autowired
 	private JdbcClient jdbc;
 
+	@Autowired
+	private ServicioImportacion importaciones;
+
 	private String s;
 	private Sesion admin;
 	private Sesion opositor;
@@ -158,6 +161,13 @@ class ImportacionTest extends PruebaIntegracion {
 				.query(Boolean.class).single();
 		assertThat(fija).isTrue();
 		con(opositor, get("/api/v1/importaciones")).andExpect(jsonPath("$[0].id").value(lote));
+
+		// Si el servidor se hubiera reiniciado a medias, al arrancar el lote se cierra con lo creado
+		jdbc.sql("UPDATE importacion_lote SET estado_id = 2, filas_importadas = 0 WHERE id = ?").param(lote).update();
+		importaciones.cerrarInterrumpidas();
+		con(opositor, get("/api/v1/importaciones/{id}", lote))
+				.andExpect(jsonPath("$.lote.estado").value("IMPORTADA"))
+				.andExpect(jsonPath("$.lote.filasImportadas").value(5));
 	}
 
 	@Test
