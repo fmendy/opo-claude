@@ -108645,7 +108645,7 @@
    "oposicion": "ADVOLI",
    "convocatoria": "Promoción interna. Convocatoria 2025",
    "titulo": "Ejercicio único de promoción interna del 23 de mayo de 2026 (modelo A)",
-   "descripcion": "Ejercicio único de la convocatoria de promoción interna de 2025 (Resolución de 18 de diciembre de 2025, BOE-A-2025-26262, anexo IV), modelo A, celebrado el 23 de mayo de 2026, con la plantilla definitiva del INAP. 90 minutos: un cuestionario de 50 preguntas y un supuesto práctico de 15 preguntas a elegir entre dos. Cada error descuenta un cuarto de un acierto. En el proceso real cada pregunta del supuesto vale 3 puntos y cada una del cuestionario 1; aquí todas valen lo mismo. Según la plantilla definitiva se anularon: 23 de la primera parte, que se sustituyen por las de reserva.",
+   "descripcion": "Ejercicio único de la convocatoria de promoción interna de 2025 (Resolución de 18 de diciembre de 2025, BOE-A-2025-26262, anexo IV), modelo A, celebrado el 23 de mayo de 2026, con la plantilla definitiva del INAP. 90 minutos: un cuestionario de 50 preguntas y un supuesto práctico de 15 preguntas a elegir entre dos. Cada pregunta del cuestionario vale 1 punto y cada una del supuesto 3; cada error descuenta un cuarto de lo que vale la pregunta. Según la plantilla definitiva se anularon: 23 de la primera parte, que se sustituyen por las de reserva.",
    "tipo": "TEST",
    "fecha": "2026-05-23",
    "duracionMinutos": 90,
@@ -110571,7 +110571,9 @@
         "soloEnExamen": true
        }
       }
-     ]
+     ],
+     "puntosAcierto": 3,
+     "puntosFallo": 0.75
     },
     {
      "titulo": "Supuesto II",
@@ -111042,7 +111044,9 @@
         "soloEnExamen": true
        }
       }
-     ]
+     ],
+     "puntosAcierto": 3,
+     "puntosFallo": 0.75
     }
    ],
    "reservas": [

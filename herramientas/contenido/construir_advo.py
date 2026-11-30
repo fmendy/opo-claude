@@ -302,6 +302,8 @@ EXAMENES = [
     {'fuente': 'advo25_pi.json', 'clave': 'ADVOLI-2025PI-', 'convocatoria': 'Promoción interna. Convocatoria 2025',
      'titulo': 'Ejercicio único de promoción interna del 23 de mayo de 2026 (modelo A)', 'fecha': '2026-05-23',
      'duracion': 90, 'fallo': 0.25, 'revisados': REVISADOS_PI, 'ofimatica_desde': None,
+     # Cada pregunta del supuesto vale 3 y cada error descuenta un cuarto de su valor (anexo IV, 3.1.1)
+     'puntos_secciones': {'Supuesto I': (3, 0.75), 'Supuesto II': (3, 0.75)},
      'detalle': 'INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A',
      'explicacion': 'Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).',
      'primera': ('Cuestionario de 50 preguntas sobre el programa de promoción interna: Derecho administrativo general, '
@@ -309,8 +311,8 @@ EXAMENES = [
      'descripcion': ('Ejercicio único de la convocatoria de promoción interna de 2025 (Resolución de 18 de diciembre de 2025, '
                      'BOE-A-2025-26262, anexo IV), modelo A, celebrado el 23 de mayo de 2026, con la plantilla definitiva del '
                      'INAP. 90 minutos: un cuestionario de 50 preguntas y un supuesto práctico de 15 preguntas a elegir entre '
-                     'dos. Cada error descuenta un cuarto de un acierto. En el proceso real cada pregunta del supuesto vale 3 '
-                     'puntos y cada una del cuestionario 1; aquí todas valen lo mismo.'),
+                     'dos. Cada pregunta del cuestionario vale 1 punto y cada una del supuesto 3; cada error descuenta un '
+                     'cuarto de lo que vale la pregunta.'),
      'cuestionario': SEDE_25 + '2026-05/Cuestionario-ADVO-P-ModeloA.pdf',
      'plantilla': SEDE_25 + '2026-09/Plantilla%20respuestas%20ADVO-P_MODELO%20A.pdf'},
 ]
@@ -371,8 +373,11 @@ def examen(cfg):
         if not solo:
             for r in validas_reserva:
                 reservas.append(oficial(s_['titulo'], f"R{r['numero']}", r, f"{cfg['clave']}R{r['numero']}", False))
-        secciones.append({'titulo': s_['titulo'], 'enunciado': cfg['primera'] if not solo else s_['enunciado'],
-                          'obligatorio': not solo, 'preguntas': preguntas_s})
+        seccion = {'titulo': s_['titulo'], 'enunciado': cfg['primera'] if not solo else s_['enunciado'],
+                   'obligatorio': not solo, 'preguntas': preguntas_s}
+        if s_['titulo'] in cfg.get('puntos_secciones', {}):
+            seccion['puntosAcierto'], seccion['puntosFallo'] = cfg['puntos_secciones'][s_['titulo']]
+        secciones.append(seccion)
     descripcion = (cfg['descripcion']
                    + ((' Según la plantilla definitiva se anularon: ' + '; '.join(anuladas)
                        + ', que se sustituyen por las de reserva.') if anuladas
