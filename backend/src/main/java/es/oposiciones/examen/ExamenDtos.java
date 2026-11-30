@@ -30,10 +30,11 @@ public final class ExamenDtos {
 	 * @param puntosAcierto puntos por acierto de la sección (si falta, los del examen)
 	 * @param puntosFallo   puntos que descuenta cada fallo (si falta, los del examen)
 	 * @param puntosBlanco  puntos que descuenta cada blanco (si falta, los del examen)
+	 * @param notaMinima    nota mínima publicada para superar esta parte (si se exige por separado)
 	 */
 	public record SeccionPeticion(@NotBlank @Size(max = 200) String titulo, @Size(max = 20_000) String enunciado,
 			String tipo, Boolean obligatorio, @DecimalMin("0") BigDecimal puntosAcierto, @DecimalMin("0") BigDecimal puntosFallo,
-			@DecimalMin("0") BigDecimal puntosBlanco) {
+			@DecimalMin("0") BigDecimal puntosBlanco, @DecimalMin("0") BigDecimal notaMinima) {
 	}
 
 	/**
@@ -46,6 +47,7 @@ public final class ExamenDtos {
 	 * @param puntosAcierto      puntos por acierto
 	 * @param puntosFallo        descuento por fallo
 	 * @param puntosBlanco       descuento por blanco
+	 * @param notaMinima         nota mínima publicada para superar el ejercicio (vacía si no se conoce)
 	 * @param supuestosAResolver secciones optativas que hay que resolver
 	 * @param barajarOpciones    si se barajan las opciones (por defecto no: orden oficial)
 	 * @param enlaceCuestionario PDF original
@@ -64,6 +66,7 @@ public final class ExamenDtos {
 			@NotNull @DecimalMin("0") BigDecimal puntosAcierto,
 			@NotNull @DecimalMin("0") BigDecimal puntosFallo,
 			@NotNull @DecimalMin("0") BigDecimal puntosBlanco,
+			@DecimalMin("0") BigDecimal notaMinima,
 			@Min(1) Integer supuestosAResolver,
 			Boolean barajarOpciones,
 			@Size(max = 500) @Pattern(regexp = URL) String enlaceCuestionario,
@@ -93,9 +96,10 @@ public final class ExamenDtos {
 	 * @param puntosAcierto puntos por acierto ({@code null}: los del examen)
 	 * @param puntosFallo   puntos por fallo ({@code null}: los del examen)
 	 * @param puntosBlanco  puntos por blanco ({@code null}: los del examen)
+	 * @param notaMinima    nota mínima de la sección ({@code null}: no se exige por separado)
 	 */
 	public record PuntuacionSeccion(int numero, String enunciado, BigDecimal puntosAcierto, BigDecimal puntosFallo,
-			BigDecimal puntosBlanco) {
+			BigDecimal puntosBlanco, BigDecimal notaMinima) {
 	}
 
 	public record AsignacionPreguntas(@NotNull @Size(max = 300) List<@Valid PreguntaAsignada> preguntas, Long version) {
@@ -112,9 +116,11 @@ public final class ExamenDtos {
 	 * @param puntosAcierto puntos por acierto propios de la sección ({@code null}: los del examen)
 	 * @param puntosFallo   puntos por fallo propios ({@code null}: los del examen)
 	 * @param puntosBlanco  puntos por blanco propios ({@code null}: los del examen)
+	 * @param notaMinima    nota mínima publicada para superar la sección ({@code null}: no se exige)
 	 */
 	public record SeccionDto(Long id, int numero, String titulo, String enunciado, String tipo, boolean obligatorio,
-			int numPreguntas, BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco) {
+			int numPreguntas, BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco,
+			BigDecimal notaMinima) {
 	}
 
 	/**
@@ -141,6 +147,7 @@ public final class ExamenDtos {
 	 * @param puntosAcierto      puntos por acierto
 	 * @param puntosFallo        descuento por fallo
 	 * @param puntosBlanco       descuento por blanco
+	 * @param notaMinima         nota mínima publicada para superar el ejercicio ({@code null}: no se conoce)
 	 * @param supuestosAResolver optativas que hay que resolver
 	 * @param barajarOpciones    si se barajan las opciones
 	 * @param enlaceCuestionario PDF original
@@ -149,7 +156,8 @@ public final class ExamenDtos {
 	 * @param version            versión
 	 */
 	public record ExamenOficialDto(ExamenOficialResumen resumen, String descripcion, BigDecimal puntosAcierto,
-			BigDecimal puntosFallo, BigDecimal puntosBlanco, Integer supuestosAResolver, boolean barajarOpciones,
+			BigDecimal puntosFallo, BigDecimal puntosBlanco, BigDecimal notaMinima, Integer supuestosAResolver,
+			boolean barajarOpciones,
 			String enlaceCuestionario, String enlacePlantilla, List<SeccionDto> secciones, Long version) {
 	}
 

@@ -9,6 +9,7 @@ import { Boton } from '@/componentes/ui/boton'
 import { Entrada, ErrorOperacion, Paginador, Selector } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { MisIntentos } from '@/componentes/examen/MisIntentos'
+import { useMisOposiciones } from '@/lib/misOposiciones'
 import { cn } from '@/lib/utils'
 
 type Vista = 'oficiales' | 'plantillas' | 'intentos' | 'mias'
@@ -69,7 +70,12 @@ export function Catalogo() {
 function Oficiales() {
   const { t } = useTranslation()
   const [parametros] = useSearchParams()
-  const [oposicionId, setOposicionId] = useState<number | null>(() => Number(parametros.get('oposicionId')) || null)
+  // «mias» filtra por las oposiciones del usuario; es lo que se ve por defecto si las ha elegido
+  const [elegido, setElegido] = useState<number | 'mias' | null | undefined>(() => Number(parametros.get('oposicionId')) || undefined)
+  const mias = useMisOposiciones().data ?? []
+  const idsMias = new Set(mias.map((o) => o.id!))
+  const filtro = elegido === undefined ? (mias.length > 0 ? 'mias' : null) : elegido
+  const oposicionId = typeof filtro === 'number' ? filtro : null
   const oposiciones = useQuery({
     queryKey: ['oposiciones', 'todas'],
     queryFn: async () => exigir(await api.GET('/api/v1/oposiciones', { params: { query: { tamano: 100 } } })),
@@ -79,12 +85,18 @@ function Oficiales() {
     queryFn: async () =>
       exigir(await api.GET('/api/v1/examenes/oficiales', { params: { query: { oposicionId: oposicionId ?? undefined } } })),
   })
+  const visibles = (examenes.data ?? []).filter((e) => filtro !== 'mias' || idsMias.has(e.oposicionId!))
   return (
     <div className="space-y-4">
       <label className="block max-w-md text-sm font-semibold">
         {t('practicar.oposicion')}
-        <Selector className="mt-1" value={oposicionId ?? ''} onChange={(e) => setOposicionId(e.target.value ? Number(e.target.value) : null)}>
+        <Selector
+          className="mt-1"
+          value={filtro ?? ''}
+          onChange={(e) => setElegido(e.target.value === 'mias' ? 'mias' : e.target.value ? Number(e.target.value) : null)}
+        >
           <option value="">{t('practicar.todas')}</option>
+          {mias.length > 0 && <option value="mias">{t('misOposiciones.soloMias')}</option>}
           {oposiciones.data?.contenido?.map((o) => (
             <option key={o.id} value={o.id}>
               {o.titulo}
@@ -95,9 +107,9 @@ function Oficiales() {
       {examenes.isError && <ErrorOperacion error={examenes.error} />}
       {examenes.isPending ? (
         <Esqueleto />
-      ) : examenes.data?.length ? (
+      ) : visibles.length ? (
         <ul className="grid gap-4 sm:grid-cols-2">
-          {examenes.data.map((e) => (
+          {visibles.map((e) => (
             <li key={e.id}>
               <TarjetaEnlace a={`/examenes/oficiales/${e.id}`}>
                 <Etiqueta>{e.oposicionTitulo}</Etiqueta>

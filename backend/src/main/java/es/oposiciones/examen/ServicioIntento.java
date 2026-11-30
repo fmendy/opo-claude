@@ -32,6 +32,7 @@ import es.oposiciones.examen.IntentoDtos.EstadoGuardado;
 import es.oposiciones.examen.IntentoDtos.ExamenParaHacer;
 import es.oposiciones.examen.IntentoDtos.GuardarRespuestas;
 import es.oposiciones.examen.IntentoDtos.IniciarIntento;
+import es.oposiciones.examen.IntentoDtos.PeticionSimulacro;
 import es.oposiciones.examen.IntentoDtos.IntentoDto;
 import es.oposiciones.examen.IntentoDtos.IntentoResumen;
 import es.oposiciones.examen.IntentoDtos.PreguntaIntento;
@@ -71,6 +72,8 @@ public class ServicioIntento {
 	private final ServicioPlantilla plantillas;
 	private final ServicioPreguntaAleatoria sorteo;
 	private final Clock reloj;
+
+	private static final java.util.Random ALEATORIO = new java.security.SecureRandom();
 
 	/**
 	 * @param intentos   repositorio de intentos
@@ -147,6 +150,93 @@ public class ServicioIntento {
 		IntentoExamen i = new IntentoExamen(UsuarioActual.id(), es.oposiciones.comun.web.TextoSeguro.exigir(titulo, "titulo"),
 				null, modo, reloj.instant(), peticion.duracionMinutos(), puntos);
 		return empezar(i, plantillas.versiones(plantillas.sortear(peticion.reglas())));
+	}
+
+	/**
+	 * Simulacro «como el oficial»: un examen nuevo con la misma estructura que un ejercicio oficial
+	 * publicado. Cada pregunta de test de sus partes obligatorias se sustituye por otra del banco del
+	 * mismo tema (si el tema no tiene bastantes, de la misma oposición), en el mismo orden y sin
+	 * repetir las del propio ejercicio. Los supuestos optativos y las preguntas que solo tienen
+	 * sentido con su enunciado (tablas, supuestos) no se pueden generar: se omiten y el tiempo se
+	 * reduce en proporción. La puntuación es la del ejercicio.
+	 *
+	 * @param examenOficialId ejercicio oficial publicado
+	 * @param peticion        modo
+	 * @return intento empezado
+	 */
+	@Transactional
+	public IntentoDto iniciarSimulacro(long examenOficialId, PeticionSimulacro peticion) {
+		ExamenOficial e = examenes.publicado(examenOficialId);
+		ModoExamen modo = ServicioExamenOficial.enumerado(ModoExamen.class, peticion == null ? null : peticion.modo(),
+				ModoExamen.SIMULACRO, "modo de examen");
+		long oposicionId = e.getConvocatoria().getOposicion().getId();
+		Set<Long> excluir = new LinkedHashSet<>();
+		e.getPreguntas().forEach(pe -> excluir.add(pe.getPregunta().getId()));
+		// Posiciones del ejercicio que se pueden generar, agrupadas por tema (null = sin tema)
+		Map<Long, List<Integer>> porTema = new java.util.LinkedHashMap<>();
+		int evaluables = 0;
+		int posicion = 0;
+		for (PreguntaExamenOficial pe : e.getPreguntas()) {
+			SeccionExamen s = pe.getSeccion();
+			if (s != null && !s.isObligatorio()) {
+				continue;
+			}
+			evaluables++;
+			var p = pe.getPregunta();
+			if (p.isSoloEnExamen() || p.getTipo() != TipoPregunta.TEST) {
+				continue;
+			}
+			Long tema = p.getTemas().stream().map(t -> t.getId()).min(Long::compare).orElse(null);
+			porTema.computeIfAbsent(tema, k -> new ArrayList<>()).add(posicion++);
+		}
+		evaluables += optativasEvaluables(e);
+		Long[] elegidas = new Long[posicion];
+		List<Integer> pendientes = new ArrayList<>();
+		for (Map.Entry<Long, List<Integer>> t : porTema.entrySet()) {
+			List<Long> sorteadas = sortear(t.getKey() == null ? List.of() : sorteo.candidatas(null, t.getKey(), null, excluir),
+					t.getValue().size());
+			for (int k = 0; k < t.getValue().size(); k++) {
+				if (k < sorteadas.size()) {
+					elegidas[t.getValue().get(k)] = sorteadas.get(k);
+					excluir.add(sorteadas.get(k));
+				} else {
+					pendientes.add(t.getValue().get(k));
+				}
+			}
+		}
+		// Lo que su tema no cubre sale de toda la oposición
+		List<Long> resto = sortear(sorteo.candidatas(null, null, oposicionId, excluir), pendientes.size());
+		for (int k = 0; k < resto.size(); k++) {
+			elegidas[pendientes.get(k)] = resto.get(k);
+		}
+		List<Long> ids = java.util.Arrays.stream(elegidas).filter(Objects::nonNull).toList();
+		if (ids.isEmpty()) {
+			throw ErrorNegocio.reglaIncumplida("simulacro-sin-preguntas",
+					"No hay preguntas en el banco para generar un simulacro de este ejercicio.");
+		}
+		Integer duracion = e.getDuracionMinutos() == null || evaluables == 0 ? e.getDuracionMinutos()
+				: Math.max(1, (int) Math.round(e.getDuracionMinutos() * (double) ids.size() / evaluables));
+		IntentoExamen i = new IntentoExamen(UsuarioActual.id(), recortar("Simulacro como el ejercicio: " + e.getTitulo()),
+				null, modo, reloj.instant(), duracion, e);
+		return empezar(i, plantillas.versiones(ids));
+	}
+
+	/** Preguntas de los supuestos optativos que se resuelven (las de los primeros que haya que elegir). */
+	private static int optativasEvaluables(ExamenOficial e) {
+		int aResolver = e.getSupuestosAResolver() == null ? 0 : e.getSupuestosAResolver();
+		return e.getSecciones().stream().filter(s -> !s.isObligatorio()).limit(aResolver)
+				.mapToInt(s -> (int) e.getPreguntas().stream().filter(p -> p.getSeccion() == s).count()).sum();
+	}
+
+	/** Las primeras {@code cuantas} de una permutación aleatoria (con generador seguro) de las candidatas. */
+	private static List<Long> sortear(List<Long> candidatas, int cuantas) {
+		List<Long> lista = new ArrayList<>(candidatas);
+		java.util.Collections.shuffle(lista, ALEATORIO);
+		return lista.subList(0, Math.min(cuantas, lista.size()));
+	}
+
+	private static String recortar(String titulo) {
+		return titulo.length() <= 300 ? titulo : titulo.substring(0, 299) + "…";
 	}
 
 	private IntentoDto empezar(IntentoExamen i, List<PreguntaVersion> preguntas) {
@@ -241,7 +331,7 @@ public class ServicioIntento {
 			exigirOpcion(v, r.opcionId());
 			items.add(new Item(null, v, r.opcionId()));
 		}
-		Calificacion c = Calificador.calificar(List.of(), null, Set.of(), items, p, null);
+		Calificacion c = Calificador.calificar(List.of(), null, Set.of(), items, p, null, null);
 		List<PreguntaIntento> lista = new ArrayList<>();
 		for (int n = 0; n < items.size(); n++) {
 			PreguntaVersion v = items.get(n).version();
@@ -436,7 +526,8 @@ public class ServicioIntento {
 					"El examen no tiene la pregunta " + porOrden.keySet().iterator().next() + ".");
 		}
 		Set<Long> elegidos = supuestos(e, peticion.supuestosElegidos());
-		Calificacion c = Calificador.calificar(e.getSecciones(), e.getSupuestosAResolver(), elegidos, items, e, null);
+		Calificacion c = Calificador.calificar(e.getSecciones(), e.getSupuestosAResolver(), elegidos, items, e, null,
+				e.getNotaMinima());
 		Map<Integer, String> numeros = numeros(e);
 		List<PreguntaIntento> preguntas = new ArrayList<>();
 		for (int n = 0; n < items.size(); n++) {
@@ -539,7 +630,8 @@ public class ServicioIntento {
 		List<Item> items = i.getPreguntas().stream()
 				.map(p -> new Item(p.getSeccion(), p.getVersion(), p.getOpcionElegidaId())).toList();
 		List<SeccionExamen> secciones = i.getExamenOficial() == null ? List.of() : i.getExamenOficial().getSecciones();
-		return Calificador.calificar(secciones, i.getSupuestosAResolver(), i.elegidos(), items, i, tiempoSeg);
+		BigDecimal notaMinima = i.getExamenOficial() == null ? null : i.getExamenOficial().getNotaMinima();
+		return Calificador.calificar(secciones, i.getSupuestosAResolver(), i.elegidos(), items, i, tiempoSeg, notaMinima);
 	}
 
 	private static List<OpcionRespuesta> opciones(ExamenOficial e, PreguntaVersion v) {

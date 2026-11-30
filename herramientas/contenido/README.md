@@ -153,7 +153,9 @@ convierte cada fuente en un examen: las anuladas se sustituyen por las de reserv
 parte van al banco, el tema de cada pregunta lo asignan unas reglas (con correcciones a mano en `REVISADOS_*`) y una
 pregunta que ya está en el fichero (por ejemplo, un supuesto repetido en otro ejercicio) se reutiliza con sus temas.
 Fuentes: `advo25_extraordinario.json` (llamamiento extraordinario del 24/07/2026) y `advo25_pi.json` (promoción
-interna, 23/05/2026).
+interna, 23/05/2026). Las puntuaciones mínimas publicadas van en `notaMinima`: la del ejercicio completo en el
+examen (`nota_minima` de la configuración, 28,50 en promoción interna) y, si se exige por partes, en cada sección
+(`MINIMAS_LIBRE_2025`: 31,67 y 12,67 en el ejercicio ordinario de ingreso libre). Solo se ponen las publicadas.
 
 El extractor admite cuestionarios de una sola parte sin encabezado, opciones a dos columnas en cualquier orden y
 plantillas a dos columnas con cualquier separación (comprueba que la numeración de cada parte sea correlativa). Las

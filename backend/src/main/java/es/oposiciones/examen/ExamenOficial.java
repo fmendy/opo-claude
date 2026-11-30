@@ -69,6 +69,10 @@ public class ExamenOficial extends EntidadBorrable implements ConfiguracionPuntu
 	@Column(name = "puntos_blanco", nullable = false, precision = 8, scale = 4)
 	private BigDecimal puntosBlanco;
 
+	/** Nota mínima publicada para superar el ejercicio; {@code null}: no publicada. */
+	@Column(name = "nota_minima", precision = 8, scale = 4)
+	private BigDecimal notaMinima;
+
 	@Column(name = "supuestos_a_resolver")
 	private Integer supuestosAResolver;
 

@@ -51,10 +51,11 @@ final class Calificador {
 	 * @param items      preguntas con su respuesta
 	 * @param puntuacion puntos por acierto, fallo y blanco
 	 * @param tiempoSeg  segundos empleados (o {@code null})
-	 * @return calificación
+	 * @param notaMinima nota mínima del ejercicio completo (o {@code null})
+	 * @return calificación, con la comparación con las notas mínimas publicadas si las hay
 	 */
 	static Calificacion calificar(List<SeccionExamen> secciones, Integer aResolver, Set<Long> elegidas,
-			List<Item> items, ConfiguracionPuntuacion puntuacion, Integer tiempoSeg) {
+			List<Item> items, ConfiguracionPuntuacion puntuacion, Integer tiempoSeg, BigDecimal notaMinima) {
 		Set<Long> optativas = optativasEvaluadas(secciones, aResolver, elegidas, items);
 		Map<Long, int[]> porSeccion = new HashMap<>();
 		int aciertos = 0;
@@ -88,8 +89,11 @@ final class Calificador {
 		List<ResultadoSeccion> desglose = secciones.stream().map(s -> {
 			int[] c = porSeccion.getOrDefault(s.getId(), new int[3]);
 			boolean evaluada = s.isObligatorio() || optativas.contains(s.getId());
-			return new ResultadoSeccion(s.getId(), s.getTitulo(), evaluada, c[0], c[1], c[2],
-					evaluada ? s.puntuacion(puntuacion).nota(c[0], c[1], c[2]) : null);
+			BigDecimal notaSeccion = evaluada ? s.puntuacion(puntuacion).nota(c[0], c[1], c[2]) : null;
+			Boolean superada = notaSeccion == null || s.getNotaMinima() == null ? null
+					: alcanza(notaSeccion, s.getNotaMinima());
+			return new ResultadoSeccion(s.getId(), s.getTitulo(), evaluada, c[0], c[1], c[2], notaSeccion,
+					s.getNotaMinima(), superada);
 		}).toList();
 		BigDecimal nota = puntuacion.nota(sinSeccion[0], sinSeccion[1], sinSeccion[2]);
 		for (ResultadoSeccion r : desglose) {
@@ -98,7 +102,26 @@ final class Calificador {
 			}
 		}
 		return new Calificacion(new Resultado(aciertos, fallos, blancos, nota.setScale(4, RoundingMode.HALF_UP),
-				maxima.setScale(4, RoundingMode.HALF_UP), tiempoSeg, desglose), optativas, resultado);
+				maxima.setScale(4, RoundingMode.HALF_UP), tiempoSeg, desglose, notaMinima,
+				superado(nota, notaMinima, desglose)), optativas, resultado);
+	}
+
+	/**
+	 * Supera el ejercicio quien alcanza la nota mínima del conjunto y la de cada parte evaluada que la
+	 * tenga; sin ninguna nota mínima publicada no se puede saber ({@code null}).
+	 */
+	private static Boolean superado(BigDecimal nota, BigDecimal notaMinima, List<ResultadoSeccion> secciones) {
+		List<ResultadoSeccion> conMinima = secciones.stream().filter(s -> s.superada() != null).toList();
+		if (notaMinima == null && conMinima.isEmpty()) {
+			return null;
+		}
+		return (notaMinima == null || alcanza(nota, notaMinima))
+				&& conMinima.stream().allMatch(ResultadoSeccion::superada);
+	}
+
+	/** Las notas mínimas se publican con dos decimales: se compara la nota redondeada igual (31,6667 alcanza 31,67). */
+	private static boolean alcanza(BigDecimal nota, BigDecimal minima) {
+		return nota.setScale(2, RoundingMode.HALF_UP).compareTo(minima) >= 0;
 	}
 
 	private static Set<Long> optativasEvaluadas(List<SeccionExamen> secciones, Integer aResolver, Set<Long> elegidas,

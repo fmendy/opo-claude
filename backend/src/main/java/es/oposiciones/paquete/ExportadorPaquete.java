@@ -377,11 +377,11 @@ class ExportadorPaquete {
 					.add(new PreguntaNumerada((String) f.get("numero_original"), preguntas.get(largo(f.get("pregunta_id")))));
 		}
 		List<Seccion> secciones = jdbc.sql("""
-				SELECT numero, titulo, enunciado, obligatorio, puntos_acierto, puntos_fallo, puntos_blanco
+				SELECT numero, titulo, enunciado, obligatorio, puntos_acierto, puntos_fallo, puntos_blanco, nota_minima
 				  FROM examen_oficial_supuesto WHERE examen_oficial_id = ? ORDER BY numero""").param(id)
 				.query((rs, n) -> new Seccion(rs.getString(2), rs.getString(3), rs.getBoolean(4),
 						porSeccion.getOrDefault(rs.getInt(1), List.of()), sinCeros(rs.getBigDecimal(5)),
-						sinCeros(rs.getBigDecimal(6)), sinCeros(rs.getBigDecimal(7))))
+						sinCeros(rs.getBigDecimal(6)), sinCeros(rs.getBigDecimal(7)), sinCeros(rs.getBigDecimal(8))))
 				.list();
 		return new Examen(claveOposicion.get(largo(e.get("oposicion_id"))), (String) e.get("convocatoria_titulo"),
 				(String) e.get("titulo"),
@@ -389,7 +389,8 @@ class ExportadorPaquete {
 				e.get("fecha") == null ? null : ((java.sql.Date) e.get("fecha")).toLocalDate(),
 				(Integer) e.get("duracion_minutos"), (BigDecimal) e.get("puntos_acierto"), (BigDecimal) e.get("puntos_fallo"),
 				(BigDecimal) e.get("puntos_blanco"), (Integer) e.get("supuestos_a_resolver"),
-				(String) e.get("enlace_cuestionario"), (String) e.get("enlace_plantilla"), secciones, List.of());
+				(String) e.get("enlace_cuestionario"), (String) e.get("enlace_plantilla"), secciones, List.of(),
+				sinCeros((BigDecimal) e.get("nota_minima")));
 	}
 
 	/** Plantillas públicas aleatorias del sistema cuyas reglas remiten a lo exportado. */

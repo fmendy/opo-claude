@@ -61,6 +61,10 @@ public class SeccionExamen extends EntidadAuditable {
 	@Column(name = "puntos_blanco", precision = 8, scale = 4)
 	private BigDecimal puntosBlanco;
 
+	/** Nota mínima para superar esta parte; {@code null}: no se exige por separado. */
+	@Column(name = "nota_minima", precision = 8, scale = 4)
+	private BigDecimal notaMinima;
+
 	/**
 	 * @param examen      examen
 	 * @param numero      orden

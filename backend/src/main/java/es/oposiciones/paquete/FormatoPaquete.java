@@ -159,7 +159,7 @@ public final class FormatoPaquete {
 	public record Examen(String oposicion, String convocatoria, String titulo, String descripcion, String tipo, LocalDate fecha,
 			Integer duracionMinutos, BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco,
 			Integer supuestosAResolver, String enlaceCuestionario, String enlacePlantilla, List<Seccion> secciones,
-			List<Pregunta> reservas) {
+			List<Pregunta> reservas, BigDecimal notaMinima) {
 
 		/** Con las listas que falten como vacías. */
 		public Examen {
@@ -173,7 +173,7 @@ public final class FormatoPaquete {
 	 * que el resto del examen, su puntuación propia (lo que falte, la del examen).
 	 */
 	public record Seccion(String titulo, String enunciado, Boolean obligatorio, List<PreguntaNumerada> preguntas,
-			BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco) {
+			BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco, BigDecimal notaMinima) {
 
 		/** Con las listas que falten como vacías. */
 		public Seccion {
