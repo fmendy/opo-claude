@@ -1,0 +1,550 @@
+[
+ {
+  "titulo": "Primera parte",
+  "enunciado": null,
+  "preguntas": [
+   {
+    "numero": 1,
+    "enunciado": "¿Cuál es el elemento más utilizado para la fabricación de semiconductores?",
+    "opciones": [
+     "Silicio.",
+     "Sodio.",
+     "Silicona.",
+     "Selenio."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 2,
+    "enunciado": "¿Cuál de los siguientes elementos tiene como tarea procesar los datos de la CPU y transformarlos en información representable en el dispositivo de salida?",
+    "opciones": [
+     "Tarjeta gráfica.",
+     "Sistema de archivos.",
+     "Firewall.",
+     "Disco duro."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 3,
+    "enunciado": "¿Cuál es una de las funciones principales de la BIOS?",
+    "opciones": [
+     "Escanear y reparar la integridad de los discos.",
+     "Actualizar la RAM.",
+     "Gestionar la entrada y salida de operaciones del microprocesador.",
+     "Inicializar y testear el hardware y cargar el sistema operativo."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 4,
+    "enunciado": "¿Qué es un RJ45 en informática?",
+    "opciones": [
+     "Un controlador del PC.",
+     "Un tipo de conector.",
+     "Un segmento de un sector de un disco.",
+     "Un tipo de bot."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 5,
+    "enunciado": "En un equipo con Windows 11, ¿dónde podremos cambiar la resolución de pantalla de entre las opciones propuestas?",
+    "opciones": [
+     "Botón derecho en Escritorio y seleccionar Configuración de pantalla.",
+     "Introduciendo el comando screen.msc en la caja de búsqueda de Windows.",
+     "En Inicio y seleccionar Administración de equipos.",
+     "En el Panel de Control y seleccionar Pantalla."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 6,
+    "enunciado": "El movimiento vertical que permite acceder al contenido no visible de carpetas, documentos o páginas Web y que se realiza habitualmente con la rueda del ratón o con las barras de desplazamiento laterales, se denomina:",
+    "opciones": [
+     "Scroll.",
+     "Moving.",
+     "Scan.",
+     "Zoom."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 7,
+    "enunciado": "¿Qué representan en Windows 11 los ficheros con extensión .dll?",
+    "opciones": [
+     "Bibliotecas de ficheros de imágenes y archivos temporales de la nube.",
+     "Bibliotecas de ficheros de seguridad y archivos propios de Linux.",
+     "Bibliotecas de ficheros temporales para Android.",
+     "Bibliotecas de enlace dinámico."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 8,
+    "enunciado": "¿Qué acción permite la combinación de teclas Alt + F4 en Windows 11?",
+    "opciones": [
+     "Capturar la pantalla entera.",
+     "Pegar sin formato el contenido del portapapeles.",
+     "Cerrar la ventana activa.",
+     "Arrancar las opciones de accesibilidad de Windows."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 9,
+    "enunciado": "¿Cuál de las siguientes afirmaciones es correcta sobre un archivo en un sistema operativo actual?",
+    "opciones": [
+     "Es un conjunto de información volátil que se pierde al apagar el equipo.",
+     "Se identifica mediante un nombre y puede tener una extensión.",
+     "Solo existe mientras una aplicación está en ejecución.",
+     "No puede organizarse dentro de carpetas."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 10,
+    "enunciado": "¿Cuál de las siguientes características activamos con la opción Casilla de elemento en el Explorador de archivos de Windows 11?",
+    "opciones": [
+     "La previsualización de los elementos seleccionados.",
+     "La habilitación del panel de detalles del elemento seleccionado.",
+     "La posibilidad de seleccionar varios archivos con el ratón sin utilizar el teclado.",
+     "La ventana de propiedades del elemento seleccionado."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 11,
+    "enunciado": "La herramienta de Windows 11 que permite visualizar los símbolos y caracteres es:",
+    "opciones": [
+     "WordPad.",
+     "Administración de impresión.",
+     "Mapa de caracteres.",
+     "Servicios."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 12,
+    "enunciado": "¿Cuál de las siguientes afirmaciones es correcta en relación con la personalización del menú de Inicio en Windows 11?",
+    "opciones": [
+     "No es posible mostrar las aplicaciones más usadas ni tampoco elegir las carpetas que aparecen.",
+     "Es posible mostrar las aplicaciones más usadas, pero no aparecen carpetas en este menú.",
+     "Es posible mostrar las aplicaciones más usadas y elegir las carpetas que aparecen.",
+     "No es posible mostrar las aplicaciones más usadas, pero sí elegir las carpetas que aparecen."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 13,
+    "enunciado": "¿Cuál es el límite de cuentas de usuario en un PC con Windows 11?",
+    "opciones": [
+     "Una cuenta.",
+     "Dos cuentas, una de Administrador y otra de usuario.",
+     "Diez cuentas.",
+     "El sistema no impone un número máximo concreto."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 14,
+    "enunciado": "¿Cuál es la función de la herramienta Desfragmentar y optimizar unidades de Windows 11?",
+    "opciones": [
+     "Analizar los ficheros que no son necesarios y permitir su borrado definitivo, incluyendo los que se encuentran en la Papelera de Reciclaje.",
+     "Detectar cambios accidentales en una secuencia de datos para proteger la integridad de estos.",
+     "Reorganizar datos en discos duros (HDD) para mejorar la velocidad de lectura.",
+     "Comprobar errores en el disco duro que afectan al sistema de archivos."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 15,
+    "enunciado": "Al compartir un documento con Google Drive:",
+    "opciones": [
+     "Es visible por otros usuarios si conocen nuestra dirección de correo.",
+     "Podemos añadir nuevos colaboradores o generar un enlace público.",
+     "Es obligatorio autorizar a otros usuarios con una contraseña.",
+     "Los colaboradores pueden añadir otros colaboradores."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 16,
+    "enunciado": "¿Qué significa que una página web sea adaptativa o responsive, de entre las opciones propuestas?",
+    "opciones": [
+     "Que tiene que cumplir la ISO-9000.",
+     "Que se ajusta la visualización de los contenidos en función del tamaño de la pantalla del dispositivo desde el que se accede.",
+     "Que está adaptada para personas con discapacidad visual.",
+     "Que cumple con los estándares de Control Parental."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 17,
+    "enunciado": "¿A cuál de las opciones propuestas corresponde la siguiente definición: “Protocolo de red que nos permite acceder a otra máquina para manejarla remotamente como si estuviéramos sentados delante de ella”?",
+    "opciones": [
+     "DHCP",
+     "Telnet",
+     "Ping",
+     "Arp"
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 18,
+    "enunciado": "¿Qué es una dirección MAC?",
+    "opciones": [
+     "Es la dirección que identifica nuestra tarjeta de red.",
+     "Es la dirección IP usada por Apple.",
+     "Es la dirección IP del fabricante.",
+     "Es un código que identifica a nuestro sistema operativo."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 19,
+    "enunciado": "¿Cuál de los siguientes lenguajes de diseño gráfico se puede utilizar para definir y crear la presentación de un documento escrito en lenguaje HTML?",
+    "opciones": [
+     "Python",
+     "C++",
+     "Java",
+     "CSS"
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 20,
+    "enunciado": "El archivo de texto que contiene información sobre la actividad del usuario y es enviado por un sitio web y almacenado en el navegador se denomina:",
+    "opciones": [
+     "Word.",
+     "Imagen jpg.",
+     "Cookie.",
+     "Fichero de sistema. Responda las siguientes preguntas, según el ejemplo de Microsoft Word 365 mostrado en la imagen superior."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 21,
+    "enunciado": "¿En cuál de las siguientes palabras del texto se ha creado un hipervínculo utilizando el formato por defecto?",
+    "opciones": [
+     "articulación",
+     "medicina",
+     "Luxación",
+     "dislocación"
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 22,
+    "enunciado": "¿Con cuál de las siguientes opciones se habrá insertado la flecha del comienzo del texto que se muestra en el ejemplo?",
+    "opciones": [
+     "Gráfico.",
+     "WordArt.",
+     "Formas.",
+     "Ecuación."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 23,
+    "enunciado": "El texto del título del ejemplo (la palabra Luxación) se distancia del siguiente párrafo más que los otros párrafos entre sí. ¿Cuál de las siguientes opciones, aplicada al título, permite lograr este formato?",
+    "opciones": [
+     "Aumentar el espaciado posterior del párrafo.",
+     "Aumentar la sangría del párrafo.",
+     "Modificar el nivel de esquema.",
+     "Aumentar el espaciado anterior del párrafo."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 24,
+    "enunciado": "El texto que comienza por “La recuperación de lesiones …”, está enmarcado en el ejemplo. ¿Cuál de las siguientes opciones se habrá empleado para insertar el texto de esta forma?",
+    "opciones": [
+     "Autotexto.",
+     "Cuadro de texto.",
+     "Propiedad del documento.",
+     "Campo."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 25,
+    "enunciado": "Sobre la “E” inicial del párrafo “Es posible que…” mostrado en la imagen del ejemplo se ha aplicado un formato. ¿Cuál de las siguientes opciones se corresponde con el nombre de este elemento decorativo?",
+    "opciones": [
+     "Ligadura.",
+     "Letra inicial.",
+     "Inicio remarcado.",
+     "Letra capital. Responda las siguientes preguntas según la imagen de la hoja de cálculo de Microsoft Excel 365, Precio y Coste."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 26,
+    "enunciado": "¿Qué función de las siguientes se ha empleado en la celda A6?",
+    "opciones": [
+     "=MIN(A2..A5)",
+     "=CONTAR(A2:A5)",
+     "=SUMA(A2:A5)",
+     "=CONCAT(A2;A5)"
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 27,
+    "enunciado": "Responda la siguiente pregunta según la imagen. ¿Cuál de los siguientes cálculos se habrá empleado en la celda F6?",
+    "opciones": [
+     "=SUMA(F2:F5)",
+     "=MAX(F2..F5)",
+     "=SUMA.CUADRADOS(F2:F5)",
+     "=PROMEDIO(F2..F5)"
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 28,
+    "enunciado": "¿Desde qué grupo de comandos de la pestaña Inicio de la cinta de opciones podría convertirse en tabla el rango de celdas A1:F6, contenido en la imagen mostrada?",
+    "opciones": [
+     "Edición.",
+     "Celdas.",
+     "Fuente.",
+     "Estilos."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 29,
+    "enunciado": "Los valores de la columna Demora en días tienen un formato personalizado. ¿De cuál de los siguientes se trata?",
+    "opciones": [
+     "# ?? dd",
+     "0 \"días\"",
+     "#.##0,00 \"días\"",
+     "#.## dd"
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 30,
+    "enunciado": "¿Cuál de las siguientes funciones se ha utilizado en la celda F2 que se muestra en la imagen?",
+    "opciones": [
+     "=DIA.LAB(D2;E2)",
+     "=E2-D2",
+     "=DIAS(D2;E2)",
+     "=DIAS360(E2;D2) Responda las siguientes preguntas sobre Microsoft Access 365 según la imagen de la tabla Contactos en su Vista Diseño."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 31,
+    "enunciado": "¿Cuál es la longitud máxima de un campo de tipo Texto corto?",
+    "opciones": [
+     "16 caracteres.",
+     "255 caracteres.",
+     "No tiene límite de longitud.",
+     "64 caracteres."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 32,
+    "enunciado": "¿De cuál de los siguientes Tipos de datos de campo se muestran sus propiedades?",
+    "opciones": [
+     "Texto corto.",
+     "Hipervínculo.",
+     "Calculado.",
+     "Datos adjuntos."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 33,
+    "enunciado": "Teniendo en cuenta el formato aplicado al campo Soporte, ¿qué característica presentará su texto al ser visualizado?",
+    "opciones": [
+     "Texto en mayúsculas.",
+     "Texto en minúsculas.",
+     "Formato de Porcentaje.",
+     "Texto enriquecido."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 34,
+    "enunciado": "Según la expresión introducida en las propiedades del campo Soporte, ¿cuál de las siguientes opciones describe correctamente su comportamiento?",
+    "opciones": [
+     "Si el usuario teclea dentro del campo el texto “Soporte”, el campo mostrará el valor “Verdadero”, y si teclea cualquier otro texto mostrará “Consultar”.",
+     "Si el usuario teclea dentro del campo el texto “Empresa”, el campo mostrará el valor “Disponible”, y si teclea cualquier otro texto mostrará “Consultar”.",
+     "Si el campo Soporte contiene algún valor, entonces mostrará el texto “Empresa”, pero si está vacío mostrará el texto “Consultar”.",
+     "Si el campo Empresa tiene el valor “Verdadero”, entonces mostrará el texto “Disponible”. En otro caso, mostrará el texto “Consultar”."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 35,
+    "enunciado": "¿Qué Tipo de dato se ha utilizado para configurar el campo Empresa?",
+    "opciones": [
+     "Número.",
+     "Sí/No.",
+     "Autonumeración.",
+     "Objeto OLE. Responda las siguientes preguntas según la imagen superior de Microsoft Outlook 365."
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 36,
+    "enunciado": "¿En qué apartado del panel de navegación nos encontramos actualmente?",
+    "opciones": [
+     "Correo.",
+     "Calendario.",
+     "Tarjetas de visita.",
+     "Personas."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 37,
+    "enunciado": "¿Desde qué pestaña de la cinta de opciones podemos editar la información secundaria del contacto Manuel Sánchez Sánchez como, por ejemplo, la fecha de su cumpleaños o el sobrenombre?",
+    "opciones": [
+     "General.",
+     "Privado.",
+     "Detalles.",
+     "Editor."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 38,
+    "enunciado": "Una vez guardado el elemento, ¿desde qué pestaña de la cinta de opciones podemos crear un mensaje de correo electrónico dirigido a este contacto?",
+    "opciones": [
+     "Reenviar.",
+     "Elemento de Outlook.",
+     "Adjuntar archivo.",
+     "Correo electrónico."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 39,
+    "enunciado": "Una vez guardado el elemento o contacto, queremos contraer la cinta de opciones empleando el teclado. ¿Qué combinación de teclas emplearemos para ejecutar dicha acción?",
+    "opciones": [
+     "Ctrl + F2",
+     "Ctrl + F1",
+     "Alt + F2",
+     "Alt + F1"
+    ],
+    "correcta": 1,
+    "anulada": false
+   },
+   {
+    "numero": 40,
+    "enunciado": "Para trasladar el elemento actual a una carpeta diferente, según la imagen superior, ¿cuál de las siguientes pestañas se debe seleccionar?",
+    "opciones": [
+     "Archivo.",
+     "Formato de texto.",
+     "Insertar.",
+     "Contacto."
+    ],
+    "correcta": 0,
+    "anulada": false
+   }
+  ],
+  "reservas": [
+   {
+    "numero": 1,
+    "enunciado": "En Microsoft Access 365, en las propiedades de la pestaña Datos de un formulario, ¿cuáles de las siguientes opciones son todas funciones que podemos permitir o denegar?",
+    "opciones": [
+     "Eliminación, Recuperar, Filtros y Agregar.",
+     "Filtros, Resguardar, Agregar y Eliminación.",
+     "Recuperar, Agregar, Resguardar y Adiciones.",
+     "Agregar, Eliminación, Adiciones y Filtros."
+    ],
+    "correcta": 3,
+    "anulada": false
+   },
+   {
+    "numero": 2,
+    "enunciado": "Microsoft Excel 365 clasifica las funciones por categorías. ¿Cuáles de las siguientes pertenecen a la categoría Matemáticas y Trigonométricas?",
+    "opciones": [
+     "ACOS, GRADOS, REDONDEAR y MONEDA",
+     "ACOS, GRADOS, TANH y MONEDA",
+     "ACOS, TANH, REDONDEAR y TAN",
+     "TANH, GRADOS, REDONDEAR y MONEDA"
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 3,
+    "enunciado": "¿Qué se muestra en Microsoft Word 365 si pulsamos el botón Mostrar todo?",
+    "opciones": [
+     "Muestra una vista general del documento.",
+     "Muestra tablas y vínculos que se han ocultado previamente.",
+     "Muestra marcas de párrafo y otros símbolos de formato ocultos.",
+     "Muestra el código de marcadores y códigos de campo del documento."
+    ],
+    "correcta": 2,
+    "anulada": false
+   },
+   {
+    "numero": 4,
+    "enunciado": "¿Qué podemos hacer en Microsoft Outlook 365 para evitar correo no deseado, de entre las opciones propuestas?",
+    "opciones": [
+     "Crear un filtro o regla de entrada.",
+     "Vaciar las carpetas correspondientes.",
+     "Utilizar plantillas.",
+     "Modificar los contactos."
+    ],
+    "correcta": 0,
+    "anulada": false
+   },
+   {
+    "numero": 5,
+    "enunciado": "¿Cuál de las siguientes opciones NO estaría disponible para la alineación del texto de un campo en una tabla de Microsoft Access 365?",
+    "opciones": [
+     "General.",
+     "Distribuir.",
+     "Centro.",
+     "Estándar."
+    ],
+    "correcta": 3,
+    "anulada": false
+   }
+  ]
+ }
+]

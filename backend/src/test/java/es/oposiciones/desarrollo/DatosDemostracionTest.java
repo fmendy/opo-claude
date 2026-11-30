@@ -82,30 +82,46 @@ class DatosDemostracionTest extends PruebaIntegracion {
 		// Exámenes oficiales del INAP: publicados, con las anuladas sustituidas y en el orden original
 		mvc.perform(get("/api/v1/examenes/oficiales").param("oposicionId", String.valueOf(auxiliar)))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[0].numPreguntas").value(110))
-				.andExpect(jsonPath("$[0].duracionMinutos").value(90));
+				.andExpect(jsonPath("$[*].numPreguntas").value(org.hamcrest.Matchers.containsInAnyOrder(110, 40)))
+				.andExpect(jsonPath("$[*].duracionMinutos").value(org.hamcrest.Matchers.containsInAnyOrder(90, 60)));
+		// Los nueve ejercicios de 2025 de Auxiliar, TAI, Gestión y GSI de construir_examenes_inap.py, más los
+		// tres del Administrativo y el ordinario de Auxiliar
+		assertThat(contar("""
+				SELECT COUNT(*) FROM examen_oficial e JOIN convocatoria c ON c.id = e.convocatoria_id
+				 WHERE e.fecha IN ('2026-05-23', '2026-07-24')""")).isEqualTo(13);
+		// Las etiquetas de las preguntas de HTML llevan un separador invisible tras «<»
+		assertThat(contar("""
+				SELECT COUNT(*) FROM opcion_respuesta WHERE texto LIKE CONCAT('%<', UNHEX('E281A0'), 'div%')"""))
+				.isGreaterThan(0);
 		assertThat(contar("SELECT COUNT(*) FROM examen_oficial WHERE publicado = 1")).isGreaterThanOrEqualTo(2);
 		assertThat(contar("SELECT COUNT(*) FROM examen_oficial_supuesto WHERE obligatorio = 0")).isGreaterThanOrEqualTo(2);
-		// Opciones en el orden del cuestionario: la primera pregunta del Auxiliar es la a) y la del
-		// Administrativo, la d)
+		// Opciones en el orden del cuestionario: la primera pregunta del Auxiliar es la a), la del TAI la c) y la
+		// del Administrativo, la d)
 		assertThat(jdbc.sql("""
 				SELECT o.orden FROM examen_oficial e
 				  JOIN examen_oficial_pregunta ep ON ep.examen_oficial_id = e.id AND ep.numero_orden = 1
 				  JOIN pregunta p ON p.id = ep.pregunta_id
 				  JOIN opcion_respuesta o ON o.pregunta_version_id = p.version_actual_id AND o.es_correcta = 1
 				 WHERE e.titulo LIKE 'Ejercicio único del 23 de mayo de 2026%' AND p.origen_id = 1
-				 ORDER BY o.orden""").query(Integer.class).list()).containsExactly(0, 3);
+				 ORDER BY o.orden""").query(Integer.class).list()).containsExactly(0, 2, 3);
 		assertThat(contar("SELECT COUNT(*) FROM pregunta WHERE solo_en_examen = 1")).isGreaterThanOrEqualTo(52);
 		assertThat(contar("""
 				SELECT COUNT(*) FROM examen_oficial_pregunta WHERE numero_original LIKE 'R%(anulada%'"""))
 				.isGreaterThanOrEqualTo(5);
 
 		// La convocatoria es pública, con sus enlaces y datos
-		// Tres convocatorias: la de 2025 y las de ingreso libre y promoción interna de 2026, la más reciente primero
+		// Cuatro convocatorias: ingreso libre y promoción interna de 2025 y de 2026
 		mvc.perform(get("/api/v1/oposiciones/{id}/convocatorias", auxiliar))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[*].plazasConvocadas").value(org.hamcrest.Matchers.contains(475, 1450, 1700)))
+				.andExpect(jsonPath("$[*].plazasConvocadas")
+						.value(org.hamcrest.Matchers.containsInAnyOrder(475, 1450, 1700, 720)))
 				.andExpect(jsonPath("$[0].promocionInterna").value(true));
+		// La de promoción interna trae su programa oficial (8 temas propios), además del temario base que lo cubre
+		mvc.perform(get("/api/v1/oposiciones/{id}/ficha", auxiliar))
+				.andExpect(jsonPath("$.convocatorias[?(@.plazasConvocadas == 475)].programa[*].numero")
+						.value(org.hamcrest.Matchers.contains("1", "2", "3", "4", "5", "6", "7", "8")))
+				.andExpect(jsonPath("$.convocatorias[?(@.plazasConvocadas == 1450)].programa[*]")
+						.value(org.hamcrest.Matchers.empty()));
 
 		// Cuerpo Técnico de Hacienda: programa completo, banco propio, primer ejercicio oficial y plantillas
 		long hacienda = contar("SELECT id FROM oposicion WHERE titulo = 'Cuerpo Técnico de Hacienda'");

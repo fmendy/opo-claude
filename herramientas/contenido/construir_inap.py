@@ -52,6 +52,10 @@ CUERPOS = {
                   'personas con discapacidad (325 de ellas con discapacidad intelectual).'),
         'requisito_pi': 'Dos años de servicio activo como personal funcionario de las agrupaciones profesionales del artículo 76 '
                         'del EBEP o como personal laboral fijo de los grupos previstos en el anexo II.',
+        'pi2025': {'plazas': (720, 507), 'fases': (
+            'Concurso-oposición. Ejercicio único de 60 minutos: cuestionario de hasta 40 preguntas sobre el programa de '
+            'informática básica y ofimática (cada error descuenta un cuarto; de 0 a 50 puntos, 25 para superarlo); después, '
+            'valoración de méritos. Ejercicio celebrado el 23 de mayo de 2026.')},
     },
     'ADVOLI': {
         'anexos': ('III', 'IV'), 'slug': 'cuerpo-general-administrativo-de-la-administracion-del-estado', 'sigla': 'ADVO',
@@ -93,6 +97,10 @@ CUERPOS = {
                   'un cuarto de una correcta. Después, valoración de méritos.'),
         'requisito_pi': 'Dos años de servicio activo como personal funcionario de cuerpos o escalas del subgrupo C2 o como '
                         'personal laboral fijo de los grupos previstos en el anexo VI.',
+        'pi2025': {'plazas': (340, 23), 'fases': (
+            'Concurso-oposición. Ejercicio único de 90 minutos: un cuestionario de hasta 50 preguntas y un supuesto práctico '
+            'de 12 preguntas a elegir entre dos (bloques III y IV); cada error descuenta un cuarto y cada parte se califica '
+            'de 0 a 50 puntos (25 para superarla). Después, valoración de méritos. Ejercicio celebrado el 23 de mayo de 2026.')},
     },
     'GACELI': {
         'anexos': ('VII', 'VIII'), 'slug': 'cuerpo-de-gestion-de-la-administracion-civil-del-estado', 'sigla': 'GACE',
@@ -108,6 +116,10 @@ CUERPOS = {
                   'curso selectivo.'),
         'requisito_pi': 'Dos años de servicio activo como personal funcionario de cuerpos o escalas del subgrupo C1 o del '
                         'grupo B o como personal laboral fijo de los grupos previstos en el anexo VIII.',
+        'pi2025': {'plazas': (2950, 200), 'fases': (
+            'Concurso-oposición: un cuestionario de hasta 100 preguntas (90 minutos; cada error descuenta un cuarto; de 0 a 50 '
+            'puntos, 25 para superarlo) y un supuesto práctico de 4 preguntas a elegir entre dos, sobre los bloques III y IV '
+            '(120 minutos); después, valoración de méritos y curso selectivo. Primer ejercicio celebrado el 23 de mayo de 2026.')},
     },
     'GSILI': {
         'anexos': ('IX', 'X'), 'slug': 'cuerpo-de-gestion-de-sistemas-e-informatica-de-la-administracion-del-estado', 'sigla': 'GSI',
@@ -122,6 +134,10 @@ CUERPOS = {
                   '4 preguntas a elegir entre dos (150 minutos); después, valoración de méritos y curso selectivo.'),
         'requisito_pi': 'Dos años de servicio activo como personal funcionario de cuerpos o escalas del subgrupo C1 o del '
                         'grupo B o como personal laboral fijo de los grupos previstos en el anexo X.',
+        'pi2025': {'plazas': (520, 36), 'fases': (
+            'Concurso-oposición: un cuestionario de hasta 100 preguntas (90 minutos; cada error descuenta un cuarto; de 0 a 50 '
+            'puntos, 25 para superarlo) y un supuesto práctico de hasta 4 preguntas a elegir entre dos (150 minutos); después, '
+            'valoración de méritos y curso selectivo. Primer ejercicio celebrado el 23 de mayo de 2026.')},
     },
 }
 # Puntuaciones directas mínimas publicadas por la Comisión Permanente de Selección para la convocatoria de 2025
@@ -203,6 +219,10 @@ for o in datos['oposiciones']:
         orden.append(i)
 
     # --- Programa de promoción interna: temas del temario base que cubre cada uno de sus temas ---
+    def oficial(programa):
+        """Programa oficial tal como se publica, para la ficha de la convocatoria."""
+        return [{'bloque': t['bloque'], 'numero': str(t['numero']), 'titulo': t['texto'].strip()} for t in programa]
+
     def temas_de(programa):
         temas = []
         for t in programa:
@@ -241,12 +261,12 @@ for o in datos['oposiciones']:
                       {'tipo': 'FASES', 'valor': fases}]
         if interna:
             datos_conv.append({'tipo': 'OTRO', 'valor': (
-                f'Programa propio de promoción interna de {len(pi)} temas (ver las normas específicas). En esta aplicación, '
+                f'Programa propio de promoción interna de {len(pi)} temas (en «Programa oficial»). En esta aplicación, '
                 f'su temario reúne los {len(temas)} temas del temario base que cubren sus epígrafes, para practicar con '
                 'sus preguntas.')})
         return {'titulo': titulo, 'fecha': '2026-11-26', 'enlaceBoe': BOE_2026, 'plazas': plazas[0],
                 'plazasDiscapacidad': plazas[1], 'promocionInterna': True if interna else None,
-                'enlaces': enlaces, 'datos': datos_conv, 'temas': temas}
+                'enlaces': enlaces, 'datos': datos_conv, 'temas': temas, **({'programa': oficial(pi)} if interna else {})}
 
     convocatorias = [anterior]
     if 'pi2025' in c:
@@ -270,12 +290,12 @@ for o in datos['oposiciones']:
                        + c['requisito_pi'][1:]},
                       {'tipo': 'PLAZO_SOLICITUD', 'valor': plazo},
                       {'tipo': 'FASES', 'valor': pi25['fases']},
-                      {'tipo': 'OTRO', 'valor': pi25['minimas']},
+                      *([{'tipo': 'OTRO', 'valor': pi25['minimas']}] if 'minimas' in pi25 else []),
                       {'tipo': 'OTRO', 'valor': (
-                          f'Programa propio de promoción interna de {len(programa25)} temas (ver las normas específicas). En '
+                          f'Programa propio de promoción interna de {len(programa25)} temas (en «Programa oficial»). En '
                           f'esta aplicación, su temario reúne los {len(temas25)} temas del temario base que cubren sus '
                           'epígrafes, para practicar con sus preguntas.')}],
-            'temas': temas25})
+            'temas': temas25, 'programa': oficial(programa25)})
     o['convocatorias'] = convocatorias + [
         nueva(TITULO_LIBRE, 'ingreso-libre-convocatoria-2026', c['libre'], c['fases'][0], False, orden),
         nueva(TITULO_PI, 'promocion-interna-convocatoria-2026', c['pi'], c['fases'][1], True, temas_pi)]

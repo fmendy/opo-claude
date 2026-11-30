@@ -7,6 +7,7 @@ import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaDto;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaResumen;
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoDto;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlaceDto;
+import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 
 /**
  * Conversión de {@link Convocatoria} a sus DTO (MapStruct).
@@ -44,4 +45,10 @@ public interface ConvocatoriaMapper {
 	@Mapping(target = "tipo", source = "tipo.codigo")
 	@Mapping(target = "tipoNombre", source = "tipo.nombre")
 	DatoDto aDto(ConvocatoriaDato d);
+
+	/**
+	 * @param p tema del programa oficial
+	 * @return DTO
+	 */
+	PuntoPrograma aDto(ConvocatoriaPrograma p);
 }

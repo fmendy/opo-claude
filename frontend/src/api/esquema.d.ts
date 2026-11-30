@@ -3064,6 +3064,7 @@ export interface components {
             promocionInterna?: boolean;
             enlaces?: components["schemas"]["EnlacePeticion"][];
             datos?: components["schemas"]["DatoPeticion"][];
+            programa?: components["schemas"]["PuntoPrograma"][];
             /** Format: int64 */
             version?: number;
         };
@@ -3075,6 +3076,11 @@ export interface components {
             titulo: string;
             url: string;
             tipo: string;
+        };
+        PuntoPrograma: {
+            bloque?: string;
+            numero: string;
+            titulo: string;
         };
         ConvocatoriaDto: {
             /** Format: int64 */
@@ -3093,6 +3099,7 @@ export interface components {
             promocionInterna?: boolean;
             enlaces?: components["schemas"]["EnlaceDto"][];
             datos?: components["schemas"]["DatoDto"][];
+            programa?: components["schemas"]["PuntoPrograma"][];
             /** Format: int64 */
             version?: number;
         };

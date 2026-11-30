@@ -4,8 +4,8 @@ correcto y comprueba que el resultado es reproducible:
 1. verificar.py (preguntas del CTH) y verificar.py advo (las del Administrativo): sin errores no se sigue;
    además escriben las verificadas que leen los constructores (si no se verifica antes, una corrección en
    las fuentes no llega al JSON).
-2. construir_cth.py, construir_inap.py y construir_advo.py, en ese orden.
-3. Otra pasada de los tres: si el fichero cambia, algún constructor arrastra datos de la ejecución anterior
+2. construir_cth.py, construir_inap.py, construir_advo.py y construir_examenes_inap.py, en ese orden.
+3. Otra pasada de todos: si el fichero cambia, algún constructor arrastra datos de la ejecución anterior
    y se avisa (sale con 1).
 
 Uso: python construir.py               (parte del fichero actual)
@@ -21,7 +21,7 @@ from pathlib import Path
 S = Path(__file__).resolve().parent
 RAIZ = S.parents[1]
 DESTINO = RAIZ / 'backend' / 'src' / 'main' / 'resources' / 'demo' / 'datos-demostracion.json'
-CONSTRUCTORES = ['construir_cth.py', 'construir_inap.py', 'construir_advo.py']
+CONSTRUCTORES = ['construir_cth.py', 'construir_inap.py', 'construir_advo.py', 'construir_examenes_inap.py']
 
 
 def ejecutar(*argumentos, silencioso=False):

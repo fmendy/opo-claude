@@ -28,6 +28,7 @@ import com.jayway.jsonpath.JsonPath;
 import es.oposiciones.PruebaIntegracion;
 import es.oposiciones.catalogo.CodigoRol;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
+import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 import es.oposiciones.paquete.FormatoPaquete.Convocatoria;
 import es.oposiciones.paquete.FormatoPaquete.Examen;
 import es.oposiciones.paquete.FormatoPaquete.Oposicion;
@@ -157,9 +158,10 @@ class PaquetesTest extends PruebaIntegracion {
 				new Tema("I", 2, "Segundo tema " + s, "Descripción del segundo tema"),
 				new Tema("II", 1, "Tercer tema " + s, "Descripción del tercer tema"));
 		Convocatoria libre = new Convocatoria("Ingreso libre " + s, LocalDate.of(2026, 11, 26), "https://www.boe.es/a", 100, 10,
-				null, List.of(new EnlacePeticion("BOE", "https://www.boe.es/a", "BOE")), List.of(), null);
+				null, List.of(new EnlacePeticion("BOE", "https://www.boe.es/a", "BOE")), List.of(), null, null);
 		Convocatoria interna = new Convocatoria("Promoción interna " + s, LocalDate.of(2026, 11, 26), null, 50, 5, true,
-				List.of(), List.of(), List.of(0, 2));
+				List.of(), List.of(), List.of(0, 2),
+				List.of(new PuntoPrograma("I. Bloque propio", "1", "Primer tema oficial " + s), new PuntoPrograma(null, "2", "Segundo")));
 		Pregunta pregunta = new Pregunta("PRU-EX-" + s, "TEST", "¿Qué prueba el examen de promoción interna " + s + "?",
 				List.of("Que cuelga de su convocatoria", "Nada", "El PDF", "El repaso"), 0, "Prueba.", null, null, null, "OFICIAL",
 				null, List.of(), List.of(List.of(clave, 2)), null);
@@ -183,12 +185,17 @@ class PaquetesTest extends PruebaIntegracion {
 		assertThat(jdbc.sql("SELECT promocion_interna FROM convocatoria WHERE id = ?").param(idInterna).query(Boolean.class)
 				.single()).isTrue();
 		assertThat(temarioDe(idInterna)).containsExactly("1:1", "2:3");
+		// Programa oficial tal como se publica, independiente del temario base
+		mvc.perform(get("/api/v1/convocatorias/{id}", idInterna)).andExpect(status().isOk())
+				.andExpect(jsonPath("$.programa[*].numero").value(org.hamcrest.Matchers.contains("1", "2")))
+				.andExpect(jsonPath("$.programa[0].bloque").value("I. Bloque propio"))
+				.andExpect(jsonPath("$.programa[1].bloque").doesNotExist());
 		assertThat(jdbc.sql("SELECT convocatoria_id FROM examen_oficial WHERE titulo = ?").param(examen.titulo())
 				.query(Long.class).single()).isEqualTo(idInterna);
 
 		// El paquete cambia: plazas de la convocatoria libre y título del segundo tema
 		Convocatoria libre2 = new Convocatoria(libre.titulo(), libre.fecha(), libre.enlaceBoe(), 120, 12, null, libre.enlaces(),
-				List.of(), null);
+				List.of(), null, null);
 		List<Tema> temario2 = List.of(temario.get(0), new Tema("I", 2, "Segundo tema revisado " + s, "Otra descripción"),
 				temario.get(2));
 		byte[] cambiado = json.writeValueAsBytes(new Paquete(List.of(), List.of(),

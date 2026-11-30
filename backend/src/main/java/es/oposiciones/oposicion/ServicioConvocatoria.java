@@ -16,6 +16,7 @@ import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaResumen;
 import es.oposiciones.oposicion.ConvocatoriaDtos.DatoPeticion;
 import es.oposiciones.oposicion.ConvocatoriaDtos.EnlacePeticion;
+import es.oposiciones.oposicion.ConvocatoriaDtos.PuntoPrograma;
 
 /**
  * Casos de uso de convocatorias. Lectura pública (solo de oposiciones activas) y
@@ -162,6 +163,14 @@ public class ServicioConvocatoria {
 			DatoPeticion d = datos.get(i);
 			c.getDatos().add(new ConvocatoriaDato(c, tiposDato.exigir(d.tipo(), "tipo de dato de convocatoria"),
 					d.valor().strip(), i));
+		}
+		if (p.programa() != null) {
+			c.getPrograma().clear();
+			for (int i = 0; i < p.programa().size(); i++) {
+				PuntoPrograma t = p.programa().get(i);
+				c.getPrograma().add(new ConvocatoriaPrograma(c, Textos.limpiar(t.bloque()), t.numero().strip(),
+						t.titulo().strip(), i));
+			}
 		}
 	}
 }

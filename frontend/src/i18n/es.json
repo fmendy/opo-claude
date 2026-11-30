@@ -1220,7 +1220,10 @@
     "reservaDiscapacidad": "{{n}} reservadas a personas con discapacidad",
     "enlaceBoe": "Convocatoria en el BOE",
     "enlaces": "Enlaces de la convocatoria",
-    "ventanaNueva": "se abre en otra pestaña"
+    "ventanaNueva": "se abre en otra pestaña",
+    "programaOficial_one": "Programa oficial (1 tema)",
+    "programaOficial_other": "Programa oficial ({{count}} temas)",
+    "programaOficialAyuda": "Tal como se publica en la convocatoria. Las preguntas y estadísticas se organizan por el temario base, que lo cubre."
   },
   "pie": {
     "enlacesInteres": "Enlaces de interés",
