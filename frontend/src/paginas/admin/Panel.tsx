@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { BookMarked, Briefcase, Building2, ClipboardList, Copyright, Gauge, FileQuestion, Link2, Mail, Package, Scale, ShieldCheck, Tags } from 'lucide-react'
+import { BookMarked, Briefcase, Building2, ClipboardList, Copyright, Gauge, FileQuestion, Link2, Mail, Package, Scale, ShieldCheck, Tags, Users } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -35,6 +35,7 @@ export function PanelAdmin() {
     { a: '/admin/empresas', icono: Briefcase, clave: 'empresas', aviso: pendientesEmpresas > 0 ? t('admin.pendientesEmpresas', { count: pendientesEmpresas }) : undefined },
     { a: '/admin/retiradas', icono: Copyright, clave: 'retiradas', aviso: pendientesRetiradas > 0 ? t('admin.pendientes', { count: pendientesRetiradas }) : undefined },
     { a: '/admin/contacto', icono: Mail, clave: 'contacto', aviso: pendientesContacto > 0 ? t('admin.pendientes', { count: pendientesContacto }) : undefined },
+    { a: '/admin/usuarios', icono: Users, clave: 'usuarios' },
     { a: '/admin/oposiciones', icono: Building2, clave: 'oposiciones' },
     { a: '/admin/examenes', icono: ClipboardList, clave: 'examenes' },
     { a: '/admin/preguntas', icono: FileQuestion, clave: 'preguntas' },

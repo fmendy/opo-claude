@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.6.0 · 14 de noviembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.6.0 · 30 de noviembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -172,6 +172,7 @@ El panel de **Administración** da acceso a cada sección y marca lo pendiente: 
 
 - **Revisión:** preguntas con varios reportes. Se descartan los reportes, se corrige la pregunta o se retira.
 - **Empresas:** verificar, rechazar con motivo o suspender.
+- **Usuarios:** buscar una cuenta por nick y suspenderla (con un motivo) o reactivarla. Una cuenta suspendida no puede entrar.
 - **Derechos de autor:** aceptar la retirada (la pregunta deja de salir) o rechazarla con motivo.
 - **Contacto:** leer los mensajes, responder por email si lo dejaron y marcarlos como atendidos con una nota.
 

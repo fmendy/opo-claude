@@ -448,6 +448,10 @@
         "titulo": "Exámenes oficiales",
         "texto": "Partes, supuestos y preguntas de cada ejercicio."
       },
+      "usuarios": {
+        "titulo": "Usuarios",
+        "texto": "Busca cuentas y suspende o reactiva el acceso."
+      },
       "dificultad": {
         "titulo": "Dificultad",
         "texto": "Rangos de acierto y recálculo de la dificultad."
@@ -1269,6 +1273,26 @@
     "nota": "Nota interna (opcional)",
     "marcarAtendido": "Marcar como atendido",
     "atendidoEl": "Atendido el {{fecha}}"
+  },
+  "adminUsuarios": {
+    "titulo": "Usuarios",
+    "explicacion": "Una cuenta suspendida no puede entrar ni renovar la sesión; la que tenga abierta acaba en 15 minutos como mucho. El cambio queda en el historial con su motivo.",
+    "buscar": "Buscar por nick",
+    "estado": "Estado",
+    "todos": "Todos",
+    "estados": {
+      "ACTIVO": "Activa",
+      "SUSPENDIDO": "Suspendida",
+      "ANONIMIZADO": "Dada de baja"
+    },
+    "vacia": "No hay usuarios con esos filtros.",
+    "telegram": "Telegram vinculado",
+    "ultimoAcceso": "Último acceso: {{fecha}}",
+    "sinAcceso": "Nunca ha entrado",
+    "alta": "Alta: {{fecha}}",
+    "motivo": "Motivo (opcional)",
+    "suspender": "Suspender",
+    "reactivar": "Reactivar"
   },
   "adminEnlaces": {
     "titulo": "Enlaces de interés",
