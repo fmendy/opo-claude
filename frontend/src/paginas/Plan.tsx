@@ -36,9 +36,14 @@ export function PlanesEstudio() {
         <ul className="space-y-3">
           {lista.map((p) => (
             <li key={p.id}>
-              <Link to={`/plan/${p.id}`} className="block rounded-tarjeta focus-visible:outline-2">
-                <ResumenPlan plan={p} />
-              </Link>
+              <ResumenPlan plan={p}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Boton tamano="sm" comoHijo>
+                    <Link to={`/plan/${p.id}`}>{t('plan.verPlan')}</Link>
+                  </Boton>
+                  <EliminarPlan id={p.id!} />
+                </div>
+              </ResumenPlan>
             </li>
           ))}
         </ul>
@@ -201,16 +206,6 @@ export function PlanEstudio() {
       exigir(await api.PUT('/api/v1/planes-estudio/{id}/temas/{temaId}', { params: { path: { id, temaId }, query: { zona: zonaUsuario() } }, body: { completado } })),
     onSuccess: alCambiar,
   })
-  const eliminar = useMutation({
-    mutationFn: async () => {
-      const r = await api.DELETE('/api/v1/planes-estudio/{id}', { params: { path: { id } } })
-      if (r.error !== undefined) exigir(r)
-    },
-    onSuccess: () => {
-      void cliente.invalidateQueries({ queryKey: ['planes-estudio'] })
-      navegar('/plan')
-    },
-  })
   if (plan.isPending) return <div aria-busy="true" className="h-64 animate-pulse rounded-tarjeta bg-superficie-2" />
   if (plan.isError) return <ErrorOperacion error={plan.error} />
   const p = plan.data
@@ -221,7 +216,10 @@ export function PlanEstudio() {
         <ArrowLeft className="size-4" /> {t('plan.titulo')}
       </Link>
       <ResumenPlan plan={r}>
-        <CambiarFecha plan={r} alCambiar={alCambiar} />
+        <div className="flex flex-wrap items-start gap-2">
+          <CambiarFecha plan={r} alCambiar={alCambiar} />
+          <EliminarPlan id={id} alEliminar={() => navegar('/plan')} />
+        </div>
       </ResumenPlan>
       <ErrorOperacion error={marcar.error} />
       <ol className="space-y-3">
@@ -292,11 +290,30 @@ export function PlanEstudio() {
           )
         })}
       </ol>
-      <div className="flex flex-wrap items-center gap-2">
-        <BotonEliminar alEliminar={() => eliminar.mutate()} deshabilitado={eliminar.isPending} />
-        <ErrorOperacion error={eliminar.error} />
-      </div>
     </div>
+  )
+}
+
+/** Borrar un plan (con confirmación): desaparece con sus temas marcados. */
+function EliminarPlan({ id, alEliminar }: { id: number; alEliminar?: () => void }) {
+  const cliente = useQueryClient()
+  const eliminar = useMutation({
+    mutationFn: async () => {
+      // 204 sin cuerpo: solo hay que comprobar el error
+      const r = await api.DELETE('/api/v1/planes-estudio/{id}', { params: { path: { id } } })
+      if (r.error !== undefined) exigir(r)
+    },
+    onSuccess: () => {
+      cliente.removeQueries({ queryKey: ['plan-estudio', id] })
+      void cliente.invalidateQueries({ queryKey: ['planes-estudio'] })
+      alEliminar?.()
+    },
+  })
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <BotonEliminar alEliminar={() => eliminar.mutate()} deshabilitado={eliminar.isPending} />
+      <ErrorOperacion error={eliminar.error} />
+    </span>
   )
 }
 

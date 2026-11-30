@@ -3,7 +3,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import * as cliente from '@/api/cliente'
-import { PlanEstudio } from './Plan'
+import { useSesion } from '@/auth/sesion'
+import { PlanEstudio, PlanesEstudio } from './Plan'
 
 const ok = (data: unknown) => ({ data, response: new Response(null, { status: 200 }) }) as never
 const tema = (temaId: number, numero: number, semana: number, completado = false) => ({
@@ -56,5 +57,25 @@ describe('PlanEstudio', () => {
       params: expect.objectContaining({ path: { id: 3, temaId: 13 } }),
       body: { completado: true },
     }))
+  })
+
+  it('borra un plan desde la lista, tras confirmar', async () => {
+    useSesion.setState({ usuario: { id: 1, nick: 'ana', roles: ['OPOSITOR'] } })
+    vi.spyOn(cliente.api, 'GET').mockResolvedValue(ok([plan.resumen]))
+    const borrar = vi.spyOn(cliente.api, 'DELETE').mockResolvedValue({ response: new Response(null, { status: 204 }) } as never)
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(
+      <QueryClientProvider client={qc}>
+        <MemoryRouter>
+          <PlanesEstudio />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+    expect(await screen.findByRole('link', { name: 'Ver el plan' })).toHaveAttribute('href', '/plan/3')
+    await userEvent.click(screen.getByRole('button', { name: 'Eliminar' }))
+    expect(borrar).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'Sí, eliminar' }))
+    expect(borrar).toHaveBeenCalledWith('/api/v1/planes-estudio/{id}', { params: { path: { id: 3 } } })
+    useSesion.setState({ usuario: null })
   })
 })
