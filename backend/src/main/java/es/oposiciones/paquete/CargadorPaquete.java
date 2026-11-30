@@ -644,9 +644,10 @@ public class CargadorPaquete {
 			// El examen no se vuelve a crear, pero el enunciado y la puntuación de sus secciones sí se ponen al día
 			List<PuntuacionSeccion> puntuacion = IntStream.range(0, e.secciones().size())
 					.mapToObj(n -> new PuntuacionSeccion(n + 1, e.secciones().get(n).enunciado(), e.secciones().get(n).puntosAcierto(),
-							e.secciones().get(n).puntosFallo(), e.secciones().get(n).puntosBlanco()))
+							e.secciones().get(n).puntosFallo(), e.secciones().get(n).puntosBlanco(),
+							e.secciones().get(n).notaMinima()))
 					.toList();
-			if (examenes.fijarPuntuacionSecciones(existente.get(), puntuacion)) {
+			if (examenes.fijarPuntuacionSecciones(existente.get(), e.notaMinima(), puntuacion)) {
 				recuento.actualizadas++;
 			}
 			return 0;
@@ -657,10 +658,10 @@ public class CargadorPaquete {
 		}
 		List<SeccionPeticion> secciones = e.secciones().stream()
 				.map(s -> new SeccionPeticion(s.titulo(), s.enunciado(), "TEST", s.obligatorio(), s.puntosAcierto(),
-						s.puntosFallo(), s.puntosBlanco())).toList();
+						s.puntosFallo(), s.puntosBlanco(), s.notaMinima())).toList();
 		ExamenOficialDto creado = examenes.crear(new ExamenOficialPeticion(conv.get(), e.titulo(), e.descripcion(),
 				e.tipo(), e.fecha(), e.duracionMinutos(), e.puntosAcierto(), e.puntosFallo(), e.puntosBlanco(),
-				e.supuestosAResolver(), false, e.enlaceCuestionario(), e.enlacePlantilla(), true, secciones, null));
+				e.notaMinima(), e.supuestosAResolver(), false, e.enlaceCuestionario(), e.enlacePlantilla(), true, secciones, null));
 		examenes.asignarPreguntas(creado.resumen().id(), new AsignacionPreguntas(asignadas, creado.version()));
 		return 1;
 	}

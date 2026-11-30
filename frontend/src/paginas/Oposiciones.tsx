@@ -9,6 +9,7 @@ import { Boton } from '@/componentes/ui/boton'
 import { Campo, Entrada, ErrorOperacion, Selector } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCatalogo } from '@/lib/catalogos'
+import { BotonMiOposicion } from '@/componentes/MisOposiciones'
 
 type Convocatoria = components['schemas']['ConvocatoriaDto']
 type TemaFicha = components['schemas']['TemaFicha']
@@ -159,6 +160,7 @@ export function FichaOposicion() {
               <Shuffle /> {t('oposiciones.practicar', { count: f.preguntas })}
             </Link>
           </Boton>
+          <BotonMiOposicion oposicionId={o.id!} />
           {examenes.length > 0 && (
             <Boton variante="secundario" comoHijo>
               <a href="#examenes">

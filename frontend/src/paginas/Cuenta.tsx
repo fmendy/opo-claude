@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { BookMarked, Building2, Download, FileUp, Trash2, Users } from 'lucide-react'
+import { BookMarked, Building2, CalendarCheck, Download, FileUp, Trash2, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -9,6 +9,7 @@ import { Boton } from '@/componentes/ui/boton'
 import { Campo, Entrada, ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCuenta } from '@/lib/cuenta'
+import { ElegirMisOposiciones } from '@/componentes/MisOposiciones'
 
 const claseEnlace =
   'flex items-center gap-3 rounded-tarjeta border border-borde bg-superficie p-4 font-semibold shadow-tarjeta hover:border-marca/50'
@@ -41,6 +42,13 @@ export function Cuenta() {
           </dl>
         )}
       </Tarjeta>
+      <Tarjeta className="space-y-3">
+        <p className="text-sm text-texto-suave">{t('misOposiciones.explicacion')}</p>
+        <ElegirMisOposiciones />
+      </Tarjeta>
+      <Link to="/plan" className={claseEnlace}>
+        <CalendarCheck aria-hidden className="size-5 text-marca" /> {t('plan.titulo')}
+      </Link>
       <Link to="/mis-preguntas" className={claseEnlace}>
         <BookMarked aria-hidden className="size-5 text-marca" /> {t('nav.misPreguntas')}
       </Link>

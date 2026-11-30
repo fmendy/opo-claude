@@ -1,3 +1,4 @@
+import { CircleCheck, CircleX } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
@@ -11,6 +12,7 @@ export function ResultadoExamen({ resultado, children }: { resultado: Resultado;
   const maxima = resultado.notaMaxima ?? 0
   const porcentaje = maxima > 0 ? Math.max(0, Math.min(100, (nota / maxima) * 100)) : 0
   const secciones = resultado.secciones ?? []
+  const conMinimas = secciones.some((s) => s.notaMinima !== undefined && s.notaMinima !== null)
   return (
     <Tarjeta className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -36,6 +38,7 @@ export function ResultadoExamen({ resultado, children }: { resultado: Resultado;
       >
         <div className="h-full rounded-full bg-marca" style={{ width: `${porcentaje}%` }} />
       </div>
+      <NotaDeCorte resultado={resultado} />
       {resultado.tiempoUsadoSeg !== undefined && resultado.tiempoUsadoSeg !== null && (
         <p className="text-sm text-texto-suave">{t('examenes.tiempoUsado', { tiempo: formatearTiempo(resultado.tiempoUsadoSeg) })}</p>
       )}
@@ -50,6 +53,7 @@ export function ResultadoExamen({ resultado, children }: { resultado: Resultado;
                 <th scope="col" className="px-2 py-1 text-right font-semibold">{t('examenes.fallos')}</th>
                 <th scope="col" className="px-2 py-1 text-right font-semibold">{t('examenes.blancos')}</th>
                 <th scope="col" className="py-1 pl-2 text-right font-semibold">{t('examenes.nota')}</th>
+                {conMinimas && <th scope="col" className="py-1 pl-2 text-right font-semibold">{t('examenes.minimo')}</th>}
               </tr>
             </thead>
             <tbody>
@@ -68,6 +72,11 @@ export function ResultadoExamen({ resultado, children }: { resultado: Resultado;
                   <td className="px-2 text-right">{s.evaluada ? s.fallos : '—'}</td>
                   <td className="px-2 text-right">{s.evaluada ? s.blancos : '—'}</td>
                   <td className="pl-2 text-right font-semibold">{s.evaluada ? formatearNota(s.nota) : '—'}</td>
+                  {conMinimas && (
+                    <td className={cn('pl-2 text-right', s.superada === true && 'text-acierto', s.superada === false && 'font-semibold text-fallo')}>
+                      {s.notaMinima !== undefined && s.notaMinima !== null ? formatearNota(s.notaMinima) : '—'}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -76,6 +85,40 @@ export function ResultadoExamen({ resultado, children }: { resultado: Resultado;
       )}
       {children}
     </Tarjeta>
+  )
+}
+
+/** Si con esta nota se habría superado el ejercicio, según las notas mínimas publicadas (si las hay). */
+function NotaDeCorte({ resultado }: { resultado: Resultado }) {
+  const { t } = useTranslation()
+  if (resultado.superado === undefined || resultado.superado === null) return null
+  const nota = resultado.nota ?? 0
+  const minima = resultado.notaMinima
+  const partes = (resultado.secciones ?? []).filter((s) => s.superada !== undefined && s.superada !== null)
+  const Icono = resultado.superado ? CircleCheck : CircleX
+  return (
+    <div className={cn('flex gap-3 rounded-2xl border p-3 text-sm', resultado.superado ? 'border-acierto/40 bg-acierto-suave' : 'border-fallo/40 bg-fallo-suave')}>
+      <Icono aria-hidden className={cn('mt-0.5 size-5 shrink-0', resultado.superado ? 'text-acierto' : 'text-fallo')} />
+      <div className="space-y-1">
+        <p className="font-bold">{resultado.superado ? t('examenes.corte.superado') : t('examenes.corte.noSuperado')}</p>
+        {minima !== undefined && minima !== null && (
+          <p>
+            {t('examenes.corte.minimoExamen', { minima: formatearNota(minima), nota: formatearNota(nota) })}
+            {nota < minima && <> {t('examenes.corte.faltan', { puntos: formatearNota(minima - nota) })}</>}
+          </p>
+        )}
+        {partes.length > 0 && (
+          <ul>
+            {partes.map((s) => (
+              <li key={s.seccionId}>
+                {t('examenes.corte.minimoSeccion', { seccion: s.titulo, minima: formatearNota(s.notaMinima), nota: formatearNota(s.nota) })}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-xs text-texto-suave">{t('examenes.corte.aviso')}</p>
+      </div>
+    </div>
   )
 }
 

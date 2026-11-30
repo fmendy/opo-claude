@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, Download, ExternalLink, Pencil, Play, Timer } from 'lucide-react'
+import { BookOpen, Download, ExternalLink, Pencil, Play, Shuffle, Timer } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -9,7 +9,7 @@ import { TextoConTablas } from '@/componentes/examen/TextoConTablas'
 import { Boton } from '@/componentes/ui/boton'
 import { BotonEliminar, ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
-import { formatearPuntos } from '@/lib/examenes'
+import { formatearNota, formatearPuntos } from '@/lib/examenes'
 
 /** Ficha de un examen oficial: datos, partes y botones para hacerlo o descargarlo. */
 export function DetalleOficial() {
@@ -39,6 +39,7 @@ export function DetalleOficial() {
           <Dato etiqueta={t('examenes.duracion')} valor={r.duracionMinutos ? t('examenes.minutos', { count: r.duracionMinutos }) : t('examenes.sinLimite')} />
           <Dato etiqueta={t('examenes.puntuacion')} valor={t('examenes.puntuacionValor', { acierto: formatearPuntos(e.puntosAcierto), fallo: formatearPuntos(e.puntosFallo), blanco: formatearPuntos(e.puntosBlanco) })} />
         </dl>
+        <NotaMinima examen={e} />
         {e.descripcion && <p className="text-sm leading-relaxed">{e.descripcion}</p>}
         {(e.secciones?.length ?? 0) > 0 && (
           <div>
@@ -66,6 +67,7 @@ export function DetalleOficial() {
       </Tarjeta>
 
       <Empezar examenOficialId={id} duracion={r.duracionMinutos} pdf={`/api/v1/examenes/oficiales/${id}/pdf`} nombrePdf={`examen-${id}.zip`} rutaSinSesion={`/examenes/sin-sesion/oficial/${id}`} />
+      <SimulacroComoOficial examenOficialId={id} />
     </div>
   )
 }
@@ -239,6 +241,40 @@ function Empezar({
         <p className="mt-1 text-xs text-texto-suave">{t('examenes.pdfAyuda')}</p>
       </div>
       <ErrorOperacion error={empezar.error ?? descargar.error} />
+    </Tarjeta>
+  )
+}
+
+/** Nota mínima publicada del ejercicio y, si se exige por partes, la de cada una. */
+function NotaMinima({ examen: e }: { examen: { notaMinima?: number | null; secciones?: { id?: number; titulo?: string; notaMinima?: number | null }[] } }) {
+  const { t } = useTranslation()
+  const partes = (e.secciones ?? []).filter((s) => s.notaMinima !== undefined && s.notaMinima !== null)
+  if ((e.notaMinima === undefined || e.notaMinima === null) && partes.length === 0) return null
+  return (
+    <div className="text-sm">
+      <span className="font-semibold">{t('examenes.notaMinima')}: </span>
+      {e.notaMinima !== undefined && e.notaMinima !== null
+        ? t('examenes.notaMinimaValor', { nota: formatearNota(e.notaMinima) })
+        : `${t('examenes.notaMinimaPorPartes')}: ${partes.map((s) => `${s.titulo} ${formatearNota(s.notaMinima)}`).join(' · ')}`}
+    </div>
+  )
+}
+
+/** Genera con preguntas del banco un examen con la estructura del ejercicio oficial (solo con sesión). */
+function SimulacroComoOficial({ examenOficialId }: { examenOficialId: number }) {
+  const { t } = useTranslation()
+  const usuario = useSesion((s) => s.usuario)
+  const navegar = useNavigate()
+  const generar = useMutation({
+    mutationFn: async () =>
+      exigir(await api.POST('/api/v1/examenes/oficiales/{id}/simulacro', { params: { path: { id: examenOficialId } }, body: { modo: 'SIMULACRO' } })),
+    onSuccess: (i) => navegar(`/examenes/intentos/${i.id}`),
+  })
+  if (!usuario) return null
+  return (
+    <Tarjeta className="space-y-3">
+      <OpcionModo icono={<Shuffle />} titulo={t('examenes.simulacroComoOficial')} texto={t('examenes.simulacroComoOficialTexto')} onClick={() => generar.mutate()} deshabilitado={generar.isPending} />
+      <ErrorOperacion error={generar.error} />
     </Tarjeta>
   )
 }

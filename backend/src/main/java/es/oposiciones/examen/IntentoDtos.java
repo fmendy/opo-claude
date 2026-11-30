@@ -31,6 +31,12 @@ public final class IntentoDtos {
 	}
 
 	/**
+	 * @param modo ESTUDIO o SIMULACRO (por defecto SIMULACRO)
+	 */
+	public record PeticionSimulacro(String modo) {
+	}
+
+	/**
 	 * @param orden    posición de la pregunta en el intento
 	 * @param opcionId opción elegida ({@code null} = dejarla en blanco)
 	 */
@@ -120,10 +126,12 @@ public final class IntentoDtos {
 	 * @param aciertos  aciertos
 	 * @param fallos    fallos
 	 * @param blancos   en blanco
-	 * @param nota      nota de la sección
+	 * @param nota       nota de la sección
+	 * @param notaMinima nota mínima publicada para superar esta parte ({@code null} si no se exige)
+	 * @param superada   si alcanza esa nota ({@code null} sin nota mínima o si no se evalúa)
 	 */
 	public record ResultadoSeccion(Long seccionId, String titulo, boolean evaluada, int aciertos, int fallos,
-			int blancos, BigDecimal nota) {
+			int blancos, BigDecimal nota, BigDecimal notaMinima, Boolean superada) {
 	}
 
 	/**
@@ -134,9 +142,12 @@ public final class IntentoDtos {
 	 * @param notaMaxima     nota con todo acertado
 	 * @param tiempoUsadoSeg segundos empleados ({@code null} sin intento guardado)
 	 * @param secciones      desglose por sección
+	 * @param notaMinima     nota mínima publicada para superar el ejercicio completo ({@code null} si no hay)
+	 * @param superado       si con esta nota se habría superado el ejercicio según las notas mínimas
+	 *                       publicadas (del examen y de cada parte evaluada); {@code null} si no hay ninguna
 	 */
 	public record Resultado(int aciertos, int fallos, int blancos, BigDecimal nota, BigDecimal notaMaxima,
-			Integer tiempoUsadoSeg, List<ResultadoSeccion> secciones) {
+			Integer tiempoUsadoSeg, List<ResultadoSeccion> secciones, BigDecimal notaMinima, Boolean superado) {
 	}
 
 	/**

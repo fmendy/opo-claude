@@ -153,6 +153,20 @@ public class ControladorPlantilla {
 	}
 
 	/**
+	 * @param id       ejercicio oficial publicado
+	 * @param peticion modo (por defecto, simulacro)
+	 * @return intento empezado
+	 */
+	@PostMapping("/examenes/oficiales/{id}/simulacro")
+	@Operation(operationId = "iniciarSimulacroOficial",
+			summary = "Genera con preguntas del banco un simulacro con la estructura de un ejercicio oficial y lo empieza")
+	public ResponseEntity<IntentoDto> simulacro(@PathVariable long id,
+			@RequestBody(required = false) IntentoDtos.PeticionSimulacro peticion) {
+		IntentoDto i = intentos.iniciarSimulacro(id, peticion);
+		return ResponseEntity.created(URI.create("/api/v1/intentos/" + i.id())).body(i);
+	}
+
+	/**
 	 * @param peticion reglas, puntuación y modo
 	 * @return intento empezado
 	 */

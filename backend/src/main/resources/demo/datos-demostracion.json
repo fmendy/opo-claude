@@ -101380,7 +101380,8 @@
         "soloEnExamen": false
        }
       }
-     ]
+     ],
+     "notaMinima": 31.67
     },
     {
      "titulo": "Supuesto I",
@@ -102042,7 +102043,8 @@
         "soloEnExamen": true
        }
       }
-     ]
+     ],
+     "notaMinima": 12.67
     },
     {
      "titulo": "Supuesto II",
@@ -102685,7 +102687,8 @@
         "soloEnExamen": true
        }
       }
-     ]
+     ],
+     "notaMinima": 12.67
     }
    ],
    "reservas": [
@@ -113693,7 +113696,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "notaMinima": 28.5
   },
   {
    "oposicion": "TAILI",

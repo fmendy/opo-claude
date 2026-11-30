@@ -114,6 +114,8 @@ interface SeccionEditable {
   acierto: string
   fallo: string
   blanco: string
+  /** Nota mínima de la sección (vacía: no se exige por separado). */
+  minima: string
 }
 
 const texto = (v: number | undefined) => (v === undefined || v === null ? '' : String(v))
@@ -131,6 +133,7 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
   const [acierto, setAcierto] = useState(String(examen?.puntosAcierto ?? 1))
   const [fallo, setFallo] = useState(String(examen?.puntosFallo ?? 0.3333))
   const [blanco, setBlanco] = useState(String(examen?.puntosBlanco ?? 0))
+  const [minima, setMinima] = useState(texto(examen?.notaMinima ?? undefined))
   const [supuestos, setSupuestos] = useState(examen?.supuestosAResolver ? String(examen.supuestosAResolver) : '1')
   const [barajar, setBarajar] = useState(examen?.barajarOpciones ?? false)
   const [cuestionario, setCuestionario] = useState(examen?.enlaceCuestionario ?? '')
@@ -140,6 +143,7 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
     (examen?.secciones ?? []).map((s) => ({
       titulo: s.titulo ?? '', enunciado: s.enunciado ?? '', obligatorio: s.obligatorio ?? true,
       acierto: texto(s.puntosAcierto), fallo: texto(s.puntosFallo), blanco: texto(s.puntosBlanco),
+      minima: texto(s.notaMinima ?? undefined),
     })),
   )
   const [guardado, setGuardado] = useState(false)
@@ -168,6 +172,7 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
         puntosAcierto: n(acierto) ?? 1,
         puntosFallo: n(fallo) ?? 0,
         puntosBlanco: n(blanco) ?? 0,
+        notaMinima: n(minima),
         supuestosAResolver: secciones.some((s) => !s.obligatorio) ? n(supuestos) : undefined,
         barajarOpciones: barajar,
         enlaceCuestionario: cuestionario.trim() || undefined,
@@ -175,7 +180,7 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
         publicado,
         secciones: secciones.map((s) => ({
           titulo: s.titulo.trim(), enunciado: s.enunciado.trim() || undefined, obligatorio: s.obligatorio,
-          puntosAcierto: n(s.acierto), puntosFallo: n(s.fallo), puntosBlanco: n(s.blanco),
+          puntosAcierto: n(s.acierto), puntosFallo: n(s.fallo), puntosBlanco: n(s.blanco), notaMinima: n(s.minima),
         })),
         version: examen?.version,
       }
@@ -254,6 +259,9 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
           <Entrada inputMode="decimal" required value={blanco} onChange={(e) => setBlanco(e.target.value)} />
         </Campo>
       </div>
+      <Campo etiqueta={t('admin.examenes.notaMinima')} ayuda={t('admin.examenes.notaMinimaAyuda')} className="sm:w-80">
+        <Entrada inputMode="decimal" value={minima} onChange={(e) => setMinima(e.target.value)} />
+      </Campo>
       <div className="grid gap-3 sm:grid-cols-2">
         <Campo etiqueta={t('admin.examenes.enlaceCuestionario')}>
           <Entrada type="url" maxLength={500} value={cuestionario} onChange={(e) => setCuestionario(e.target.value)} />
@@ -280,7 +288,7 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
             <Campo etiqueta={t('examenes.enunciado')} ayuda={t('admin.examenes.enunciadoAyuda')}>
               <AreaTexto rows={3} maxLength={20000} value={s.enunciado} onChange={(e) => fijarSeccion(i, { enunciado: e.target.value })} className="font-mono text-sm" />
             </Campo>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-4">
               <Campo etiqueta={t('examenes.puntosAcierto')} ayuda={t('admin.examenes.puntosSeccionAyuda')}>
                 <Entrada inputMode="decimal" value={s.acierto} onChange={(e) => fijarSeccion(i, { acierto: e.target.value })} />
               </Campo>
@@ -290,11 +298,14 @@ function FormularioExamen({ examen, alGuardar, alCancelar }: { examen?: Examen; 
               <Campo etiqueta={t('examenes.puntosBlanco')}>
                 <Entrada inputMode="decimal" value={s.blanco} onChange={(e) => fijarSeccion(i, { blanco: e.target.value })} />
               </Campo>
+              <Campo etiqueta={t('admin.examenes.notaMinimaSeccion')} ayuda={t('admin.examenes.notaMinimaSeccionAyuda')}>
+                <Entrada inputMode="decimal" value={s.minima} onChange={(e) => fijarSeccion(i, { minima: e.target.value })} />
+              </Campo>
             </div>
           </div>
         ))}
         <div className="flex flex-wrap items-end gap-4">
-          <Boton type="button" variante="secundario" tamano="sm" onClick={() => setSecciones((l) => [...l, { titulo: '', enunciado: '', obligatorio: true, acierto: '', fallo: '', blanco: '' }])}>
+          <Boton type="button" variante="secundario" tamano="sm" onClick={() => setSecciones((l) => [...l, { titulo: '', enunciado: '', obligatorio: true, acierto: '', fallo: '', blanco: '', minima: '' }])}>
             <Plus /> {t('admin.examenes.anadirSeccion')}
           </Boton>
           {secciones.some((s) => !s.obligatorio) && (

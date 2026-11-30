@@ -61,6 +61,15 @@ public class ServicioDatosPersonales {
 				SELECT pregunta_id, texto, fecha_modificacion FROM nota_pregunta WHERE usuario_id = :usuario ORDER BY pregunta_id""");
 		APARTADOS.put("progreso", """
 				SELECT activa, objetivo_diario FROM preferencia_progreso WHERE usuario_id = :usuario""");
+		APARTADOS.put("mis_oposiciones", """
+				SELECT o.id, o.titulo, uo.fecha_creacion FROM usuario_oposicion uo JOIN oposicion o ON o.id = uo.oposicion_id
+				 WHERE uo.usuario_id = :usuario ORDER BY o.titulo""");
+		APARTADOS.put("planes_estudio", """
+				SELECT p.id, c.titulo AS convocatoria, p.fecha_inicio, p.fecha_examen, p.semanas_repaso, t.titulo AS tema,
+				       e.semana, e.fecha_completado
+				  FROM plan_estudio p JOIN convocatoria c ON c.id = p.convocatoria_id
+				  JOIN plan_estudio_tema e ON e.plan_id = p.id JOIN tema t ON t.id = e.tema_id
+				 WHERE p.usuario_id = :usuario ORDER BY p.id, e.semana, e.orden""");
 		APARTADOS.put("medallas", """
 				SELECT m.codigo, mu.fecha_obtencion FROM medalla_usuario mu JOIN cat_medalla m ON m.id = mu.medalla_id
 				 WHERE mu.usuario_id = :usuario ORDER BY mu.fecha_obtencion""");

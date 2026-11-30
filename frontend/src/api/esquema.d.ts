@@ -95,6 +95,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/planes-estudio/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Un plan de estudio con sus semanas */
+        get: operations["obtenerPlanEstudio"];
+        /** Cambia la fecha del examen y reparte los temas pendientes */
+        put: operations["cambiarPlanEstudio"];
+        post?: never;
+        /** Borra un plan de estudio */
+        delete: operations["eliminarPlanEstudio"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planes-estudio/{id}/temas/{temaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Marca un tema del plan como estudiado o pendiente */
+        put: operations["marcarTemaPlan"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mis-oposiciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Oposiciones que prepara el usuario */
+        get: operations["misOposiciones"];
+        /** Cambia las oposiciones que prepara el usuario */
+        put: operations["fijarMisOposiciones"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/intentos/{id}/respuestas": {
         parameters: {
             query?: never;
@@ -645,6 +699,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/planes-estudio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Planes de estudio del usuario */
+        get: operations["misPlanesEstudio"];
+        put?: never;
+        /** Crea un plan repartiendo el temario hasta el examen */
+        post: operations["crearPlanEstudio"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitaciones/{id}/rechazar": {
         parameters: {
             query?: never;
@@ -830,6 +902,23 @@ export interface paths {
         put?: never;
         /** Invita a un opositor por su nick */
         post: operations["invitarAGrupo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes/oficiales/{id}/simulacro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Genera con preguntas del banco un simulacro con la estructura de un ejercicio oficial y lo empieza */
+        post: operations["iniciarSimulacroOficial"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2830,6 +2919,83 @@ export interface components {
             /** Format: int32 */
             disponibles?: number;
         };
+        PeticionCambioPlan: {
+            /** Format: date */
+            fechaExamen: string;
+            /** Format: int32 */
+            semanasRepaso?: number;
+        };
+        PlanDto: {
+            resumen?: components["schemas"]["PlanResumen"];
+            semanas?: components["schemas"]["SemanaPlan"][];
+        };
+        PlanResumen: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            convocatoriaId?: number;
+            convocatoriaTitulo?: string;
+            /** Format: int64 */
+            oposicionId?: number;
+            oposicionTitulo?: string;
+            /** Format: date */
+            fechaInicio?: string;
+            /** Format: date */
+            fechaExamen?: string;
+            /** Format: int32 */
+            semanasRepaso?: number;
+            /** Format: int32 */
+            semanas?: number;
+            /** Format: int32 */
+            semanaActual?: number;
+            /** Format: int64 */
+            diasParaExamen?: number;
+            /** Format: int32 */
+            temas?: number;
+            /** Format: int32 */
+            completados?: number;
+            /** Format: int32 */
+            atrasados?: number;
+            temasSemana?: components["schemas"]["TemaPlan"][];
+        };
+        SemanaPlan: {
+            /** Format: int32 */
+            numero?: number;
+            /** Format: date */
+            inicio?: string;
+            /** Format: date */
+            fin?: string;
+            repaso?: boolean;
+            temas?: components["schemas"]["TemaPlan"][];
+        };
+        TemaPlan: {
+            /** Format: int64 */
+            temaId?: number;
+            /** Format: int32 */
+            numero?: number;
+            titulo?: string;
+            /** Format: int32 */
+            semana?: number;
+            completado?: boolean;
+            /** Format: date-time */
+            fechaCompletado?: string;
+            /** Format: int32 */
+            respondidas?: number;
+            /** Format: int32 */
+            aciertos?: number;
+        };
+        PeticionTemaPlan: {
+            completado: boolean;
+        };
+        PeticionMisOposiciones: {
+            oposicionIds: number[];
+        };
+        OposicionElegida: {
+            /** Format: int64 */
+            id?: number;
+            titulo?: string;
+            nivel?: string;
+        };
         GuardarRespuestas: {
             respuestas?: components["schemas"]["RespuestaPeticion"][];
             supuestosElegidos?: number[];
@@ -3018,6 +3184,7 @@ export interface components {
             puntosAcierto: number;
             puntosFallo: number;
             puntosBlanco: number;
+            notaMinima?: number;
             /** Format: int32 */
             supuestosAResolver?: number;
             barajarOpciones?: boolean;
@@ -3036,6 +3203,7 @@ export interface components {
             puntosAcierto?: number;
             puntosFallo?: number;
             puntosBlanco?: number;
+            notaMinima?: number;
         };
         ExamenOficialDto: {
             resumen?: components["schemas"]["ExamenOficialResumen"];
@@ -3043,6 +3211,7 @@ export interface components {
             puntosAcierto?: number;
             puntosFallo?: number;
             puntosBlanco?: number;
+            notaMinima?: number;
             /** Format: int32 */
             supuestosAResolver?: number;
             barajarOpciones?: boolean;
@@ -3085,6 +3254,7 @@ export interface components {
             puntosAcierto?: number;
             puntosFallo?: number;
             puntosBlanco?: number;
+            notaMinima?: number;
         };
         AsignacionPreguntas: {
             preguntas: components["schemas"]["PreguntaAsignada"][];
@@ -3431,6 +3601,8 @@ export interface components {
             /** Format: int32 */
             tiempoUsadoSeg?: number;
             secciones?: components["schemas"]["ResultadoSeccion"][];
+            notaMinima?: number;
+            superado?: boolean;
         };
         ResultadoAnonimo: {
             resultado?: components["schemas"]["Resultado"];
@@ -3449,6 +3621,8 @@ export interface components {
             /** Format: int32 */
             blancos?: number;
             nota?: number;
+            notaMinima?: number;
+            superada?: boolean;
         };
         Solucion: {
             /** Format: int64 */
@@ -3456,6 +3630,14 @@ export interface components {
             acierto?: boolean;
             explicacion?: string;
             fundamentos?: components["schemas"]["FundamentoDto"][];
+        };
+        PeticionPlan: {
+            /** Format: int64 */
+            convocatoriaId: number;
+            /** Format: date */
+            fechaExamen: string;
+            /** Format: int32 */
+            semanasRepaso?: number;
         };
         CategoriaFavorita: {
             /** Format: int64 */
@@ -3597,6 +3779,9 @@ export interface components {
             fechaCreacion?: string;
             /** Format: date-time */
             fechaRespuesta?: string;
+        };
+        PeticionSimulacro: {
+            modo?: string;
         };
         CorreccionAnonima: {
             respuestas: components["schemas"]["RespuestaAnonima"][];
@@ -4682,6 +4867,151 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    obtenerPlanEstudio: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanDto"];
+                };
+            };
+        };
+    };
+    cambiarPlanEstudio: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionCambioPlan"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanDto"];
+                };
+            };
+        };
+    };
+    eliminarPlanEstudio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    marcarTemaPlan: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+                temaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionTemaPlan"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanDto"];
+                };
+            };
+        };
+    };
+    misOposiciones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OposicionElegida"][];
+                };
+            };
+        };
+    };
+    fijarMisOposiciones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMisOposiciones"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OposicionElegida"][];
+                };
             };
         };
     };
@@ -5986,6 +6316,54 @@ export interface operations {
             };
         };
     };
+    misPlanesEstudio: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanResumen"][];
+                };
+            };
+        };
+    };
+    crearPlanEstudio: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionPlan"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PlanDto"];
+                };
+            };
+        };
+    };
     rechazarInvitacion: {
         parameters: {
             query?: never;
@@ -6347,6 +6725,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["InvitacionDto"];
+                };
+            };
+        };
+    };
+    iniciarSimulacroOficial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PeticionSimulacro"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["IntentoDto"];
                 };
             };
         };

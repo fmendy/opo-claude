@@ -45,7 +45,7 @@ public class ServicioBajaCuenta {
 	/** Datos personales de uso que se borran. */
 	private static final List<String> BORRAR = List.of("token_acceso", "token_refresco", "repaso_pregunta",
 			"pregunta_marcada", "nota_pregunta", "preferencia_progreso", "medalla_usuario", "grupo_miembro",
-			"invitacion_grupo", "empresa_usuario", "mensaje_contacto");
+			"invitacion_grupo", "empresa_usuario", "mensaje_contacto", "usuario_oposicion", "plan_estudio");
 
 	/** Registros que se conservan desvinculados (tabla y columna del usuario). */
 	private static final List<String[]> DESVINCULAR = List.of(new String[] { "respuesta_usuario", "usuario_id" },

@@ -88,6 +88,8 @@ En **Contacta con nosotros** puedes enviar dudas, sugerencias o errores. Sin cue
 
 Con cuenta, el inicio es tu panel: la **racha** de días seguidos, el **objetivo diario** de preguntas, tus últimos exámenes y tu progreso por oposición.
 
+La primera vez te pregunta **qué oposición preparas** (se puede cambiar en «Mi cuenta» o con el botón «La preparo» de cada ficha). Con eso, la práctica empieza por tu oposición, el catálogo de exámenes muestra solo los tuyos y tus oposiciones salen primero en el inicio.
+
 ![Panel del opositor.](capturas/11-panel.jpg)
 *Panel del opositor.*
 
@@ -100,11 +102,19 @@ El **repaso** usa repetición espaciada: cada pregunta que respondes entra en un
 ![Repaso de hoy.](capturas/12-repaso.jpg)
 *Repaso de hoy.*
 
+### Plan de estudio
+
+En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuánto has practicado cada uno y un botón para practicarlos juntos; márcalos cuando los estudies. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana.
+
 ### Exámenes con cuenta
 
 Con cuenta, un examen se puede hacer en modo **estudio** (sin tiempo; compruebas cada pregunta al momento) o **simulacro** (con el tiempo oficial y sin ayudas; la nota sale al final). Se guarda solo mientras respondes, puedes salir y seguir después, y queda en **Mis exámenes**.
 
 En **Crear examen** generas uno al azar o una plantilla propia: fija (eliges las preguntas buscándolas por su texto) o aleatoria (por categorías, temas u oposición).
+
+En la ficha de un ejercicio oficial, **Simulacro como este ejercicio** genera un examen nuevo con preguntas del banco: los mismos temas en el mismo orden, sin repetir las del ejercicio, y la misma puntuación. Los supuestos prácticos y las tablas no se pueden generar, así que el tiempo se ajusta a las preguntas que quedan.
+
+Si el tribunal publicó la **nota mínima** de un ejercicio (por ejemplo, el del Administrativo de 2025), al corregirlo verás si con tu nota lo habrías superado y, si se exige por partes, cómo vas en cada una. Es orientativo: en el proceso real cuentan además los méritos o los demás ejercicios.
 
 ![Crear un examen.](capturas/13-crear-examen.jpg)
 *Crear un examen.*
@@ -182,7 +192,7 @@ El panel de **Administración** da acceso a cada sección y marca lo pendiente: 
 
 ### Contenido
 
-La administración mantiene las oposiciones con su temario y sus convocatorias (sus datos y enlaces se ven en la ficha pública), los exámenes oficiales, las preguntas, las categorías, las normas y los **enlaces de interés** del pie, que se agrupan por categorías y se pueden ordenar u ocultar.
+La administración mantiene las oposiciones con su temario y sus convocatorias (sus datos y enlaces se ven en la ficha pública), los exámenes oficiales (con la nota mínima publicada para superarlos, del ejercicio o de cada parte, si se conoce), las preguntas, las categorías, las normas y los **enlaces de interés** del pie, que se agrupan por categorías y se pueden ordenar u ocultar.
 
 ![Enlaces de interés.](capturas/23-enlaces.jpg)
 *Enlaces de interés.*

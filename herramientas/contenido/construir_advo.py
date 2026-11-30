@@ -304,6 +304,8 @@ EXAMENES = [
      'duracion': 90, 'fallo': 0.25, 'revisados': REVISADOS_PI, 'ofimatica_desde': None,
      # Cada pregunta del supuesto vale 3 y cada error descuenta un cuarto de su valor (anexo IV, 3.1.1)
      'puntos_secciones': {'Supuesto I': (3, 0.75), 'Supuesto II': (3, 0.75)},
+     # Puntuación directa mínima publicada por la Comisión Permanente de Selección: 28,50 sobre 95
+     'nota_minima': 28.5,
      'detalle': 'INAP · Cuerpo General Administrativo · promoción interna, convocatoria 2025 · ejercicio del 23/05/2026, modelo A',
      'explicacion': 'Respuesta oficial según la plantilla definitiva de respuestas publicada por el INAP (promoción interna, modelo A).',
      'primera': ('Cuestionario de 50 preguntas sobre el programa de promoción interna: Derecho administrativo general, '
@@ -391,6 +393,8 @@ def examen(cfg):
         'puntosFallo': cfg['fallo'], 'puntosBlanco': 0, 'supuestosAResolver': 1,
         'enlaceCuestionario': cfg['cuestionario'], 'enlacePlantilla': cfg['plantilla'],
         'secciones': secciones, 'reservas': reservas})
+    if cfg.get('nota_minima') is not None:
+        datos['examenes'][-1]['notaMinima'] = cfg['nota_minima']
     codigo_de = {i: c for c, i in INDICE.items()}
     print(f"{cfg['titulo']}:", sum(len(s_['preguntas']) for s_ in secciones), 'preguntas,', len(reservas),
           'de reserva al banco; por tema', {codigo_de[i]: n for i, n in sorted(temas_ex.items())})
@@ -398,6 +402,16 @@ def examen(cfg):
 
 for cfg in EXAMENES:
     examen(cfg)
+
+# Ejercicio ordinario de ingreso libre de 2025 (no lo genera este script): puntuaciones directas mínimas
+# publicadas por la Comisión Permanente de Selección, 31,67 en la primera parte y 12,67 en el supuesto elegido.
+MINIMAS_LIBRE_2025 = {'Primera parte': 31.67, 'Supuesto I': 12.67, 'Supuesto II': 12.67}
+ordinario = [e for e in datos['examenes'] if e['oposicion'] == 'ADVOLI'
+             and e['convocatoria'] == 'Ingreso libre. Convocatoria 2025'
+             and e['titulo'] == 'Ejercicio único del 23 de mayo de 2026 (modelo A)']
+assert len(ordinario) == 1, 'No se encuentra el ejercicio ordinario de ingreso libre de 2025 del Administrativo'
+for s_ in ordinario[0]['secciones']:
+    s_['notaMinima'] = MINIMAS_LIBRE_2025[s_['titulo']]
 
 
 DESTINO.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
