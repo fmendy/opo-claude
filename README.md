@@ -1,7 +1,20 @@
 # Aplicación de preparación de oposiciones
 
-Monorepo con el backend (API REST, Spring Boot) y el frontend (React, PWA). El plan completo está en
+Web para preparar oposiciones de la Administración General del Estado: banco de preguntas verificadas contra el BOE,
+exámenes oficiales y simulacros, repetición espaciada y estadísticas, con espacio para que las academias trabajen con
+sus alumnos. Monorepo con el backend (API REST, Spring Boot) y el frontend (React, PWA). El plan completo está en
 [`docs/plan-de-desarrollo.pdf`](docs/plan-de-desarrollo.pdf).
+
+## Qué hace
+
+| Quién | Qué puede hacer |
+|---|---|
+| Cualquier visitante | Consultar el catálogo de oposiciones (convocatorias, temario, programa oficial), practicar preguntas al azar, hacer exámenes oficiales y simulacros públicos (se corrigen sin guardar nada), descargarlos en PDF con soluciones y ver los avisos generales |
+| Opositor (entra con Telegram) | Practicar con filtros por oposición, tema o categoría; repaso con repetición espaciada; marcadores y notas; exámenes en modo estudio o simulacro con tiempo y guardado automático; estadísticas, racha y medallas; crear e importar sus preguntas; reportar errores; unirse a los grupos de una academia; descargar o borrar sus datos |
+| Empresa (academia verificada) | Gestores, grupos e invitaciones; preguntas, categorías y plantillas propias; exámenes asignados a un grupo con plazo; estadísticas del grupo limitadas a sus preguntas; ranking opcional |
+| Administración | Moderación, contenido oficial (oposiciones, temario, convocatorias, normas, exámenes), paquetes de contenido, empresas, retiradas por derechos de autor, contacto, enlaces del pie, dificultad, suspensión de cuentas y avisos generales |
+
+El detalle de cada pantalla está en la [guía de usuario](docs/guia-usuario.md).
 
 ```
 backend/    API REST · Java 21 · Spring Boot 4.1 · MySQL 8.4 · Flyway · Envers
@@ -12,7 +25,7 @@ carga/                       prueba de carga
 herramientas/contenido/      generación y verificación del contenido inicial contra el BOE
 docker-compose.yml           despliegue base (tipo producción)
 docker-compose.override.yml  añadidos de desarrollo (se aplica solo en local)
-.github/workflows/ci.yml     integración continua
+.github/workflows/           integración continua y análisis semanal de dependencias
 ```
 
 ## Documentación
