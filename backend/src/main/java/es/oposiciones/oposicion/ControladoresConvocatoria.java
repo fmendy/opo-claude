@@ -3,6 +3,7 @@ package es.oposiciones.oposicion;
 import java.net.URI;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -38,12 +39,15 @@ public final class ControladoresConvocatoria {
 	public static class Publico {
 
 		private final ServicioConvocatoria servicio;
+		private final String urlFrontend;
 
 		/**
-		 * @param servicio servicio de convocatorias
+		 * @param servicio    servicio de convocatorias
+		 * @param urlFrontend dirección de la web (enlaces del calendario)
 		 */
-		public Publico(ServicioConvocatoria servicio) {
+		public Publico(ServicioConvocatoria servicio, @Value("${opo.seguridad.url-frontend}") String urlFrontend) {
 			this.servicio = servicio;
+			this.urlFrontend = urlFrontend;
 		}
 
 		/**
@@ -64,6 +68,16 @@ public final class ControladoresConvocatoria {
 		@Operation(operationId = "obtenerConvocatoria", summary = "Detalle de una convocatoria")
 		public ConvocatoriaDto obtener(@PathVariable long id) {
 			return servicio.obtener(id, true);
+		}
+
+		/**
+		 * @param id convocatoria
+		 * @return fichero iCalendar con el plazo de solicitud
+		 */
+		@GetMapping("/convocatorias/{id}/calendario")
+		@Operation(operationId = "calendarioConvocatoria", summary = "Plazo de solicitud en formato iCalendar (.ics)")
+		public ResponseEntity<byte[]> calendario(@PathVariable long id) {
+			return servicio.calendario(id, urlFrontend).respuesta("plazo-convocatoria-" + id);
 		}
 	}
 

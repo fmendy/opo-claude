@@ -1,13 +1,21 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, CalendarCheck, CalendarDays, Plus, Shuffle, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, CalendarCheck, CalendarDays, CalendarPlus, Plus, Shuffle, TriangleAlert } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
-import { api, exigir } from '@/api/cliente'
+import { api, descargarFichero, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { BotonEliminar, Campo, Entrada, ErrorOperacion, Selector } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
-import { enlacePracticaTemas, fechaCorta, useMisOposiciones, usePlanesEstudio, type PlanDto, type PlanResumen } from '@/lib/misOposiciones'
+import {
+  enlacePracticaTemas,
+  fechaCorta,
+  POCAS_PREGUNTAS,
+  useMisOposiciones,
+  usePlanesEstudio,
+  type PlanDto,
+  type PlanResumen,
+} from '@/lib/misOposiciones'
 import { zonaUsuario } from '@/lib/repaso'
 import { cn } from '@/lib/utils'
 
@@ -206,10 +214,16 @@ export function PlanEstudio() {
       exigir(await api.PUT('/api/v1/planes-estudio/{id}/temas/{temaId}', { params: { path: { id, temaId }, query: { zona: zonaUsuario() } }, body: { completado } })),
     onSuccess: alCambiar,
   })
+  const calendario = useMutation({
+    mutationFn: async () =>
+      descargarFichero(`/api/v1/planes-estudio/${id}/calendario?zona=${encodeURIComponent(zonaUsuario() ?? 'Europe/Madrid')}`, `plan-de-estudio-${id}.ics`),
+  })
   if (plan.isPending) return <div aria-busy="true" className="h-64 animate-pulse rounded-tarjeta bg-superficie-2" />
   if (plan.isError) return <ErrorOperacion error={plan.error} />
   const p = plan.data
   const r = p.resumen!
+  const todos = (p.semanas ?? []).flatMap((s) => s.temas ?? [])
+  const sinPreguntas = todos.filter((tm) => (tm.preguntas ?? 0) === 0).length
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <Link to="/plan" className="inline-flex items-center gap-1 text-sm font-semibold text-marca">
@@ -218,14 +232,25 @@ export function PlanEstudio() {
       <ResumenPlan plan={r}>
         <div className="flex flex-wrap items-start gap-2">
           <CambiarFecha plan={r} alCambiar={alCambiar} />
+          <Boton tamano="sm" variante="secundario" onClick={() => calendario.mutate()} disabled={calendario.isPending} title={t('plan.calendarioAyuda')}>
+            <CalendarPlus /> {t('plan.calendario')}
+          </Boton>
           <EliminarPlan id={id} alEliminar={() => navegar('/plan')} />
         </div>
+        <ErrorOperacion error={calendario.error} />
       </ResumenPlan>
+      {sinPreguntas > 0 && (
+        <p role="note" className="flex gap-2 rounded-xl bg-acento/10 px-3 py-2 text-sm">
+          <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-acento" />
+          {t('plan.temasSinPreguntas', { count: sinPreguntas, total: todos.length })}
+        </p>
+      )}
       <ErrorOperacion error={marcar.error} />
       <ol className="space-y-3">
         {(p.semanas ?? []).map((s) => {
           const actual = s.numero === r.semanaActual
           const temas = s.temas ?? []
+          const conPreguntas = temas.filter((tm) => (tm.preguntas ?? 0) > 0)
           return (
             <li key={s.numero}>
               <Tarjeta className={cn('space-y-3', actual && 'border-2 border-marca')} aria-current={actual ? 'step' : undefined}>
@@ -257,14 +282,21 @@ export function PlanEstudio() {
                             {t('plan.tema', { n: tm.numero, titulo: tm.titulo })}
                           </span>
                         </label>
-                        <span className="text-xs text-texto-suave">
-                          {(tm.respondidas ?? 0) > 0
-                            ? t('plan.respuestasTema', { count: tm.respondidas ?? 0, porcentaje: Math.round(((tm.aciertos ?? 0) / (tm.respondidas ?? 1)) * 100) })
-                            : t('plan.sinRespuestas')}
-                        </span>
-                        <Link to={enlacePracticaTemas(r.oposicionId, [tm.temaId!])} className="text-xs font-semibold text-marca underline">
-                          {t('plan.practicarTema')}
-                        </Link>
+                        {(tm.preguntas ?? 0) === 0 ? (
+                          <Etiqueta className="bg-acento/15">{t('plan.sinPreguntas')}</Etiqueta>
+                        ) : (
+                          <>
+                            <span className="text-xs text-texto-suave">
+                              {t('plan.vistas', { count: tm.preguntas ?? 0, vistas: tm.vistas ?? 0 })}
+                              {(tm.respondidas ?? 0) > 0 &&
+                                ` · ${t('plan.acierto', { porcentaje: Math.round(((tm.aciertos ?? 0) / (tm.respondidas ?? 1)) * 100) })}`}
+                              {(tm.preguntas ?? 0) < POCAS_PREGUNTAS && ` · ${t('plan.pocas')}`}
+                            </span>
+                            <Link to={enlacePracticaTemas(r.oposicionId, [tm.temaId!])} className="text-xs font-semibold text-marca underline">
+                              {t('plan.practicarTema')}
+                            </Link>
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -272,9 +304,9 @@ export function PlanEstudio() {
                   <p className="text-sm text-texto-suave">{s.repaso ? t('plan.semanaRepaso') : t('plan.semanaLibre')}</p>
                 )}
                 <div className="flex flex-wrap gap-2">
-                  {temas.length > 0 && (
+                  {conPreguntas.length > 0 && (
                     <Boton tamano="sm" variante={actual ? 'principal' : 'secundario'} comoHijo>
-                      <Link to={enlacePracticaTemas(r.oposicionId, temas.map((tm) => tm.temaId!))}>
+                      <Link to={enlacePracticaTemas(r.oposicionId, conPreguntas.map((tm) => tm.temaId!))}>
                         <Shuffle /> {t('plan.practicarSemana')}
                       </Link>
                     </Boton>

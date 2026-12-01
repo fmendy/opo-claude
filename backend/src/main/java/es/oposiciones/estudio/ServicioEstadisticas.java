@@ -1,5 +1,7 @@
 package es.oposiciones.estudio;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.DateTimeException;
@@ -28,6 +30,10 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.estudio.EstadisticasDtos.Agrupacion;
+import es.oposiciones.estudio.EstadisticasDtos.Calibracion;
+import es.oposiciones.estudio.EstadisticasDtos.PuntuacionReferencia;
+import es.oposiciones.estudio.EstadisticasDtos.Recomendacion;
+import es.oposiciones.estudio.EstadisticasDtos.Seguridad;
 import es.oposiciones.estudio.EstadisticasDtos.Cifras;
 import es.oposiciones.estudio.EstadisticasDtos.Evolucion;
 import es.oposiciones.estudio.EstadisticasDtos.Grupo;
@@ -50,6 +56,9 @@ public class ServicioEstadisticas {
 
 	/** Más periodos que estos en la evolución se consideran un error del cliente. */
 	static final int MAXIMO_PUNTOS = 400;
+
+	/** Respuestas dudosas necesarias para recomendar si compensa contestarlas. */
+	static final int MINIMO_DUDOSAS = 20;
 
 	private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH");
 
@@ -149,6 +158,70 @@ public class ServicioEstadisticas {
 					.params(todos.parametros).query().singleRow());
 		});
 		return new Resumen(Acumulador.de(fila).cifras(), numero(fila, "preguntas"), media(global));
+	}
+
+	/**
+	 * Calibración: cuánto acierta el usuario cuando está seguro y cuando duda y, con la puntuación del
+	 * ejercicio oficial más reciente de la oposición, si le compensa contestar las dudosas. Contestar
+	 * da de media {@code p·acierto − (1 − p)·fallo} y dejarla en blanco {@code −blanco}, así que
+	 * compensa cuando {@code p > (fallo − blanco) / (acierto + fallo)}.
+	 *
+	 * @param alcance filtro
+	 * @return calibración y recomendación
+	 */
+	public Seguridad seguridad(Alcance alcance) {
+		Consulta propia = new Consulta(alcance, UsuarioActual.id(), null);
+		Map<Boolean, Calibracion> porMarca = new HashMap<>();
+		jdbc.sql("SELECT r.dudosa, COUNT(*), COALESCE(SUM(r.acierto), 0)" + DESDE_RESPUESTAS + propia.donde()
+				+ " AND r.opcion_id IS NOT NULL AND r.dudosa IS NOT NULL GROUP BY r.dudosa").params(propia.parametros)
+				.query(rs -> {
+					long n = rs.getLong(2);
+					long a = rs.getLong(3);
+					porMarca.put(rs.getBoolean(1), new Calibracion(n, a, porcentaje(a, n)));
+				});
+		Calibracion vacia = new Calibracion(0, 0, null);
+		Calibracion seguras = porMarca.getOrDefault(false, vacia);
+		Calibracion dudosas = porMarca.getOrDefault(true, vacia);
+		PuntuacionReferencia puntuacion = alcance.oposicionId() == null ? null : puntuacionReferencia(alcance.oposicionId());
+		Recomendacion recomendacion = null;
+		if (puntuacion != null) {
+			recomendacion = dudosas.respuestas() < MINIMO_DUDOSAS ? Recomendacion.POCOS_DATOS
+					: dudosas.porcentajeAcierto() > puntuacion.umbral() ? Recomendacion.CONTESTAR
+							: Recomendacion.DEJAR_EN_BLANCO;
+		}
+		return new Seguridad(seguras, dudosas, puntuacion, recomendacion, MINIMO_DUDOSAS);
+	}
+
+	/** Ejercicio oficial publicado más reciente de la oposición (lectura entre módulos por SQL). */
+	private PuntuacionReferencia puntuacionReferencia(long oposicionId) {
+		return jdbc.sql("""
+				SELECT e.titulo, e.puntos_acierto, e.puntos_fallo, e.puntos_blanco
+				  FROM examen_oficial e JOIN convocatoria c ON c.id = e.convocatoria_id AND c.eliminado = 0
+				 WHERE c.oposicion_id = ? AND e.publicado = 1 AND e.eliminado = 0 AND e.puntos_acierto > 0
+				 ORDER BY e.fecha IS NULL, e.fecha DESC, e.id DESC LIMIT 1""").param(oposicionId)
+				.query((rs, i) -> {
+					BigDecimal pa = rs.getBigDecimal(2);
+					BigDecimal pf = rs.getBigDecimal(3);
+					BigDecimal pb = rs.getBigDecimal(4);
+					return new PuntuacionReferencia(rs.getString(1), pa, pf, pb, umbral(pa, pf, pb));
+				}).optional().orElse(null);
+	}
+
+	/**
+	 * @param acierto puntos por acierto (positivo)
+	 * @param fallo   descuento por fallo
+	 * @param blanco  descuento por blanco
+	 * @return porcentaje de acierto (con un decimal) a partir del cual contestar suma más que dejar en blanco
+	 */
+	static double umbral(BigDecimal acierto, BigDecimal fallo, BigDecimal blanco) {
+		BigDecimal diferencia = fallo.subtract(blanco).max(BigDecimal.ZERO);
+		return diferencia.multiply(BigDecimal.valueOf(100)).divide(acierto.add(fallo), 1, RoundingMode.HALF_UP)
+				.doubleValue();
+	}
+
+	private static Double porcentaje(long aciertos, long respuestas) {
+		return respuestas == 0 ? null
+				: BigDecimal.valueOf(aciertos * 100.0 / respuestas).setScale(1, RoundingMode.HALF_UP).doubleValue();
 	}
 
 	/**

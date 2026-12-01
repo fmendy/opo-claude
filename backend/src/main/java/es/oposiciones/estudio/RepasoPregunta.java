@@ -81,7 +81,17 @@ public class RepasoPregunta {
 	 * @param ahora   instante de la respuesta
 	 */
 	public void responder(boolean acierto, Instant ahora) {
-		Leitner.Estado e = Leitner.responder(new Leitner.Estado(caja, facilidad, intervaloDias, aciertosConsecutivos), acierto);
+		responder(acierto, false, ahora);
+	}
+
+	/**
+	 * @param acierto si acertó
+	 * @param dudosa  si el usuario marcó que dudaba (un acierto dudoso no sube de caja)
+	 * @param ahora   instante de la respuesta
+	 */
+	public void responder(boolean acierto, boolean dudosa, Instant ahora) {
+		Leitner.Estado e = Leitner.responder(new Leitner.Estado(caja, facilidad, intervaloDias, aciertosConsecutivos), acierto,
+				dudosa);
 		this.caja = e.caja();
 		this.facilidad = e.facilidad();
 		this.intervaloDias = e.intervaloDias();

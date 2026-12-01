@@ -39,9 +39,10 @@ public class ControladorPractica {
 	 * @param opcionId  opción elegida ({@code null} = en blanco)
 	 * @param tiempoMs  milisegundos empleados
 	 * @param origen    ALEATORIA (por defecto) o REPASO
+	 * @param dudosa    si el usuario marcó «Dudo» al responder (por defecto, no)
 	 */
 	public record PeticionCorreccion(@NotNull Long versionId, Long opcionId,
-			@Min(0) @Max(86_400_000) Integer tiempoMs, String origen) {
+			@Min(0) @Max(86_400_000) Integer tiempoMs, String origen, Boolean dudosa) {
 	}
 
 	/**
@@ -62,6 +63,7 @@ public class ControladorPractica {
 	@PostMapping("/{id}/corregir")
 	@Operation(operationId = "corregirPregunta", summary = "Corrige una respuesta y la guarda si hay sesión")
 	public Correccion corregir(@PathVariable long id, @Valid @RequestBody PeticionCorreccion peticion) {
-		return servicio.corregir(id, peticion.versionId(), peticion.opcionId(), peticion.tiempoMs(), peticion.origen());
+		return servicio.corregir(id, peticion.versionId(), peticion.opcionId(), peticion.tiempoMs(), peticion.origen(),
+				Boolean.TRUE.equals(peticion.dudosa()));
 	}
 }

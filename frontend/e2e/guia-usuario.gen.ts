@@ -83,7 +83,7 @@ const GUIA: Seccion[] = [
           { captura: '03-oposiciones', pie: 'Catálogo de oposiciones filtrado por nivel.' },
           {
             texto:
-              'La **ficha** de una oposición reúne sus convocatorias (fecha, plazas, requisitos, plazos y enlaces al BOE y al INAP), sus exámenes oficiales, el temario y las categorías. El número de preguntas de cada tema o categoría lleva a la práctica ya filtrada.',
+              'La **ficha** de una oposición reúne sus convocatorias (fecha, plazas, requisitos, plazos y enlaces al BOE y al INAP), sus exámenes oficiales, el temario y las categorías. El número de preguntas de cada tema o categoría lleva a la práctica ya filtrada; los temas que aún no tienen preguntas, o tienen pocas, aparecen señalados. Si se conocen las fechas del plazo de solicitud, **Añadir el plazo al calendario** descarga un fichero .ics con un aviso antes de que cierre.',
           },
           { captura: '04-ficha', pie: 'Ficha de una oposición con su convocatoria.' },
         ],
@@ -163,6 +163,10 @@ const GUIA: Seccion[] = [
             texto:
               'El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas, las marcadas o **las que más te cuestan** (en las que tardas al menos una vez y media tu tiempo medio). Las estadísticas por tema dan también tu tiempo medio por pregunta. En **Guardadas** están tus marcadas y tus notas.',
           },
+          {
+            texto:
+              'Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la práctica, en el repaso y en los exámenes). Un acierto dudoso no sube de caja: vuelve a salir pronto. En **Estadísticas → Cuando dudas** ves cuánto aciertas cuando dudas y, con la puntuación del último ejercicio oficial de tu oposición, si te compensa contestar esas preguntas o dejarlas en blanco.',
+          },
           { captura: '12-repaso', pie: 'Repaso de hoy.' },
         ],
       },
@@ -171,7 +175,7 @@ const GUIA: Seccion[] = [
         bloques: [
           {
             texto:
-              'En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuánto has practicado cada uno y un botón para practicarlos juntos; márcalos cuando los estudies. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana.',
+              'En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuántas preguntas tiene cada uno y cuántas has visto, y un botón para practicarlos juntos; márcalos cuando los estudies. Los temas que aún no tienen preguntas en la aplicación aparecen marcados: estúdialos con el temario oficial y la normativa. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana. Con **Añadir al calendario** descargas un fichero .ics con las semanas, el examen y el plazo de solicitud para Google Calendar, Outlook o el móvil (si cambias la fecha, vuelve a importarlo y se actualiza); desde la ficha de cada convocatoria puedes añadir solo su plazo.',
           },
           {
             texto:
@@ -184,7 +188,7 @@ const GUIA: Seccion[] = [
         bloques: [
           {
             texto:
-              'Con cuenta, un examen se puede hacer en modo **estudio** (sin tiempo; compruebas cada pregunta al momento) o **simulacro** (con el tiempo oficial y sin ayudas; la nota sale al final). Se guarda solo mientras respondes, puedes salir y seguir después, y queda en **Mis exámenes**.',
+              'Con cuenta, un examen se puede hacer en modo **estudio** (sin tiempo; compruebas cada pregunta al momento) o **simulacro** (con el tiempo oficial y sin ayudas; la nota sale al final). Se guarda solo mientras respondes, puedes salir y seguir después, y queda en **Mis exámenes**. Las que marques con **Dudo** salen señaladas en el índice para revisarlas antes de entregar y, al corregir, verás qué nota habrías sacado dejándolas en blanco.',
           },
           {
             texto:

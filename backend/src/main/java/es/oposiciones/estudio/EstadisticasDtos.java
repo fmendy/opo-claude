@@ -1,5 +1,6 @@
 package es.oposiciones.estudio;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -88,5 +89,51 @@ public final class EstadisticasDtos {
 	 * @param puntos     periodos en orden cronológico
 	 */
 	public record Evolucion(Agrupacion agrupacion, String zona, List<Punto> puntos) {
+	}
+
+	/** Qué le conviene hacer al usuario con las preguntas de las que duda. */
+	public enum Recomendacion {
+		/** Cuando duda acierta más que el umbral: le compensa contestar. */
+		CONTESTAR,
+		/** Cuando duda acierta como mucho el umbral: le compensa dejarlas en blanco. */
+		DEJAR_EN_BLANCO,
+		/** Aún no hay bastantes respuestas dudosas para recomendar nada. */
+		POCOS_DATOS
+	}
+
+	/**
+	 * @param respuestas        respuestas contestadas (sin las en blanco)
+	 * @param aciertos          de ellas, acertadas
+	 * @param porcentajeAcierto aciertos entre respuestas, con un decimal ({@code null} sin respuestas)
+	 */
+	public record Calibracion(long respuestas, long aciertos, Double porcentajeAcierto) {
+	}
+
+	/**
+	 * Puntuación del ejercicio oficial más reciente de la oposición, con la que se decide si compensa
+	 * arriesgar.
+	 *
+	 * @param examen        título del ejercicio
+	 * @param puntosAcierto puntos por acierto
+	 * @param puntosFallo   descuento por fallo
+	 * @param puntosBlanco  descuento por blanco
+	 * @param umbral        porcentaje de acierto a partir del cual contestar suma más que dejar en blanco
+	 */
+	public record PuntuacionReferencia(String examen, BigDecimal puntosAcierto, BigDecimal puntosFallo,
+			BigDecimal puntosBlanco, double umbral) {
+	}
+
+	/**
+	 * Cuánto acierta el usuario cuando está seguro y cuando marca «Dudo». Solo cuentan las respuestas
+	 * contestadas desde que existe la marca.
+	 *
+	 * @param seguras       contestadas sin la marca
+	 * @param dudosas       contestadas con la marca
+	 * @param puntuacion    puntuación de referencia ({@code null} sin oposición o sin ejercicio oficial)
+	 * @param recomendacion qué le compensa con esa puntuación ({@code null} sin puntuación de referencia)
+	 * @param minimoDudosas respuestas dudosas necesarias para recomendar
+	 */
+	public record Seguridad(Calibracion seguras, Calibracion dudosas, PuntuacionReferencia puntuacion,
+			Recomendacion recomendacion, int minimoDudosas) {
 	}
 }

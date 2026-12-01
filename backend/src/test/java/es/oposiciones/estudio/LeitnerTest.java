@@ -72,4 +72,16 @@ class LeitnerTest {
 		assertThat(Leitner.responder(dificil, true).intervaloDias())
 				.isLessThan(Leitner.responder(facil, true).intervaloDias());
 	}
+
+	@Test
+	void un_acierto_dudoso_se_queda_en_su_caja_y_un_fallo_dudoso_vuelve_a_la_1() {
+		Estado e = new Estado(3, new BigDecimal("2.60"), 8, 2);
+		Estado dudoso = Leitner.responder(e, true, true);
+		assertThat(dudoso.caja()).isEqualTo(3);
+		assertThat(dudoso.intervaloDias()).isEqualTo(7);
+		assertThat(dudoso.facilidad()).isEqualByComparingTo("2.60");
+		assertThat(dudoso.aciertosConsecutivos()).isEqualTo(2);
+		assertThat(Leitner.responder(e, false, true)).isEqualTo(Leitner.responder(e, false));
+		assertThat(Leitner.responder(e, true, false)).isEqualTo(Leitner.responder(e, true));
+	}
 }

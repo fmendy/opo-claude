@@ -113,7 +113,8 @@ public class ControladorIntento {
 	@Operation(operationId = "comprobarPreguntaIntento", summary = "Modo estudio: fija la respuesta y muestra la solución")
 	public PreguntaIntento comprobar(@PathVariable long id, @PathVariable int orden,
 			@RequestBody(required = false) Comprobar peticion) {
-		return servicio.comprobar(id, orden, peticion == null ? null : peticion.opcionId());
+		return servicio.comprobar(id, orden, peticion == null ? null : peticion.opcionId(),
+				peticion == null ? null : peticion.dudosa());
 	}
 
 	/**

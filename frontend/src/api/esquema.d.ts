@@ -1700,6 +1700,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/planes-estudio/{id}/calendario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** El plan de estudio en formato iCalendar (.ics) */
+        get: operations["calendarioPlanEstudio"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/oposiciones": {
         parameters: {
             query?: never;
@@ -2159,6 +2176,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/estadisticas/seguridad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cuánto acierta el usuario cuando duda y si le compensa arriesgar */
+        get: operations["estadisticasSeguridad"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/estadisticas/resumen": {
         parameters: {
             query?: never;
@@ -2339,6 +2373,23 @@ export interface paths {
         };
         /** Temario numerado de una convocatoria */
         get: operations["listarTemasConvocatoria"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/convocatorias/{id}/calendario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plazo de solicitud en formato iCalendar (.ics) */
+        get: operations["calendarioConvocatoria"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3010,6 +3061,10 @@ export interface components {
             respondidas?: number;
             /** Format: int32 */
             aciertos?: number;
+            /** Format: int32 */
+            preguntas?: number;
+            /** Format: int32 */
+            vistas?: number;
         };
         PeticionTemaPlan: {
             completado: boolean;
@@ -3032,6 +3087,7 @@ export interface components {
             orden: number;
             /** Format: int64 */
             opcionId?: number;
+            dudosa?: boolean;
         };
         EstadoGuardado: {
             /** Format: int32 */
@@ -3547,6 +3603,7 @@ export interface components {
             /** Format: int32 */
             tiempoMs?: number;
             origen?: string;
+            dudosa?: boolean;
         };
         Correccion: {
             correcta?: boolean;
@@ -3697,6 +3754,15 @@ export interface components {
             plantillaId?: number;
             modo?: string;
         };
+        AnalisisDudas: {
+            /** Format: int32 */
+            dudosas?: number;
+            /** Format: int32 */
+            acertadas?: number;
+            /** Format: int32 */
+            falladas?: number;
+            notaSinDudosas?: number;
+        };
         IntentoDto: {
             /** Format: int64 */
             id?: number;
@@ -3726,10 +3792,13 @@ export interface components {
             secciones?: components["schemas"]["SeccionDto"][];
             preguntas?: components["schemas"]["PreguntaIntento"][];
             resultado?: components["schemas"]["Resultado"];
+            dudosas?: number[];
+            analisisDudas?: components["schemas"]["AnalisisDudas"];
         };
         Comprobar: {
             /** Format: int64 */
             opcionId?: number;
+            dudosa?: boolean;
         };
         GuardarComoPlantilla: {
             titulo: string;
@@ -4413,6 +4482,31 @@ export interface components {
             porcentajeAcierto?: number;
             /** Format: int64 */
             usuarios?: number;
+        };
+        Calibracion: {
+            /** Format: int64 */
+            respuestas?: number;
+            /** Format: int64 */
+            aciertos?: number;
+            /** Format: double */
+            porcentajeAcierto?: number;
+        };
+        PuntuacionReferencia: {
+            examen?: string;
+            puntosAcierto?: number;
+            puntosFallo?: number;
+            puntosBlanco?: number;
+            /** Format: double */
+            umbral?: number;
+        };
+        Seguridad: {
+            seguras?: components["schemas"]["Calibracion"];
+            dudosas?: components["schemas"]["Calibracion"];
+            puntuacion?: components["schemas"]["PuntuacionReferencia"];
+            /** @enum {string} */
+            recomendacion?: "CONTESTAR" | "DEJAR_EN_BLANCO" | "POCOS_DATOS";
+            /** Format: int32 */
+            minimoDudosas?: number;
         };
         Resumen: {
             cifras?: components["schemas"]["Cifras"];
@@ -8106,6 +8200,30 @@ export interface operations {
             };
         };
     };
+    calendarioPlanEstudio: {
+        parameters: {
+            query?: {
+                zona?: string;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
     listarOposiciones: {
         parameters: {
             query?: {
@@ -8718,6 +8836,30 @@ export interface operations {
             };
         };
     };
+    estadisticasSeguridad: {
+        parameters: {
+            query?: {
+                desde?: string;
+                hasta?: string;
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Seguridad"];
+                };
+            };
+        };
+    };
     estadisticasResumen: {
         parameters: {
             query?: {
@@ -8983,6 +9125,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TemaConvocatoriaDto"][];
+                };
+            };
+        };
+    };
+    calendarioConvocatoria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };

@@ -43,7 +43,7 @@ public class ServicioDatosPersonales {
 		APARTADOS.put("consentimientos", """
 				SELECT version_politica, fecha, aceptado FROM consentimiento WHERE usuario_id = :usuario ORDER BY fecha""");
 		APARTADOS.put("respuestas", """
-				SELECT r.fecha, v.pregunta_id, r.pregunta_version_id, r.opcion_id, r.acierto, r.tiempo_ms, o.codigo AS origen,
+				SELECT r.fecha, v.pregunta_id, r.pregunta_version_id, r.opcion_id, r.acierto, r.dudosa, r.tiempo_ms, o.codigo AS origen,
 				       r.intento_id
 				  FROM respuesta_usuario r JOIN pregunta_version v ON v.id = r.pregunta_version_id
 				  JOIN cat_origen_respuesta o ON o.id = r.origen_id

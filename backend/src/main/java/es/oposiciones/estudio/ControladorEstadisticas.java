@@ -14,6 +14,7 @@ import es.oposiciones.estudio.EstadisticasDtos.Agrupacion;
 import es.oposiciones.estudio.EstadisticasDtos.Evolucion;
 import es.oposiciones.estudio.EstadisticasDtos.Grupo;
 import es.oposiciones.estudio.EstadisticasDtos.Resumen;
+import es.oposiciones.estudio.EstadisticasDtos.Seguridad;
 import es.oposiciones.estudio.ServicioEstadisticas.Alcance;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -89,6 +90,20 @@ public class ControladorEstadisticas {
 	public List<Grupo> oposiciones(@RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE_TIME) Instant desde,
 			@RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE_TIME) Instant hasta) {
 		return servicio.porOposicion(new Alcance(desde, hasta, null));
+	}
+
+	/**
+	 * @param desde       desde este instante (ISO 8601, incluido)
+	 * @param hasta       hasta este instante (ISO 8601, excluido)
+	 * @param oposicionId solo preguntas de esta oposición (y la puntuación de su último ejercicio oficial)
+	 * @return acierto con y sin la marca «Dudo» y si compensa contestar las dudosas
+	 */
+	@GetMapping("/seguridad")
+	@Operation(operationId = "estadisticasSeguridad", summary = "Cuánto acierta el usuario cuando duda y si le compensa arriesgar")
+	public Seguridad seguridad(@RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE_TIME) Instant desde,
+			@RequestParam(required = false) @DateTimeFormat(iso = ISO.DATE_TIME) Instant hasta,
+			@RequestParam(required = false) Long oposicionId) {
+		return servicio.seguridad(new Alcance(desde, hasta, oposicionId));
 	}
 
 	/**

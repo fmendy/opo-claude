@@ -5,6 +5,7 @@ type Esquemas = components['schemas']
 export type PreguntaIntento = Esquemas['PreguntaIntento']
 export type Seccion = Esquemas['SeccionDto']
 export type Resultado = Esquemas['Resultado']
+export type AnalisisDudas = Esquemas['AnalisisDudas']
 export type Intento = Esquemas['IntentoDto']
 export type IntentoResumen = Esquemas['IntentoResumen']
 export type ExamenOficial = Esquemas['ExamenOficialDto']
@@ -46,6 +47,22 @@ export function respuestasDe(preguntas: PreguntaIntento[]): Respuestas {
     if (p.orden !== undefined) r[p.orden] = p.opcionElegidaId ?? null
   }
   return r
+}
+
+/**
+ * Respuestas que hay que enviar en un guardado: las que cambian y las que solo cambian la marca
+ * «Dudo» (estas llevan la respuesta que ya tenían, porque una respuesta sin opción la deja en blanco).
+ */
+export function cambios(
+  respuestas: ReadonlyMap<number, number | null>,
+  dudas: ReadonlyMap<number, boolean>,
+  actuales: Respuestas,
+): { orden: number; opcionId?: number; dudosa?: boolean }[] {
+  const ordenes = new Set([...respuestas.keys(), ...dudas.keys()])
+  return [...ordenes].map((orden) => {
+    const opcionId = respuestas.has(orden) ? respuestas.get(orden) : actuales[orden]
+    return { orden, opcionId: opcionId ?? undefined, dudosa: dudas.get(orden) }
+  })
 }
 
 /** Cuántas preguntas tienen respuesta. */

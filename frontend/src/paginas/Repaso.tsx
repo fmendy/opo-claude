@@ -189,12 +189,12 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
     mutate()
   }, [mutate])
 
-  async function corregir(opcionId: number | null): Promise<Correccion> {
+  async function corregir(opcionId: number | null, dudosa: boolean): Promise<Correccion> {
     const p = actual!.pregunta!
     const c = exigir(
       await api.POST('/api/v1/preguntas/{id}/corregir', {
         params: { path: { id: p.id! } },
-        body: { versionId: p.versionId!, opcionId: opcionId ?? undefined, origen: 'REPASO' },
+        body: { versionId: p.versionId!, opcionId: opcionId ?? undefined, origen: 'REPASO', dudosa },
       }),
     )
     vistas.current.push(p.id!)
@@ -246,6 +246,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
             aviso={pregunta.revisionVigencia ? t('practicar.avisoVigencia') : undefined}
             corregir={corregir}
             alSiguiente={siguiente}
+            permiteDudar
           />
           <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />
           <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />

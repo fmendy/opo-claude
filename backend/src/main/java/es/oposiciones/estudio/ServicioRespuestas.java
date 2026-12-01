@@ -45,7 +45,7 @@ public class ServicioRespuestas {
 				VALUES (?, ?, ?, ?, ?, UTC_TIMESTAMP(6), 0, UTC_TIMESTAMP(6))""")
 				.params(respuesta.getUsuarioId(), preguntaId, nueva.caja(), nueva.facilidad(), nueva.intervaloDias()).update();
 		RepasoPregunta r = repasos.bloquear(respuesta.getUsuarioId(), preguntaId).orElseThrow();
-		r.responder(respuesta.isAcierto(), respuesta.getFecha());
+		r.responder(respuesta.isAcierto(), Boolean.TRUE.equals(respuesta.getDudosa()), respuesta.getFecha());
 		return repasos.save(r);
 	}
 }

@@ -8,7 +8,9 @@ import java.math.RoundingMode;
  * intervalos base de 1, 3, 7, 14 y 30 días: un fallo devuelve la pregunta a la caja 1 y un
  * acierto la sube una caja. La facilidad (SM-2) estira o encoge el intervalo de cada
  * pregunta: sube 0,10 con cada acierto y baja 0,20 con cada fallo, entre 1,30 y 3,00. En la
- * caja 5, cada acierto multiplica el intervalo anterior por la facilidad, hasta un año.
+ * caja 5, cada acierto multiplica el intervalo anterior por la facilidad, hasta un año. Un
+ * acierto dudoso (el usuario marcó «Dudo») no sube de caja ni cambia la facilidad: vuelve a salir
+ * con el intervalo base de su caja, porque pudo ser suerte.
  */
 public final class Leitner {
 
@@ -65,6 +67,20 @@ public final class Leitner {
 			intervalo = escalar(INTERVALOS[caja - 1], f.divide(FACILIDAD_INICIAL, 4, RoundingMode.HALF_UP));
 		}
 		return new Estado(caja, f, intervalo, e.aciertosConsecutivos() + 1);
+	}
+
+	/**
+	 * @param e       estado actual
+	 * @param acierto si acertó (en blanco cuenta como fallo)
+	 * @param dudosa  si el usuario marcó que dudaba
+	 * @return estado tras responder; un acierto dudoso se queda en su caja
+	 */
+	public static Estado responder(Estado e, boolean acierto, boolean dudosa) {
+		if (!acierto || !dudosa) {
+			return responder(e, acierto);
+		}
+		int caja = Math.clamp(e.caja(), 1, INTERVALOS.length);
+		return new Estado(caja, e.facilidad(), INTERVALOS[caja - 1], e.aciertosConsecutivos());
 	}
 
 	private static int escalar(int dias, BigDecimal factor) {

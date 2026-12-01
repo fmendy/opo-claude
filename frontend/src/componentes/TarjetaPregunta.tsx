@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, ExternalLink, X } from 'lucide-react'
+import { AlertTriangle, Check, ExternalLink, HelpCircle, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -40,9 +40,11 @@ export interface PropsTarjetaPregunta {
   metadatos?: Metadatos
   /** Aviso sobre la pregunta (p. ej. pendiente de revisar por un cambio normativo). */
   aviso?: string
-  /** opcionId null = en blanco (o desarrollo). */
-  corregir: (opcionId: number | null) => Promise<Correccion>
+  /** opcionId null = en blanco (o desarrollo); dudosa = el usuario marcó «Dudo». */
+  corregir: (opcionId: number | null, dudosa: boolean) => Promise<Correccion>
   alSiguiente?: () => void
+  /** Muestra el botón «Dudo» (solo con sesión: la marca se guarda con la respuesta). */
+  permiteDudar?: boolean
 }
 
 const LETRAS = 'ABCDEF'
@@ -60,11 +62,13 @@ export function TarjetaPregunta({
   aviso,
   corregir,
   alSiguiente,
+  permiteDudar = false,
 }: PropsTarjetaPregunta) {
   const { t } = useTranslation()
   const id = useId()
   const reducido = useReducedMotion()
   const [elegida, setElegida] = useState<number | null>(null)
+  const [dudosa, setDudosa] = useState(false)
   const [correccion, setCorreccion] = useState<Correccion | null>(null)
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -79,14 +83,15 @@ export function TarjetaPregunta({
       setEnviando(true)
       setError(null)
       try {
-        setCorreccion(await corregir(desarrollo || enBlanco ? null : elegida))
+        const opcion = desarrollo || enBlanco ? null : elegida
+        setCorreccion(await corregir(opcion, permiteDudar && dudosa && opcion !== null))
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e))
       } finally {
         setEnviando(false)
       }
     },
-    [elegida, corregida, enviando, desarrollo, corregir],
+    [elegida, corregida, enviando, desarrollo, corregir, permiteDudar, dudosa],
   )
 
   useEffect(() => {
@@ -189,6 +194,9 @@ export function TarjetaPregunta({
                       ? t('pregunta.enBlanco')
                       : t('pregunta.incorrecta')}
               </p>
+              {acertada && permiteDudar && dudosa && (
+                <p className="text-sm text-texto-suave">{t('pregunta.aciertoDudoso')}</p>
+              )}
               {correccion.explicacion && (
                 <div className="rounded-2xl bg-superficie-2 p-4 text-sm leading-relaxed">
                   {!desarrollo && <p className="mb-1 font-semibold">{t('pregunta.explicacion')}</p>}
@@ -241,6 +249,17 @@ export function TarjetaPregunta({
                       ? t('pregunta.elige')
                       : t('pregunta.corregir')}
                 </Boton>
+                {!desarrollo && permiteDudar && (
+                  <Boton
+                    variante="secundario"
+                    onClick={() => setDudosa((d) => !d)}
+                    aria-pressed={dudosa}
+                    title={t('pregunta.dudoAyuda')}
+                    className={cn('w-full sm:w-auto', dudosa && 'border-acento bg-acento/15')}
+                  >
+                    <HelpCircle aria-hidden /> {t('pregunta.dudo')}
+                  </Boton>
+                )}
                 {!desarrollo && (
                   <Boton variante="fantasma" onClick={() => void enviar(true)} disabled={enviando} className="w-full sm:w-auto">
                     {t('pregunta.dejarEnBlanco')}

@@ -40,6 +40,9 @@ export function usePlanesEstudio() {
   })
 }
 
+/** Por debajo de estas preguntas, un tema se marca como «pocas preguntas» en el plan y en la ficha. */
+export const POCAS_PREGUNTAS = 10
+
 /** Enlace a la práctica de unos temas (los de una semana del plan o uno solo). */
 export function enlacePracticaTemas(oposicionId: number | undefined, temaIds: number[]): string {
   const p = new URLSearchParams()

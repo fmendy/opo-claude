@@ -35,13 +35,13 @@ DTO (`record`).
 
 | Módulo | Contenido |
 |---|---|
-| `comun` | Errores (RFC 9457), seguridad (JWT, límites), paginación, utilidades |
+| `comun` | Errores (RFC 9457), seguridad (JWT, límites), paginación, utilidades, ficheros de calendario (`Calendario`, iCalendar) |
 | `auditoria` | Historial de cambios (Envers) y su consulta |
 | `catalogo` | Tablas `cat_*` |
 | `usuario` | Usuarios, acceso (enlaces de un solo uso, Telegram), consentimiento, suspensión desde la administración |
-| `oposicion`, `contenido` | Oposiciones, convocatorias, temario, categorías, normas |
+| `oposicion`, `contenido` | Oposiciones, convocatorias (y el calendario de su plazo), temario, categorías, normas |
 | `pregunta` | Preguntas con versiones, visibilidad, duplicados, vigencia |
-| `estudio` | Práctica, repaso, estadísticas, progreso, dificultad |
+| `estudio` | Práctica, repaso, marca «Dudo» y su calibración, estadísticas, progreso, dificultad, «mis oposiciones» y plan de estudio (con su calendario) |
 | `examen` | Exámenes oficiales, plantillas, intentos, PDF |
 | `moderacion` | Reportes y solicitudes de retirada |
 | `importacion` | Importar y exportar (CSV, Excel, Aiken, GIFT) |
@@ -62,13 +62,20 @@ del que depende, el segundo publica un evento síncrono antes de borrar y el pri
 - **Visibilidad de preguntas:** todo lo que liste o sirva preguntas usa `VisibilidadPreguntas`
   (`.sueltas()` fuera de un examen). Nunca filtres solo por «pública».
 - **Respuestas:** se guardan siempre con `ServicioRespuestas.registrar` (también actualiza el
-  repaso).
+  repaso). Llevan la marca «Dudo» (`dudosa`) cuando el usuario la pone: un acierto dudoso no sube
+  de caja, y las respuestas anteriores a la marca tienen `dudosa` a NULL y no cuentan en la
+  calibración.
 - **Soluciones:** la respuesta correcta nunca llega al cliente antes de corregir.
 - **Recurso ajeno:** responde 404, no 403.
 - **Permisos de empresa:** se comprueban contra la pertenencia guardada, no contra el rol del
   token, que puede tener 15 minutos de antigüedad.
 - **Concurrencia:** las modificaciones envían la `version` leída y una versión obsoleta da 409.
-- **Fechas** en UTC (JVM, JDBC y MySQL); el frontend las muestra en la zona del usuario.
+- **Fechas** en UTC (JVM, JDBC y MySQL); el frontend las muestra en la zona del usuario. Los
+  calendarios (.ics) usan eventos de día completo, que no dependen de la zona, y UID estables para
+  que reimportarlos actualice los eventos.
+- **Cobertura de un tema:** cuenta las mismas preguntas que sirve la práctica
+  (`VisibilidadPreguntas.para(usuario).sueltas().soloTest(false)`), para que el número que ve el
+  usuario coincida con lo que puede practicar.
 
 ### Auditoría: cómo añadir una entidad
 
@@ -170,7 +177,13 @@ El análisis de lo que se ha probado está en el [informe de pruebas](informe-pr
 - **Vulnerabilidades** (`.github/workflows/dependencias.yml`, cada lunes y a mano): OWASP
   Dependency-Check en el backend (falla con CVSS 7 o más; usa el secreto `NVD_API_KEY`) y
   `npm audit` de las dependencias de producción del frontend.
-- **Versión:** la misma en `frontend/package.json` y en `backend/pom.xml`; sale en el pie.
+- **Versión:** la misma en `backend/pom.xml`, `frontend/package.json` y
+  `frontend/package-lock.json` (las dos entradas de la raíz); sale en el pie. **Cada commit sube la
+  versión menor** (`0.8.0` → `0.9.0`; el parche vuelve a 0) en esos tres ficheros y dentro del
+  propio commit, así cada commit se identifica por su versión. Los commits de fusión en `main`
+  («Fusiona …») no la vuelven a subir: llevan la del último commit de la rama, y es la que se
+  etiqueta (`git tag v0.9.0`) si se publica. La guía de usuario muestra la versión con la que se
+  generó; se regenera cuando cambia una pantalla, no en cada commit.
 - **Dependencias:** Dependabot propone actualizaciones. Revisa `npm audit` y los avisos de
   Maven antes de aceptarlas.
 
@@ -200,3 +213,7 @@ El análisis de lo que se ha probado está en el [informe de pruebas](informe-pr
 | Texto en elementos hermanos | El nombre accesible se junta sin espacio | `{' '}` entre ellos |
 | Variables de entorno frente a `application-*.yml` | El entorno gana (p. ej. `OPO_DATOSDEMO_HABILITADO`) | Fijarlas en el override de desarrollo si hace falta |
 | Muchos inicios de sesión seguidos | 429 (10 por minuto e IP) | Reutilizar sesiones en las pruebas |
+| Guardar solo la marca «Dudo» de una pregunta de un intento | `RespuestaPeticion` sin `opcionId` la deja en blanco | Enviar la opción que ya tiene junto con `dudosa` (`cambios` en `lib/examenes.ts`) |
+| `produces = "text/calendar"` en un `@GetMapping` | Un error 422 no se puede escribir como `application/problem+json` | No declarar `produces`; el tipo lo pone `Calendario.respuesta` |
+| Heredocs de Git Bash con comillas o «» | El intérprete no los cierra («unexpected EOF») | Escribir el script en un fichero y ejecutarlo |
+| Subir la versión | Si falta `package-lock.json`, `npm ci` de la CI avisa de que no coincide | Cambiar los tres ficheros a la vez (apartado 6) |
