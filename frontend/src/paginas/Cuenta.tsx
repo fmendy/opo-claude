@@ -9,6 +9,7 @@ import { Boton } from '@/componentes/ui/boton'
 import { Campo, Casilla, Entrada, ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCuenta } from '@/lib/cuenta'
+import { zonaUsuario } from '@/lib/repaso'
 import { ElegirMisOposiciones } from '@/componentes/MisOposiciones'
 
 const claseEnlace =
@@ -68,16 +69,24 @@ export function Cuenta() {
   )
 }
 
-/** Avisos programados por Telegram: plazos de las convocatorias de mis oposiciones y plan semanal. */
+/** Avisos programados por Telegram: plazos, plan semanal, pregunta del día (con su hora) y resumen semanal. */
 function AvisosTelegram() {
   const { t } = useTranslation()
   const cliente = useQueryClient()
   const prefs = useQuery({ queryKey: ['preferencias-avisos'], queryFn: async () => exigir(await api.GET('/api/v1/preferencias-avisos')) })
   const fijar = useMutation({
-    mutationFn: async (cambio: { plazos?: boolean; planSemanal?: boolean }) =>
+    mutationFn: async (cambio: CambioAvisos) =>
       exigir(
         await api.PUT('/api/v1/preferencias-avisos', {
-          body: { plazos: cambio.plazos ?? prefs.data?.plazos ?? false, planSemanal: cambio.planSemanal ?? prefs.data?.planSemanal ?? false },
+          body: {
+            plazos: cambio.plazos ?? prefs.data?.plazos ?? false,
+            planSemanal: cambio.planSemanal ?? prefs.data?.planSemanal ?? false,
+            preguntaDiaria: cambio.preguntaDiaria,
+            horaPregunta: cambio.horaPregunta,
+            resumenSemanal: cambio.resumenSemanal,
+            // La hora de la pregunta del día es la del navegador del usuario
+            zona: cambio.preguntaDiaria !== undefined || cambio.horaPregunta !== undefined ? zonaUsuario() : undefined,
+          },
         }),
       ),
     onSuccess: (p) => cliente.setQueryData(['preferencias-avisos'], p),
@@ -96,11 +105,49 @@ function AvisosTelegram() {
         disabled={fijar.isPending}
         onChange={(e) => fijar.mutate({ planSemanal: e.target.checked })}
       />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <Casilla
+          etiqueta={t('avisosTelegram.preguntaDiaria')}
+          checked={p.preguntaDiaria ?? false}
+          disabled={fijar.isPending}
+          onChange={(e) => fijar.mutate({ preguntaDiaria: e.target.checked })}
+        />
+        {p.preguntaDiaria && (
+          <label className="inline-flex items-center gap-2 text-sm">
+            {t('avisosTelegram.aLas')}
+            <input
+              type="time"
+              step={60}
+              defaultValue={p.horaPregunta ?? '09:00'}
+              disabled={fijar.isPending}
+              // Se guarda al salir del campo: al escribir, cada valor intermedio («07:03») ya es una hora válida
+              onBlur={(e) => {
+                if (/^\d{2}:\d{2}$/.test(e.target.value) && e.target.value !== p.horaPregunta) fijar.mutate({ horaPregunta: e.target.value })
+              }}
+              className="h-9 rounded-lg border border-borde bg-superficie px-2"
+            />
+          </label>
+        )}
+      </div>
+      <Casilla
+        etiqueta={t('avisosTelegram.resumenSemanal')}
+        checked={p.resumenSemanal ?? false}
+        disabled={fijar.isPending}
+        onChange={(e) => fijar.mutate({ resumenSemanal: e.target.checked })}
+      />
       {!p.telegram && <p className="text-sm font-semibold text-fallo">{t('avisosTelegram.sinTelegram')}</p>}
       {fijar.isSuccess && <p role="status" className="text-sm text-acierto">{t('avisosTelegram.guardado')}</p>}
       <ErrorOperacion error={fijar.error} />
     </Tarjeta>
   )
+}
+
+interface CambioAvisos {
+  plazos?: boolean
+  planSemanal?: boolean
+  preguntaDiaria?: boolean
+  horaPregunta?: string
+  resumenSemanal?: boolean
 }
 
 function MisDatos() {

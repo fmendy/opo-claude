@@ -36,6 +36,28 @@ describe('Cuenta y RGPD', () => {
     await vi.waitFor(() => expect(useSesion.getState().usuario).toBeNull())
   })
 
+  it('activa la pregunta del día con la zona del navegador y cambia su hora', async () => {
+    const prefs = { plazos: false, planSemanal: false, preguntaDiaria: false, horaPregunta: '09:00', zona: 'Europe/Madrid', resumenSemanal: false, telegram: true }
+    vi.spyOn(cliente.api, 'GET').mockImplementation(((ruta: string) =>
+      Promise.resolve(ruta === '/api/v1/preferencias-avisos' ? ok(prefs) : ok({ id: 7, nick: 'ana', roles: ['OPOSITOR'] }))) as never)
+    const fijar = vi
+      .spyOn(cliente.api, 'PUT')
+      .mockResolvedValueOnce(ok({ ...prefs, preguntaDiaria: true }))
+      .mockResolvedValueOnce(ok({ ...prefs, preguntaDiaria: true, horaPregunta: '07:30' }))
+    pintar(<Cuenta />)
+
+    await userEvent.click(await screen.findByRole('checkbox', { name: /una pregunta para responder en el bot/ }))
+    expect(fijar).toHaveBeenLastCalledWith('/api/v1/preferencias-avisos', {
+      body: expect.objectContaining({ preguntaDiaria: true, zona: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+    })
+    const hora = await screen.findByLabelText('a partir de las')
+    await userEvent.clear(hora)
+    await userEvent.type(hora, '07:30')
+    await userEvent.tab()
+    expect(fijar).toHaveBeenLastCalledWith('/api/v1/preferencias-avisos', { body: expect.objectContaining({ horaPregunta: '07:30' }) })
+    expect(screen.getByRole('checkbox', { name: /resumen de tu semana/ })).not.toBeChecked()
+  })
+
   it('pide aceptar la política vigente', async () => {
     const post = vi.spyOn(cliente.api, 'POST').mockResolvedValue(ok(undefined, 204))
     pintar(<Consentimiento version="2026-11-13" />)

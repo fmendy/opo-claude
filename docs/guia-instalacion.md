@@ -179,7 +179,7 @@ openssl rand -hex 32         # OPO_TELEGRAM_SECRETO_WEBHOOK
 | `OPO_TELEGRAM_SECRETO_WEBHOOK` | Sí | Hexadecimal aleatorio |
 | `OPO_DATOS_DEMO` | No | `true` carga el contenido inicial: seis oposiciones con temario y convocatorias (las del INAP con las de 2025 y 2026, de ingreso libre y promoción interna), preguntas verificadas contra el BOE, los ejercicios oficiales de 2026 y plantillas de simulacro (cifras en el informe de pruebas). Solo crea lo que falte; no crea usuarios de prueba |
 | `OPO_VERSION_POLITICA` | No | Fecha de la versión vigente de la política; subirla obliga a aceptarla de nuevo |
-| `OPO_AVISOS_CRON_PLAZOS`, `OPO_AVISOS_CRON_PLAN` | No | Hora de los avisos programados por Telegram (por defecto, 9:00 cada día y lunes a las 8:00; `-` los desactiva) |
+| `OPO_AVISOS_CRON_PLAZOS`, `OPO_AVISOS_CRON_PLAN`, `OPO_AVISOS_CRON_DIARIA`, `OPO_AVISOS_CRON_RESUMEN` | No | Cuándo se ejecutan los avisos programados por Telegram (por defecto, plazos a las 9:00 cada día, plan los lunes a las 8:00, pregunta del día cada 15 minutos y resumen los domingos a las 20:00; `-` los desactiva) |
 | `OPO_RETENCION_*_DIAS`, `OPO_LIMITES_*` | No | Plazos de conservación y límites de peticiones (manual de operación) |
 
 ### 4.3 Proxy HTTPS
