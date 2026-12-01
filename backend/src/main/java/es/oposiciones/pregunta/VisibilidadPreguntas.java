@@ -138,6 +138,52 @@ public final class VisibilidadPreguntas {
 	}
 
 	/**
+	 * Solo las que el usuario no ha respondido nunca (en ninguna de sus versiones). Lee
+	 * {@code respuesta_usuario} por SQL, sin depender del módulo de estudio.
+	 *
+	 * @param usuarioId usuario ({@code null} = sin filtro)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas noRespondidasPor(Long usuarioId) {
+		if (usuarioId != null) {
+			condiciones.add("NOT EXISTS (SELECT 1 FROM respuesta_usuario rn JOIN pregunta_version vn"
+					+ " ON vn.id = rn.pregunta_version_id WHERE vn.pregunta_id = p.id AND rn.usuario_id = :usuarioNuevas)");
+			parametros.put("usuarioNuevas", usuarioId);
+		}
+		return this;
+	}
+
+	/**
+	 * Preguntas cuya versión actual cita una norma y, si se indica, un artículo dentro de un rango
+	 * (el número es el primero que aparece en el artículo citado: «art. 34.2» es el 34).
+	 *
+	 * @param normaId norma ({@code null} = sin filtro)
+	 * @param desde   primer artículo, incluido (opcional)
+	 * @param hasta   último artículo, incluido (opcional)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas conFundamento(Long normaId, Integer desde, Integer hasta) {
+		if (normaId != null) {
+			StringBuilder c = new StringBuilder("EXISTS (SELECT 1 FROM pregunta_fundamento pf WHERE pf.pregunta_version_id"
+					+ " = p.version_actual_id AND pf.norma_id = :norma");
+			parametros.put("norma", normaId);
+			if (desde != null) {
+				c.append(" AND ").append(NUMERO_ARTICULO).append(" >= :articuloDesde");
+				parametros.put("articuloDesde", desde);
+			}
+			if (hasta != null) {
+				c.append(" AND ").append(NUMERO_ARTICULO).append(" <= :articuloHasta");
+				parametros.put("articuloHasta", hasta);
+			}
+			condiciones.add(c.append(')').toString());
+		}
+		return this;
+	}
+
+	/** Número del artículo citado (el primero que aparece) en {@code pregunta_fundamento pf}. */
+	public static final String NUMERO_ARTICULO = "CAST(REGEXP_SUBSTR(pf.articulo, '[0-9]+') AS UNSIGNED)";
+
+	/**
 	 * @return condición SQL sobre el alias {@code p}
 	 */
 	public String where() {

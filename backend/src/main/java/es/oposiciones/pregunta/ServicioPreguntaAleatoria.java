@@ -20,6 +20,7 @@ import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
+import es.oposiciones.pregunta.PracticaDtos.Cobertura;
 import es.oposiciones.pregunta.PracticaDtos.OpcionPractica;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaEncontrada;
@@ -220,12 +221,8 @@ public class ServicioPreguntaAleatoria {
 	}
 
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull())
-				.sueltas()
-				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
-				.enCategorias(peticion.grupoId() == null ? peticion.categoriaIds() : favoritas(peticion.grupoId()))
-				.enTemas(peticion.temaIds())
-				.deOposicion(peticion.oposicionId())
+		VisibilidadPreguntas filtro = alcance(peticion)
+				.noRespondidasPor(Boolean.TRUE.equals(peticion.soloNuevas()) ? UsuarioActual.idOrNull() : null)
 				.excluyendo(excluir);
 		Map<String, Object> parametros = filtro.parametros();
 		long total = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + filtro.where()).params(parametros)
@@ -237,6 +234,35 @@ public class ServicioPreguntaAleatoria {
 		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where()
 				+ " ORDER BY p.id LIMIT 1 OFFSET " + desplazamiento)
 				.params(parametros).query(Long.class).optional();
+	}
+
+	/**
+	 * Preguntas que pueden salir con unos filtros (sin «solo nuevas» ni exclusiones) y cuántas ha
+	 * respondido ya el usuario actual.
+	 *
+	 * @param peticion filtros del sorteo
+	 * @return total y vistas
+	 */
+	@Transactional(readOnly = true)
+	public Cobertura cobertura(PeticionAleatoria peticion) {
+		VisibilidadPreguntas todas = alcance(peticion);
+		long total = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + todas.where()).params(todas.parametros())
+				.query(Long.class).single();
+		VisibilidadPreguntas nuevas = alcance(peticion).noRespondidasPor(UsuarioActual.id());
+		long sinVer = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + nuevas.where()).params(nuevas.parametros())
+				.query(Long.class).single();
+		return new Cobertura(total, total - sinVer);
+	}
+
+	/** Filtros comunes al sorteo y a la cobertura. */
+	private VisibilidadPreguntas alcance(PeticionAleatoria peticion) {
+		return VisibilidadPreguntas.para(UsuarioActual.idOrNull())
+				.sueltas()
+				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
+				.enCategorias(peticion.grupoId() == null ? peticion.categoriaIds() : favoritas(peticion.grupoId()))
+				.enTemas(peticion.temaIds())
+				.deOposicion(peticion.oposicionId())
+				.conFundamento(peticion.normaId(), peticion.articuloDesde(), peticion.articuloHasta());
 	}
 
 	/** Categorías favoritas de un grupo del usuario, leídas en este momento (plan §2). */

@@ -165,6 +165,10 @@ const GUIA: Seccion[] = [
           },
           {
             texto:
+              'Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**.',
+          },
+          {
+            texto:
               'Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la práctica, en el repaso y en los exámenes). Un acierto dudoso no sube de caja: vuelve a salir pronto. En **Estadísticas → Cuando dudas** ves cuánto aciertas cuando dudas y, con la puntuación del último ejercicio oficial de tu oposición, si te compensa contestar esas preguntas o dejarlas en blanco.',
           },
           { captura: '12-repaso', pie: 'Repaso de hoy.' },

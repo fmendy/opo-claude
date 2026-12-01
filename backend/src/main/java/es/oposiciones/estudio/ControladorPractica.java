@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.oposiciones.estudio.ServicioPractica.Correccion;
+import es.oposiciones.pregunta.PracticaDtos.Cobertura;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
 import io.swagger.v3.oas.annotations.Operation;
@@ -53,6 +54,16 @@ public class ControladorPractica {
 	@Operation(operationId = "preguntaAleatoria", summary = "Sortea una pregunta visible dentro del alcance indicado")
 	public PreguntaPractica aleatoria(@Valid @RequestBody PeticionAleatoria peticion) {
 		return servicio.aleatoria(peticion);
+	}
+
+	/**
+	 * @param peticion filtros de la práctica
+	 * @return cuántas preguntas hay con esos filtros y cuántas ha respondido ya el usuario
+	 */
+	@PostMapping("/cobertura")
+	@Operation(operationId = "coberturaPractica", summary = "Preguntas disponibles con unos filtros y cuántas ha visto el usuario")
+	public Cobertura cobertura(@Valid @RequestBody PeticionAleatoria peticion) {
+		return servicio.cobertura(peticion);
 	}
 
 	/**

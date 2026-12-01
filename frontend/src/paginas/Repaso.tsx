@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, BookmarkCheck, CalendarCheck, Hourglass, PartyPopper, RotateCcw, XCircle } from 'lucide-react'
+import { ArrowLeft, BookmarkCheck, CalendarCheck, Gauge, Hourglass, PartyPopper, RotateCcw, XCircle } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -9,7 +9,7 @@ import { AccionesPersonales } from '@/componentes/AccionesPersonales'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
-import { ErrorOperacion, Selector } from '@/componentes/ui/formulario'
+import { Campo, Casilla, Entrada, ErrorOperacion, Selector } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { aCorreccion, INTERVALOS_CAJA, zonaUsuario } from '@/lib/repaso'
 
@@ -81,6 +81,14 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
             <CalendarCheck aria-hidden className="size-5 text-marca" /> {t('repaso.hoyToca')}
           </p>
           <p className="font-titulo text-5xl font-extrabold">{r.pendientesHoy}</p>
+          {r.limiteDiario ? (
+            <p className="text-xs text-texto-suave">
+              {t('repaso.limiteHoy', { hechas: r.hechasHoy ?? 0, limite: r.limiteDiario })}
+              {r.diasParaPonerseAlDia ? ` ${t('repaso.alDiaEn', { count: r.diasParaPonerseAlDia })}` : ''}
+            </p>
+          ) : (
+            (r.hechasHoy ?? 0) > 0 && <p className="text-xs text-texto-suave">{t('repaso.hechasHoy', { count: r.hechasHoy })}</p>
+          )}
           <Boton onClick={() => empezar('HOY')} disabled={(r.pendientesHoy ?? 0) === 0} className="mt-auto">
             {(r.pendientesHoy ?? 0) > 0 ? t('repaso.empezar') : t('repaso.alDia')}
           </Boton>
@@ -157,7 +165,61 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
           ))}
         </ul>
       </Tarjeta>
+
+      <AjustesRepaso />
     </div>
+  )
+}
+
+/** Tope diario del repaso y si solo entran los fallos: para quien responde cientos de preguntas al día. */
+function AjustesRepaso() {
+  const cliente = useQueryClient()
+  const prefs = useQuery({ queryKey: ['repaso', 'preferencias'], queryFn: async () => exigir(await api.GET('/api/v1/repaso/preferencias')) })
+  if (!prefs.data) return null
+  return (
+    <FormularioAjustes
+      key={`${prefs.data.limiteDiario}-${prefs.data.soloFallos}`}
+      inicial={prefs.data}
+      alGuardar={() => void cliente.invalidateQueries({ queryKey: ['repaso'] })}
+    />
+  )
+}
+
+function FormularioAjustes({ inicial, alGuardar }: { inicial: { limiteDiario?: number; soloFallos?: boolean }; alGuardar: () => void }) {
+  const { t } = useTranslation()
+  const [limite, setLimite] = useState(inicial.limiteDiario ? String(inicial.limiteDiario) : '')
+  const [soloFallos, setSoloFallos] = useState(inicial.soloFallos ?? false)
+  const guardar = useMutation({
+    mutationFn: async () =>
+      exigir(await api.PUT('/api/v1/repaso/preferencias', { body: { limiteDiario: limite ? Number(limite) : undefined, soloFallos } })),
+    onSuccess: alGuardar,
+  })
+  return (
+    <Tarjeta className="space-y-3">
+      <h2 className="flex items-center gap-2 font-bold">
+        <Gauge aria-hidden className="size-5 text-marca" /> {t('repaso.ajustes.titulo')}
+      </h2>
+      <form
+        className="space-y-3"
+        onSubmit={(e) => {
+          e.preventDefault()
+          guardar.mutate()
+        }}
+      >
+        <Campo etiqueta={t('repaso.ajustes.limite')} ayuda={t('repaso.ajustes.limiteAyuda')}>
+          <Entrada type="number" min={1} max={1000} value={limite} onChange={(e) => setLimite(e.target.value)} className="max-w-32" />
+        </Campo>
+        <Casilla etiqueta={t('repaso.ajustes.soloFallos')} checked={soloFallos} onChange={(e) => setSoloFallos(e.target.checked)} />
+        <p className="text-xs text-texto-suave">{t('repaso.ajustes.soloFallosAyuda')}</p>
+        <ErrorOperacion error={guardar.error} />
+        <div className="flex items-center gap-3">
+          <Boton type="submit" tamano="sm" disabled={guardar.isPending}>
+            {t('repaso.ajustes.guardar')}
+          </Boton>
+          {guardar.isSuccess && <span role="status" className="text-sm text-acierto">{t('avisosTelegram.guardado')}</span>}
+        </div>
+      </form>
+    </Tarjeta>
   )
 }
 
@@ -169,12 +231,14 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
   const [ronda, setRonda] = useState(0)
   const [hechas, setHechas] = useState(0)
   const [aciertos, setAciertos] = useState(0)
+  // Al llegar al tope diario, el usuario puede seguir igualmente
+  const ignorarLimite = useRef(false)
 
   const pedir = useMutation({
     mutationFn: async () =>
       exigir(
         await api.POST('/api/v1/repaso/siguiente', {
-          body: { modo, oposicionId: oposicionId ?? undefined, excluirIds: vistas.current.slice(-200), zona: zonaUsuario() },
+          body: { modo, oposicionId: oposicionId ?? undefined, excluirIds: vistas.current.slice(-200), zona: zonaUsuario(), ignorarLimite: ignorarLimite.current },
         }),
       ),
     onSuccess: (p) => {
@@ -206,6 +270,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
   }
 
   const terminado = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'sin-preguntas'
+  const enElTope = pedir.error instanceof ErrorApi && pedir.error.problema.codigo === 'limite-diario'
   const pregunta = actual?.pregunta
 
   return (
@@ -224,6 +289,24 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
           <p className="text-lg font-bold">{t(`repaso.terminado_${modo}`)}</p>
           {hechas > 0 && <p className="text-texto-suave">{t('repaso.resumenSesion', { hechas, aciertos })}</p>}
           <Boton onClick={salir}>{t('repaso.volver')}</Boton>
+        </Tarjeta>
+      ) : enElTope ? (
+        <Tarjeta className="space-y-3 text-center">
+          <PartyPopper aria-hidden className="mx-auto size-10 text-acento" />
+          <p className="text-lg font-bold">{t('repaso.topeAlcanzado')}</p>
+          <p className="text-texto-suave">{pedir.error?.message}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Boton onClick={salir}>{t('repaso.volver')}</Boton>
+            <Boton
+              variante="secundario"
+              onClick={() => {
+                ignorarLimite.current = true
+                mutate()
+              }}
+            >
+              {t('repaso.seguirIgualmente')}
+            </Boton>
+          </div>
         </Tarjeta>
       ) : pedir.isError ? (
         <ErrorOperacion error={pedir.error} />

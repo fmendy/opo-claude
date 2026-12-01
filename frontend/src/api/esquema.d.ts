@@ -4,6 +4,24 @@
  */
 
 export interface paths {
+    "/api/v1/repaso/preferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tope diario del repaso y qué entra en él */
+        get: operations["preferenciasRepaso"];
+        /** Cambia el tope diario del repaso y qué entra en él */
+        put: operations["fijarPreferenciasRepaso"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/progreso/preferencias": {
         parameters: {
             query?: never;
@@ -659,6 +677,23 @@ export interface paths {
         put?: never;
         /** Preguntas idénticas o parecidas que ya existen */
         post: operations["preguntasSimilares"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/cobertura": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preguntas disponibles con unos filtros y cuántas ha visto el usuario */
+        post: operations["coberturaPractica"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2810,6 +2845,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        PeticionPreferenciasRepaso: {
+            /** Format: int32 */
+            limiteDiario?: number;
+            soloFallos: boolean;
+        };
+        PreferenciasRepaso: {
+            /** Format: int32 */
+            limiteDiario?: number;
+            soloFallos?: boolean;
+        };
         PeticionPreferencias: {
             activa: boolean;
             /** Format: int32 */
@@ -3546,6 +3591,7 @@ export interface components {
             oposicionId?: number;
             excluirIds?: number[];
             zona?: string;
+            ignorarLimite?: boolean;
         };
         AparicionExamen: {
             /** Format: int64 */
@@ -3655,6 +3701,19 @@ export interface components {
             excluirIds?: number[];
             /** Format: int64 */
             grupoId?: number;
+            soloNuevas?: boolean;
+            /** Format: int64 */
+            normaId?: number;
+            /** Format: int32 */
+            articuloDesde?: number;
+            /** Format: int32 */
+            articuloHasta?: number;
+        };
+        Cobertura: {
+            /** Format: int64 */
+            total?: number;
+            /** Format: int64 */
+            vistas?: number;
         };
         CorreccionPlantilla: {
             respuestas: components["schemas"]["RespuestaLibre"][];
@@ -4143,6 +4202,12 @@ export interface components {
             lentas?: number;
             /** Format: int64 */
             tiempoMedioMs?: number;
+            /** Format: int32 */
+            limiteDiario?: number;
+            /** Format: int64 */
+            hechasHoy?: number;
+            /** Format: int32 */
+            diasParaPonerseAlDia?: number;
         };
         Dia: {
             /** Format: date */
@@ -4761,6 +4826,50 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    preferenciasRepaso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreferenciasRepaso"];
+                };
+            };
+        };
+    };
+    fijarPreferenciasRepaso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionPreferenciasRepaso"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreferenciasRepaso"];
+                };
+            };
+        };
+    };
     preferenciasProgreso: {
         parameters: {
             query?: never;
@@ -6399,6 +6508,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Similar"][];
+                };
+            };
+        };
+    };
+    coberturaPractica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAleatoria"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Cobertura"];
                 };
             };
         };

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +16,7 @@ import es.oposiciones.estudio.RespuestaUsuario.CanalRespuesta;
 import es.oposiciones.estudio.RespuestaUsuario.OrigenRespuesta;
 import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
 import es.oposiciones.pregunta.OpcionRespuesta;
+import es.oposiciones.pregunta.PracticaDtos.Cobertura;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
 import es.oposiciones.pregunta.PreguntaDtos.FundamentoDto;
@@ -52,6 +54,15 @@ public class ServicioPractica {
 	}
 
 	/**
+	 * @param peticion filtros de la práctica
+	 * @return preguntas disponibles y cuántas ha respondido ya el usuario
+	 */
+	@PreAuthorize("isAuthenticated()")
+	public Cobertura cobertura(PeticionAleatoria peticion) {
+		return aleatorias.cobertura(peticion);
+	}
+
+	/**
 	 * Resultado de corregir una pregunta. En las de desarrollo no hay corrección: solo se
 	 * devuelve la explicación para que el usuario se compare.
 	 *
@@ -73,6 +84,9 @@ public class ServicioPractica {
 	 */
 	@Transactional(readOnly = true)
 	public PreguntaPractica aleatoria(PeticionAleatoria peticion) {
+		if (Boolean.TRUE.equals(peticion.soloNuevas()) && UsuarioActual.idOrNull() == null) {
+			throw ErrorNegocio.reglaIncumplida("solo-con-sesion", "Para ver solo preguntas nuevas tienes que entrar.");
+		}
 		Set<Long> evitar = new HashSet<>();
 		if (peticion.excluirIds() != null) {
 			evitar.addAll(peticion.excluirIds());
