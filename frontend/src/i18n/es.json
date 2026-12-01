@@ -1375,6 +1375,7 @@
     "plazos": "Cuando se abre el plazo de solicitud, tres días antes de que cierre y el último día",
     "planSemanal": "Cada lunes, los temas de la semana de tu plan de estudio",
     "sinTelegram": "No tienes Telegram vinculado: para recibirlos, entra con Telegram.",
+    "practicar": "También puedes practicar desde el bot: escribe /repaso, /practicar o /hoy. Lo que respondas allí cuenta igual que en la web.",
     "guardado": "Guardado."
   },
   "plan": {

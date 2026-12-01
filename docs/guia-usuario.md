@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.8.0 · 1 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.10.0 · 1 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -111,6 +111,8 @@ Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la pr
 En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuántas preguntas tiene cada uno y cuántas has visto, y un botón para practicarlos juntos; márcalos cuando los estudies. Los temas que aún no tienen preguntas en la aplicación aparecen marcados: estúdialos con el temario oficial y la normativa. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana. Con **Añadir al calendario** descargas un fichero .ics con las semanas, el examen y el plazo de solicitud para Google Calendar, Outlook o el móvil (si cambias la fecha, vuelve a importarlo y se actualiza); desde la ficha de cada convocatoria puedes añadir solo su plazo.
 
 En **Mi cuenta → Avisos por Telegram** puedes pedir que te avisemos cuando se abra el plazo de solicitud de tus oposiciones (y tres días antes de que cierre y el último día) y que cada lunes te recordemos los temas de la semana de tu plan. Por defecto no se envía ninguno; necesitas tener Telegram vinculado.
+
+También puedes **practicar desde el bot de Telegram** con el que entras: `/repaso` te envía las preguntas que te tocan hoy, `/practicar` preguntas al azar de tus oposiciones y `/hoy` tu repaso pendiente, tu racha y los temas de la semana. Respondes con los botones (también **Dudo** y **En blanco**) y ves la explicación y el fundamento al momento. Lo que respondes allí cuenta igual que en la web. Solo funciona si ya tienes cuenta (la creas entrando en la web con Telegram) y has aceptado la política de privacidad. Las preguntas con tablas o imágenes solo salen en la web.
 
 ### Exámenes con cuenta
 

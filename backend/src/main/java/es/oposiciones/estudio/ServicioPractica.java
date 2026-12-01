@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
+import es.oposiciones.estudio.RespuestaUsuario.CanalRespuesta;
 import es.oposiciones.estudio.RespuestaUsuario.OrigenRespuesta;
 import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
 import es.oposiciones.pregunta.OpcionRespuesta;
@@ -112,6 +113,24 @@ public class ServicioPractica {
 	@Transactional
 	public Correccion corregir(long preguntaId, long versionId, Long opcionId, Integer tiempoMs, String origen,
 			boolean dudosa) {
+		return corregir(preguntaId, versionId, opcionId, tiempoMs, origen, dudosa, CanalRespuesta.WEB);
+	}
+
+	/**
+	 * Corrige por el id de la opción elegida, nunca por su posición en pantalla.
+	 *
+	 * @param preguntaId pregunta
+	 * @param versionId  versión que se mostró
+	 * @param opcionId   opción elegida ({@code null} = en blanco)
+	 * @param tiempoMs   tiempo empleado (opcional)
+	 * @param origen     ALEATORIA (por defecto) o REPASO
+	 * @param dudosa     si el usuario marcó «Dudo» (solo cuenta si eligió una opción)
+	 * @param canal      por dónde llegó la respuesta
+	 * @return corrección
+	 */
+	@Transactional
+	public Correccion corregir(long preguntaId, long versionId, Long opcionId, Integer tiempoMs, String origen,
+			boolean dudosa, CanalRespuesta canal) {
 		OrigenRespuesta tipo = origen == null || origen.isBlank() || "ALEATORIA".equalsIgnoreCase(origen.strip())
 				? OrigenRespuesta.ALEATORIA
 				: "REPASO".equalsIgnoreCase(origen.strip()) ? OrigenRespuesta.REPASO : null;
@@ -134,7 +153,7 @@ public class ServicioPractica {
 		if (usuario != null) {
 			repaso = registro.registrar(new RespuestaUsuario(usuario, v.getId(), opcionId, acierto,
 					dudosa && opcionId != null, tipo, tiempoMs,
-					reloj.instant()), preguntaId);
+					reloj.instant()).porCanal(canal), preguntaId);
 		}
 		return new Correccion(acierto, correcta.getId(), opcionId, v.getExplicacion(), fundamentos, usuario != null,
 				RepasoDtos.EstadoRepaso.de(repaso));

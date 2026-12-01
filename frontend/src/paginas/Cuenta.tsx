@@ -88,6 +88,7 @@ function AvisosTelegram() {
     <Tarjeta className="space-y-3">
       <h2 className="text-lg font-bold">{t('avisosTelegram.titulo')}</h2>
       <p className="text-sm text-texto-suave">{t('avisosTelegram.explicacion')}</p>
+      <p className="text-sm">{t('avisosTelegram.practicar')}</p>
       <Casilla etiqueta={t('avisosTelegram.plazos')} checked={p.plazos ?? false} disabled={fijar.isPending} onChange={(e) => fijar.mutate({ plazos: e.target.checked })} />
       <Casilla
         etiqueta={t('avisosTelegram.planSemanal')}

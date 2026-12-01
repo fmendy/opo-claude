@@ -36,14 +36,17 @@ public class ServicioBot {
 
 	private final ServicioAccesoTelegram acceso;
 	private final ClienteTelegram cliente;
+	private final ServicioPracticaBot practica;
 
 	/**
-	 * @param acceso  casos de uso del acceso por Telegram
-	 * @param cliente Bot API
+	 * @param acceso   casos de uso del acceso por Telegram
+	 * @param cliente  Bot API
+	 * @param practica practicar desde el bot
 	 */
-	public ServicioBot(ServicioAccesoTelegram acceso, ClienteTelegram cliente) {
+	public ServicioBot(ServicioAccesoTelegram acceso, ClienteTelegram cliente, ServicioPracticaBot practica) {
 		this.acceso = acceso;
 		this.cliente = cliente;
+		this.practica = practica;
 	}
 
 	/**
@@ -76,9 +79,10 @@ public class ServicioBot {
 			cliente.enviar(chat, nick.map(n -> "Hola <b>" + html(n) + "</b>. ").orElse("¡Hola! ")
 					+ "Para entrar en la web pulsa <b>Entrar con Telegram</b> en ella y abre el enlace que te dé.\n\n"
 					+ "Así no hace falta contraseña: tu cuenta es este chat.", List.of());
+		} else if (practica.esComando(texto)) {
+			practica.comando(chat, texto);
 		} else {
-			cliente.enviar(chat, "Por ahora solo sirvo para entrar en la web: pulsa <b>Entrar con Telegram</b> en ella. "
-					+ "Pronto podrás practicar desde aquí.", List.of());
+			practica.ayuda(chat);
 		}
 	}
 
@@ -113,6 +117,10 @@ public class ServicioBot {
 
 	private void pulsacion(Llamada l) {
 		String datos = l.datos() == null ? "" : l.datos();
+		if (practica.esPulsacion(datos) && l.de() != null) {
+			practica.pulsacion(l);
+			return;
+		}
 		if (!datos.startsWith(PREFIJO_CONFIRMAR) || l.de() == null) {
 			cliente.responderLlamada(l.id(), null);
 			return;

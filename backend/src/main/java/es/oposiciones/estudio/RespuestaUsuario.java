@@ -55,6 +55,34 @@ public class RespuestaUsuario {
 		}
 	}
 
+	/** {@code cat_canal_respuesta}: por dónde llegó la respuesta. */
+	public enum CanalRespuesta implements ValorFijo {
+		/** La web. */
+		WEB(1),
+		/** El bot de Telegram. */
+		TELEGRAM(2);
+
+		private final long id;
+
+		CanalRespuesta(long id) {
+			this.id = id;
+		}
+
+		@Override
+		public long id() {
+			return id;
+		}
+	}
+
+	/** Conversor de {@link CanalRespuesta}. */
+	@Converter(autoApply = true)
+	public static class ConversorCanal extends ValorFijo.Conversor<CanalRespuesta> {
+		/** Constructor. */
+		public ConversorCanal() {
+			super(CanalRespuesta.class);
+		}
+	}
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -77,6 +105,9 @@ public class RespuestaUsuario {
 
 	@Column(name = "origen_id", nullable = false, updatable = false)
 	private OrigenRespuesta origen;
+
+	@Column(name = "canal_id", nullable = false, updatable = false)
+	private CanalRespuesta canal = CanalRespuesta.WEB;
 
 	@Column(name = "intento_id", updatable = false)
 	private Long intentoId;
@@ -141,5 +172,14 @@ public class RespuestaUsuario {
 				OrigenRespuesta.EXAMEN, null, fecha);
 		r.intentoId = intentoId;
 		return r;
+	}
+
+	/**
+	 * @param canal por dónde llegó (por defecto, la web)
+	 * @return la propia respuesta
+	 */
+	public RespuestaUsuario porCanal(CanalRespuesta canal) {
+		this.canal = canal;
+		return this;
 	}
 }

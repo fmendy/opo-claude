@@ -99,6 +99,15 @@ public final class TiposTelegram {
 	}
 
 	/**
+	 * Comando del menú del bot.
+	 *
+	 * @param comando     nombre sin la barra (p. ej. {@code repaso})
+	 * @param descripcion texto que muestra Telegram
+	 */
+	public record Comando(@JsonProperty("command") String comando, @JsonProperty("description") String descripcion) {
+	}
+
+	/**
 	 * Respuesta de la Bot API.
 	 *
 	 * @param ok          si fue bien
