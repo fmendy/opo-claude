@@ -20,13 +20,13 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.m2/repository/org/owasp/dependency-check-data
           key: nvd-${{ github.run_id }}
@@ -37,7 +37,7 @@ jobs:
           -DfailBuildOnCVSS=7 -DskipTestScope=true -Dformats=HTML,JSON
           -DossindexAnalyzerEnabled=false -DassemblyAnalyzerEnabled=false
           -DnvdApiKey=${{ secrets.NVD_API_KEY }}
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: informe-dependencias-java
@@ -50,9 +50,9 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: '26'
       # Las herramientas de compilación (p. ej. workbox-build) no llegan a lo que se despliega
       - run: npm audit --omit=dev --audit-level=high
