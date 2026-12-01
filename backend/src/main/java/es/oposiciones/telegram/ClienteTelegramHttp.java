@@ -15,6 +15,8 @@ import org.springframework.web.client.RestClientException;
 
 import es.oposiciones.telegram.TiposTelegram.Actualizacion;
 import es.oposiciones.telegram.TiposTelegram.Boton;
+import es.oposiciones.telegram.TiposTelegram.Comando;
+import es.oposiciones.telegram.TiposTelegram.Mensaje;
 import es.oposiciones.telegram.TiposTelegram.Respuesta;
 
 /**
@@ -25,6 +27,9 @@ import es.oposiciones.telegram.TiposTelegram.Respuesta;
 public class ClienteTelegramHttp implements ClienteTelegram {
 
 	private static final ParameterizedTypeReference<Respuesta<List<Actualizacion>>> ACTUALIZACIONES =
+			new ParameterizedTypeReference<>() {
+			};
+	private static final ParameterizedTypeReference<Respuesta<Mensaje>> MENSAJE =
 			new ParameterizedTypeReference<>() {
 			};
 	private static final ParameterizedTypeReference<Respuesta<Object>> CUALQUIERA =
@@ -48,7 +53,7 @@ public class ClienteTelegramHttp implements ClienteTelegram {
 	}
 
 	@Override
-	public void enviar(long chatId, String texto, List<List<Boton>> botones) {
+	public long enviar(long chatId, String texto, List<List<Boton>> botones) {
 		Map<String, Object> cuerpo = new HashMap<>();
 		cuerpo.put("chat_id", chatId);
 		cuerpo.put("text", texto);
@@ -57,7 +62,31 @@ public class ClienteTelegramHttp implements ClienteTelegram {
 		if (!botones.isEmpty()) {
 			cuerpo.put("reply_markup", TiposTelegram.teclado(botones));
 		}
-		llamar("sendMessage", cuerpo, CUALQUIERA);
+		Mensaje m = llamar("sendMessage", cuerpo, MENSAJE);
+		return m == null ? 0 : m.id();
+	}
+
+	@Override
+	public void editar(long chatId, long mensajeId, String texto, List<List<Boton>> botones) {
+		Map<String, Object> cuerpo = new HashMap<>();
+		cuerpo.put("chat_id", chatId);
+		cuerpo.put("message_id", mensajeId);
+		cuerpo.put("text", texto);
+		cuerpo.put("parse_mode", "HTML");
+		cuerpo.put("link_preview_options", Map.of("is_disabled", true));
+		cuerpo.put("reply_markup", TiposTelegram.teclado(botones));
+		llamar("editMessageText", cuerpo, CUALQUIERA);
+	}
+
+	@Override
+	public void editarBotones(long chatId, long mensajeId, List<List<Boton>> botones) {
+		llamar("editMessageReplyMarkup",
+				Map.of("chat_id", chatId, "message_id", mensajeId, "reply_markup", TiposTelegram.teclado(botones)), CUALQUIERA);
+	}
+
+	@Override
+	public void fijarComandos(List<Comando> comandos) {
+		llamar("setMyCommands", Map.of("commands", comandos), CUALQUIERA);
 	}
 
 	@Override

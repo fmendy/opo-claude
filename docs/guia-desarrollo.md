@@ -48,7 +48,7 @@ DTO (`record`).
 | `empresa` | Empresas, grupos, invitaciones, estadísticas de grupo |
 | `privacidad` | Exportar datos, baja de cuenta, plazos de conservación |
 | `portal` | Catálogo público de oposiciones, enlaces de interés, contacto |
-| `telegram` | Bot y avisos |
+| `telegram` | Bot (acceso, práctica con `/repaso`, `/practicar` y `/hoy`) y avisos |
 | `paquete` | Paquetes de contenido: formato, carga, vista previa e importación y exportación desde la administración |
 | `desarrollo` | Datos y usuarios de demostración (solo perfil `dev`) |
 
@@ -73,6 +73,9 @@ del que depende, el segundo publica un evento síncrono antes de borrar y el pri
 - **Fechas** en UTC (JVM, JDBC y MySQL); el frontend las muestra en la zona del usuario. Los
   calendarios (.ics) usan eventos de día completo, que no dependen de la zona, y UID estables para
   que reimportarlos actualice los eventos.
+- **Bot de Telegram:** actúa siempre en nombre del usuario del chat con `ContextoUsuario.como(…)` y
+  reutiliza los servicios de la web; nunca corrige ni sortea por su cuenta. Solo atiende a chats
+  vinculados a una cuenta activa con la política aceptada.
 - **Cobertura de un tema:** cuenta las mismas preguntas que sirve la práctica
   (`VisibilidadPreguntas.para(usuario).sueltas().soloTest(false)`), para que el número que ve el
   usuario coincida con lo que puede practicar.

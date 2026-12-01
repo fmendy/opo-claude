@@ -44,6 +44,7 @@ public class ServicioDatosPersonales {
 				SELECT version_politica, fecha, aceptado FROM consentimiento WHERE usuario_id = :usuario ORDER BY fecha""");
 		APARTADOS.put("respuestas", """
 				SELECT r.fecha, v.pregunta_id, r.pregunta_version_id, r.opcion_id, r.acierto, r.dudosa, r.tiempo_ms, o.codigo AS origen,
+				       (SELECT k.codigo FROM cat_canal_respuesta k WHERE k.id = r.canal_id) AS canal,
 				       r.intento_id
 				  FROM respuesta_usuario r JOIN pregunta_version v ON v.id = r.pregunta_version_id
 				  JOIN cat_origen_respuesta o ON o.id = r.origen_id
@@ -72,6 +73,9 @@ public class ServicioDatosPersonales {
 				 WHERE p.usuario_id = :usuario ORDER BY p.id, e.semana, e.orden""");
 		APARTADOS.put("avisos", """
 				SELECT plazos, plan_semanal, fecha_modificacion FROM preferencia_aviso WHERE usuario_id = :usuario""");
+		APARTADOS.put("preguntas_telegram", """
+				SELECT b.fecha_envio, b.pregunta_id, b.modo, b.dudosa, b.opcion_id, b.fecha_respuesta FROM pregunta_bot b
+				 WHERE b.usuario_id = :usuario ORDER BY b.fecha_envio""");
 		APARTADOS.put("medallas", """
 				SELECT m.codigo, mu.fecha_obtencion FROM medalla_usuario mu JOIN cat_medalla m ON m.id = mu.medalla_id
 				 WHERE mu.usuario_id = :usuario ORDER BY mu.fecha_obtencion""");

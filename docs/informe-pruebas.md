@@ -1,13 +1,13 @@
 # Informe de pruebas
 
-Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.8.0
-(1 de diciembre de 2026, rama `mejoras-opositor`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.10.0
+(1 de diciembre de 2026, rama `telegram-practica`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 140 pruebas en 46 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,7 % de líneas (94,7 % en servicios) y 76,8 % de ramas |
+| Integración del backend | 145 pruebas en 47 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,4 % de líneas (94,4 % en servicios) y 76,5 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
 | Unitarias del frontend | 73 pruebas en 32 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge) y en la CI. Encontraron 2 fallos, ya corregidos |
@@ -29,7 +29,7 @@ falso.
 
 | Área | Clases (pruebas) | Qué cubren |
 |---|---|---|
-| Acceso y seguridad | `AccesoTest` (3), `UsuariosAdminTest` (2), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5), `AvisosProgramadosTest` (1) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo»; plazos de solicitud con fechas y avisos programados (solo a quien los activa, con Telegram y la oposición elegida, sin repetirse); suspensión de cuentas (sin sesión ni acceso nuevo, auditada con su motivo; no a uno mismo ni a otro administrador) |
+| Acceso y seguridad | `AccesoTest` (3), `UsuariosAdminTest` (2), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5), `PracticaBotTest` (5), `AvisosProgramadosTest` (1) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo»; plazos de solicitud con fechas y avisos programados (solo a quien los activa, con Telegram y la oposición elegida, sin repetirse); suspensión de cuentas (sin sesión ni acceso nuevo, auditada con su motivo; no a uno mismo ni a otro administrador); práctica desde el bot (solo con cuenta de la web activa y la política aceptada, «Dudo», respuesta única por botón, caducidad a las 24 h, botones de otro chat, canal TELEGRAM en estadísticas y exportación) |
 | Contenido | `ContenidoOficialTest` (4), `PreguntasTest` (5), `VigenciaYDuplicadosTest` (2), `NormalizadorPreguntaTest` (4), `BarajadorOpcionesTest` (3) | Oposiciones, temario, convocatorias, permisos sobre preguntas, versiones, una sola opción correcta, vigencia tras cambiar una norma, duplicados, barajado |
 | Estudio | `PracticaTest` (6), `PlanEstudioTest` (2), `CalendarioYCoberturaTest` (2), `DudasTest` (3), `RepasoTest` (4), `LeitnerTest` (5), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, las que más le cuestan por tiempo de respuesta, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática, «mis oposiciones» y plan de estudio (reparto por semanas, marcar temas, nuevo reparto al cambiar la fecha, aislamiento entre usuarios y exportación), cobertura de cada tema del plan, calendarios .ics del plazo y del plan (escapado, plegado, avisos, 422 sin fechas, plan ajeno 404), marca «Dudo» (un acierto dudoso no sube de caja, guardado y comprobación en exámenes, nota dejando en blanco las dudosas, calibración y recomendación con la puntuación del último ejercicio) |
 | Exámenes | `ExamenOficialTest` (3), `SimulacroYNotaMinimaTest` (2), `IntentoTest` (5), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, nota con puntuación propia por sección, plantillas fijas y aleatorias, simulacro con la estructura por temas de un ejercicio oficial, nota mínima del ejercicio y de cada parte, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
@@ -46,9 +46,9 @@ falso.
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 92,7 % (7 629 de 8 229) |
-| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,7 % |
-| Ramas | 76,8 % |
+| Líneas, total | 92,4 % (7 900 de 8 550) |
+| Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,4 % |
+| Ramas | 76,5 % |
 | Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioBot` 87 %, `ServicioExamenOficial` 87 %, `ServicioImagenes` 88 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 
@@ -201,5 +201,5 @@ citan norma: se contrastaron con el material oficial de apoyo de la AEAT.
 | Carga en un servidor real | Las cifras del portátil no son las de producción | Repetir `carga/` en preproducción con el tamaño esperado |
 | Prueba de intrusión externa y DAST | Fallos que no detecta una revisión interna | OWASP ZAP contra preproducción antes de abrir; auditoría externa si se manejan muchos datos |
 | Análisis semanal de dependencias | Sin `NVD_API_KEY`, la descarga de la base del NVD es muy lenta | Crear el secreto en GitHub y revisar la primera ejecución |
-| Telegram real | El cliente HTTP real no está en las pruebas automáticas | Prueba manual del inicio de sesión y los avisos en preproducción con un bot propio |
+| Telegram real | El cliente HTTP real no está en las pruebas automáticas | Prueba manual del inicio de sesión, los avisos y la práctica desde el bot en preproducción con un bot propio |
 | Restaurar una copia de seguridad | Copias que no se pueden restaurar | Simulacro de restauración periódico |

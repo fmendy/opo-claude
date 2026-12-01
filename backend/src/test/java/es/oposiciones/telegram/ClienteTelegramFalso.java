@@ -5,6 +5,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import es.oposiciones.telegram.TiposTelegram.Actualizacion;
 import es.oposiciones.telegram.TiposTelegram.Boton;
+import es.oposiciones.telegram.TiposTelegram.Comando;
 
 /**
  * Cliente de Telegram de las pruebas: no sale a la red y guarda lo que el bot envía.
@@ -19,6 +20,23 @@ public class ClienteTelegramFalso implements ClienteTelegram {
 	public record Enviado(long chatId, String texto, List<List<Boton>> botones) {
 	}
 
+	/**
+	 * @param chatId    chat
+	 * @param mensajeId mensaje editado
+	 * @param texto     texto nuevo
+	 * @param botones   botones nuevos
+	 */
+	public record Editado(long chatId, long mensajeId, String texto, List<List<Boton>> botones) {
+	}
+
+	/** Ediciones de mensajes, en orden. */
+	public final List<Editado> editados = new CopyOnWriteArrayList<>();
+
+	/** Comandos fijados en el menú. */
+	public final List<Comando> comandos = new CopyOnWriteArrayList<>();
+
+	private final java.util.concurrent.atomic.AtomicLong ultimoMensaje = new java.util.concurrent.atomic.AtomicLong(1000);
+
 	/** Mensajes enviados, en orden. */
 	public final List<Enviado> enviados = new CopyOnWriteArrayList<>();
 
@@ -26,8 +44,25 @@ public class ClienteTelegramFalso implements ClienteTelegram {
 	public final List<String> respuestasLlamada = new CopyOnWriteArrayList<>();
 
 	@Override
-	public void enviar(long chatId, String texto, List<List<Boton>> botones) {
+	public long enviar(long chatId, String texto, List<List<Boton>> botones) {
 		enviados.add(new Enviado(chatId, texto, botones));
+		return ultimoMensaje.incrementAndGet();
+	}
+
+	@Override
+	public void editar(long chatId, long mensajeId, String texto, List<List<Boton>> botones) {
+		editados.add(new Editado(chatId, mensajeId, texto, botones));
+	}
+
+	@Override
+	public void editarBotones(long chatId, long mensajeId, List<List<Boton>> botones) {
+		editados.add(new Editado(chatId, mensajeId, null, botones));
+	}
+
+	@Override
+	public void fijarComandos(List<Comando> lista) {
+		comandos.clear();
+		comandos.addAll(lista);
 	}
 
 	@Override

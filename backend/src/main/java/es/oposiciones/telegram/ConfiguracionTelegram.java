@@ -51,6 +51,13 @@ public class ConfiguracionTelegram {
 	@EventListener
 	void alArrancar(ApplicationReadyEvent evento) {
 		PropiedadesTelegram p = evento.getApplicationContext().getBean(PropiedadesTelegram.class);
+		if (p.activo()) {
+			try {
+				evento.getApplicationContext().getBean(ClienteTelegram.class).fijarComandos(ServicioPracticaBot.COMANDOS);
+			} catch (RuntimeException e) {
+				LOG.warn("No se han podido fijar los comandos del bot: {}", e.getMessage());
+			}
+		}
 		if (!p.activo()) {
 			LOG.info("Acceso por Telegram desactivado (sin token o modo DESACTIVADO)");
 		} else if (p.modo() == Modo.WEBHOOK) {
