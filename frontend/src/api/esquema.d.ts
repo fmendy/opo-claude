@@ -2919,10 +2919,18 @@ export interface components {
         PeticionPreferenciasAvisos: {
             plazos: boolean;
             planSemanal: boolean;
+            preguntaDiaria?: boolean;
+            horaPregunta?: string;
+            zona?: string;
+            resumenSemanal?: boolean;
         };
         PreferenciasAvisos: {
             plazos?: boolean;
             planSemanal?: boolean;
+            preguntaDiaria?: boolean;
+            horaPregunta?: string;
+            zona?: string;
+            resumenSemanal?: boolean;
             telegram?: boolean;
         };
         PlantillaPeticion: {

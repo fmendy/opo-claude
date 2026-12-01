@@ -282,10 +282,36 @@ public class ServicioPracticaBot {
 
 	// --- Enviar una pregunta ---
 
-	private void enviarPregunta(UsuarioBot u, long chat, Modo modo, Long oposicionPedida) {
-		if (!permitido(u, chat)) {
-			return;
+	/**
+	 * Pregunta del día (aviso programado): del repaso si hoy toca alguna y, si no, de sus oposiciones.
+	 * No envía nada, ni avisa, si el chat ya no es de ese usuario, la cuenta no está activa, falta
+	 * aceptar la política o no hay preguntas.
+	 *
+	 * @param usuarioId usuario que la pidió
+	 * @param chat      su chat
+	 * @return si se envió
+	 */
+	public boolean enviarDiaria(long usuarioId, long chat) {
+		Optional<UsuarioBot> u = usuario(chat).filter(x -> x.id() == usuarioId && x.activo());
+		if (u.isEmpty() || consentimiento.pendiente(usuarioId)) {
+			return false;
 		}
+		boolean repasoHoy = como(u.get(), () -> repaso.hoy(ZONA)).pendientesHoy() > 0;
+		return enviarPregunta(u.get(), chat, repasoHoy ? Modo.REPASO : Modo.PRACTICA, null, "☀️ <b>Tu pregunta del día</b>\n");
+	}
+
+	private void enviarPregunta(UsuarioBot u, long chat, Modo modo, Long oposicionPedida) {
+		if (permitido(u, chat)) {
+			enviarPregunta(u, chat, modo, oposicionPedida, null);
+		}
+	}
+
+	/**
+	 * @param aviso cabecera de un aviso programado ({@code null} si lo pidió el usuario): con ella, si no
+	 *              hay pregunta no se explica nada
+	 * @return si se envió una pregunta
+	 */
+	private boolean enviarPregunta(UsuarioBot u, long chat, Modo modo, Long oposicionPedida, String aviso) {
 		Long oposicion = modo == Modo.PRACTICA
 				? Optional.ofNullable(oposicionPedida)
 						.or(() -> como(u, misOposiciones::mias).stream().findFirst().map(OposicionElegida::id)).orElse(null)
@@ -311,18 +337,23 @@ public class ServicioPracticaBot {
 							: " · " + html(p.oposiciones().getFirst().nombre()));
 				}
 			} catch (ErrorNegocio e) {
-				sinPreguntas(chat, modo, e);
-				return;
+				if (aviso == null) {
+					sinPreguntas(chat, modo, e);
+				}
+				return false;
 			}
 			if (!apta(p)) {
 				excluir.add(p.id());
 				continue;
 			}
-			enviar(u, chat, modo, oposicion, p, cabecera);
-			return;
+			enviar(u, chat, modo, oposicion, p, aviso == null ? cabecera : aviso + cabecera);
+			return true;
 		}
-		cliente.enviar(chat, "No he encontrado ahora una pregunta que se pueda responder aquí (las que tienen tablas o "
-				+ "imágenes solo se ven en la web). Prueba en " + html(urlFrontend) + "/practicar", List.of());
+		if (aviso == null) {
+			cliente.enviar(chat, "No he encontrado ahora una pregunta que se pueda responder aquí (las que tienen tablas o "
+					+ "imágenes solo se ven en la web). Prueba en " + html(urlFrontend) + "/practicar", List.of());
+		}
+		return false;
 	}
 
 	private void sinPreguntas(long chat, Modo modo, ErrorNegocio e) {

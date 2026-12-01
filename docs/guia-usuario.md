@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.10.0 · 1 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.11.0 · 1 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -112,7 +112,7 @@ En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria
 
 En **Mi cuenta → Avisos por Telegram** puedes pedir que te avisemos cuando se abra el plazo de solicitud de tus oposiciones (y tres días antes de que cierre y el último día) y que cada lunes te recordemos los temas de la semana de tu plan. Por defecto no se envía ninguno; necesitas tener Telegram vinculado.
 
-También puedes **practicar desde el bot de Telegram** con el que entras: `/repaso` te envía las preguntas que te tocan hoy, `/practicar` preguntas al azar de tus oposiciones y `/hoy` tu repaso pendiente, tu racha y los temas de la semana. Respondes con los botones (también **Dudo** y **En blanco**) y ves la explicación y el fundamento al momento. Lo que respondes allí cuenta igual que en la web. Solo funciona si ya tienes cuenta (la creas entrando en la web con Telegram) y has aceptado la política de privacidad. Las preguntas con tablas o imágenes solo salen en la web.
+También puedes **practicar desde el bot de Telegram** con el que entras: `/repaso` te envía las preguntas que te tocan hoy, `/practicar` preguntas al azar de tus oposiciones y `/hoy` tu repaso pendiente, tu racha y los temas de la semana. Respondes con los botones (también **Dudo** y **En blanco**) y ves la explicación y el fundamento al momento. Lo que respondes allí cuenta igual que en la web. Solo funciona si ya tienes cuenta (la creas entrando en la web con Telegram) y has aceptado la política de privacidad. Las preguntas con tablas o imágenes solo salen en la web. En **Mi cuenta → Avisos por Telegram** puedes pedir además **una pregunta al día** a la hora que elijas (del repaso si te toca alguna) y **un resumen de tu semana** cada domingo por la tarde: respuestas, acierto, días practicados, tu tema más flojo y cuánto aciertas cuando dudas.
 
 ### Exámenes con cuenta
 

@@ -70,6 +70,8 @@ estaban aplicando: se cierran con lo que llegó a crearse y basta con volver a s
 |---|---|---|---|
 | Avisos de plazos (Telegram) | 09:00 hora de Madrid | A quien los ha activado: el día que se abre el plazo de una convocatoria de sus oposiciones, tres días antes del cierre y el último día | `OPO_AVISOS_CRON_PLAZOS` |
 | Recordatorio del plan (Telegram) | Lunes, 08:00 hora de Madrid | A quien lo ha activado: los temas de la semana de su plan de estudio y los atrasados | `OPO_AVISOS_CRON_PLAN` |
+| Pregunta del día (Telegram) | Cada 15 minutos | A quien la ha activado y ya ha llegado a la hora que eligió (en su zona horaria): una pregunta del repaso, o de sus oposiciones, para responder en el bot; una al día. Envía en lotes de 25 por segundo | `OPO_AVISOS_CRON_DIARIA` |
+| Resumen semanal (Telegram) | Domingo, 20:00 hora de Madrid | A quien lo ha activado: respuestas, acierto, días practicados, tema más flojo y acierto cuando duda en los últimos 7 días | `OPO_AVISOS_CRON_RESUMEN` |
 | Dificultad | 03:30 hora de Madrid | Reclasifica las preguntas con 30 respuestas o más | `opo.dificultad.*` |
 | Conservación | 04:15 UTC | Borra tokens caducados de más de 30 días, pasa a ABANDONADO los exámenes empezados y nunca corregidos de más de 30 días y borra la IP de la auditoría de más de 365 días | `OPO_RETENCION_TOKENS_DIAS`, `OPO_RETENCION_INTENTOS_DIAS`, `OPO_RETENCION_IP_AUDITORIA_DIAS` |
 

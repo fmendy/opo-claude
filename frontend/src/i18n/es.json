@@ -1371,9 +1371,12 @@
   },
   "avisosTelegram": {
     "titulo": "Avisos por Telegram",
-    "explicacion": "Elige qué te avisamos por Telegram. Los plazos son los de las convocatorias de tus oposiciones.",
+    "explicacion": "Elige qué te enviamos por Telegram. Los plazos son los de las convocatorias de tus oposiciones; la hora de la pregunta del día es la de tu zona horaria.",
     "plazos": "Cuando se abre el plazo de solicitud, tres días antes de que cierre y el último día",
     "planSemanal": "Cada lunes, los temas de la semana de tu plan de estudio",
+    "preguntaDiaria": "Cada día, una pregunta para responder en el bot (del repaso si te toca alguna)",
+    "aLas": "a partir de las",
+    "resumenSemanal": "Cada domingo por la tarde, un resumen de tu semana: respuestas, acierto, días practicados y tu tema más flojo",
     "sinTelegram": "No tienes Telegram vinculado: para recibirlos, entra con Telegram.",
     "practicar": "También puedes practicar desde el bot: escribe /repaso, /practicar o /hoy. Lo que respondas allí cuenta igual que en la web.",
     "guardado": "Guardado."
