@@ -44,7 +44,7 @@ desarrollo arrancada); no se editan a mano.
 
 ## Arrancar en local
 
-Requisitos: Docker. Para trabajar fuera de Docker: JDK 21+ y Node 24+.
+Requisitos: Docker. Para trabajar fuera de Docker: JDK 21+ y Node 26+.
 
 ```bash
 cp .env.example .env        # y cambia las contraseñas y la clave JWT

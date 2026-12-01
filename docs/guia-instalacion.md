@@ -39,7 +39,7 @@ Telegram ─HTTPS→ proxy TLS → … → backend  (/api/v1/telegram/webhook)
 | macOS | Docker Desktop (o OrbStack) y Git |
 | Linux | Docker Engine con el plugin `compose` y Git |
 
-Para trabajar fuera de Docker hacen falta además **JDK 21** y **Node 24**. Reserva unos 6 GB de
+Para trabajar fuera de Docker hacen falta además **JDK 21** y **Node 26**. Reserva unos 6 GB de
 RAM para Docker: MySQL, el backend, Vite y las pruebas con Testcontainers.
 
 ### Arranque completo con Docker
