@@ -27,6 +27,7 @@ import es.oposiciones.examen.Calificador.Item;
 import es.oposiciones.examen.CatalogosExamen.EstadoIntento;
 import es.oposiciones.examen.CatalogosExamen.ModoExamen;
 import es.oposiciones.examen.ExamenDtos.SeccionDto;
+import es.oposiciones.examen.IntentoDtos.AnalisisDudas;
 import es.oposiciones.examen.IntentoDtos.CorreccionAnonima;
 import es.oposiciones.examen.IntentoDtos.EstadoGuardado;
 import es.oposiciones.examen.IntentoDtos.ExamenParaHacer;
@@ -391,10 +392,11 @@ public class ServicioIntento {
 	 * @param id       intento propio en curso, en modo estudio
 	 * @param orden    pregunta
 	 * @param opcionId opción elegida ({@code null} = la guardada)
+	 * @param dudosa   si el usuario duda de ella ({@code null} = la marca guardada)
 	 * @return pregunta con su solución
 	 */
 	@Transactional
-	public PreguntaIntento comprobar(long id, int orden, Long opcionId) {
+	public PreguntaIntento comprobar(long id, int orden, Long opcionId, Boolean dudosa) {
 		IntentoExamen i = propio(id, true);
 		exigirEnCurso(i);
 		if (i.getModo() != ModoExamen.ESTUDIO) {
@@ -405,11 +407,14 @@ public class ServicioIntento {
 			if (opcionId != null) {
 				elegir(p, opcionId);
 			}
+			if (dudosa != null) {
+				p.setDudosa(dudosa);
+			}
 			p.setComprobada(true);
 			Boolean acierto = acierto(p.getVersion(), p.getOpcionElegidaId());
 			if (p.getOpcionElegidaId() != null && acierto != null) {
 				respuestas.registrar(RespuestaUsuario.deExamen(i.getUsuarioId(), p.getVersion().getId(), p.getOpcionElegidaId(),
-						acierto, i.getId(), reloj.instant()), p.getVersion().getPregunta().getId());
+						acierto, p.isDudosa(), i.getId(), reloj.instant()), p.getVersion().getPregunta().getId());
 			}
 		}
 		return pregunta(p, numeros(i.getExamenOficial()), true, acierto(p.getVersion(), p.getOpcionElegidaId()));
@@ -445,7 +450,7 @@ public class ServicioIntento {
 			p.setAcierto(acierto);
 			if (acierto != null && p.getOpcionElegidaId() != null && !p.isComprobada()) {
 				respuestas.registrar(RespuestaUsuario.deExamen(i.getUsuarioId(), p.getVersion().getId(), p.getOpcionElegidaId(),
-						acierto, i.getId(), ahora), p.getVersion().getPregunta().getId());
+						acierto, p.isDudosa(), i.getId(), ahora), p.getVersion().getPregunta().getId());
 			}
 		}
 		i.elegir(c.evaluadas());
@@ -575,6 +580,9 @@ public class ServicioIntento {
 		if (peticion.respuestas() != null) {
 			for (RespuestaPeticion r : peticion.respuestas()) {
 				IntentoPregunta p = pregunta(i, r.orden());
+				if (r.dudosa() != null && !p.isComprobada()) {
+					p.setDudosa(r.dudosa());
+				}
 				if (p.isComprobada()) {
 					if (!Objects.equals(p.getOpcionElegidaId(), r.opcionId())) {
 						throw ErrorNegocio.reglaIncumplida("pregunta-comprobada",
@@ -664,7 +672,37 @@ public class ServicioIntento {
 				i.getEstado().name(), i.getFechaInicio(), i.getFechaLimite(), i.getFechaFin(), restantes,
 				i.getDuracionMinutos(), i.getPuntosAcierto(), i.getPuntosFallo(), i.getPuntosBlanco(),
 				i.getSupuestosAResolver(), List.copyOf(i.elegidos()), secciones, preguntas,
-				corregido ? calificar(i, i.getTiempoUsadoSeg()).resultado() : null);
+				corregido ? calificar(i, i.getTiempoUsadoSeg()).resultado() : null,
+				i.getPreguntas().stream().filter(IntentoPregunta::isDudosa).map(IntentoPregunta::getOrden).toList(),
+				corregido ? analisisDudas(i) : null);
+	}
+
+	/**
+	 * Qué pasó con las dudosas contestadas que cuentan para la nota y qué nota habría salido dejándolas
+	 * en blanco (con las mismas secciones optativas evaluadas).
+	 */
+	private static AnalisisDudas analisisDudas(IntentoExamen i) {
+		int acertadas = 0;
+		int falladas = 0;
+		List<Item> sinDudosas = new ArrayList<>();
+		for (IntentoPregunta p : i.getPreguntas()) {
+			boolean cuenta = p.isDudosa() && p.getOpcionElegidaId() != null && p.getAcierto() != null;
+			if (cuenta) {
+				if (p.getAcierto()) {
+					acertadas++;
+				} else {
+					falladas++;
+				}
+			}
+			sinDudosas.add(new Item(p.getSeccion(), p.getVersion(), cuenta ? null : p.getOpcionElegidaId()));
+		}
+		if (acertadas + falladas == 0) {
+			return null;
+		}
+		List<SeccionExamen> secciones = i.getExamenOficial() == null ? List.of() : i.getExamenOficial().getSecciones();
+		BigDecimal nota = Calificador.calificar(secciones, i.getSupuestosAResolver(), i.elegidos(), sinDudosas, i, null, null)
+				.resultado().nota();
+		return new AnalisisDudas(acertadas + falladas, acertadas, falladas, nota);
 	}
 
 	private static PreguntaIntento pregunta(IntentoPregunta p, Map<Integer, String> numeros, boolean conSolucion,

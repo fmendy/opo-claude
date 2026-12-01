@@ -71,6 +71,10 @@ public class RespuestaUsuario {
 	@Column(name = "acierto", nullable = false, updatable = false)
 	private boolean acierto;
 
+	/** {@code null} en las respuestas anteriores a la marca «Dudo» (V33). */
+	@Column(name = "dudosa", updatable = false)
+	private Boolean dudosa;
+
 	@Column(name = "origen_id", nullable = false, updatable = false)
 	private OrigenRespuesta origen;
 
@@ -94,10 +98,26 @@ public class RespuestaUsuario {
 	 */
 	public RespuestaUsuario(Long usuarioId, Long preguntaVersionId, Long opcionId, boolean acierto,
 			OrigenRespuesta origen, Integer tiempoMs, Instant fecha) {
+		this(usuarioId, preguntaVersionId, opcionId, acierto, false, origen, tiempoMs, fecha);
+	}
+
+	/**
+	 * @param usuarioId         usuario
+	 * @param preguntaVersionId versión contestada
+	 * @param opcionId          opción elegida ({@code null} = en blanco)
+	 * @param acierto           si acertó
+	 * @param dudosa            si el usuario marcó que dudaba
+	 * @param origen            contexto de la respuesta
+	 * @param tiempoMs          tiempo empleado
+	 * @param fecha             instante
+	 */
+	public RespuestaUsuario(Long usuarioId, Long preguntaVersionId, Long opcionId, boolean acierto, boolean dudosa,
+			OrigenRespuesta origen, Integer tiempoMs, Instant fecha) {
 		this.usuarioId = usuarioId;
 		this.preguntaVersionId = preguntaVersionId;
 		this.opcionId = opcionId;
 		this.acierto = acierto;
+		this.dudosa = dudosa;
 		this.origen = origen;
 		this.tiempoMs = tiempoMs;
 		this.fecha = fecha;
@@ -110,14 +130,15 @@ public class RespuestaUsuario {
 	 * @param preguntaVersionId versión contestada
 	 * @param opcionId          opción elegida
 	 * @param acierto           si acertó
+	 * @param dudosa            si el usuario la marcó como dudosa
 	 * @param intentoId         intento
 	 * @param fecha             instante
 	 * @return respuesta con origen EXAMEN
 	 */
 	public static RespuestaUsuario deExamen(Long usuarioId, Long preguntaVersionId, Long opcionId, boolean acierto,
-			long intentoId, Instant fecha) {
-		RespuestaUsuario r = new RespuestaUsuario(usuarioId, preguntaVersionId, opcionId, acierto, OrigenRespuesta.EXAMEN,
-				null, fecha);
+			boolean dudosa, long intentoId, Instant fecha) {
+		RespuestaUsuario r = new RespuestaUsuario(usuarioId, preguntaVersionId, opcionId, acierto, dudosa,
+				OrigenRespuesta.EXAMEN, null, fecha);
 		r.intentoId = intentoId;
 		return r;
 	}

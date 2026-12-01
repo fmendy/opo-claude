@@ -22,6 +22,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
+import es.oposiciones.comun.web.Calendario;
+import es.oposiciones.comun.web.Calendario.Evento;
+import es.oposiciones.oposicion.ServicioConvocatoria;
+import es.oposiciones.pregunta.VisibilidadPreguntas;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -51,9 +55,11 @@ public class ServicioPlanEstudio {
 	 * @param fechaCompletado  cuándo lo marcó
 	 * @param respondidas      preguntas de este tema que ha respondido (todas sus respuestas)
 	 * @param aciertos         de ellas, acertadas
+	 * @param preguntas        preguntas de test del tema que puede practicar (las que salen en la práctica)
+	 * @param vistas           de ellas, cuántas distintas ha respondido alguna vez
 	 */
 	public record TemaPlan(long temaId, int numero, String titulo, int semana, boolean completado,
-			Instant fechaCompletado, int respondidas, int aciertos) {
+			Instant fechaCompletado, int respondidas, int aciertos, int preguntas, int vistas) {
 	}
 
 	/**
@@ -165,6 +171,54 @@ public class ServicioPlanEstudio {
 	@PreAuthorize("isAuthenticated()")
 	public PlanDto obtener(long id, String zona) {
 		return dto(propio(id), hoy(zona));
+	}
+
+	/**
+	 * Calendario del plan: cada semana (el lunes, con sus temas o como semana de repaso), el día del
+	 * examen (con aviso una semana y un día antes) y el plazo de solicitud de su convocatoria si se
+	 * conoce. Los UID son estables: reimportarlo tras cambiar la fecha actualiza los eventos.
+	 *
+	 * @param id          plan propio
+	 * @param zona        zona horaria
+	 * @param urlFrontend dirección de la web, para enlazar el plan
+	 * @return calendario
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public Calendario calendario(long id, String zona, String urlFrontend) {
+		FilaPlan f = propio(id);
+		PlanDto plan = dto(f, hoy(zona));
+		String url = urlFrontend + "/plan/" + f.id();
+		Calendario calendario = new Calendario("Plan: " + f.oposicionTitulo(), reloj.instant());
+		for (SemanaPlan s : plan.semanas()) {
+			String titulo;
+			StringBuilder descripcion = new StringBuilder();
+			if (!s.temas().isEmpty()) {
+				titulo = "Semana " + s.numero() + " del plan: "
+						+ (s.temas().size() == 1 ? "tema " : "temas ")
+						+ String.join(", ", s.temas().stream().map(t -> String.valueOf(t.numero())).toList());
+				s.temas().forEach(t -> descripcion.append("Tema ").append(t.numero()).append(". ").append(t.titulo())
+						.append('\n'));
+			} else if (s.repaso()) {
+				titulo = "Semana " + s.numero() + " del plan: repaso y simulacros";
+			} else {
+				continue;
+			}
+			descripcion.append(f.oposicionTitulo());
+			calendario.con(new Evento("plan-" + f.id() + "-semana-" + s.numero(), s.inicio(), s.inicio(), titulo,
+					descripcion.toString(), url, List.of()));
+		}
+		calendario.con(new Evento("plan-" + f.id() + "-examen", f.examen(), f.examen(), "Examen: " + f.oposicionTitulo(),
+				f.convocatoriaTitulo(), url, List.of(7, 1)));
+		jdbc.sql("""
+				SELECT c.inicio_solicitud, c.fin_solicitud, c.enlace_boe FROM convocatoria c
+				 WHERE c.id = ? AND c.eliminado = 0""").param(f.convocatoriaId())
+				.query(rs -> {
+					ServicioConvocatoria.eventosPlazo(f.convocatoriaId(), f.oposicionTitulo(), f.convocatoriaTitulo(),
+							rs.getObject(1, LocalDate.class), rs.getObject(2, LocalDate.class), rs.getString(3),
+							urlFrontend + "/oposiciones/" + f.oposicionId()).forEach(calendario::con);
+				});
+		return calendario;
 	}
 
 	/**
@@ -333,23 +387,36 @@ public class ServicioPlanEstudio {
 	private List<TemaPlan> temas(FilaPlan f) {
 		Map<Long, int[]> respuestas = new HashMap<>();
 		jdbc.sql("""
-				SELECT pt.tema_id, COUNT(*), COALESCE(SUM(r.acierto), 0)
+				SELECT pt.tema_id, COUNT(*), COALESCE(SUM(r.acierto), 0), COUNT(DISTINCT pt.pregunta_id)
 				  FROM plan_estudio_tema e
 				  JOIN pregunta_tema pt ON pt.tema_id = e.tema_id
 				  JOIN pregunta_version v ON v.pregunta_id = pt.pregunta_id
 				  JOIN respuesta_usuario r ON r.pregunta_version_id = v.id AND r.usuario_id = ?
 				 WHERE e.plan_id = ? GROUP BY pt.tema_id""").params(f.usuarioId(), f.id())
 				.query(rs -> {
-					respuestas.put(rs.getLong(1), new int[] { rs.getInt(2), rs.getInt(3) });
+					respuestas.put(rs.getLong(1), new int[] { rs.getInt(2), rs.getInt(3), rs.getInt(4) });
+				});
+		// Las mismas preguntas que sirve la práctica filtrando por el tema: visibles, sueltas y de test
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(f.usuarioId()).sueltas().soloTest(false);
+		Map<String, Object> parametros = new HashMap<>(v.parametros());
+		parametros.put("plan", f.id());
+		Map<Long, Integer> disponibles = new HashMap<>();
+		jdbc.sql("SELECT pt.tema_id, COUNT(*) FROM pregunta p JOIN pregunta_tema pt ON pt.pregunta_id = p.id"
+				+ " JOIN plan_estudio_tema e ON e.tema_id = pt.tema_id AND e.plan_id = :plan WHERE " + v.where()
+				+ " GROUP BY pt.tema_id").params(parametros)
+				.query(rs -> {
+					disponibles.put(rs.getLong(1), rs.getInt(2));
 				});
 		return jdbc.sql("""
 				SELECT e.tema_id, e.orden, t.titulo, e.semana, e.fecha_completado FROM plan_estudio_tema e
 				  JOIN tema t ON t.id = e.tema_id WHERE e.plan_id = ? ORDER BY e.semana, e.orden""").param(f.id())
 				.query((rs, i) -> {
-					int[] r = respuestas.getOrDefault(rs.getLong(1), new int[2]);
+					int[] r = respuestas.getOrDefault(rs.getLong(1), new int[3]);
+					int preguntas = disponibles.getOrDefault(rs.getLong(1), 0);
 					Timestamp completado = rs.getTimestamp(5);
 					return new TemaPlan(rs.getLong(1), rs.getInt(2), rs.getString(3), rs.getInt(4), completado != null,
-							completado == null ? null : completado.toInstant(), r[0], r[1]);
+							completado == null ? null : completado.toInstant(), r[0], r[1], preguntas,
+							Math.min(r[2], preguntas));
 				}).list();
 	}
 

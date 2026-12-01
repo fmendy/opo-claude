@@ -10,6 +10,7 @@ import { useColoresGrafico } from '@/lib/colores'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
 import { formatear } from '@/lib/formato'
 import { cn } from '@/lib/utils'
+import { TarjetaDudas } from './estadisticas/Dudas'
 import { ListaGrupos } from './estadisticas/ListaGrupos'
 
 type Punto = components['schemas']['Punto']
@@ -200,6 +201,8 @@ export function Estadisticas() {
               <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-superficie-2" />
             )}
           </Tarjeta>
+
+          <TarjetaDudas desde={desde} oposicionId={oposicionId} />
         </>
       )}
     </div>

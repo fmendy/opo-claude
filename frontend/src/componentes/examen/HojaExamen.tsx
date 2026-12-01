@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, ExternalLink, X } from 'lucide-react'
+import { AlertTriangle, Check, ExternalLink, HelpCircle, X } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TextoConTablas } from '@/componentes/examen/TextoConTablas'
@@ -22,6 +22,10 @@ export interface PropsHojaExamen {
   comprobando?: number | null
   /** Tras corregir: mostrar solo las falladas y en blanco. */
   soloFalladas?: boolean
+  /** Preguntas marcadas con «Dudo» (por orden). */
+  dudosas?: ReadonlySet<number>
+  /** Marcar o desmarcar «Dudo»; sin esta función no se muestra el botón. */
+  alDudar?: (orden: number, dudosa: boolean) => void
 }
 
 /**
@@ -95,7 +99,7 @@ function BloqueSeccion({ seccion, ...props }: PropsHojaExamen & { seccion: Secci
 }
 
 function ListaPreguntas(props: PropsHojaExamen) {
-  const { preguntas, respuestas, alResponder, alComprobar, comprobando, soloFalladas } = props
+  const { preguntas, respuestas, alResponder, alComprobar, comprobando, soloFalladas, dudosas, alDudar } = props
   const visibles = soloFalladas ? preguntas.filter((p) => p.solucion && p.solucion.acierto === false) : preguntas
   return (
     <ol className="space-y-4">
@@ -107,6 +111,8 @@ function ListaPreguntas(props: PropsHojaExamen) {
           alResponder={alResponder}
           alComprobar={alComprobar}
           comprobando={comprobando === p.orden}
+          dudosa={dudosas?.has(p.orden!) ?? false}
+          alDudar={alDudar}
         />
       ))}
     </ol>
@@ -119,12 +125,16 @@ const PreguntaExamen = memo(function PreguntaExamen({
   alResponder,
   alComprobar,
   comprobando,
+  dudosa,
+  alDudar,
 }: {
   pregunta: PreguntaIntento
   elegida: number | null
   alResponder?: (orden: number, opcionId: number | null) => void
   alComprobar?: (orden: number) => void
   comprobando: boolean
+  dudosa: boolean
+  alDudar?: (orden: number, dudosa: boolean) => void
 }) {
   const { t } = useTranslation()
   const orden = p.orden!
@@ -140,6 +150,13 @@ const PreguntaExamen = memo(function PreguntaExamen({
             <span className="shrink-0 text-marca">{orden}.</span>
             <span className="whitespace-pre-line">{p.enunciado}</span>
           </legend>
+          {dudosa && (bloqueada || !alDudar) && (
+            <p className="mt-1">
+              <Etiqueta className="gap-1 bg-acento/15">
+                <HelpCircle aria-hidden className="size-3.5" /> {t('examenes.dudabas')}
+              </Etiqueta>
+            </p>
+          )}
           {p.numeroOriginal && p.numeroOriginal !== String(orden) && (
             <p className="mt-1 text-xs text-texto-suave">{t('examenes.numeroOriginal', { numero: p.numeroOriginal })}</p>
           )}
@@ -209,6 +226,18 @@ const PreguntaExamen = memo(function PreguntaExamen({
                 {t('examenes.comprobar')}
               </Boton>
             )}
+            {alDudar && (
+              <Boton
+                variante="secundario"
+                tamano="sm"
+                onClick={() => alDudar(orden, !dudosa)}
+                aria-pressed={dudosa}
+                title={t('pregunta.dudoAyuda')}
+                className={cn(dudosa && 'border-acento bg-acento/15')}
+              >
+                <HelpCircle aria-hidden /> {t('pregunta.dudo')}
+              </Boton>
+            )}
             {elegida !== null && (
               <Boton variante="fantasma" tamano="sm" onClick={() => alResponder?.(orden, null)}>
                 {t('examenes.dejarEnBlanco')}
@@ -263,7 +292,15 @@ const PreguntaExamen = memo(function PreguntaExamen({
 })
 
 /** Mapa de preguntas para saltar a cualquiera; el color indica su estado. */
-export function IndicePreguntas({ preguntas, respuestas }: { preguntas: PreguntaIntento[]; respuestas: Respuestas }) {
+export function IndicePreguntas({
+  preguntas,
+  respuestas,
+  dudosas,
+}: {
+  preguntas: PreguntaIntento[]
+  respuestas: Respuestas
+  dudosas?: ReadonlySet<number>
+}) {
   const { t } = useTranslation()
   return (
     <nav aria-label={t('examenes.indice')}>
@@ -272,12 +309,13 @@ export function IndicePreguntas({ preguntas, respuestas }: { preguntas: Pregunta
           const orden = p.orden!
           const respondida = respuestas[orden] !== null && respuestas[orden] !== undefined
           const acierto = p.solucion?.acierto
+          const dudosa = dudosas?.has(orden) ?? false
           return (
             <li key={orden}>
               <a
                 href={`#pregunta-${orden}`}
                 className={cn(
-                  'grid h-9 place-items-center rounded-lg border text-xs font-semibold',
+                  'relative grid h-9 place-items-center rounded-lg border text-xs font-semibold',
                   acierto === true
                     ? 'border-acierto bg-acierto-suave'
                     : acierto === false && respondida
@@ -287,7 +325,13 @@ export function IndicePreguntas({ preguntas, respuestas }: { preguntas: Pregunta
                         : 'border-borde bg-superficie text-texto-suave',
                 )}
               >
-                {orden}{' '}
+                {orden}
+                {dudosa && (
+                  <span aria-hidden className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-acento text-[0.6rem] text-acento-contraste">
+                    ?
+                  </span>
+                )}{' '}
+                {dudosa && <span className="sr-only">{t('examenes.dudosa')}, </span>}
                 <span className="sr-only">
                   {acierto === true ? t('pregunta.correcta') : acierto === false && respondida ? t('pregunta.incorrecta') : respondida ? t('examenes.respondida') : t('examenes.sinResponder')}
                 </span>

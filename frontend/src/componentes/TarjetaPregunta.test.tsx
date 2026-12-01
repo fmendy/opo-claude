@@ -19,7 +19,7 @@ describe('TarjetaPregunta', () => {
     expect(screen.getByRole('radio', { name: /Segunda/ })).toHaveAttribute('aria-checked', 'true')
 
     await userEvent.click(screen.getByRole('button', { name: 'Corregir' }))
-    expect(corregir).toHaveBeenCalledWith(20)
+    expect(corregir).toHaveBeenCalledWith(20, false)
     expect(await screen.findByText('¡Correcta!')).toBeInTheDocument()
     expect(screen.getByText('Porque sí')).toBeInTheDocument()
     // Tras corregir no se puede cambiar la respuesta.
@@ -34,7 +34,7 @@ describe('TarjetaPregunta', () => {
     expect(screen.getByRole('radio', { name: /Primera/ })).toHaveAttribute('aria-checked', 'true')
     await userEvent.keyboard('{Enter}')
 
-    expect(corregir).toHaveBeenCalledWith(10)
+    expect(corregir).toHaveBeenCalledWith(10, false)
     expect(await screen.findByText('No es correcta')).toBeInTheDocument()
   })
 
@@ -44,7 +44,7 @@ describe('TarjetaPregunta', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Dejar en blanco' }))
 
-    expect(corregir).toHaveBeenCalledWith(null)
+    expect(corregir).toHaveBeenCalledWith(null, false)
     expect(await screen.findByText('En blanco')).toBeInTheDocument()
   })
 
@@ -55,7 +55,7 @@ describe('TarjetaPregunta', () => {
     expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Ver orientación' }))
 
-    expect(corregir).toHaveBeenCalledWith(null)
+    expect(corregir).toHaveBeenCalledWith(null, false)
     expect(await screen.findByText('Guion')).toBeInTheDocument()
   })
 
@@ -89,5 +89,21 @@ describe('TarjetaPregunta', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Corregir' }))
     expect(await screen.findByText('¡Correcta!')).toBeInTheDocument()
+  })
+
+  it('envía la marca «Dudo» solo si se permite y avisa del acierto dudoso', async () => {
+    const corregir = vi.fn().mockResolvedValue({ opcionCorrectaId: 20 })
+    const { unmount } = render(<TarjetaPregunta enunciado="¿Cuál?" opciones={opciones} corregir={corregir} />)
+    expect(screen.queryByRole('button', { name: /Dudo/ })).toBeNull()
+    unmount()
+
+    render(<TarjetaPregunta enunciado="¿Cuál?" opciones={opciones} corregir={corregir} permiteDudar />)
+    const dudo = screen.getByRole('button', { name: /Dudo/ })
+    await userEvent.click(dudo)
+    expect(dudo).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(screen.getByRole('radio', { name: /Segunda/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Corregir' }))
+    expect(corregir).toHaveBeenCalledWith(20, true)
+    expect(await screen.findByText(/pero dudabas/)).toBeInTheDocument()
   })
 })

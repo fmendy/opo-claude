@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, BookOpenCheck, CalendarDays, ExternalLink, FileText, Layers, Search, Shuffle, Tags } from 'lucide-react'
+import { ArrowLeft, BookOpenCheck, CalendarDays, CalendarPlus, ExternalLink, FileText, Layers, Search, Shuffle, Tags } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
@@ -11,6 +11,7 @@ import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { useCatalogo } from '@/lib/catalogos'
 import { BotonMiOposicion } from '@/componentes/MisOposiciones'
 import { EtiquetaPlazo } from '@/componentes/EtiquetaPlazo'
+import { POCAS_PREGUNTAS } from '@/lib/misOposiciones'
 
 type Convocatoria = components['schemas']['ConvocatoriaDto']
 type TemaFicha = components['schemas']['TemaFicha']
@@ -222,6 +223,7 @@ export function FichaOposicion() {
           <h2 id="temario" className="flex items-center gap-2 text-xl font-bold">
             <Layers aria-hidden className="size-5 text-marca" /> {t('oposiciones.temario')}
           </h2>
+          {temas.length > 0 && <Cobertura temas={temas} />}
           {temas.length === 0 ? (
             <Tarjeta>{t('oposiciones.sinTemario')}</Tarjeta>
           ) : (
@@ -235,11 +237,14 @@ export function FichaOposicion() {
                       {tema.descripcion && <span className="block text-xs text-texto-suave">{tema.descripcion}</span>}
                     </span>
                     {(tema.preguntas ?? 0) > 0 ? (
-                      <Link to={`/practicar?oposicionId=${o.id}&temaId=${tema.id}`} className="shrink-0 text-xs font-semibold text-marca underline">
-                        {t('oposiciones.preguntasN', { count: tema.preguntas })}
-                      </Link>
+                      <span className="flex shrink-0 flex-col items-end gap-0.5">
+                        <Link to={`/practicar?oposicionId=${o.id}&temaId=${tema.id}`} className="text-xs font-semibold text-marca underline">
+                          {t('oposiciones.preguntasN', { count: tema.preguntas })}
+                        </Link>
+                        {(tema.preguntas ?? 0) < POCAS_PREGUNTAS && <span className="text-xs text-texto-suave">{t('oposiciones.pocas')}</span>}
+                      </span>
                     ) : (
-                      <span className="shrink-0 text-xs text-texto-suave">{t('oposiciones.preguntasN', { count: 0 })}</span>
+                      <Etiqueta className="shrink-0 bg-acento/15">{t('oposiciones.sinPreguntas')}</Etiqueta>
                     )}
                   </li>
                 ))}
@@ -274,6 +279,32 @@ export function FichaOposicion() {
   )
 }
 
+/** Cuántos temas tienen preguntas para practicar: avisa de los que aún no tienen o tienen pocas. */
+function Cobertura({ temas }: { temas: TemaFicha[] }) {
+  const { t } = useTranslation()
+  const con = temas.filter((x) => (x.preguntas ?? 0) > 0).length
+  const pocas = temas.filter((x) => (x.preguntas ?? 0) > 0 && (x.preguntas ?? 0) < POCAS_PREGUNTAS).length
+  const porcentaje = Math.round((con / temas.length) * 100)
+  return (
+    <div className="space-y-1 text-sm">
+      <p>
+        {t('oposiciones.cobertura', { con, total: temas.length })}
+        {pocas > 0 && <span className="text-texto-suave"> {t('oposiciones.coberturaPocas', { count: pocas })}</span>}
+      </p>
+      <div
+        role="progressbar"
+        aria-label={t('oposiciones.coberturaEtiqueta')}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={porcentaje}
+        className="h-2 overflow-hidden rounded-full bg-superficie-2"
+      >
+        <div className="h-full rounded-full bg-marca" style={{ width: `${porcentaje}%` }} />
+      </div>
+    </div>
+  )
+}
+
 function Edicion({ convocatoria: c, oposicionId, temas }: { convocatoria: Convocatoria; oposicionId: number; temas: TemaFicha[] }) {
   const { t } = useTranslation()
   const enlaces = [...(c.enlaceBoe ? [{ titulo: t('oposiciones.enlaceBoe'), url: c.enlaceBoe, tipoNombre: 'BOE' }] : []), ...(c.enlaces ?? [])]
@@ -283,7 +314,19 @@ function Edicion({ convocatoria: c, oposicionId, temas }: { convocatoria: Convoc
         <h3 className="font-bold">{c.titulo}</h3>
         {c.promocionInterna && <Etiqueta>{t('admin.promocionInterna')}</Etiqueta>}
       </div>
-      <EtiquetaPlazo inicio={c.inicioSolicitud} fin={c.finSolicitud} />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <EtiquetaPlazo inicio={c.inicioSolicitud} fin={c.finSolicitud} />
+        {(c.inicioSolicitud || c.finSolicitud) && (
+          <a
+            href={`/api/v1/convocatorias/${c.id}/calendario`}
+            download={`plazo-convocatoria-${c.id}.ics`}
+            title={t('oposiciones.calendarioAyuda')}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-marca underline"
+          >
+            <CalendarPlus aria-hidden className="size-3.5" /> {t('oposiciones.calendario')}
+          </a>
+        )}
+      </div>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
         {c.fechaConvocatoria && (
           <>

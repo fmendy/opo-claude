@@ -2,7 +2,9 @@ package es.oposiciones.estudio;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -75,12 +77,26 @@ public final class ControladorPlanEstudio {
 	public static class Planes {
 
 		private final ServicioPlanEstudio servicio;
+		private final String urlFrontend;
 
 		/**
-		 * @param servicio planes
+		 * @param servicio    planes
+		 * @param urlFrontend dirección de la web (enlaces del calendario)
 		 */
-		public Planes(ServicioPlanEstudio servicio) {
+		public Planes(ServicioPlanEstudio servicio, @Value("${opo.seguridad.url-frontend}") String urlFrontend) {
 			this.servicio = servicio;
+			this.urlFrontend = urlFrontend;
+		}
+
+		/**
+		 * @param id   plan
+		 * @param zona zona horaria
+		 * @return fichero iCalendar con las semanas, el examen y el plazo de solicitud
+		 */
+		@GetMapping("/{id}/calendario")
+		@Operation(operationId = "calendarioPlanEstudio", summary = "El plan de estudio en formato iCalendar (.ics)")
+		public ResponseEntity<byte[]> calendario(@PathVariable long id, @RequestParam(required = false) String zona) {
+			return servicio.calendario(id, zona, urlFrontend).respuesta("plan-de-estudio-" + id);
 		}
 
 		/**

@@ -94,7 +94,10 @@
     "dejarEnBlanco": "Dejar en blanco",
     "orientacion": "Orientación para tu respuesta",
     "verOrientacion": "Ver orientación",
-    "abreNuevaVentana": "(se abre en una ventana nueva)"
+    "abreNuevaVentana": "(se abre en una ventana nueva)",
+    "dudo": "Dudo",
+    "dudoAyuda": "Márcalo si no estás seguro: verás cuánto aciertas cuando dudas y si te compensa arriesgar en el examen.",
+    "aciertoDudoso": "Has acertado, pero dudabas: no sube de caja en el repaso y volverá a salir pronto."
   },
   "practicar": {
     "filtros": "Filtros",
@@ -123,6 +126,22 @@
     "cargando": "Cargando…"
   },
   "estadisticas": {
+    "dudas": {
+      "titulo": "Cuando dudas",
+      "comoMarcar": "Al responder, pulsa «Dudo» cuando no estés seguro. Aquí verás cuánto aciertas cuando dudas y si te compensa arriesgar en el examen o dejarlas en blanco.",
+      "seguro": "Cuando estás seguro",
+      "dudando": "Cuando dudas",
+      "respuestas_one": "{{count}} respuesta",
+      "respuestas_other": "{{count}} respuestas",
+      "umbral": "En «{{examen}}» cada acierto suma {{acierto}} y cada fallo resta {{fallo}}: contestar compensa si aciertas más del {{umbral}} %.",
+      "recomendacion": {
+        "CONTESTAR": "Cuando dudas aciertas más que eso: te compensa contestar.",
+        "DEJAR_EN_BLANCO": "Cuando dudas aciertas menos que eso: te compensa dejarlas en blanco.",
+        "POCOS_DATOS": "Marca al menos {{minimo}} respuestas como dudosas para saber qué te compensa (te faltan {{faltan}})."
+      },
+      "eligeOposicion": "Elige una oposición arriba para saber si te compensa arriesgar con la puntuación de su último ejercicio oficial.",
+      "sinEjercicio": "Esta oposición aún no tiene un ejercicio oficial con el que comparar."
+    },
     "periodo": "Periodo",
     "periodos": {
       "7": "7 días",
@@ -714,6 +733,17 @@
     "tiempoUsado": "Tiempo empleado: {{tiempo}}",
     "revision": "Revisión",
     "soloFalladas": "Solo falladas y en blanco",
+    "dudabas": "Dudabas",
+    "dudosa": "dudosa",
+    "dudas": {
+      "resumen_one": "Marcaste {{count}} respuesta como dudosa: {{acertadas}} acertada y {{falladas}} fallada.",
+      "resumen_other": "Marcaste {{count}} respuestas como dudosas: {{acertadas}} acertadas y {{falladas}} falladas.",
+      "sinDudosas": "Dejándolas en blanco habrías sacado {{nota}}.",
+      "compenso": "Arriesgar te ha compensado: {{puntos}} puntos más.",
+      "noCompenso": "Te habría compensado dejarlas en blanco: {{puntos}} puntos más.",
+      "igual": "Habría dado igual.",
+      "verEstadisticas": "Ver cuánto aciertas cuando dudas"
+    },
     "repetir": "Repetir",
     "guardarComoPlantilla": "Guardar como plantilla",
     "tituloPlantilla": "Título de la plantilla",
@@ -1258,6 +1288,14 @@
     "minutos": "{{n}} minutos",
     "temario": "Temario",
     "sinTemario": "Aún no hay temario.",
+    "cobertura": "{{con}} de {{total}} temas tienen preguntas para practicar.",
+    "coberturaPocas_one": "{{count}} tiene menos de 10.",
+    "coberturaPocas_other": "{{count}} tienen menos de 10.",
+    "coberturaEtiqueta": "Temas con preguntas",
+    "sinPreguntas": "Aún sin preguntas",
+    "pocas": "pocas todavía",
+    "calendario": "Añadir el plazo al calendario",
+    "calendarioAyuda": "Descarga un fichero .ics con el plazo de solicitud (y un aviso antes de que cierre) para Google Calendar, Outlook o el móvil.",
     "categorias": "Categorías",
     "sinCategorias": "Aún no hay preguntas clasificadas.",
     "fecha": "Fecha de convocatoria",
@@ -1366,6 +1404,15 @@
     "respuestasTema_one": "{{count}} respuesta, {{porcentaje}} % de acierto",
     "respuestasTema_other": "{{count}} respuestas, {{porcentaje}} % de acierto",
     "sinRespuestas": "Sin practicar",
+    "sinPreguntas": "Aún sin preguntas",
+    "vistas_one": "Has visto {{vistas}} de {{count}} pregunta",
+    "vistas_other": "Has visto {{vistas}} de {{count}} preguntas",
+    "acierto": "{{porcentaje}} % de acierto",
+    "pocas": "pocas preguntas todavía",
+    "temasSinPreguntas_one": "{{count}} de los {{total}} temas del plan aún no tiene preguntas en la aplicación: estúdialo con el temario oficial y la normativa, y márcalo cuando lo termines.",
+    "temasSinPreguntas_other": "{{count}} de los {{total}} temas del plan aún no tienen preguntas en la aplicación: estúdialos con el temario oficial y la normativa, y márcalos cuando los termines.",
+    "calendario": "Añadir al calendario",
+    "calendarioAyuda": "Descarga un fichero .ics con las semanas del plan, el examen y el plazo de solicitud para Google Calendar, Outlook o el móvil. Si cambias la fecha, vuelve a importarlo: los eventos se actualizan.",
     "practicarTema": "Practicar",
     "practicarSemana": "Practicar los temas de la semana",
     "semanaRepaso": "Semana de repaso: vuelve a lo fallado y haz simulacros.",

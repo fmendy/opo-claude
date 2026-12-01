@@ -1,6 +1,8 @@
 package es.oposiciones.oposicion;
 
 import java.time.Clock;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 import es.oposiciones.catalogo.TipoDatoConvocatoriaRepositorio;
 import es.oposiciones.catalogo.TipoEnlaceRepositorio;
 import es.oposiciones.comun.error.ErrorNegocio;
+import es.oposiciones.comun.web.Calendario;
+import es.oposiciones.comun.web.Calendario.Evento;
 import es.oposiciones.comun.web.Textos;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaDto;
 import es.oposiciones.oposicion.ConvocatoriaDtos.ConvocatoriaPeticion;
@@ -83,6 +87,58 @@ public class ServicioConvocatoria {
 			throw ErrorNegocio.noEncontrado("convocatoria", id);
 		}
 		return mapper.aDto(c);
+	}
+
+	/**
+	 * Calendario con el plazo de solicitud de una convocatoria pública.
+	 *
+	 * @param id          convocatoria de una oposición activa
+	 * @param urlFrontend dirección de la web, para enlazar la ficha
+	 * @return calendario con el plazo
+	 */
+	@Transactional(readOnly = true)
+	public Calendario calendario(long id, String urlFrontend) {
+		ConvocatoriaDto c = obtener(id, true);
+		List<Evento> eventos = eventosPlazo(c.id(), c.oposicionTitulo(), c.titulo(), c.inicioSolicitud(),
+				c.finSolicitud(), c.enlaceBoe(), urlFrontend + "/oposiciones/" + c.oposicionId());
+		if (eventos.isEmpty()) {
+			throw ErrorNegocio.reglaIncumplida("plazo-sin-fechas",
+					"Aún no se conocen las fechas del plazo de solicitud de esta convocatoria.");
+		}
+		Calendario calendario = new Calendario(c.oposicionTitulo(), reloj.instant());
+		eventos.forEach(calendario::con);
+		return calendario;
+	}
+
+	/**
+	 * Eventos del plazo de solicitud: el plazo completo (con aviso el día que se abre) y su último día
+	 * (con aviso tres días antes y ese mismo día); si solo se conoce una fecha, solo esa.
+	 *
+	 * @param id               convocatoria (para los UID)
+	 * @param oposicion        título de la oposición
+	 * @param convocatoria     título de la convocatoria
+	 * @param inicio           primer día del plazo (o {@code null})
+	 * @param fin              último día del plazo (o {@code null})
+	 * @param enlaceBoe        enlace a la convocatoria en el BOE (o {@code null})
+	 * @param url              enlace a la ficha en la web
+	 * @return eventos (vacío si no se conoce ninguna fecha)
+	 */
+	public static List<Evento> eventosPlazo(long id, String oposicion, String convocatoria, LocalDate inicio,
+			LocalDate fin, String enlaceBoe, String url) {
+		String descripcion = convocatoria + (enlaceBoe == null || enlaceBoe.isBlank() ? "" : "\nBOE: " + enlaceBoe);
+		List<Evento> eventos = new ArrayList<>();
+		if (inicio != null && fin != null && !fin.isBefore(inicio)) {
+			eventos.add(new Evento("convocatoria-" + id + "-plazo", inicio, fin, "Plazo de solicitud: " + oposicion,
+					descripcion, url, List.of(0)));
+		} else if (inicio != null) {
+			eventos.add(new Evento("convocatoria-" + id + "-plazo", inicio, inicio,
+					"Se abre el plazo de solicitud: " + oposicion, descripcion, url, List.of(0)));
+		}
+		if (fin != null) {
+			eventos.add(new Evento("convocatoria-" + id + "-fin", fin, fin, "Último día de solicitud: " + oposicion,
+					descripcion, url, List.of(3, 0)));
+		}
+		return eventos;
 	}
 
 	/**

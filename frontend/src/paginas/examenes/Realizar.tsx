@@ -5,12 +5,14 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { AccionesResultado } from '@/componentes/examen/AccionesResultado'
+import { AnalisisDudas } from '@/componentes/examen/AnalisisDudas'
 import { HojaExamen, IndicePreguntas } from '@/componentes/examen/HojaExamen'
 import { ResultadoExamen } from '@/componentes/examen/ResultadoExamen'
 import { Boton } from '@/componentes/ui/boton'
 import { ErrorOperacion } from '@/componentes/ui/formulario'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import {
+  cambios,
   contarRespondidas,
   formatearTiempo,
   nuevaClave,
@@ -66,12 +68,16 @@ function EnCurso({ intento }: { intento: Intento }) {
   const id = intento.id!
   const [preguntas, setPreguntas] = useState<PreguntaIntento[]>(intento.preguntas ?? [])
   const [respuestas, setRespuestas] = useState<Respuestas>(() => respuestasDe(intento.preguntas ?? []))
+  const [dudosas, setDudosas] = useState<ReadonlySet<number>>(() => new Set(intento.dudosas ?? []))
+  // Respuestas actuales para el guardado: una marca «Dudo» se envía con la respuesta que ya tiene
+  const respuestasActuales = useRef(respuestas)
   const [elegidos, setElegidos] = useState<number[]>(intento.supuestosElegidos ?? [])
   const [guardado, setGuardado] = useState<EstadoGuardado>('guardado')
   const [verIndice, setVerIndice] = useState(false)
   const [confirmar, setConfirmar] = useState(false)
   const [comprobando, setComprobando] = useState<number | null>(null)
   const pendientes = useRef(new Map<number, number | null>())
+  const dudasPendientes = useRef(new Map<number, boolean>())
   const elegidosPendientes = useRef<number[] | null>(null)
   const temporizador = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const clave = useRef<string | null>(null)
@@ -80,17 +86,18 @@ function EnCurso({ intento }: { intento: Intento }) {
   /** Envía lo que haya pendiente. Devuelve false si falla (se reintentará con el siguiente cambio). */
   const guardar = useCallback(async () => {
     clearTimeout(temporizador.current)
-    if (pendientes.current.size === 0 && elegidosPendientes.current === null) {
+    if (pendientes.current.size === 0 && dudasPendientes.current.size === 0 && elegidosPendientes.current === null) {
       setGuardado('guardado')
       return true
     }
     const enviados = new Map(pendientes.current)
+    const dudas = new Map(dudasPendientes.current)
     const supuestos = elegidosPendientes.current
     setGuardado('guardando')
     const r = await api.PUT('/api/v1/intentos/{id}/respuestas', {
       params: { path: { id } },
       body: {
-        respuestas: [...enviados].map(([orden, opcionId]) => ({ orden, opcionId: opcionId ?? undefined })),
+        respuestas: cambios(enviados, dudas, respuestasActuales.current),
         supuestosElegidos: supuestos ?? undefined,
       },
     })
@@ -101,8 +108,12 @@ function EnCurso({ intento }: { intento: Intento }) {
     for (const [orden, valor] of enviados) {
       if (pendientes.current.get(orden) === valor) pendientes.current.delete(orden)
     }
+    for (const [orden, valor] of dudas) {
+      if (dudasPendientes.current.get(orden) === valor) dudasPendientes.current.delete(orden)
+    }
     if (elegidosPendientes.current === supuestos) elegidosPendientes.current = null
-    setGuardado(pendientes.current.size === 0 && elegidosPendientes.current === null ? 'guardado' : 'pendiente')
+    const todo = pendientes.current.size === 0 && dudasPendientes.current.size === 0 && elegidosPendientes.current === null
+    setGuardado(todo ? 'guardado' : 'pendiente')
     return true
   }, [id])
 
@@ -115,7 +126,22 @@ function EnCurso({ intento }: { intento: Intento }) {
   const responder = useCallback(
     (orden: number, opcionId: number | null) => {
       setRespuestas((r) => ({ ...r, [orden]: opcionId }))
+      respuestasActuales.current = { ...respuestasActuales.current, [orden]: opcionId }
       pendientes.current.set(orden, opcionId)
+      programar()
+    },
+    [programar],
+  )
+
+  const dudar = useCallback(
+    (orden: number, dudosa: boolean) => {
+      setDudosas((d) => {
+        const nuevas = new Set(d)
+        if (dudosa) nuevas.add(orden)
+        else nuevas.delete(orden)
+        return nuevas
+      })
+      dudasPendientes.current.set(orden, dudosa)
       programar()
     },
     [programar],
@@ -145,7 +171,7 @@ function EnCurso({ intento }: { intento: Intento }) {
   // Avisa al cerrar la pestaña si queda algo sin guardar
   useEffect(() => {
     const antesDeSalir = (e: BeforeUnloadEvent) => {
-      if (pendientes.current.size > 0) e.preventDefault()
+      if (pendientes.current.size > 0 || dudasPendientes.current.size > 0) e.preventDefault()
     }
     window.addEventListener('beforeunload', antesDeSalir)
     return () => window.removeEventListener('beforeunload', antesDeSalir)
@@ -159,7 +185,7 @@ function EnCurso({ intento }: { intento: Intento }) {
         await api.POST('/api/v1/intentos/{id}/corregir', {
           params: { path: { id }, header: { 'Idempotency-Key': clave.current } },
           body: {
-            respuestas: [...pendientes.current].map(([orden, opcionId]) => ({ orden, opcionId: opcionId ?? undefined })),
+            respuestas: cambios(pendientes.current, dudasPendientes.current, respuestasActuales.current),
             supuestosElegidos: elegidosPendientes.current ?? undefined,
           },
         }),
@@ -167,6 +193,7 @@ function EnCurso({ intento }: { intento: Intento }) {
     },
     onSuccess: (corregido) => {
       pendientes.current.clear()
+      dudasPendientes.current.clear()
       cliente.setQueryData(['intento', id], corregido)
       void cliente.invalidateQueries({ queryKey: ['intentos'] })
       void cliente.invalidateQueries({ queryKey: ['estadisticas'] })
@@ -181,6 +208,7 @@ function EnCurso({ intento }: { intento: Intento }) {
     },
     onSuccess: () => {
       pendientes.current.clear()
+      dudasPendientes.current.clear()
       void cliente.invalidateQueries({ queryKey: ['intentos'] })
       navegar('/examenes?vista=intentos')
     },
@@ -192,10 +220,11 @@ function EnCurso({ intento }: { intento: Intento }) {
       try {
         const opcionId = respuestas[orden] ?? undefined
         pendientes.current.delete(orden)
+        dudasPendientes.current.delete(orden)
         const p = exigir(
           await api.POST('/api/v1/intentos/{id}/preguntas/{orden}/comprobar', {
             params: { path: { id, orden } },
-            body: { opcionId },
+            body: { opcionId, dudosa: dudosas.has(orden) },
           }),
         )
         setPreguntas((lista) => lista.map((x) => (x.orden === orden ? p : x)))
@@ -203,7 +232,7 @@ function EnCurso({ intento }: { intento: Intento }) {
         setComprobando(null)
       }
     },
-    [id, respuestas],
+    [id, respuestas, dudosas],
   )
 
   const total = preguntas.length
@@ -239,7 +268,7 @@ function EnCurso({ intento }: { intento: Intento }) {
         </div>
         {verIndice && (
           <div className="mt-2 max-h-[40vh] overflow-y-auto pb-1">
-            <IndicePreguntas preguntas={preguntas} respuestas={respuestas} />
+            <IndicePreguntas preguntas={preguntas} respuestas={respuestas} dudosas={dudosas} />
           </div>
         )}
         {corregir.error && <div className="mt-2"><ErrorOperacion error={corregir.error} /></div>}
@@ -259,6 +288,8 @@ function EnCurso({ intento }: { intento: Intento }) {
         alElegir={elegir}
         alComprobar={estudio ? (o) => void comprobar(o) : undefined}
         comprobando={comprobando}
+        dudosas={dudosas}
+        alDudar={dudar}
       />
 
       <div className="flex flex-wrap justify-between gap-3">
@@ -330,6 +361,7 @@ function Revision({ intento }: { intento: Intento }) {
   const { t } = useTranslation()
   const [soloFalladas, setSoloFalladas] = useState(false)
   const preguntas = intento.preguntas ?? []
+  const dudosas = new Set(intento.dudosas ?? [])
   return (
     <div className="space-y-5">
       <div>
@@ -341,6 +373,7 @@ function Revision({ intento }: { intento: Intento }) {
       </div>
       {intento.resultado && (
         <ResultadoExamen resultado={intento.resultado}>
+          {intento.analisisDudas && <AnalisisDudas analisis={intento.analisisDudas} nota={intento.resultado.nota ?? 0} />}
           <AccionesResultado intento={intento} />
         </ResultadoExamen>
       )}
@@ -354,7 +387,7 @@ function Revision({ intento }: { intento: Intento }) {
       <details className="rounded-tarjeta border border-borde bg-superficie p-3">
         <summary className="cursor-pointer text-sm font-semibold">{t('examenes.indice')}</summary>
         <div className="mt-2">
-          <IndicePreguntas preguntas={preguntas} respuestas={respuestasDe(preguntas)} />
+          <IndicePreguntas preguntas={preguntas} respuestas={respuestasDe(preguntas)} dudosas={dudosas} />
         </div>
       </details>
       <HojaExamen
@@ -364,6 +397,7 @@ function Revision({ intento }: { intento: Intento }) {
         respuestas={respuestasDe(preguntas)}
         elegidos={intento.supuestosElegidos ?? []}
         soloFalladas={soloFalladas}
+        dudosas={dudosas}
       />
     </div>
   )

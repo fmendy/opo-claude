@@ -62,6 +62,10 @@ public class IntentoPregunta {
 	@Column(name = "acierto")
 	private Boolean acierto;
 
+	/** El usuario la marcó como dudosa («Dudo»). */
+	@Column(name = "dudosa", nullable = false)
+	private boolean dudosa;
+
 	/**
 	 * @param intento  intento
 	 * @param version  versión mostrada

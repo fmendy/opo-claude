@@ -39,8 +39,9 @@ public final class IntentoDtos {
 	/**
 	 * @param orden    posición de la pregunta en el intento
 	 * @param opcionId opción elegida ({@code null} = dejarla en blanco)
+	 * @param dudosa   si el usuario duda de ella ({@code null} = no cambia)
 	 */
-	public record RespuestaPeticion(@NotNull Integer orden, Long opcionId) {
+	public record RespuestaPeticion(@NotNull Integer orden, Long opcionId, Boolean dudosa) {
 	}
 
 	/**
@@ -55,8 +56,9 @@ public final class IntentoDtos {
 
 	/**
 	 * @param opcionId opción elegida ({@code null} = la que ya está guardada)
+	 * @param dudosa   si el usuario duda de ella ({@code null} = la marca guardada)
 	 */
-	public record Comprobar(Long opcionId) {
+	public record Comprobar(Long opcionId, Boolean dudosa) {
 	}
 
 	/**
@@ -170,12 +172,25 @@ public final class IntentoDtos {
 	 * @param secciones          secciones del examen
 	 * @param preguntas          preguntas en orden
 	 * @param resultado          resultado (al corregir)
+	 * @param dudosas            orden de las preguntas marcadas como dudosas
+	 * @param analisisDudas      al corregir, qué pasó con las dudosas ({@code null} si no hay ninguna evaluada)
 	 */
 	public record IntentoDto(Long id, Long examenOficialId, Long plantillaId, String titulo, String modo, String estado,
 			Instant fechaInicio, Instant fechaLimite, Instant fechaFin, Long segundosRestantes, Integer duracionMinutos,
 			BigDecimal puntosAcierto, BigDecimal puntosFallo, BigDecimal puntosBlanco, Integer supuestosAResolver,
 			List<Long> supuestosElegidos, List<SeccionDto> secciones, List<PreguntaIntento> preguntas,
-			Resultado resultado) {
+			Resultado resultado, List<Integer> dudosas, AnalisisDudas analisisDudas) {
+	}
+
+	/**
+	 * Las preguntas que el usuario marcó como dudosas y contestó, entre las que cuentan para la nota.
+	 *
+	 * @param dudosas        contestadas con la marca «Dudo»
+	 * @param acertadas      de ellas, acertadas
+	 * @param falladas       de ellas, falladas
+	 * @param notaSinDudosas nota que habría sacado dejándolas en blanco
+	 */
+	public record AnalisisDudas(int dudosas, int acertadas, int falladas, BigDecimal notaSinDudosas) {
 	}
 
 	/**

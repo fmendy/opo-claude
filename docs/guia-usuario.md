@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.7.0 · 30 de noviembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.8.0 · 1 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -43,7 +43,7 @@ En el menú **Oposiciones** están todas las oposiciones de la aplicación. Busc
 ![Catálogo de oposiciones filtrado por nivel.](capturas/03-oposiciones.jpg)
 *Catálogo de oposiciones filtrado por nivel.*
 
-La **ficha** de una oposición reúne sus convocatorias (fecha, plazas, requisitos, plazos y enlaces al BOE y al INAP), sus exámenes oficiales, el temario y las categorías. El número de preguntas de cada tema o categoría lleva a la práctica ya filtrada.
+La **ficha** de una oposición reúne sus convocatorias (fecha, plazas, requisitos, plazos y enlaces al BOE y al INAP), sus exámenes oficiales, el temario y las categorías. El número de preguntas de cada tema o categoría lleva a la práctica ya filtrada; los temas que aún no tienen preguntas, o tienen pocas, aparecen señalados. Si se conocen las fechas del plazo de solicitud, **Añadir el plazo al calendario** descarga un fichero .ics con un aviso antes de que cierre.
 
 ![Ficha de una oposición con su convocatoria.](capturas/04-ficha.jpg)
 *Ficha de una oposición con su convocatoria.*
@@ -101,18 +101,20 @@ Al practicar con cuenta, bajo cada pregunta puedes **marcarla**, escribir una **
 
 El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas, las marcadas o **las que más te cuestan** (en las que tardas al menos una vez y media tu tiempo medio). Las estadísticas por tema dan también tu tiempo medio por pregunta. En **Guardadas** están tus marcadas y tus notas.
 
+Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la práctica, en el repaso y en los exámenes). Un acierto dudoso no sube de caja: vuelve a salir pronto. En **Estadísticas → Cuando dudas** ves cuánto aciertas cuando dudas y, con la puntuación del último ejercicio oficial de tu oposición, si te compensa contestar esas preguntas o dejarlas en blanco.
+
 ![Repaso de hoy.](capturas/12-repaso.jpg)
 *Repaso de hoy.*
 
 ### Plan de estudio
 
-En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuánto has practicado cada uno y un botón para practicarlos juntos; márcalos cuando los estudies. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana.
+En **Plan de estudio** (desde el inicio o «Mi cuenta») eliges una convocatoria y la fecha del examen, y el temario se reparte por semanas desde la actual, dejando las últimas para **repasar y hacer simulacros**. Cada semana muestra sus temas, cuántas preguntas tiene cada uno y cuántas has visto, y un botón para practicarlos juntos; márcalos cuando los estudies. Los temas que aún no tienen preguntas en la aplicación aparecen marcados: estúdialos con el temario oficial y la normativa. Si te retrasas, el plan te avisa de los temas pendientes de semanas pasadas, y si cambia la fecha del examen, lo que no has marcado se vuelve a repartir. El inicio te recuerda los temas de la semana. Con **Añadir al calendario** descargas un fichero .ics con las semanas, el examen y el plazo de solicitud para Google Calendar, Outlook o el móvil (si cambias la fecha, vuelve a importarlo y se actualiza); desde la ficha de cada convocatoria puedes añadir solo su plazo.
 
 En **Mi cuenta → Avisos por Telegram** puedes pedir que te avisemos cuando se abra el plazo de solicitud de tus oposiciones (y tres días antes de que cierre y el último día) y que cada lunes te recordemos los temas de la semana de tu plan. Por defecto no se envía ninguno; necesitas tener Telegram vinculado.
 
 ### Exámenes con cuenta
 
-Con cuenta, un examen se puede hacer en modo **estudio** (sin tiempo; compruebas cada pregunta al momento) o **simulacro** (con el tiempo oficial y sin ayudas; la nota sale al final). Se guarda solo mientras respondes, puedes salir y seguir después, y queda en **Mis exámenes**.
+Con cuenta, un examen se puede hacer en modo **estudio** (sin tiempo; compruebas cada pregunta al momento) o **simulacro** (con el tiempo oficial y sin ayudas; la nota sale al final). Se guarda solo mientras respondes, puedes salir y seguir después, y queda en **Mis exámenes**. Las que marques con **Dudo** salen señaladas en el índice para revisarlas antes de entregar y, al corregir, verás qué nota habrías sacado dejándolas en blanco.
 
 En **Crear examen** generas uno al azar o una plantilla propia: fija (eliges las preguntas buscándolas por su texto) o aleatoria (por categorías, temas u oposición).
 

@@ -45,6 +45,30 @@ function Hoja({ alResponder }: { alResponder: (orden: number, opcion: number | n
 }
 
 describe('HojaExamen', () => {
+  it('marca y desmarca Dudo, lo indica en el índice y lo muestra tras corregir', async () => {
+    const alDudar = vi.fn()
+    const { rerender } = render(
+      <HojaExamen secciones={[]} preguntas={[pregunta(1)]} respuestas={{}} elegidos={[]} alResponder={() => {}} dudosas={new Set()} alDudar={alDudar} />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: /Dudo/ }))
+    expect(alDudar).toHaveBeenCalledWith(1, true)
+    rerender(
+      <HojaExamen secciones={[]} preguntas={[pregunta(1)]} respuestas={{}} elegidos={[]} alResponder={() => {}} dudosas={new Set([1])} alDudar={alDudar} />,
+    )
+    expect(screen.getByRole('button', { name: /Dudo/ })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(screen.getByRole('button', { name: /Dudo/ }))
+    expect(alDudar).toHaveBeenLastCalledWith(1, false)
+
+    // Corregido (sin alResponder): solo la etiqueta
+    rerender(<HojaExamen secciones={[]} preguntas={[pregunta(1)]} respuestas={{}} elegidos={[]} dudosas={new Set([1])} />)
+    expect(screen.queryByRole('button', { name: /Dudo/ })).toBeNull()
+    expect(screen.getByText('Dudabas')).toBeInTheDocument()
+
+    rerender(<IndicePreguntas preguntas={[pregunta(1), pregunta(2)]} respuestas={{ 1: 1001 }} dudosas={new Set([1])} />)
+    expect(screen.getByRole('link', { name: /^1 dudosa/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '2 sin responder' })).toBeInTheDocument()
+  })
+
   it('agrupa por sección, pinta la tabla del supuesto y responde por id de opción', async () => {
     const alResponder = vi.fn()
     render(<Hoja alResponder={alResponder} />)

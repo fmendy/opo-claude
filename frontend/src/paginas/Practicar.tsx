@@ -106,12 +106,12 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
     mutate(filtros)
   }, [mutate, filtros])
 
-  async function corregir(opcionId: number | null): Promise<Correccion> {
+  async function corregir(opcionId: number | null, dudosa: boolean): Promise<Correccion> {
     const tiempoMs = Math.round(performance.now() - mostradaEn.current)
     const c = exigir(
       await api.POST('/api/v1/preguntas/{id}/corregir', {
         params: { path: { id: pregunta!.id! } },
-        body: { versionId: pregunta!.versionId!, opcionId: opcionId ?? undefined, tiempoMs },
+        body: { versionId: pregunta!.versionId!, opcionId: opcionId ?? undefined, tiempoMs, dudosa },
       }),
     )
     return aCorreccion(c, t)
@@ -197,6 +197,7 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
             aviso={pregunta.revisionVigencia ? t('practicar.avisoVigencia') : undefined}
             corregir={corregir}
             alSiguiente={siguiente}
+            permiteDudar={!!usuario}
           />
           {usuario && <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
