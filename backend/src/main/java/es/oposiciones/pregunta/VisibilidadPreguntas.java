@@ -138,6 +138,22 @@ public final class VisibilidadPreguntas {
 	}
 
 	/**
+	 * @param preguntaIds solo estas preguntas ({@code null} = sin filtro; vacío = ninguna)
+	 * @return la propia especificación
+	 */
+	public VisibilidadPreguntas entre(Collection<Long> preguntaIds) {
+		if (preguntaIds != null) {
+			if (preguntaIds.isEmpty()) {
+				condiciones.add("1 = 0");
+			} else {
+				condiciones.add("p.id IN (:entre)");
+				parametros.put("entre", preguntaIds);
+			}
+		}
+		return this;
+	}
+
+	/**
 	 * Solo las que el usuario no ha respondido nunca (en ninguna de sus versiones). Lee
 	 * {@code respuesta_usuario} por SQL, sin depender del módulo de estudio.
 	 *

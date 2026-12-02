@@ -283,21 +283,28 @@ public class ServicioPlantilla {
 		List<Long> elegidas = new ArrayList<>();
 		for (int n = 0; n < reglas.size(); n++) {
 			ReglaPeticion r = reglas.get(n);
-			List<Long> candidatas = new ArrayList<>(
-					sorteo.candidatas(r.categoriaId(), r.temaId(), r.oposicionId(), elegidas));
-			if (candidatas.size() < r.numPreguntas()) {
+			List<Long> candidatas = new ArrayList<>(r.personal() == null
+					? sorteo.candidatas(r.categoriaId(), r.temaId(), r.oposicionId(), elegidas)
+					: personales(Personal.valueOf(r.personal()), r.oposicionId(), elegidas));
+			if (candidatas.isEmpty() && r.personal() != null) {
+				throw ErrorNegocio.reglaIncumplida("preguntas-insuficientes", "La regla " + (n + 1) + " ("
+						+ Personal.valueOf(r.personal()).nombre + ") no tiene ninguna pregunta todavía.");
+			}
+			if (candidatas.size() < r.numPreguntas() && r.personal() == null) {
 				throw ErrorNegocio.reglaIncumplida("preguntas-insuficientes", "La regla " + (n + 1) + " ("
 						+ ambito(r.categoriaId(), r.temaId(), r.oposicionId()).orElse("?") + ") pide " + r.numPreguntas()
 						+ " preguntas y solo hay " + candidatas.size() + ".");
 			}
+			// Con las preguntas propias, si hay menos de las pedidas salen todas las que hay
+			int cuantas = Math.min(r.numPreguntas(), candidatas.size());
 			// Fisher-Yates parcial: las primeras numPreguntas posiciones quedan al azar
-			for (int k = 0; k < r.numPreguntas(); k++) {
+			for (int k = 0; k < cuantas; k++) {
 				int j = k + ALEATORIO.nextInt(candidatas.size() - k);
 				Long x = candidatas.get(k);
 				candidatas.set(k, candidatas.get(j));
 				candidatas.set(j, x);
 			}
-			elegidas.addAll(candidatas.subList(0, r.numPreguntas()));
+			elegidas.addAll(candidatas.subList(0, cuantas));
 		}
 		return elegidas;
 	}
@@ -310,6 +317,11 @@ public class ServicioPlantilla {
 		int total = 0;
 		for (int n = 0; n < reglas.size(); n++) {
 			ReglaPeticion r = reglas.get(n);
+			if (r.personal() != null) {
+				validarPersonal(r, n);
+				total += r.numPreguntas();
+				continue;
+			}
 			long ambitos = Arrays.asList(r.categoriaId(), r.temaId(), r.oposicionId()).stream().filter(Objects::nonNull)
 					.count();
 			if (ambitos != 1) {
@@ -380,6 +392,10 @@ public class ServicioPlantilla {
 						"Una plantilla aleatoria lleva reglas y no preguntas fijas.");
 			}
 			validarReglas(reglas);
+			if (reglas.stream().anyMatch(r -> r.personal() != null)) {
+				throw ErrorNegocio.reglaIncumplida("regla-personal",
+						"Las reglas con tus fallos, dudas o temas flojos no se pueden guardar como plantilla: cambian con lo que respondes.");
+			}
 		} else {
 			if (ids.isEmpty() || !reglas.isEmpty()) {
 				throw ErrorNegocio.reglaIncumplida("plantilla-fija", "Una plantilla fija lleva preguntas y no reglas.");
@@ -426,6 +442,69 @@ public class ServicioPlantilla {
 			p.getReglas().add(new ReglaPlantilla(p, r.categoriaId(), r.temaId(), r.oposicionId(), r.numPreguntas(), n));
 		}
 		p.setNumPreguntas(aleatoria ? reglas.stream().mapToInt(ReglaPeticion::numPreguntas).sum() : ids.size());
+	}
+
+	/** Preguntas propias del usuario de las que se puede sortear un examen. */
+	enum Personal {
+		/** Su última respuesta fue un fallo o en blanco. */
+		FALLADAS("tus falladas"),
+		/** Alguna vez las respondió marcando «Dudo». */
+		DUDOSAS("tus dudosas"),
+		/** De sus tres temas con menos acierto (con al menos cinco respuestas). */
+		FLOJAS("tus temas más flojos");
+
+		private final String nombre;
+
+		Personal(String nombre) {
+			this.nombre = nombre;
+		}
+	}
+
+	/** Respuestas de un tema necesarias para considerarlo entre los más flojos. */
+	static final int MINIMO_RESPUESTAS_TEMA = 5;
+
+	private void validarPersonal(ReglaPeticion r, int n) {
+		try {
+			Personal.valueOf(r.personal());
+		} catch (IllegalArgumentException e) {
+			throw ErrorNegocio.reglaIncumplida("valor-catalogo-desconocido",
+					"La regla " + (n + 1) + " usa FALLADAS, DUDOSAS o FLOJAS.");
+		}
+		if (r.categoriaId() != null || r.temaId() != null) {
+			throw ErrorNegocio.reglaIncumplida("regla-un-ambito",
+					"La regla " + (n + 1) + " con tus preguntas solo admite una oposición.");
+		}
+		if (r.oposicionId() != null && ambito(null, null, r.oposicionId()).isEmpty()) {
+			throw ErrorNegocio.reglaIncumplida("ambito-inexistente", "La oposición de la regla " + (n + 1) + " no existe.");
+		}
+	}
+
+	/**
+	 * Preguntas propias del usuario actual que además puede sortear (visibles, sueltas, de test), dentro de
+	 * una oposición si se indica. Lee el repaso y las respuestas por SQL.
+	 */
+	private List<Long> personales(Personal tipo, Long oposicionId, List<Long> elegidas) {
+		long usuario = UsuarioActual.id();
+		if (tipo == Personal.FLOJAS) {
+			List<Long> temas = jdbc.sql("""
+					SELECT pt.tema_id FROM respuesta_usuario r
+					  JOIN pregunta_version v ON v.id = r.pregunta_version_id
+					  JOIN pregunta_tema pt ON pt.pregunta_id = v.pregunta_id
+					  JOIN tema t ON t.id = pt.tema_id AND t.eliminado = 0
+					 WHERE r.usuario_id = ? AND (? IS NULL OR t.oposicion_id = ?)
+					 GROUP BY pt.tema_id HAVING COUNT(*) >= ?
+					 ORDER BY AVG(r.acierto), COUNT(*) DESC, pt.tema_id LIMIT 3""")
+					.params(usuario, oposicionId, oposicionId, MINIMO_RESPUESTAS_TEMA).query(Long.class).list();
+			java.util.LinkedHashSet<Long> ids = new java.util.LinkedHashSet<>();
+			temas.forEach(t -> ids.addAll(sorteo.candidatas(null, t, null, elegidas)));
+			return new ArrayList<>(ids);
+		}
+		String sql = tipo == Personal.FALLADAS
+				? "SELECT pregunta_id FROM repaso_pregunta WHERE usuario_id = ? AND ultimo_acierto = 0"
+				: """
+						SELECT DISTINCT v.pregunta_id FROM respuesta_usuario r JOIN pregunta_version v ON v.id = r.pregunta_version_id
+						 WHERE r.usuario_id = ? AND r.dudosa = 1""";
+		return sorteo.candidatasEntre(jdbc.sql(sql).param(usuario).query(Long.class).list(), oposicionId, elegidas);
 	}
 
 	private Optional<String> ambito(Long categoriaId, Long temaId, Long oposicionId) {

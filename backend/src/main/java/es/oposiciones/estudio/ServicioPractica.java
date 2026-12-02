@@ -16,7 +16,9 @@ import es.oposiciones.estudio.RespuestaUsuario.CanalRespuesta;
 import es.oposiciones.estudio.RespuestaUsuario.OrigenRespuesta;
 import es.oposiciones.pregunta.CatalogosPregunta.TipoPregunta;
 import es.oposiciones.pregunta.OpcionRespuesta;
+import es.oposiciones.pregunta.PracticaDtos.ArticuloConPreguntas;
 import es.oposiciones.pregunta.PracticaDtos.Cobertura;
+import es.oposiciones.pregunta.PracticaDtos.NormaConPreguntas;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
 import es.oposiciones.pregunta.PreguntaDtos.FundamentoDto;
@@ -60,6 +62,21 @@ public class ServicioPractica {
 	@PreAuthorize("isAuthenticated()")
 	public Cobertura cobertura(PeticionAleatoria peticion) {
 		return aleatorias.cobertura(peticion);
+	}
+
+	/**
+	 * @return normas citadas por preguntas que se pueden practicar
+	 */
+	public List<NormaConPreguntas> normas() {
+		return aleatorias.normasConPreguntas();
+	}
+
+	/**
+	 * @param normaId norma
+	 * @return sus artículos con preguntas
+	 */
+	public List<ArticuloConPreguntas> articulos(long normaId) {
+		return aleatorias.articulos(normaId);
 	}
 
 	/**

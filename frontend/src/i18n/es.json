@@ -120,6 +120,17 @@
     "quitarFavoritas": "Practicar otra cosa",
     "soloNuevas": "Solo preguntas que no he visto",
     "soloNuevasCorto": "Solo nuevas",
+    "norma": {
+      "titulo": "Norma citada",
+      "todas": "Cualquiera",
+      "desde": "Desde el artículo",
+      "hasta": "Hasta el artículo",
+      "articulosAyuda": "Artículos con preguntas (pulsa uno para practicar solo ese):",
+      "articulo_one": "art. {{n}} ({{count}})",
+      "articulo_other": "art. {{n}} ({{count}})",
+      "resumen": "Por norma",
+      "resumenArticulos": "Arts. {{desde}}–{{hasta}}"
+    },
     "todasVistas": "Ya has respondido todas las preguntas con estos filtros. Quita «Solo preguntas que no he visto» o cambia los filtros.",
     "cobertura_one": "Has visto {{vistas}} de {{count}} pregunta con estos filtros ({{porcentaje}} %).",
     "cobertura_other": "Has visto {{vistas}} de {{count}} preguntas con estos filtros ({{porcentaje}} %).",
@@ -147,6 +158,33 @@
     "volverInicio": "Volver al inicio",
     "noEncontrada": "Esta página no existe.",
     "cargando": "Cargando…"
+  },
+  "cuaderno": {
+    "titulo": "Cuaderno de errores",
+    "subtitulo": "Las preguntas que has fallado y por qué. Así sabes si fallas por no saber o por cómo haces el examen.",
+    "porQue": "¿Por qué has fallado?",
+    "anotado": "Anotado en tu cuaderno de errores.",
+    "verCuaderno": "Ver el cuaderno",
+    "motivos": {
+      "NO_LO_SABIA": "No lo sabía",
+      "DESPISTE": "Despiste",
+      "CONFUSION": "Confundí conceptos",
+      "LECTURA": "Leí mal",
+      "SIN": "Sin clasificar"
+    },
+    "consejo": {
+      "NO_LO_SABIA": "La mayoría de tus fallos son por no saberlo: estudia esos temas antes de seguir practicando.",
+      "DESPISTE": "Muchos fallos son despistes: en el examen, revisa la respuesta antes de pasar a la siguiente.",
+      "CONFUSION": "Confundes conceptos parecidos: haz esquemas comparativos (plazos, órganos, mayorías).",
+      "LECTURA": "Lees mal enunciados u opciones: subraya las negaciones («NO es», «excepto») antes de responder."
+    },
+    "todas": "Todas",
+    "vacio": "Aún no has fallado ninguna pregunta con estos filtros.",
+    "fallos_one": "Fallada {{count}} vez",
+    "fallos_other": "Fallada {{count}} veces",
+    "yaLaSabes": "La última vez la acertaste",
+    "quitar": "Quitar motivo",
+    "examen": "Hacer un examen con mis falladas"
   },
   "estadisticas": {
     "dudas": {
@@ -756,6 +794,21 @@
     "tiempoUsado": "Tiempo empleado: {{tiempo}}",
     "revision": "Revisión",
     "soloFalladas": "Solo falladas y en blanco",
+    "personal": {
+      "origen": "De dónde salen las preguntas",
+      "REGLAS": "Por reglas",
+      "FALLADAS": "Mis falladas",
+      "DUDOSAS": "Mis dudosas",
+      "FLOJAS": "Mis temas más flojos",
+      "ayuda_FALLADAS": "Preguntas cuya última respuesta tuya fue un fallo o en blanco.",
+      "ayuda_DUDOSAS": "Preguntas que alguna vez respondiste marcando «Dudo».",
+      "ayuda_FLOJAS": "Preguntas de tus tres temas con menos acierto (con al menos 5 respuestas).",
+      "titulo_FALLADAS": "Examen con mis falladas",
+      "titulo_DUDOSAS": "Examen con mis dudosas",
+      "titulo_FLOJAS": "Examen de mis temas más flojos",
+      "cuantas": "Preguntas como mucho",
+      "cuantasAyuda": "Si tienes menos, salen todas las que hay. No se puede guardar como plantilla: cambia con lo que respondes."
+    },
     "dudabas": "Dudabas",
     "dudosa": "dudosa",
     "dudas": {
@@ -829,6 +882,7 @@
     "hechasHoy_other": "Hoy llevas {{count}} preguntas repasadas.",
     "topeAlcanzado": "¡Tope de hoy cumplido!",
     "seguirIgualmente": "Seguir igualmente",
+    "examenFalladas": "Examen con mis falladas",
     "ajustes": {
       "titulo": "Ajustes del repaso",
       "limite": "Tope diario de preguntas",

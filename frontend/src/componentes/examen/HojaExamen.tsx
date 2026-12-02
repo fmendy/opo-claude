@@ -1,6 +1,7 @@
 import { AlertTriangle, Check, ExternalLink, HelpCircle, X } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ElegirMotivo } from '@/componentes/ElegirMotivo'
 import { TextoConTablas } from '@/componentes/examen/TextoConTablas'
 import { Boton } from '@/componentes/ui/boton'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
@@ -26,6 +27,8 @@ export interface PropsHojaExamen {
   dudosas?: ReadonlySet<number>
   /** Marcar o desmarcar «Dudo»; sin esta función no se muestra el botón. */
   alDudar?: (orden: number, dudosa: boolean) => void
+  /** Tras corregir: preguntar por qué se falló cada pregunta (cuaderno de errores). */
+  clasificarFallos?: boolean
 }
 
 /**
@@ -99,7 +102,7 @@ function BloqueSeccion({ seccion, ...props }: PropsHojaExamen & { seccion: Secci
 }
 
 function ListaPreguntas(props: PropsHojaExamen) {
-  const { preguntas, respuestas, alResponder, alComprobar, comprobando, soloFalladas, dudosas, alDudar } = props
+  const { preguntas, respuestas, alResponder, alComprobar, comprobando, soloFalladas, dudosas, alDudar, clasificarFallos } = props
   const visibles = soloFalladas ? preguntas.filter((p) => p.solucion && p.solucion.acierto === false) : preguntas
   return (
     <ol className="space-y-4">
@@ -113,6 +116,7 @@ function ListaPreguntas(props: PropsHojaExamen) {
           comprobando={comprobando === p.orden}
           dudosa={dudosas?.has(p.orden!) ?? false}
           alDudar={alDudar}
+          clasificar={!!clasificarFallos}
         />
       ))}
     </ol>
@@ -127,6 +131,7 @@ const PreguntaExamen = memo(function PreguntaExamen({
   comprobando,
   dudosa,
   alDudar,
+  clasificar,
 }: {
   pregunta: PreguntaIntento
   elegida: number | null
@@ -135,6 +140,7 @@ const PreguntaExamen = memo(function PreguntaExamen({
   comprobando: boolean
   dudosa: boolean
   alDudar?: (orden: number, dudosa: boolean) => void
+  clasificar: boolean
 }) {
   const { t } = useTranslation()
   const orden = p.orden!
@@ -283,6 +289,9 @@ const PreguntaExamen = memo(function PreguntaExamen({
                   </p>
                 ))}
               </details>
+            )}
+            {clasificar && solucion.acierto === false && p.preguntaId !== undefined && (
+              <ElegirMotivo preguntaId={p.preguntaId} compacto />
             )}
           </div>
         )}

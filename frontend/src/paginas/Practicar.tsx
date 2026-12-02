@@ -7,6 +7,7 @@ import { api, exigir, ErrorApi } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
 import { AccionesPersonales } from '@/componentes/AccionesPersonales'
+import { ElegirMotivo } from '@/componentes/ElegirMotivo'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
@@ -28,6 +29,10 @@ interface Filtros {
   grupoId: number | null
   /** Solo preguntas que el usuario no ha respondido nunca (con sesión). */
   soloNuevas: boolean
+  /** Solo las que citan esta norma y, si se indica, un artículo entre «desde» y «hasta». */
+  normaId: number | null
+  articuloDesde: number | null
+  articuloHasta: number | null
 }
 
 /** Cuántas preguntas recientes se evitan al pedir la siguiente (los anónimos no guardan nada en el servidor). */
@@ -48,6 +53,9 @@ function filtrosDeUrl(p: URLSearchParams): Filtros {
     incluirDesarrollo: false,
     grupoId: id('grupo'),
     soloNuevas: false,
+    normaId: id('normaId'),
+    articuloDesde: id('desde'),
+    articuloHasta: id('hasta'),
   }
 }
 
@@ -65,7 +73,8 @@ export function Practicar() {
     return <div aria-busy="true" aria-label={t('comun.cargando')} className="mx-auto h-80 max-w-2xl animate-pulse rounded-tarjeta bg-superficie-2" />
   }
   const deUrl = filtrosDeUrl(parametros)
-  const sinFiltros = deUrl.oposicionId === null && deUrl.temaIds.length === 0 && deUrl.categoriaIds.length === 0 && deUrl.grupoId === null
+  const sinFiltros =
+    deUrl.oposicionId === null && deUrl.temaIds.length === 0 && deUrl.categoriaIds.length === 0 && deUrl.grupoId === null && deUrl.normaId === null
   const inicial = sinFiltros && mias.data?.length ? { ...deUrl, oposicionId: mias.data[0]!.id! } : deUrl
   return <PracticarCon inicial={inicial} mias={mias.data ?? []} />
 }
@@ -78,6 +87,8 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   const [pregunta, setPregunta] = useState<PreguntaPractica | null>(null)
   // Cambia en cada pregunta servida: la tarjeta se reinicia aunque se repita la misma pregunta.
   const [ronda, setRonda] = useState(0)
+  // Ronda en la que se falló la pregunta: entonces se pregunta por qué (cuaderno de errores)
+  const [falloEn, setFalloEn] = useState<number | null>(null)
   const recientes = useRef<number[]>([])
   const mostradaEn = useRef(0)
   const cliente = useQueryClient()
@@ -97,6 +108,9 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
             excluirIds: recientes.current,
             grupoId: f.grupoId ?? undefined,
             soloNuevas: f.soloNuevas || undefined,
+            normaId: f.normaId ?? undefined,
+            articuloDesde: f.articuloDesde ?? undefined,
+            articuloHasta: f.articuloHasta ?? undefined,
           },
         }),
       ),
@@ -140,6 +154,7 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
         }),
       )
     }
+    if (usuario && c.correcta === false) setFalloEn(ronda)
     void cliente.invalidateQueries({ queryKey: ['cobertura'] })
     return aCorreccion(c, t)
   }
@@ -252,6 +267,7 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
             alSiguiente={siguiente}
             permiteDudar={!!usuario}
           />
+          {usuario && falloEn === ronda && <ElegirMotivo key={`motivo-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
           <p className="text-xs text-texto-suave">
@@ -267,13 +283,33 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   )
 }
 
-const SIN_FILTROS: Filtros = { oposicionId: null, temaIds: [], categoriaIds: [], incluirDesarrollo: false, grupoId: null, soloNuevas: false }
+const SIN_FILTROS: Filtros = {
+  oposicionId: null,
+  temaIds: [],
+  categoriaIds: [],
+  incluirDesarrollo: false,
+  grupoId: null,
+  soloNuevas: false,
+  normaId: null,
+  articuloDesde: null,
+  articuloHasta: null,
+}
 
 /** «Has visto X de Y» con los filtros actuales (solo con sesión). */
 function LineaCobertura({ filtros }: { filtros: Filtros }) {
   const { t } = useTranslation()
   const cobertura = useQuery({
-    queryKey: ['cobertura', filtros.oposicionId, filtros.temaIds, filtros.categoriaIds, filtros.incluirDesarrollo, filtros.grupoId],
+    queryKey: [
+      'cobertura',
+      filtros.oposicionId,
+      filtros.temaIds,
+      filtros.categoriaIds,
+      filtros.incluirDesarrollo,
+      filtros.grupoId,
+      filtros.normaId,
+      filtros.articuloDesde,
+      filtros.articuloHasta,
+    ],
     queryFn: async () =>
       exigir(
         await api.POST('/api/v1/preguntas/cobertura', {
@@ -283,6 +319,9 @@ function LineaCobertura({ filtros }: { filtros: Filtros }) {
             categoriaIds: filtros.categoriaIds,
             incluirDesarrollo: filtros.incluirDesarrollo,
             grupoId: filtros.grupoId ?? undefined,
+            normaId: filtros.normaId ?? undefined,
+            articuloDesde: filtros.articuloDesde ?? undefined,
+            articuloHasta: filtros.articuloHasta ?? undefined,
           },
         }),
       ),
@@ -479,6 +518,7 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
           cambiar={(temaIds) => setBorrador({ ...borrador, temaIds })}
         />
       )}
+      <FiltroNorma borrador={borrador} cambiar={setBorrador} />
       {(categorias.data?.length ?? 0) > 0 && (
         <ListaSeleccion
           titulo={t('practicar.categorias')}
@@ -503,6 +543,90 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
   )
 }
 
+/** Norma citada en el fundamento y, opcionalmente, un rango de artículos (con cuántas preguntas tiene cada uno). */
+function FiltroNorma({ borrador, cambiar }: { borrador: Filtros; cambiar: (f: Filtros) => void }) {
+  const { t } = useTranslation()
+  const normas = useQuery({ queryKey: ['normas-con-preguntas'], queryFn: async () => exigir(await api.GET('/api/v1/preguntas/normas')) })
+  const articulos = useQuery({
+    queryKey: ['articulos', borrador.normaId],
+    enabled: borrador.normaId !== null,
+    queryFn: async () =>
+      exigir(await api.GET('/api/v1/preguntas/normas/{normaId}/articulos', { params: { path: { normaId: borrador.normaId! } } })),
+  })
+  const numero = (v: string) => (v && Number(v) >= 0 ? Number(v) : null)
+  return (
+    <div className="space-y-2">
+      <label className="block text-sm font-semibold">
+        {t('practicar.norma.titulo')}
+        <select
+          value={borrador.normaId ?? ''}
+          onChange={(e) =>
+            cambiar({ ...borrador, normaId: e.target.value ? Number(e.target.value) : null, articuloDesde: null, articuloHasta: null })
+          }
+          className="mt-1 block h-10 w-full rounded-xl border border-borde bg-superficie px-3 font-normal"
+        >
+          <option value="">{t('practicar.norma.todas')}</option>
+          {normas.data?.map((n) => (
+            <option key={n.normaId} value={n.normaId}>
+              {n.titulo} ({n.preguntas})
+            </option>
+          ))}
+        </select>
+      </label>
+      {borrador.normaId !== null && (
+        <>
+          <div className="flex flex-wrap items-end gap-3 text-sm">
+            <label className="font-semibold">
+              {t('practicar.norma.desde')}
+              <input
+                type="number"
+                min={0}
+                value={borrador.articuloDesde ?? ''}
+                onChange={(e) => cambiar({ ...borrador, articuloDesde: numero(e.target.value) })}
+                className="mt-1 block h-9 w-24 rounded-lg border border-borde bg-superficie px-2 font-normal"
+              />
+            </label>
+            <label className="font-semibold">
+              {t('practicar.norma.hasta')}
+              <input
+                type="number"
+                min={0}
+                value={borrador.articuloHasta ?? ''}
+                onChange={(e) => cambiar({ ...borrador, articuloHasta: numero(e.target.value) })}
+                className="mt-1 block h-9 w-24 rounded-lg border border-borde bg-superficie px-2 font-normal"
+              />
+            </label>
+          </div>
+          {(articulos.data?.length ?? 0) > 0 && (
+            <div className="space-y-1">
+              <p className="text-xs text-texto-suave">{t('practicar.norma.articulosAyuda')}</p>
+              <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
+                {articulos.data!.map((a) => {
+                  const elegido = borrador.articuloDesde === a.articulo && borrador.articuloHasta === a.articulo
+                  return (
+                    <button
+                      key={a.articulo}
+                      type="button"
+                      aria-pressed={elegido}
+                      onClick={() => cambiar({ ...borrador, articuloDesde: a.articulo!, articuloHasta: a.articulo! })}
+                      className={cn(
+                        'rounded-full border px-2 py-0.5 text-xs',
+                        elegido ? 'border-marca bg-marca-suave font-semibold' : 'border-borde text-texto-suave hover:bg-superficie-2',
+                      )}
+                    >
+                      {t('practicar.norma.articulo', { n: a.articulo, count: a.preguntas })}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
 /** Con el panel cerrado: una línea con los filtros activos (pulsar abre el panel). */
 function ResumenFiltros({ filtros, abrir }: { filtros: Filtros; abrir: () => void }) {
   const { t } = useTranslation()
@@ -513,6 +637,10 @@ function ResumenFiltros({ filtros, abrir }: { filtros: Filtros; abrir: () => voi
     filtros.categoriaIds.length > 0 && t('metadatos.categorias', { count: filtros.categoriaIds.length }),
     filtros.incluirDesarrollo && t('practicar.conDesarrollo'),
     filtros.soloNuevas && t('practicar.soloNuevasCorto'),
+    filtros.normaId !== null &&
+      (filtros.articuloDesde !== null || filtros.articuloHasta !== null
+        ? t('practicar.norma.resumenArticulos', { desde: filtros.articuloDesde ?? '…', hasta: filtros.articuloHasta ?? '…' })
+        : t('practicar.norma.resumen')),
     filtros.grupoId !== null && t('practicar.favoritasGrupo'),
   ].filter(Boolean) as string[]
   if (partes.length === 0) return null

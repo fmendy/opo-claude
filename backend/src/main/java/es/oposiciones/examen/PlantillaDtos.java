@@ -37,9 +37,22 @@ public final class PlantillaDtos {
 	 * @param temaId       tema
 	 * @param oposicionId  oposición
 	 * @param numPreguntas preguntas a sortear
+	 * @param personal     sortear de las preguntas propias del usuario: FALLADAS (su última respuesta fue un
+	 *                     fallo), DUDOSAS (alguna vez marcó «Dudo») o FLOJAS (de sus tres temas con menos acierto);
+	 *                     admite como mucho una oposición como ámbito y no se puede guardar como plantilla
 	 */
 	public record ReglaPeticion(Long categoriaId, Long temaId, Long oposicionId,
-			@NotNull @Min(1) @Max(MAXIMO_PREGUNTAS) Integer numPreguntas) {
+			@NotNull @Min(1) @Max(MAXIMO_PREGUNTAS) Integer numPreguntas, String personal) {
+
+		/**
+		 * @param categoriaId  categoría
+		 * @param temaId       tema
+		 * @param oposicionId  oposición
+		 * @param numPreguntas preguntas a sortear
+		 */
+		public ReglaPeticion(Long categoriaId, Long temaId, Long oposicionId, Integer numPreguntas) {
+			this(categoriaId, temaId, oposicionId, numPreguntas, null);
+		}
 	}
 
 	/**

@@ -6,6 +6,7 @@ import { Link } from 'react-router'
 import { api, ErrorApi, exigir } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { AccionesPersonales } from '@/componentes/AccionesPersonales'
+import { ElegirMotivo } from '@/componentes/ElegirMotivo'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
@@ -124,9 +125,15 @@ function Resumen({ empezar }: { empezar: (m: Modo) => void }) {
           </Boton>
         </Tarjeta>
       </div>
-      <p className="text-sm">
+      <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link to="/repaso/guardadas" className="font-semibold text-marca underline">
           {t('repaso.verGuardadas')}
+        </Link>
+        <Link to="/repaso/errores" className="font-semibold text-marca underline">
+          {t('cuaderno.titulo')}
+        </Link>
+        <Link to="/examenes/crear?origen=FALLADAS" className="font-semibold text-marca underline">
+          {t('repaso.examenFalladas')}
         </Link>
       </p>
 
@@ -229,6 +236,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
   const vistas = useRef<number[]>([])
   const [actual, setActual] = useState<PreguntaRepaso | null>(null)
   const [ronda, setRonda] = useState(0)
+  const [falloEn, setFalloEn] = useState<number | null>(null)
   const [hechas, setHechas] = useState(0)
   const [aciertos, setAciertos] = useState(0)
   // Al llegar al tope diario, el usuario puede seguir igualmente
@@ -264,6 +272,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
     vistas.current.push(p.id!)
     setHechas((n) => n + 1)
     if (c.correcta) setAciertos((n) => n + 1)
+    else if (c.correcta === false) setFalloEn(ronda)
     void cliente.invalidateQueries({ queryKey: ['repaso'] })
     void cliente.invalidateQueries({ queryKey: ['estadisticas'] })
     return aCorreccion(c, t)
@@ -331,6 +340,7 @@ function Sesion({ modo, oposicionId, salir }: { modo: Modo; oposicionId: number 
             alSiguiente={siguiente}
             permiteDudar
           />
+          {falloEn === ronda && <ElegirMotivo key={`motivo-${ronda}`} preguntaId={pregunta.id!} />}
           <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />
           <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />
         </>

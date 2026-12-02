@@ -76,6 +76,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/{id}/motivo-fallo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Anota por qué se falló una pregunta */
+        put: operations["anotarMotivoFallo"];
+        post?: never;
+        /** Quita el motivo anotado de un fallo */
+        delete: operations["quitarMotivoFallo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/{id}/marcador": {
         parameters: {
             query?: never;
@@ -1650,6 +1668,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/preguntas/normas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Normas con preguntas para practicar */
+        get: operations["normasConPreguntas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/normas/{normaId}/articulos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Artículos de una norma con preguntas para practicar */
+        get: operations["articulosConPreguntas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/preguntas/empresa/{empresaId}": {
         parameters: {
             query?: never;
@@ -2382,6 +2434,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cuaderno-errores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas falladas con su motivo y el recuento por motivo */
+        get: operations["cuadernoErrores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/convocatorias/{id}": {
         parameters: {
             query?: never;
@@ -2961,6 +3030,10 @@ export interface components {
             /** Format: date-time */
             notaModificada?: string;
         };
+        PeticionMotivoFallo: {
+            /** @enum {string} */
+            motivo: "NO_LO_SABIA" | "DESPISTE" | "CONFUSION" | "LECTURA";
+        };
         PeticionPreferenciasAvisos: {
             plazos: boolean;
             planSemanal: boolean;
@@ -3004,6 +3077,7 @@ export interface components {
             oposicionId?: number;
             /** Format: int32 */
             numPreguntas: number;
+            personal?: string;
         };
         PlantillaDto: {
             resumen?: components["schemas"]["PlantillaResumen"];
@@ -4302,6 +4376,19 @@ export interface components {
             /** Format: date-time */
             fecha?: string;
         };
+        NormaConPreguntas: {
+            /** Format: int64 */
+            normaId?: number;
+            titulo?: string;
+            /** Format: int64 */
+            preguntas?: number;
+        };
+        ArticuloConPreguntas: {
+            /** Format: int64 */
+            articulo?: number;
+            /** Format: int64 */
+            preguntas?: number;
+        };
         PreguntaEncontrada: {
             /** Format: int64 */
             id?: number;
@@ -4612,6 +4699,26 @@ export interface components {
             telegram?: boolean;
             versionPolitica?: string;
             consentimientoPendiente?: boolean;
+        };
+        CuadernoErrores: {
+            porMotivo?: {
+                [key: string]: number;
+            };
+            /** Format: int64 */
+            sinClasificar?: number;
+            preguntas?: components["schemas"]["ErrorAnotado"][];
+        };
+        ErrorAnotado: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            /** @enum {string} */
+            motivo?: "NO_LO_SABIA" | "DESPISTE" | "CONFUSION" | "LECTURA";
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: date-time */
+            ultimoFallo?: string;
+            ultimaAcertada?: boolean;
         };
         ValorCatalogo: {
             /** Format: int64 */
@@ -5007,6 +5114,50 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["EstadoPersonal"];
                 };
+            };
+        };
+    };
+    anotarMotivoFallo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMotivoFallo"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    quitarMotivoFallo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -8216,6 +8367,48 @@ export interface operations {
             };
         };
     };
+    normasConPreguntas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaConPreguntas"][];
+                };
+            };
+        };
+    };
+    articulosConPreguntas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                normaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ArticuloConPreguntas"][];
+                };
+            };
+        };
+    };
     preguntasDeEmpresa: {
         parameters: {
             query?: {
@@ -9222,6 +9415,29 @@ export interface operations {
                 };
                 content: {
                     "*/*": string;
+                };
+            };
+        };
+    };
+    cuadernoErrores: {
+        parameters: {
+            query?: {
+                motivo?: string;
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CuadernoErrores"];
                 };
             };
         };

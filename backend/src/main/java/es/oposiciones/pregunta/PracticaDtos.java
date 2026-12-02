@@ -63,6 +63,25 @@ public final class PracticaDtos {
 	}
 
 	/**
+	 * Norma citada por preguntas que se pueden practicar.
+	 *
+	 * @param normaId   norma
+	 * @param titulo    título
+	 * @param preguntas preguntas que la citan
+	 */
+	public record NormaConPreguntas(long normaId, String titulo, long preguntas) {
+	}
+
+	/**
+	 * Artículo de una norma citado por preguntas que se pueden practicar.
+	 *
+	 * @param articulo  número del artículo (el primero que aparece en lo citado: «art. 34.2» es el 34)
+	 * @param preguntas preguntas que lo citan
+	 */
+	public record ArticuloConPreguntas(long articulo, long preguntas) {
+	}
+
+	/**
 	 * Pregunta lista para responder: opciones barajadas y sin indicar la correcta.
 	 *
 	 * @param id                 pregunta

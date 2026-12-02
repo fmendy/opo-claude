@@ -1,5 +1,8 @@
 package es.oposiciones.estudio;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -7,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import es.oposiciones.estudio.ServicioPractica.Correccion;
+import es.oposiciones.pregunta.PracticaDtos.ArticuloConPreguntas;
 import es.oposiciones.pregunta.PracticaDtos.Cobertura;
+import es.oposiciones.pregunta.PracticaDtos.NormaConPreguntas;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaPractica;
 import io.swagger.v3.oas.annotations.Operation;
@@ -54,6 +59,25 @@ public class ControladorPractica {
 	@Operation(operationId = "preguntaAleatoria", summary = "Sortea una pregunta visible dentro del alcance indicado")
 	public PreguntaPractica aleatoria(@Valid @RequestBody PeticionAleatoria peticion) {
 		return servicio.aleatoria(peticion);
+	}
+
+	/**
+	 * @return normas citadas por preguntas que se pueden practicar, de la más citada a la menos
+	 */
+	@GetMapping("/normas")
+	@Operation(operationId = "normasConPreguntas", summary = "Normas con preguntas para practicar")
+	public List<NormaConPreguntas> normas() {
+		return servicio.normas();
+	}
+
+	/**
+	 * @param normaId norma
+	 * @return sus artículos con preguntas, en orden
+	 */
+	@GetMapping("/normas/{normaId}/articulos")
+	@Operation(operationId = "articulosConPreguntas", summary = "Artículos de una norma con preguntas para practicar")
+	public List<ArticuloConPreguntas> articulos(@PathVariable long normaId) {
+		return servicio.articulos(normaId);
 	}
 
 	/**
