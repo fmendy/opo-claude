@@ -17,7 +17,7 @@ sus alumnos. Monorepo con el backend (API REST, Spring Boot) y el frontend (Reac
 El detalle de cada pantalla está en la [guía de usuario](docs/guia-usuario.md).
 
 ```
-backend/    API REST · Java 21 · Spring Boot 4.1 · MySQL 8.4 · Flyway · Envers
+backend/    API REST · Java 25 · Spring Boot 4.1 · MySQL 8.4 · Flyway · Envers
 frontend/   React 19 · TypeScript · Vite · Tailwind 4 · TanStack Query · PWA
 frontend/e2e/                pruebas de extremo a extremo (Playwright)
 docs/                        plan, decisiones, instalación, operación, desarrollo, pruebas y guía de usuario
@@ -44,7 +44,7 @@ desarrollo arrancada); no se editan a mano.
 
 ## Arrancar en local
 
-Requisitos: Docker. Para trabajar fuera de Docker: JDK 21+ y Node 26+.
+Requisitos: Docker. Para trabajar fuera de Docker: JDK 25+ y Node 26+.
 
 ```bash
 cp .env.example .env        # y cambia las contraseñas y la clave JWT
@@ -127,7 +127,7 @@ convocatorias de 2025 y 2026 del INAP con su programa oficial, los ejercicios of
 sección, las imágenes en los enunciados, la suspensión de cuentas, los avisos generales programados desde la
 administración, «mis oposiciones», el plan de estudio, el simulacro como el oficial, la nota mínima de los ejercicios, los plazos de
 solicitud con fechas, los avisos programados por Telegram, el repaso de las que más cuestan, el visor de los datos
-exportados, la marca «Dudo» con su calibración, la cobertura del temario y el calendario (.ics) del plazo y del plan, Node 26, la práctica desde el bot de Telegram (con la pregunta del día y el resumen semanal) y las mejoras para el estudio intensivo: tope del repaso, bloques, preguntas nuevas, norma y artículo, examen con mis fallos, cuaderno de errores y horas de estudio, y una revisión de la usabilidad: tarjeta «Hoy», navegación agrupada, primeros pasos y filtros guardados (versión 0.15.0), y dependencias actualizadas (versión 0.16.0). La integración continua
+exportados, la marca «Dudo» con su calibración, la cobertura del temario y el calendario (.ics) del plazo y del plan, Node 26, la práctica desde el bot de Telegram (con la pregunta del día y el resumen semanal) y las mejoras para el estudio intensivo: tope del repaso, bloques, preguntas nuevas, norma y artículo, examen con mis fallos, cuaderno de errores y horas de estudio, y una revisión de la usabilidad: tarjeta «Hoy», navegación agrupada, primeros pasos y filtros guardados (versión 0.15.0), dependencias actualizadas (versión 0.16.0) y Java 25 (versión 0.17.0). La integración continua
 (`.github/workflows/ci.yml`) compila y ejecuta las pruebas del backend con MySQL real (cobertura mínima del 80 % en
 servicios), las del frontend y las de extremo a extremo con Playwright sobre la pila de Docker, y construye las
 imágenes; `dependencias.yml` revisa cada semana las vulnerabilidades conocidas de las dependencias.

@@ -9,6 +9,7 @@ otra; las nuevas se añaden en su área.
 | Tema | Plan | Decisión | Motivo |
 |---|---|---|---|
 | Spring Boot | 3.x | 4.1 | La rama 3.5 perdió el soporte gratuito en junio de 2026 |
+| Java | — | 25 (LTS), compilado con `--release 25` y con las imágenes `eclipse-temurin:25` | Empezó en Java 21; se pasó a la LTS actual en la versión 0.17.0 (propuesta de Dependabot) |
 | Repositorios | varios | monorepo | Un solo `docker compose up` y CI; 2 desarrolladores |
 | JWT | JWT + refresco | Spring Security OAuth2 Resource Server (HS256, Nimbus) | Sin librerías JWT adicionales |
 | openapi-typescript | — | Se ejecuta con `npx` en versión fijada | Necesita TypeScript 5 y el proyecto usa TypeScript 7 |

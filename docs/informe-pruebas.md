@@ -1,7 +1,7 @@
 # Informe de pruebas
 
-Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.16.0
-(2 de diciembre de 2026, rama `dependencias`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.17.0
+(2 de diciembre de 2026, rama `java-25`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
