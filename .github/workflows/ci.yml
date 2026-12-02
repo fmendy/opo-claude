@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
       # verify = pruebas (Testcontainers usa el Docker del runner) + cobertura mínima del 80 % en servicios.
       - run: ./mvnw -B verify

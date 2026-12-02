@@ -10,12 +10,12 @@
 	</parent>
 	<groupId>es.oposiciones</groupId>
 	<artifactId>backend</artifactId>
-	<version>0.16.0</version>
+	<version>0.17.0</version>
 	<name>backend</name>
 	<description>API REST de la aplicación de preparación de oposiciones</description>
 
 	<properties>
-		<java.version>21</java.version>
+		<java.version>25</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<springdoc.version>3.2.0</springdoc.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
@@ -244,7 +244,7 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<release>21</release>
+					<release>25</release>
 					<parameters>true</parameters>
 					<compilerArgs>
 						<arg>-Amapstruct.defaultComponentModel=spring</arg>

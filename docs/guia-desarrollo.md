@@ -8,7 +8,7 @@ los desvíos respecto al plan con su motivo.
 ## 1. Mapa del repositorio
 
 ```
-backend/                         API REST (Java 21, Spring Boot 4.1, MySQL 8.4)
+backend/                         API REST (Java 25, Spring Boot 4.1, MySQL 8.4)
   src/main/java/es/oposiciones/  un paquete por módulo (apartado 2)
   src/main/resources/
     db/migration/                migraciones Flyway (V1, V2…; nunca se editan las ya aplicadas)
