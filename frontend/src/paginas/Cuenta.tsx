@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookMarked, Building2, CalendarCheck, Download, FileUp, Trash2, Users } from 'lucide-react'
+import { BookMarked, Building2, CalendarCheck, Download, FileUp, Timer, Trash2, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -49,6 +49,9 @@ export function Cuenta() {
       </Tarjeta>
       <Link to="/plan" className={claseEnlace}>
         <CalendarCheck aria-hidden className="size-5 text-marca" /> {t('plan.titulo')}
+      </Link>
+      <Link to="/estudio" className={claseEnlace}>
+        <Timer aria-hidden className="size-5 text-marca" /> {t('estudio.titulo')}
       </Link>
       <Link to="/mis-preguntas" className={claseEnlace}>
         <BookMarked aria-hidden className="size-5 text-marca" /> {t('nav.misPreguntas')}

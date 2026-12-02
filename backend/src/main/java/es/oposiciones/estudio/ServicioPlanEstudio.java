@@ -57,9 +57,10 @@ public class ServicioPlanEstudio {
 	 * @param aciertos         de ellas, acertadas
 	 * @param preguntas        preguntas de test del tema que puede practicar (las que salen en la práctica)
 	 * @param vistas           de ellas, cuántas distintas ha respondido alguna vez
+	 * @param minutosEstudio   minutos de sesiones de estudio anotadas en este tema
 	 */
 	public record TemaPlan(long temaId, int numero, String titulo, int semana, boolean completado,
-			Instant fechaCompletado, int respondidas, int aciertos, int preguntas, int vistas) {
+			Instant fechaCompletado, int respondidas, int aciertos, int preguntas, int vistas, int minutosEstudio) {
 	}
 
 	/**
@@ -407,6 +408,14 @@ public class ServicioPlanEstudio {
 				.query(rs -> {
 					disponibles.put(rs.getLong(1), rs.getInt(2));
 				});
+		Map<Long, Integer> minutos = new HashMap<>();
+		jdbc.sql("""
+				SELECT s.tema_id, SUM(s.duracion_segundos) DIV 60 FROM sesion_estudio s
+				  JOIN plan_estudio_tema e ON e.tema_id = s.tema_id AND e.plan_id = ?
+				 WHERE s.usuario_id = ? GROUP BY s.tema_id""").params(f.id(), f.usuarioId())
+				.query(rs -> {
+					minutos.put(rs.getLong(1), rs.getInt(2));
+				});
 		return jdbc.sql("""
 				SELECT e.tema_id, e.orden, t.titulo, e.semana, e.fecha_completado FROM plan_estudio_tema e
 				  JOIN tema t ON t.id = e.tema_id WHERE e.plan_id = ? ORDER BY e.semana, e.orden""").param(f.id())
@@ -416,7 +425,7 @@ public class ServicioPlanEstudio {
 					Timestamp completado = rs.getTimestamp(5);
 					return new TemaPlan(rs.getLong(1), rs.getInt(2), rs.getString(3), rs.getInt(4), completado != null,
 							completado == null ? null : completado.toInstant(), r[0], r[1], preguntas,
-							Math.min(r[2], preguntas));
+							Math.min(r[2], preguntas), minutos.getOrDefault(rs.getLong(1), 0));
 				}).list();
 	}
 

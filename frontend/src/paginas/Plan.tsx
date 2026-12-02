@@ -17,6 +17,7 @@ import {
   type PlanResumen,
 } from '@/lib/misOposiciones'
 import { zonaUsuario } from '@/lib/repaso'
+import { horas } from '@/lib/temporizador'
 import { cn } from '@/lib/utils'
 
 /** Planes de estudio del usuario y alta de uno nuevo. */
@@ -291,12 +292,16 @@ export function PlanEstudio() {
                               {(tm.respondidas ?? 0) > 0 &&
                                 ` · ${t('plan.acierto', { porcentaje: Math.round(((tm.aciertos ?? 0) / (tm.respondidas ?? 1)) * 100) })}`}
                               {(tm.preguntas ?? 0) < POCAS_PREGUNTAS && ` · ${t('plan.pocas')}`}
+                              {(tm.minutosEstudio ?? 0) > 0 && ` · ${t('plan.estudiado', { tiempo: horas(tm.minutosEstudio ?? 0) })}`}
                             </span>
                             <Link to={enlacePracticaTemas(r.oposicionId, [tm.temaId!])} className="text-xs font-semibold text-marca underline">
                               {t('plan.practicarTema')}
                             </Link>
                           </>
                         )}
+                        <Link to={`/estudio?tema=${tm.temaId}`} className="text-xs font-semibold text-marca underline">
+                          {t('plan.estudiarTema')}
+                        </Link>
                       </li>
                     ))}
                   </ul>

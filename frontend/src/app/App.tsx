@@ -116,6 +116,13 @@ const enrutador = createBrowserRouter([
         },
       },
       {
+        path: 'estudio',
+        lazy: async () => {
+          const { TiempoEstudio } = await import('@/paginas/TiempoEstudio')
+          return { element: <RutaProtegida><TiempoEstudio /></RutaProtegida> }
+        },
+      },
+      {
         path: 'progreso',
         lazy: async () => {
           const { Progreso } = await import('@/paginas/Progreso')
@@ -127,6 +134,13 @@ const enrutador = createBrowserRouter([
         lazy: async () => {
           const { Guardadas } = await import('@/paginas/Guardadas')
           return { element: <RutaProtegida><Guardadas /></RutaProtegida> }
+        },
+      },
+      {
+        path: 'repaso/errores',
+        lazy: async () => {
+          const { CuadernoErrores } = await import('@/paginas/CuadernoErrores')
+          return { element: <RutaProtegida><CuadernoErrores /></RutaProtegida> }
         },
       },
       {

@@ -398,6 +398,7 @@ function Revision({ intento }: { intento: Intento }) {
         elegidos={intento.supuestosElegidos ?? []}
         soloFalladas={soloFalladas}
         dudosas={dudosas}
+        clasificarFallos
       />
     </div>
   )

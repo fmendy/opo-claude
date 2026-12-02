@@ -30,11 +30,14 @@ public class ServicioRespuestas {
 	/**
 	 * @param respuesta  respuesta de un usuario registrado
 	 * @param preguntaId pregunta de la versión contestada
-	 * @return estado de repaso de la pregunta tras la respuesta
+	 * @return estado de repaso de la pregunta tras la respuesta ({@code null} si no entra en el repaso)
 	 */
 	@Transactional
 	public RepasoPregunta registrar(RespuestaUsuario respuesta, long preguntaId) {
 		respuestas.save(respuesta);
+		if (fueraDelRepaso(respuesta, preguntaId)) {
+			return null;
+		}
 		// Primero se asegura la fila y después se bloquea: un SELECT ... FOR UPDATE sobre una fila
 		// que no existe bloquea el hueco del índice y dos altas a la vez acababan en interbloqueo
 		// (prueba de carga con 200 usuarios). INSERT IGNORE no bloquea huecos.
@@ -47,5 +50,20 @@ public class ServicioRespuestas {
 		RepasoPregunta r = repasos.bloquear(respuesta.getUsuarioId(), preguntaId).orElseThrow();
 		r.responder(respuesta.isAcierto(), Boolean.TRUE.equals(respuesta.getDudosa()), respuesta.getFecha());
 		return repasos.save(r);
+	}
+
+	/**
+	 * Con la preferencia «solo fallos», un acierto seguro fuera del repaso (práctica, examen) de una pregunta
+	 * que aún no está en él no la mete: el repaso se queda con lo que de verdad hay que repasar.
+	 */
+	private boolean fueraDelRepaso(RespuestaUsuario r, long preguntaId) {
+		if (r.getOrigen() == RespuestaUsuario.OrigenRespuesta.REPASO || !r.isAcierto() || Boolean.TRUE.equals(r.getDudosa())) {
+			return false;
+		}
+		return jdbc.sql("""
+				SELECT COUNT(*) FROM preferencia_repaso pr
+				 WHERE pr.usuario_id = ? AND pr.solo_fallos = 1
+				   AND NOT EXISTS (SELECT 1 FROM repaso_pregunta rp WHERE rp.usuario_id = pr.usuario_id AND rp.pregunta_id = ?)""")
+				.params(r.getUsuarioId(), preguntaId).query(Long.class).single() > 0;
 	}
 }

@@ -4,6 +4,24 @@
  */
 
 export interface paths {
+    "/api/v1/repaso/preferencias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tope diario del repaso y qué entra en él */
+        get: operations["preferenciasRepaso"];
+        /** Cambia el tope diario del repaso y qué entra en él */
+        put: operations["fijarPreferenciasRepaso"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/progreso/preferencias": {
         parameters: {
             query?: never;
@@ -53,6 +71,24 @@ export interface paths {
         put: operations["guardarNotaPregunta"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/{id}/motivo-fallo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Anota por qué se falló una pregunta */
+        put: operations["anotarMotivoFallo"];
+        post?: never;
+        /** Quita el motivo anotado de un fallo */
+        delete: operations["quitarMotivoFallo"];
         options?: never;
         head?: never;
         patch?: never;
@@ -493,6 +529,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sesiones-estudio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Anota un rato de estudio (temporizador o a mano) */
+        post: operations["registrarSesionEstudio"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/repaso/siguiente": {
         parameters: {
             query?: never;
@@ -659,6 +712,23 @@ export interface paths {
         put?: never;
         /** Preguntas idénticas o parecidas que ya existen */
         post: operations["preguntasSimilares"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/cobertura": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preguntas disponibles con unos filtros y cuántas ha visto el usuario */
+        post: operations["coberturaPractica"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1547,6 +1617,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sesiones-estudio/resumen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Horas de estudio por día (sesiones y preguntas) */
+        get: operations["resumenEstudio"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/repaso/hoy": {
         parameters: {
             query?: never;
@@ -1607,6 +1694,40 @@ export interface paths {
         };
         /** Marcador y nota del usuario sobre una pregunta */
         get: operations["estadoPersonalPregunta"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/normas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Normas con preguntas para practicar */
+        get: operations["normasConPreguntas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preguntas/normas/{normaId}/articulos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Artículos de una norma con preguntas para practicar */
+        get: operations["articulosConPreguntas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2347,6 +2468,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cuaderno-errores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preguntas falladas con su motivo y el recuento por motivo */
+        get: operations["cuadernoErrores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/convocatorias/{id}": {
         parameters: {
             query?: never;
@@ -2721,6 +2859,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sesiones-estudio/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Borra una sesión de estudio */
+        delete: operations["borrarSesionEstudio"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mis-grupos/{grupoId}": {
         parameters: {
             query?: never;
@@ -2810,6 +2965,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        PeticionPreferenciasRepaso: {
+            /** Format: int32 */
+            limiteDiario?: number;
+            soloFallos: boolean;
+        };
+        PreferenciasRepaso: {
+            /** Format: int32 */
+            limiteDiario?: number;
+            soloFallos?: boolean;
+        };
         PeticionPreferencias: {
             activa: boolean;
             /** Format: int32 */
@@ -2916,6 +3081,10 @@ export interface components {
             /** Format: date-time */
             notaModificada?: string;
         };
+        PeticionMotivoFallo: {
+            /** @enum {string} */
+            motivo: "NO_LO_SABIA" | "DESPISTE" | "CONFUSION" | "LECTURA";
+        };
         PeticionPreferenciasAvisos: {
             plazos: boolean;
             planSemanal: boolean;
@@ -2959,6 +3128,7 @@ export interface components {
             oposicionId?: number;
             /** Format: int32 */
             numPreguntas: number;
+            personal?: string;
         };
         PlantillaDto: {
             resumen?: components["schemas"]["PlantillaResumen"];
@@ -3073,6 +3243,8 @@ export interface components {
             preguntas?: number;
             /** Format: int32 */
             vistas?: number;
+            /** Format: int32 */
+            minutosEstudio?: number;
         };
         PeticionTemaPlan: {
             completado: boolean;
@@ -3540,12 +3712,38 @@ export interface components {
             descripcion: string;
             declaracion: boolean;
         };
+        PeticionSesion: {
+            /** Format: int32 */
+            minutos: number;
+            /** Format: date-time */
+            inicio?: string;
+            /** @enum {string} */
+            origen?: "TEMPORIZADOR" | "MANUAL";
+            /** Format: int64 */
+            temaId?: number;
+            nota?: string;
+        };
+        SesionEstudio: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: date-time */
+            inicio?: string;
+            /** Format: int32 */
+            minutos?: number;
+            /** @enum {string} */
+            origen?: "TEMPORIZADOR" | "MANUAL";
+            /** Format: int64 */
+            temaId?: number;
+            temaTitulo?: string;
+            nota?: string;
+        };
         PeticionRepaso: {
             modo?: string;
             /** Format: int64 */
             oposicionId?: number;
             excluirIds?: number[];
             zona?: string;
+            ignorarLimite?: boolean;
         };
         AparicionExamen: {
             /** Format: int64 */
@@ -3655,6 +3853,19 @@ export interface components {
             excluirIds?: number[];
             /** Format: int64 */
             grupoId?: number;
+            soloNuevas?: boolean;
+            /** Format: int64 */
+            normaId?: number;
+            /** Format: int32 */
+            articuloDesde?: number;
+            /** Format: int32 */
+            articuloHasta?: number;
+        };
+        Cobertura: {
+            /** Format: int64 */
+            total?: number;
+            /** Format: int64 */
+            vistas?: number;
         };
         CorreccionPlantilla: {
             respuestas: components["schemas"]["RespuestaLibre"][];
@@ -4122,6 +4333,24 @@ export interface components {
             id?: number;
             enunciado?: string;
         };
+        DiaEstudio: {
+            /** Format: date */
+            fecha?: string;
+            /** Format: int32 */
+            minutosEstudio?: number;
+            /** Format: int32 */
+            minutosRespondiendo?: number;
+        };
+        ResumenEstudio: {
+            dias?: components["schemas"]["DiaEstudio"][];
+            /** Format: int32 */
+            minutosHoy?: number;
+            /** Format: int32 */
+            minutosSemana?: number;
+            /** Format: int32 */
+            mediaDiaria?: number;
+            sesiones?: components["schemas"]["SesionEstudio"][];
+        };
         DiaRepaso: {
             /** Format: date */
             fecha?: string;
@@ -4143,6 +4372,12 @@ export interface components {
             lentas?: number;
             /** Format: int64 */
             tiempoMedioMs?: number;
+            /** Format: int32 */
+            limiteDiario?: number;
+            /** Format: int64 */
+            hechasHoy?: number;
+            /** Format: int32 */
+            diasParaPonerseAlDia?: number;
         };
         Dia: {
             /** Format: date */
@@ -4236,6 +4471,19 @@ export interface components {
             notaResolucion?: string;
             /** Format: date-time */
             fecha?: string;
+        };
+        NormaConPreguntas: {
+            /** Format: int64 */
+            normaId?: number;
+            titulo?: string;
+            /** Format: int64 */
+            preguntas?: number;
+        };
+        ArticuloConPreguntas: {
+            /** Format: int64 */
+            articulo?: number;
+            /** Format: int64 */
+            preguntas?: number;
         };
         PreguntaEncontrada: {
             /** Format: int64 */
@@ -4548,6 +4796,26 @@ export interface components {
             versionPolitica?: string;
             consentimientoPendiente?: boolean;
         };
+        CuadernoErrores: {
+            porMotivo?: {
+                [key: string]: number;
+            };
+            /** Format: int64 */
+            sinClasificar?: number;
+            preguntas?: components["schemas"]["ErrorAnotado"][];
+        };
+        ErrorAnotado: {
+            /** Format: int64 */
+            preguntaId?: number;
+            enunciado?: string;
+            /** @enum {string} */
+            motivo?: "NO_LO_SABIA" | "DESPISTE" | "CONFUSION" | "LECTURA";
+            /** Format: int64 */
+            fallos?: number;
+            /** Format: date-time */
+            ultimoFallo?: string;
+            ultimaAcertada?: boolean;
+        };
         ValorCatalogo: {
             /** Format: int64 */
             id?: number;
@@ -4761,6 +5029,50 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    preferenciasRepaso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreferenciasRepaso"];
+                };
+            };
+        };
+    };
+    fijarPreferenciasRepaso: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionPreferenciasRepaso"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PreferenciasRepaso"];
+                };
+            };
+        };
+    };
     preferenciasProgreso: {
         parameters: {
             query?: never;
@@ -4898,6 +5210,50 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["EstadoPersonal"];
                 };
+            };
+        };
+    };
+    anotarMotivoFallo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionMotivoFallo"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    quitarMotivoFallo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -6110,6 +6466,30 @@ export interface operations {
             };
         };
     };
+    registrarSesionEstudio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionSesion"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SesionEstudio"];
+                };
+            };
+        };
+    };
     siguienteRepaso: {
         parameters: {
             query?: never;
@@ -6399,6 +6779,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Similar"][];
+                };
+            };
+        };
+    };
+    coberturaPractica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionAleatoria"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Cobertura"];
                 };
             };
         };
@@ -7995,6 +8399,29 @@ export interface operations {
             };
         };
     };
+    resumenEstudio: {
+        parameters: {
+            query?: {
+                dias?: number;
+                zona?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResumenEstudio"];
+                };
+            };
+        };
+    };
     resumenRepaso: {
         parameters: {
             query?: {
@@ -8079,6 +8506,48 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EstadoPersonal"];
+                };
+            };
+        };
+    };
+    normasConPreguntas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NormaConPreguntas"][];
+                };
+            };
+        };
+    };
+    articulosConPreguntas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                normaId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ArticuloConPreguntas"][];
                 };
             };
         };
@@ -9093,6 +9562,29 @@ export interface operations {
             };
         };
     };
+    cuadernoErrores: {
+        parameters: {
+            query?: {
+                motivo?: string;
+                oposicionId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CuadernoErrores"];
+                };
+            };
+        };
+    };
     obtenerConvocatoria: {
         parameters: {
             query?: never;
@@ -9599,6 +10091,26 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["EntradaHistorial"][];
                 };
+            };
+        };
+    };
+    borrarSesionEstudio: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -15,13 +15,16 @@ import java.util.TreeMap;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.oposiciones.comun.error.ErrorNegocio;
 import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.estudio.RepasoDtos.DiaRepaso;
+import es.oposiciones.estudio.RepasoDtos.PeticionPreferenciasRepaso;
 import es.oposiciones.estudio.RepasoDtos.PeticionRepaso;
+import es.oposiciones.estudio.RepasoDtos.PreferenciasRepaso;
 import es.oposiciones.estudio.RepasoDtos.PreguntaRepaso;
 import es.oposiciones.estudio.RepasoDtos.ResumenRepaso;
 import es.oposiciones.pregunta.ServicioPreguntaAleatoria;
@@ -94,8 +97,54 @@ public class ServicioRepaso {
 				+ " AND r.proxima_revision < :finSemana").params(p).query(Timestamp.class).list()
 				.forEach(t -> porDia.merge(LocalDate.ofInstant(t.toInstant(), z), 1L, Long::sum));
 		List<DiaRepaso> dias = porDia.entrySet().stream().map(e -> new DiaRepaso(e.getKey(), e.getValue())).toList();
+		PreferenciasRepaso pref = preferenciasDe(UsuarioActual.id());
+		long hechas = hechasHoy(UsuarioActual.id(), z);
+		Integer alDia = pref.limiteDiario() == null || pendientes == 0 ? null
+				: (int) Math.ceilDiv(pendientes, (long) pref.limiteDiario());
 		return new ResumenRepaso(pendientes, falladas, marcadas, total, cajas, dias, lentas,
-				l.medio() == 0 ? null : Math.round(l.medio()));
+				l.medio() == 0 ? null : Math.round(l.medio()), pref.limiteDiario(), hechas, alDia);
+	}
+
+	/**
+	 * @return tope diario y si solo entran los fallos
+	 */
+	@Transactional(readOnly = true)
+	@PreAuthorize("isAuthenticated()")
+	public PreferenciasRepaso preferencias() {
+		return preferenciasDe(UsuarioActual.id());
+	}
+
+	/**
+	 * @param p tope diario y si solo entran los fallos
+	 * @return preferencias guardadas
+	 */
+	@Transactional
+	@PreAuthorize("isAuthenticated()")
+	public PreferenciasRepaso fijarPreferencias(PeticionPreferenciasRepaso p) {
+		jdbc.sql("""
+				INSERT INTO preferencia_repaso (usuario_id, limite_diario, solo_fallos, fecha_modificacion) VALUES (?, ?, ?, ?)
+				ON DUPLICATE KEY UPDATE limite_diario = VALUES(limite_diario), solo_fallos = VALUES(solo_fallos),
+				                        fecha_modificacion = VALUES(fecha_modificacion)""")
+				.params(UsuarioActual.id(), p.limiteDiario(), p.soloFallos(), Timestamp.from(reloj.instant())).update();
+		return preferencias();
+	}
+
+	/**
+	 * @param usuario usuario
+	 * @return sus preferencias (sin fila: sin tope y entra todo)
+	 */
+	PreferenciasRepaso preferenciasDe(long usuario) {
+		return jdbc.sql("SELECT limite_diario, solo_fallos FROM preferencia_repaso WHERE usuario_id = ?").param(usuario)
+				.query((rs, i) -> new PreferenciasRepaso(rs.getObject(1, Integer.class), rs.getBoolean(2))).optional()
+				.orElse(new PreferenciasRepaso(null, false));
+	}
+
+	/** Respuestas dadas hoy (en la zona del usuario) desde el repaso. */
+	private long hechasHoy(long usuario, ZoneId z) {
+		Instant inicio = LocalDate.ofInstant(reloj.instant(), z).atStartOfDay(z).toInstant();
+		return jdbc.sql("SELECT COUNT(*) FROM respuesta_usuario WHERE usuario_id = ? AND origen_id = ? AND fecha >= ?")
+				.params(usuario, RespuestaUsuario.OrigenRespuesta.REPASO.id(), Timestamp.from(inicio))
+				.query(Long.class).single();
 	}
 
 	/**
@@ -138,6 +187,12 @@ public class ServicioRepaso {
 		} else if (falladas) {
 			condicion = " AND r.ultimo_acierto = 0";
 		} else {
+			Integer limite = preferenciasDe(UsuarioActual.id()).limiteDiario();
+			if (limite != null && !Boolean.TRUE.equals(peticion.ignorarLimite())
+					&& hechasHoy(UsuarioActual.id(), zona(peticion.zona())) >= limite) {
+				throw new ErrorNegocio(HttpStatus.NOT_FOUND, "limite-diario",
+						"Ya has repasado hoy " + limite + " preguntas, tu tope diario. Puedes seguir si quieres.");
+			}
 			condicion = " AND r.proxima_revision < :finHoy";
 			p.put("finHoy", Timestamp.from(finDelDia(zona(peticion.zona()), 0)));
 		}

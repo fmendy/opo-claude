@@ -33,3 +33,7 @@ export function deRegla(r: { categoriaId?: number; temaId?: number; oposicionId?
     numPreguntas: r.numPreguntas ?? 10,
   }
 }
+
+/** Preguntas propias con las que se puede generar un examen (el servidor las lee al sortear). */
+export const ORIGENES_PERSONALES = ['FALLADAS', 'DUDOSAS', 'FLOJAS'] as const
+export type OrigenPersonal = (typeof ORIGENES_PERSONALES)[number]

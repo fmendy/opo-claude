@@ -165,6 +165,18 @@ const GUIA: Seccion[] = [
           },
           {
             texto:
+              'Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**. En los filtros también puedes practicar **por norma y artículo** (por ejemplo, la Ley 39/2015 del artículo 1 al 30): se ve cuántas preguntas tiene cada artículo.',
+          },
+          {
+            texto:
+              'Cuando fallas una pregunta (practicando, en el repaso o al revisar un examen) puedes anotar **por qué**: no lo sabía, despiste, confundí conceptos o leí mal. En el **Cuaderno de errores** (desde el repaso) ves cuántos fallos hay de cada tipo, con un consejo según el que más pesa, y la lista de preguntas falladas. Desde allí, o en **Crear examen → Mis falladas, Mis dudosas o Mis temas más flojos**, generas un examen con tus propias preguntas y la puntuación que quieras.',
+          },
+          {
+            texto:
+              'En **Tiempo de estudio** (desde tu racha o «Mi cuenta») tienes un **temporizador** por bloques de 15 a 90 minutos con descanso: al terminar un bloque se anota solo, con el tema si lo eliges, y sigue contando aunque cambies de página. También puedes anotar a mano un rato de biblioteca. Allí ves tus horas de cada día de las dos últimas semanas, separando el estudio del tiempo respondiendo preguntas, y en el plan de estudio cuánto has estudiado cada tema.',
+          },
+          {
+            texto:
               'Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la práctica, en el repaso y en los exámenes). Un acierto dudoso no sube de caja: vuelve a salir pronto. En **Estadísticas → Cuando dudas** ves cuánto aciertas cuando dudas y, con la puntuación del último ejercicio oficial de tu oposición, si te compensa contestar esas preguntas o dejarlas en blanco.',
           },
           { captura: '12-repaso', pie: 'Repaso de hoy.' },

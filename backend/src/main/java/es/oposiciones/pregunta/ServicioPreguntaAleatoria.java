@@ -20,6 +20,9 @@ import es.oposiciones.comun.seguridad.UsuarioActual;
 import es.oposiciones.empresa.AccesoEmpresas;
 import es.oposiciones.pregunta.CatalogosPregunta.EstadoPregunta;
 import es.oposiciones.pregunta.CatalogosPregunta.Visibilidad;
+import es.oposiciones.pregunta.PracticaDtos.ArticuloConPreguntas;
+import es.oposiciones.pregunta.PracticaDtos.Cobertura;
+import es.oposiciones.pregunta.PracticaDtos.NormaConPreguntas;
 import es.oposiciones.pregunta.PracticaDtos.OpcionPractica;
 import es.oposiciones.pregunta.PracticaDtos.PeticionAleatoria;
 import es.oposiciones.pregunta.PracticaDtos.PreguntaEncontrada;
@@ -132,6 +135,23 @@ public class ServicioPreguntaAleatoria {
 	}
 
 	/**
+	 * Como {@link #candidatas}, pero solo entre unas preguntas concretas (las propias del usuario: sus
+	 * falladas, sus dudosas...).
+	 *
+	 * @param ids         preguntas entre las que elegir
+	 * @param oposicionId oposición (o {@code null})
+	 * @param excluir     preguntas ya elegidas por otras reglas
+	 * @return las que se pueden sortear
+	 */
+	@Transactional(readOnly = true)
+	public List<Long> candidatasEntre(Collection<Long> ids, Long oposicionId, Collection<Long> excluir) {
+		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull()).sueltas().soloTest(false)
+				.deOposicion(oposicionId).excluyendo(excluir).entre(ids);
+		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where() + " ORDER BY p.id LIMIT " + MAXIMO_CANDIDATAS)
+				.params(filtro.parametros()).query(Long.class).list();
+	}
+
+	/**
 	 * @param ids     preguntas
 	 * @param autorId autor cuyas preguntas propias (no retiradas) y de sus empresas también valen
 	 *                ({@code null} = solo las públicas)
@@ -220,12 +240,8 @@ public class ServicioPreguntaAleatoria {
 	}
 
 	private Optional<Long> elegir(PeticionAleatoria peticion, Collection<Long> excluir) {
-		VisibilidadPreguntas filtro = VisibilidadPreguntas.para(UsuarioActual.idOrNull())
-				.sueltas()
-				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
-				.enCategorias(peticion.grupoId() == null ? peticion.categoriaIds() : favoritas(peticion.grupoId()))
-				.enTemas(peticion.temaIds())
-				.deOposicion(peticion.oposicionId())
+		VisibilidadPreguntas filtro = alcance(peticion)
+				.noRespondidasPor(Boolean.TRUE.equals(peticion.soloNuevas()) ? UsuarioActual.idOrNull() : null)
 				.excluyendo(excluir);
 		Map<String, Object> parametros = filtro.parametros();
 		long total = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + filtro.where()).params(parametros)
@@ -237,6 +253,63 @@ public class ServicioPreguntaAleatoria {
 		return jdbc.sql("SELECT p.id FROM pregunta p WHERE " + filtro.where()
 				+ " ORDER BY p.id LIMIT 1 OFFSET " + desplazamiento)
 				.params(parametros).query(Long.class).optional();
+	}
+
+	/**
+	 * Preguntas que pueden salir con unos filtros (sin «solo nuevas» ni exclusiones) y cuántas ha
+	 * respondido ya el usuario actual.
+	 *
+	 * @param peticion filtros del sorteo
+	 * @return total y vistas
+	 */
+	@Transactional(readOnly = true)
+	public Cobertura cobertura(PeticionAleatoria peticion) {
+		VisibilidadPreguntas todas = alcance(peticion);
+		long total = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + todas.where()).params(todas.parametros())
+				.query(Long.class).single();
+		VisibilidadPreguntas nuevas = alcance(peticion).noRespondidasPor(UsuarioActual.id());
+		long sinVer = jdbc.sql("SELECT COUNT(*) FROM pregunta p WHERE " + nuevas.where()).params(nuevas.parametros())
+				.query(Long.class).single();
+		return new Cobertura(total, total - sinVer);
+	}
+
+	/**
+	 * @return normas citadas por preguntas que puede practicar el usuario, de la más citada a la menos
+	 */
+	@Transactional(readOnly = true)
+	public List<NormaConPreguntas> normasConPreguntas() {
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(UsuarioActual.idOrNull()).sueltas().soloTest(false);
+		return jdbc.sql("SELECT n.id, n.titulo, COUNT(DISTINCT p.id) AS c FROM pregunta p"
+				+ " JOIN pregunta_fundamento pf ON pf.pregunta_version_id = p.version_actual_id"
+				+ " JOIN norma n ON n.id = pf.norma_id AND n.eliminado = 0 WHERE " + v.where()
+				+ " GROUP BY n.id, n.titulo ORDER BY c DESC, n.titulo").params(v.parametros())
+				.query((rs, i) -> new NormaConPreguntas(rs.getLong(1), rs.getString(2), rs.getLong(3))).list();
+	}
+
+	/**
+	 * @param normaId norma
+	 * @return sus artículos citados por preguntas que puede practicar el usuario, en orden
+	 */
+	@Transactional(readOnly = true)
+	public List<ArticuloConPreguntas> articulos(long normaId) {
+		VisibilidadPreguntas v = VisibilidadPreguntas.para(UsuarioActual.idOrNull()).sueltas().soloTest(false);
+		Map<String, Object> parametros = new java.util.HashMap<>(v.parametros());
+		parametros.put("normaArticulos", normaId);
+		return jdbc.sql("SELECT " + VisibilidadPreguntas.NUMERO_ARTICULO + " AS n, COUNT(DISTINCT p.id) FROM pregunta p"
+				+ " JOIN pregunta_fundamento pf ON pf.pregunta_version_id = p.version_actual_id AND pf.norma_id = :normaArticulos"
+				+ " WHERE " + v.where() + " AND pf.articulo IS NOT NULL GROUP BY n HAVING n IS NOT NULL ORDER BY n")
+				.params(parametros).query((rs, i) -> new ArticuloConPreguntas(rs.getLong(1), rs.getLong(2))).list();
+	}
+
+	/** Filtros comunes al sorteo y a la cobertura. */
+	private VisibilidadPreguntas alcance(PeticionAleatoria peticion) {
+		return VisibilidadPreguntas.para(UsuarioActual.idOrNull())
+				.sueltas()
+				.soloTest(Boolean.TRUE.equals(peticion.incluirDesarrollo()))
+				.enCategorias(peticion.grupoId() == null ? peticion.categoriaIds() : favoritas(peticion.grupoId()))
+				.enTemas(peticion.temaIds())
+				.deOposicion(peticion.oposicionId())
+				.conFundamento(peticion.normaId(), peticion.articuloDesde(), peticion.articuloHasta());
 	}
 
 	/** Categorías favoritas de un grupo del usuario, leídas en este momento (plan §2). */

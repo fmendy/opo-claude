@@ -2,12 +2,15 @@ package es.oposiciones.estudio;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.oposiciones.estudio.RepasoDtos.PeticionPreferenciasRepaso;
 import es.oposiciones.estudio.RepasoDtos.PeticionRepaso;
+import es.oposiciones.estudio.RepasoDtos.PreferenciasRepaso;
 import es.oposiciones.estudio.RepasoDtos.PreguntaRepaso;
 import es.oposiciones.estudio.RepasoDtos.ResumenRepaso;
 import io.swagger.v3.oas.annotations.Operation;
@@ -44,7 +47,26 @@ public class ControladorRepaso {
 	}
 
 	/**
-	 * @param peticion modo (HOY o FALLADAS), alcance y preguntas ya vistas
+	 * @return tope diario y si solo entran los fallos
+	 */
+	@GetMapping("/preferencias")
+	@Operation(operationId = "preferenciasRepaso", summary = "Tope diario del repaso y qué entra en él")
+	public PreferenciasRepaso preferencias() {
+		return servicio.preferencias();
+	}
+
+	/**
+	 * @param p tope diario y si solo entran los fallos
+	 * @return preferencias guardadas
+	 */
+	@PutMapping("/preferencias")
+	@Operation(operationId = "fijarPreferenciasRepaso", summary = "Cambia el tope diario del repaso y qué entra en él")
+	public PreferenciasRepaso fijarPreferencias(@Valid @RequestBody PeticionPreferenciasRepaso p) {
+		return servicio.fijarPreferencias(p);
+	}
+
+	/**
+	 * @param peticion modo (HOY, FALLADAS, MARCADAS o LENTAS), alcance y preguntas ya vistas
 	 * @return siguiente pregunta, sin la respuesta correcta
 	 */
 	@PostMapping("/siguiente")

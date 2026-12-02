@@ -1,5 +1,5 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { Shuffle, SlidersHorizontal } from 'lucide-react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Eye, ListChecks, RotateCcw, Shuffle, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
@@ -7,12 +7,15 @@ import { api, exigir, ErrorApi } from '@/api/cliente'
 import type { components } from '@/api/esquema'
 import { useSesion } from '@/auth/sesion'
 import { AccionesPersonales } from '@/componentes/AccionesPersonales'
+import { ElegirMotivo } from '@/componentes/ElegirMotivo'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
 import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
+import { anotar, bloqueTerminado, duracion, nuevoBloque, TAMANOS_BLOQUE, type Bloque } from '@/lib/bloque'
 import { useMisOposiciones } from '@/lib/misOposiciones'
+import { cn } from '@/lib/utils'
 import { aCorreccion } from '@/lib/repaso'
 
 type PreguntaPractica = components['schemas']['PreguntaPractica']
@@ -24,6 +27,12 @@ interface Filtros {
   incluirDesarrollo: boolean
   /** Practicar las categorías favoritas de este grupo (el servidor las lee en cada sorteo). */
   grupoId: number | null
+  /** Solo preguntas que el usuario no ha respondido nunca (con sesión). */
+  soloNuevas: boolean
+  /** Solo las que citan esta norma y, si se indica, un artículo entre «desde» y «hasta». */
+  normaId: number | null
+  articuloDesde: number | null
+  articuloHasta: number | null
 }
 
 /** Cuántas preguntas recientes se evitan al pedir la siguiente (los anónimos no guardan nada en el servidor). */
@@ -43,6 +52,10 @@ function filtrosDeUrl(p: URLSearchParams): Filtros {
     categoriaIds: categoria ? [categoria] : [],
     incluirDesarrollo: false,
     grupoId: id('grupo'),
+    soloNuevas: false,
+    normaId: id('normaId'),
+    articuloDesde: id('desde'),
+    articuloHasta: id('hasta'),
   }
 }
 
@@ -60,7 +73,8 @@ export function Practicar() {
     return <div aria-busy="true" aria-label={t('comun.cargando')} className="mx-auto h-80 max-w-2xl animate-pulse rounded-tarjeta bg-superficie-2" />
   }
   const deUrl = filtrosDeUrl(parametros)
-  const sinFiltros = deUrl.oposicionId === null && deUrl.temaIds.length === 0 && deUrl.categoriaIds.length === 0 && deUrl.grupoId === null
+  const sinFiltros =
+    deUrl.oposicionId === null && deUrl.temaIds.length === 0 && deUrl.categoriaIds.length === 0 && deUrl.grupoId === null && deUrl.normaId === null
   const inicial = sinFiltros && mias.data?.length ? { ...deUrl, oposicionId: mias.data[0]!.id! } : deUrl
   return <PracticarCon inicial={inicial} mias={mias.data ?? []} />
 }
@@ -73,8 +87,14 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   const [pregunta, setPregunta] = useState<PreguntaPractica | null>(null)
   // Cambia en cada pregunta servida: la tarjeta se reinicia aunque se repita la misma pregunta.
   const [ronda, setRonda] = useState(0)
+  // Ronda en la que se falló la pregunta: entonces se pregunta por qué (cuaderno de errores)
+  const [falloEn, setFalloEn] = useState<number | null>(null)
   const recientes = useRef<number[]>([])
   const mostradaEn = useRef(0)
+  const cliente = useQueryClient()
+  // Bloque de práctica: null = práctica libre
+  const [bloque, setBloque] = useState<Bloque | null>(null)
+  const terminado = bloqueTerminado(bloque)
 
   const pedir = useMutation({
     mutationFn: async (f: Filtros) =>
@@ -87,6 +107,10 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
             incluirDesarrollo: f.incluirDesarrollo,
             excluirIds: recientes.current,
             grupoId: f.grupoId ?? undefined,
+            soloNuevas: f.soloNuevas || undefined,
+            normaId: f.normaId ?? undefined,
+            articuloDesde: f.articuloDesde ?? undefined,
+            articuloHasta: f.articuloHasta ?? undefined,
           },
         }),
       ),
@@ -99,7 +123,10 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   })
   const { mutate } = pedir
 
-  const siguiente = useCallback(() => mutate(filtros), [mutate, filtros])
+  // Con el bloque completo no se pide otra: se muestra su resumen
+  const siguiente = useCallback(() => {
+    if (!terminado) mutate(filtros)
+  }, [mutate, filtros, terminado])
 
   // Primera pregunta al entrar y cada vez que cambian los filtros.
   useEffect(() => {
@@ -114,6 +141,21 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
         body: { versionId: pregunta!.versionId!, opcionId: opcionId ?? undefined, tiempoMs, dudosa },
       }),
     )
+    if (bloque && c.correcta !== undefined && c.correcta !== null) {
+      const texto = (id?: number | null) => pregunta!.opciones?.find((o) => o.id === id)?.texto ?? ''
+      setBloque((b) =>
+        b &&
+        anotar(b, {
+          acierto: c.correcta === true,
+          enBlanco: opcionId === null,
+          dudosa,
+          tiempoMs,
+          fallo: { preguntaId: pregunta!.id!, enunciado: pregunta!.enunciado!, correcta: texto(c.opcionCorrectaId), elegida: opcionId === null ? null : texto(opcionId) },
+        }),
+      )
+    }
+    if (usuario && c.correcta === false) setFalloEn(ronda)
+    void cliente.invalidateQueries({ queryKey: ['cobertura'] })
     return aCorreccion(c, t)
   }
 
@@ -163,6 +205,20 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
         </div>
       )}
 
+      {usuario && !verFiltros && <LineaCobertura filtros={filtros} />}
+      {usuario && !verFiltros && (
+        <SelectorBloque
+          bloque={bloque}
+          elegir={(n) => {
+            // Volver a elegir el mismo tamaño no reinicia el bloque (el foco se queda en el botón
+            // y cada Intro para responder lo pulsaría otra vez)
+            if (n === (bloque?.tamano ?? 0) && !terminado) return
+            setBloque(n === 0 ? null : nuevoBloque(n))
+            if (terminado) mutate(filtros)
+          }}
+        />
+      )}
+
       {!usuario && (
         <p className="text-sm text-texto-suave">
           {t('practicar.anonimo')}{' '}
@@ -172,9 +228,21 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
         </p>
       )}
 
-      {sinPreguntas ? (
+      {terminado && bloque ? (
+        <ResumenBloque
+          bloque={bloque}
+          otro={() => {
+            setBloque(nuevoBloque(bloque.tamano))
+            mutate(filtros)
+          }}
+          libre={() => {
+            setBloque(null)
+            mutate(filtros)
+          }}
+        />
+      ) : sinPreguntas ? (
         <Tarjeta className="space-y-3 text-center">
-          <p className="font-semibold">{t('practicar.sinPreguntas')}</p>
+          <p className="font-semibold">{filtros.soloNuevas ? t('practicar.todasVistas') : t('practicar.sinPreguntas')}</p>
           <Boton variante="secundario" onClick={() => setVerFiltros(true)}>
             {t('practicar.cambiarFiltros')}
           </Boton>
@@ -199,6 +267,7 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
             alSiguiente={siguiente}
             permiteDudar={!!usuario}
           />
+          {usuario && falloEn === ronda && <ElegirMotivo key={`motivo-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <AccionesPersonales key={`personal-${ronda}`} preguntaId={pregunta.id!} />}
           {usuario && <FormularioReporte key={`reporte-${ronda}`} preguntaId={pregunta.id!} versionId={pregunta.versionId!} />}
           <p className="text-xs text-texto-suave">
@@ -214,7 +283,152 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   )
 }
 
-const SIN_FILTROS: Filtros = { oposicionId: null, temaIds: [], categoriaIds: [], incluirDesarrollo: false, grupoId: null }
+const SIN_FILTROS: Filtros = {
+  oposicionId: null,
+  temaIds: [],
+  categoriaIds: [],
+  incluirDesarrollo: false,
+  grupoId: null,
+  soloNuevas: false,
+  normaId: null,
+  articuloDesde: null,
+  articuloHasta: null,
+}
+
+/** «Has visto X de Y» con los filtros actuales (solo con sesión). */
+function LineaCobertura({ filtros }: { filtros: Filtros }) {
+  const { t } = useTranslation()
+  const cobertura = useQuery({
+    queryKey: [
+      'cobertura',
+      filtros.oposicionId,
+      filtros.temaIds,
+      filtros.categoriaIds,
+      filtros.incluirDesarrollo,
+      filtros.grupoId,
+      filtros.normaId,
+      filtros.articuloDesde,
+      filtros.articuloHasta,
+    ],
+    queryFn: async () =>
+      exigir(
+        await api.POST('/api/v1/preguntas/cobertura', {
+          body: {
+            oposicionId: filtros.oposicionId ?? undefined,
+            temaIds: filtros.temaIds,
+            categoriaIds: filtros.categoriaIds,
+            incluirDesarrollo: filtros.incluirDesarrollo,
+            grupoId: filtros.grupoId ?? undefined,
+            normaId: filtros.normaId ?? undefined,
+            articuloDesde: filtros.articuloDesde ?? undefined,
+            articuloHasta: filtros.articuloHasta ?? undefined,
+          },
+        }),
+      ),
+  })
+  const c = cobertura.data
+  if (!c || !c.total) return null
+  const porcentaje = Math.round(((c.vistas ?? 0) / c.total) * 100)
+  return (
+    <p className="flex items-center gap-2 text-sm text-texto-suave">
+      <Eye aria-hidden className="size-4 shrink-0" />
+      {t('practicar.cobertura', { vistas: c.vistas ?? 0, count: c.total, porcentaje })}
+    </p>
+  )
+}
+
+/** Practicar en bloques de N preguntas con un resumen al final, o en libre. */
+function SelectorBloque({ bloque, elegir }: { bloque: Bloque | null; elegir: (n: number) => void }) {
+  const { t } = useTranslation()
+  const actual = bloque?.tamano ?? 0
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="font-semibold text-texto-suave">{t('practicar.bloque.titulo')}</span>
+      <div role="group" aria-label={t('practicar.bloque.titulo')} className="flex rounded-xl border border-borde bg-superficie p-1">
+        {TAMANOS_BLOQUE.map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-pressed={actual === n}
+            onClick={(e) => {
+              // Sin foco en el selector: el Intro de responder con el teclado no debe volver a pulsarlo
+              e.currentTarget.blur()
+              elegir(n)
+            }}
+            className={cn('rounded-lg px-2.5 py-1 font-semibold', actual === n ? 'bg-marca text-marca-contraste' : 'text-texto-suave hover:bg-superficie-2')}
+          >
+            {n === 0 ? t('practicar.bloque.libre') : n}
+          </button>
+        ))}
+      </div>
+      {bloque && (
+        <span role="status" className="text-texto-suave">
+          {t('practicar.bloque.progreso', { hechas: bloque.hechas, total: bloque.tamano, aciertos: bloque.aciertos })}
+        </span>
+      )}
+    </div>
+  )
+}
+
+/** Resumen al terminar un bloque: cifras, tiempo y las falladas para revisarlas. */
+function ResumenBloque({ bloque, otro, libre }: { bloque: Bloque; otro: () => void; libre: () => void }) {
+  const { t } = useTranslation()
+  const porcentaje = bloque.hechas > 0 ? Math.round((bloque.aciertos / bloque.hechas) * 100) : 0
+  return (
+    <Tarjeta className="space-y-4">
+      <h2 className="flex items-center gap-2 text-xl font-bold">
+        <ListChecks aria-hidden className="size-6 text-marca" /> {t('practicar.bloque.terminado', { count: bloque.tamano })}
+      </h2>
+      <p className="font-titulo text-4xl font-extrabold">{porcentaje} %</p>
+      <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+        {(
+          [
+            ['aciertos', bloque.aciertos],
+            ['fallos', bloque.fallos],
+            ['blancos', bloque.blancos],
+            ['dudosas', bloque.dudosas],
+          ] as const
+        ).map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-texto-suave">{t(`practicar.bloque.${k}`)}</dt>
+            <dd className="text-lg font-bold">{v}</dd>
+          </div>
+        ))}
+        <div>
+          <dt className="text-texto-suave">{t('practicar.bloque.tiempo')}</dt>
+          <dd className="text-lg font-bold">{duracion(bloque.tiempoMs)}</dd>
+        </div>
+      </dl>
+      {bloque.fallados.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="font-semibold">{t('practicar.bloque.revisar')}</h3>
+          <ol className="space-y-2 text-sm">
+            {bloque.fallados.map((f, i) => (
+              <li key={`${f.preguntaId}-${i}`} className="rounded-xl bg-superficie-2 p-3">
+                <p className="font-semibold">{f.enunciado}</p>
+                <p className="text-acierto">{t('practicar.bloque.correcta', { texto: f.correcta })}</p>
+                <p className="text-texto-suave">{f.elegida === null ? t('pregunta.enBlanco') : t('practicar.bloque.tuRespuesta', { texto: f.elegida })}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Boton onClick={otro}>
+          <RotateCcw /> {t('practicar.bloque.otro')}
+        </Boton>
+        {bloque.fallados.length > 0 && (
+          <Boton variante="secundario" comoHijo>
+            <Link to="/repaso">{t('practicar.bloque.irRepaso')}</Link>
+          </Boton>
+        )}
+        <Boton variante="fantasma" onClick={libre}>
+          {t('practicar.bloque.seguirLibre')}
+        </Boton>
+      </div>
+    </Tarjeta>
+  )
+}
 
 /** Bloque del temario a partir de la descripción («I. Organización pública. Tema 3. …»). */
 function elementoTema(tm: { id?: number; titulo?: string; orden?: number; descripcion?: string }) {
@@ -244,6 +458,7 @@ function useDatosFiltros(oposicionId: number | null) {
  */
 function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar: (f: Filtros) => void; cerrar: () => void }) {
   const { t } = useTranslation()
+  const usuario = useSesion((s) => s.usuario)
   const [borrador, setBorrador] = useState(filtros)
   const { oposiciones, temas, categorias } = useDatosFiltros(borrador.oposicionId)
 
@@ -282,6 +497,17 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
           />
           {t('practicar.incluirDesarrollo')}
         </label>
+        {usuario && (
+          <label className="flex h-10 items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={borrador.soloNuevas}
+              onChange={(e) => setBorrador({ ...borrador, soloNuevas: e.target.checked })}
+              className="size-4 accent-[var(--marca)]"
+            />
+            {t('practicar.soloNuevas')}
+          </label>
+        )}
       </div>
 
       {borrador.oposicionId !== null && (temas.data?.length ?? 0) > 0 && (
@@ -292,6 +518,7 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
           cambiar={(temaIds) => setBorrador({ ...borrador, temaIds })}
         />
       )}
+      <FiltroNorma borrador={borrador} cambiar={setBorrador} />
       {(categorias.data?.length ?? 0) > 0 && (
         <ListaSeleccion
           titulo={t('practicar.categorias')}
@@ -316,6 +543,90 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
   )
 }
 
+/** Norma citada en el fundamento y, opcionalmente, un rango de artículos (con cuántas preguntas tiene cada uno). */
+function FiltroNorma({ borrador, cambiar }: { borrador: Filtros; cambiar: (f: Filtros) => void }) {
+  const { t } = useTranslation()
+  const normas = useQuery({ queryKey: ['normas-con-preguntas'], queryFn: async () => exigir(await api.GET('/api/v1/preguntas/normas')) })
+  const articulos = useQuery({
+    queryKey: ['articulos', borrador.normaId],
+    enabled: borrador.normaId !== null,
+    queryFn: async () =>
+      exigir(await api.GET('/api/v1/preguntas/normas/{normaId}/articulos', { params: { path: { normaId: borrador.normaId! } } })),
+  })
+  const numero = (v: string) => (v && Number(v) >= 0 ? Number(v) : null)
+  return (
+    <div className="space-y-2">
+      <label className="block text-sm font-semibold">
+        {t('practicar.norma.titulo')}
+        <select
+          value={borrador.normaId ?? ''}
+          onChange={(e) =>
+            cambiar({ ...borrador, normaId: e.target.value ? Number(e.target.value) : null, articuloDesde: null, articuloHasta: null })
+          }
+          className="mt-1 block h-10 w-full rounded-xl border border-borde bg-superficie px-3 font-normal"
+        >
+          <option value="">{t('practicar.norma.todas')}</option>
+          {normas.data?.map((n) => (
+            <option key={n.normaId} value={n.normaId}>
+              {n.titulo} ({n.preguntas})
+            </option>
+          ))}
+        </select>
+      </label>
+      {borrador.normaId !== null && (
+        <>
+          <div className="flex flex-wrap items-end gap-3 text-sm">
+            <label className="font-semibold">
+              {t('practicar.norma.desde')}
+              <input
+                type="number"
+                min={0}
+                value={borrador.articuloDesde ?? ''}
+                onChange={(e) => cambiar({ ...borrador, articuloDesde: numero(e.target.value) })}
+                className="mt-1 block h-9 w-24 rounded-lg border border-borde bg-superficie px-2 font-normal"
+              />
+            </label>
+            <label className="font-semibold">
+              {t('practicar.norma.hasta')}
+              <input
+                type="number"
+                min={0}
+                value={borrador.articuloHasta ?? ''}
+                onChange={(e) => cambiar({ ...borrador, articuloHasta: numero(e.target.value) })}
+                className="mt-1 block h-9 w-24 rounded-lg border border-borde bg-superficie px-2 font-normal"
+              />
+            </label>
+          </div>
+          {(articulos.data?.length ?? 0) > 0 && (
+            <div className="space-y-1">
+              <p className="text-xs text-texto-suave">{t('practicar.norma.articulosAyuda')}</p>
+              <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
+                {articulos.data!.map((a) => {
+                  const elegido = borrador.articuloDesde === a.articulo && borrador.articuloHasta === a.articulo
+                  return (
+                    <button
+                      key={a.articulo}
+                      type="button"
+                      aria-pressed={elegido}
+                      onClick={() => cambiar({ ...borrador, articuloDesde: a.articulo!, articuloHasta: a.articulo! })}
+                      className={cn(
+                        'rounded-full border px-2 py-0.5 text-xs',
+                        elegido ? 'border-marca bg-marca-suave font-semibold' : 'border-borde text-texto-suave hover:bg-superficie-2',
+                      )}
+                    >
+                      {t('practicar.norma.articulo', { n: a.articulo, count: a.preguntas })}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
 /** Con el panel cerrado: una línea con los filtros activos (pulsar abre el panel). */
 function ResumenFiltros({ filtros, abrir }: { filtros: Filtros; abrir: () => void }) {
   const { t } = useTranslation()
@@ -325,6 +636,11 @@ function ResumenFiltros({ filtros, abrir }: { filtros: Filtros; abrir: () => voi
     filtros.temaIds.length > 0 && t('metadatos.temas', { count: filtros.temaIds.length }),
     filtros.categoriaIds.length > 0 && t('metadatos.categorias', { count: filtros.categoriaIds.length }),
     filtros.incluirDesarrollo && t('practicar.conDesarrollo'),
+    filtros.soloNuevas && t('practicar.soloNuevasCorto'),
+    filtros.normaId !== null &&
+      (filtros.articuloDesde !== null || filtros.articuloHasta !== null
+        ? t('practicar.norma.resumenArticulos', { desde: filtros.articuloDesde ?? '…', hasta: filtros.articuloHasta ?? '…' })
+        : t('practicar.norma.resumen')),
     filtros.grupoId !== null && t('practicar.favoritasGrupo'),
   ].filter(Boolean) as string[]
   if (partes.length === 0) return null
