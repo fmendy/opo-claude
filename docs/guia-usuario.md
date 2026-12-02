@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.11.0 · 1 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.14.0 · 2 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -100,6 +100,12 @@ Al practicar con cuenta, bajo cada pregunta puedes **marcarla**, escribir una **
 ### Repaso
 
 El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas, las marcadas o **las que más te cuestan** (en las que tardas al menos una vez y media tu tiempo medio). Las estadísticas por tema dan también tu tiempo medio por pregunta. En **Guardadas** están tus marcadas y tus notas.
+
+Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**. En los filtros también puedes practicar **por norma y artículo** (por ejemplo, la Ley 39/2015 del artículo 1 al 30): se ve cuántas preguntas tiene cada artículo.
+
+Cuando fallas una pregunta (practicando, en el repaso o al revisar un examen) puedes anotar **por qué**: no lo sabía, despiste, confundí conceptos o leí mal. En el **Cuaderno de errores** (desde el repaso) ves cuántos fallos hay de cada tipo, con un consejo según el que más pesa, y la lista de preguntas falladas. Desde allí, o en **Crear examen → Mis falladas, Mis dudosas o Mis temas más flojos**, generas un examen con tus propias preguntas y la puntuación que quieras.
+
+En **Tiempo de estudio** (desde tu racha o «Mi cuenta») tienes un **temporizador** por bloques de 15 a 90 minutos con descanso: al terminar un bloque se anota solo, con el tema si lo eliges, y sigue contando aunque cambies de página. También puedes anotar a mano un rato de biblioteca. Allí ves tus horas de cada día de las dos últimas semanas, separando el estudio del tiempo respondiendo preguntas, y en el plan de estudio cuánto has estudiado cada tema.
 
 Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la práctica, en el repaso y en los exámenes). Un acierto dudoso no sube de caja: vuelve a salir pronto. En **Estadísticas → Cuando dudas** ves cuánto aciertas cuando dudas y, con la puntuación del último ejercicio oficial de tu oposición, si te compensa contestar esas preguntas o dejarlas en blanco.
 

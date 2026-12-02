@@ -56,9 +56,14 @@ export function TarjetaRacha({ progreso, enlace = false }: { progreso: Progreso;
           </p>
         </div>
         {enlace && (
-          <Link to="/progreso" className="text-sm font-semibold text-marca">
-            {t('progreso.verMedallas')}
-          </Link>
+          <span className="flex flex-col items-end gap-1">
+            <Link to="/progreso" className="text-sm font-semibold text-marca">
+              {t('progreso.verMedallas')}
+            </Link>
+            <Link to="/estudio" className="text-sm font-semibold text-marca">
+              {t('estudio.enlace')}
+            </Link>
+          </span>
         )}
       </div>
 

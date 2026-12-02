@@ -75,6 +75,9 @@ public class ServicioDatosPersonales {
 				SELECT plazos, plan_semanal, fecha_modificacion FROM preferencia_aviso WHERE usuario_id = :usuario""");
 		APARTADOS.put("preferencias_repaso", """
 				SELECT limite_diario, solo_fallos, fecha_modificacion FROM preferencia_repaso WHERE usuario_id = :usuario""");
+		APARTADOS.put("sesiones_estudio", """
+				SELECT inicio, duracion_segundos, origen, tema_id, nota FROM sesion_estudio WHERE usuario_id = :usuario
+				 ORDER BY inicio""");
 		APARTADOS.put("cuaderno_errores", """
 				SELECT pregunta_id, motivo, fecha FROM motivo_fallo WHERE usuario_id = :usuario ORDER BY fecha""");
 		APARTADOS.put("preguntas_telegram", """

@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>es.oposiciones</groupId>
 	<artifactId>backend</artifactId>
-	<version>0.13.0</version>
+	<version>0.14.0</version>
 	<name>backend</name>
 	<description>API REST de la aplicación de preparación de oposiciones</description>
 

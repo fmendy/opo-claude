@@ -173,6 +173,10 @@ const GUIA: Seccion[] = [
           },
           {
             texto:
+              'En **Tiempo de estudio** (desde tu racha o «Mi cuenta») tienes un **temporizador** por bloques de 15 a 90 minutos con descanso: al terminar un bloque se anota solo, con el tema si lo eliges, y sigue contando aunque cambies de página. También puedes anotar a mano un rato de biblioteca. Allí ves tus horas de cada día de las dos últimas semanas, separando el estudio del tiempo respondiendo preguntas, y en el plan de estudio cuánto has estudiado cada tema.',
+          },
+          {
+            texto:
               'Si no estás seguro de una respuesta, pulsa **Dudo** antes de corregir (en la práctica, en el repaso y en los exámenes). Un acierto dudoso no sube de caja: vuelve a salir pronto. En **Estadísticas → Cuando dudas** ves cuánto aciertas cuando dudas y, con la puntuación del último ejercicio oficial de tu oposición, si te compensa contestar esas preguntas o dejarlas en blanco.',
           },
           { captura: '12-repaso', pie: 'Repaso de hoy.' },
