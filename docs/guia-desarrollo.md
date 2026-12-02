@@ -41,8 +41,8 @@ DTO (`record`).
 | `usuario` | Usuarios, acceso (enlaces de un solo uso, Telegram), consentimiento, suspensión desde la administración |
 | `oposicion`, `contenido` | Oposiciones, convocatorias (y el calendario de su plazo), temario, categorías, normas |
 | `pregunta` | Preguntas con versiones, visibilidad, duplicados, vigencia |
-| `estudio` | Práctica, repaso, marca «Dudo» y su calibración, estadísticas, progreso, dificultad, «mis oposiciones» y plan de estudio (con su calendario) |
-| `examen` | Exámenes oficiales, plantillas, intentos, PDF |
+| `estudio` | Práctica (por norma y artículo, solo preguntas nuevas, filtros guardados), repaso (con tope diario y «solo fallos»), marca «Dudo» y su calibración, cuaderno de errores, horas de estudio, estadísticas, progreso, dificultad, «mis oposiciones» y plan de estudio (con su calendario) |
+| `examen` | Exámenes oficiales, plantillas (también con las falladas, dudosas o temas flojos del usuario), intentos, PDF |
 | `moderacion` | Reportes y solicitudes de retirada |
 | `importacion` | Importar y exportar (CSV, Excel, Aiken, GIFT) |
 | `empresa` | Empresas, grupos, invitaciones, estadísticas de grupo |
@@ -103,6 +103,15 @@ Los datos de uso de gran volumen o puramente técnicos no se auditan; cada caso 
 - **Datos:** TanStack Query sobre el cliente tipado `api` (`openapi-fetch`).
   - `exigir(await api.GET(…))` devuelve los datos o lanza `ErrorApi`.
   - Las respuestas 204 se comprueban con `if (r.error !== undefined) exigir(r)`.
+- **Navegación:** en `app/Layout.tsx`. Las páginas personales nuevas van dentro de un menú
+  («Estudiar» o «Mi progreso» en escritorio; en el móvil, las hojas «Estudiar» o «Más»), no como
+  enlace suelto: la barra está llena.
+- **Inicio:** con sesión muestra los primeros pasos (`lib/primerosPasos.ts`) y la tarjeta «Hoy»
+  (`tareasDeHoy` en `lib/hoy.ts`); si una función nueva es algo que hacer a diario, añade su
+  tarea allí.
+- **Preferencias del navegador:** `localStorage` solo para comodidades (últimos filtros,
+  temporizador, avisos cerrados, primeros pasos), siempre dentro de `try/catch`; lo que deba
+  seguir al usuario entre dispositivos va al servidor.
 - **Formularios:** piezas comunes en `componentes/ui/formulario.tsx` (`Campo`, `ErrorOperacion`,
   `BotonEliminar`…).
 - **Textos:** en `src/i18n/es.json`. Comprueba cada clave nueva: si falta, i18next muestra la
@@ -188,7 +197,11 @@ El análisis de lo que se ha probado está en el [informe de pruebas](informe-pr
   etiqueta (`git tag v0.9.0`) si se publica. La guía de usuario muestra la versión con la que se
   generó; se regenera cuando cambia una pantalla, no en cada commit.
 - **Dependencias:** Dependabot propone actualizaciones. Revisa `npm audit` y los avisos de
-  Maven antes de aceptarlas.
+  Maven antes de aceptarlas. No se fusionan desde GitHub (se saltarían la subida de versión):
+  se aplican juntas en una rama propia, se sube la versión, se pasan todas las pruebas y, tras
+  fusionar, se cierran las propuestas con un comentario que remite a la fusión. Un cambio de
+  versión de Java, Node o de una dependencia mayor va en su propia rama y se anota en
+  `decisiones.md`.
 
 ## 7. Convenciones
 
@@ -220,3 +233,5 @@ El análisis de lo que se ha probado está en el [informe de pruebas](informe-pr
 | `produces = "text/calendar"` en un `@GetMapping` | Un error 422 no se puede escribir como `application/problem+json` | No declarar `produces`; el tipo lo pone `Calendario.respuesta` |
 | Heredocs de Git Bash con comillas o «» | El intérprete no los cierra («unexpected EOF») | Escribir el script en un fichero y ejecutarlo |
 | Subir la versión | Si falta `package-lock.json`, `npm ci` de la CI avisa de que no coincide | Cambiar los tres ficheros a la vez (apartado 6) |
+| Texto truncado dentro de una rejilla | Un título largo ensancha la columna; en el móvil la página desborda, el navegador aleja la vista y la barra inferior queda fuera | `min-w-0` en los hijos de la rejilla (`[&>*]:min-w-0`) |
+| CI: 429 de Maven Central al construir la imagen | Falla `dependency:go-offline` antes de las pruebas, sin relación con el cambio | Relanzar el trabajo fallido (`gh run rerun <id> --failed`) |
