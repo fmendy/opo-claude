@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, BarChart3, BookOpenCheck, CalendarDays, FileText, Repeat, Shuffle, Users } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpenCheck, CalendarDays, FileText, Shuffle, Users } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
@@ -9,11 +9,13 @@ import { useSesion } from '@/auth/sesion'
 import { Boton } from '@/componentes/ui/boton'
 import { Etiqueta, Tarjeta } from '@/componentes/ui/tarjeta'
 import { formatear } from '@/lib/formato'
-import { zonaUsuario } from '@/lib/repaso'
 import { MisIntentos } from '@/componentes/examen/MisIntentos'
 import { TarjetaRacha } from '@/componentes/Motivacion'
 import { TarjetaPlan } from '@/componentes/TarjetaPlan'
-import { useMisOposiciones } from '@/lib/misOposiciones'
+import { TarjetaHoy } from '@/componentes/TarjetaHoy'
+import { PrimerosPasos } from '@/componentes/PrimerosPasos'
+import { usePrimerosPasos } from '@/lib/primerosPasos'
+import { useMisOposiciones, usePlanesEstudio } from '@/lib/misOposiciones'
 import { useMisInvitaciones } from '@/lib/grupos'
 import { useProgreso } from '@/lib/progreso'
 import { EtiquetaPlazo } from '@/componentes/EtiquetaPlazo'
@@ -173,15 +175,16 @@ function Panel() {
     queryKey: ['estadisticas', 'oposiciones'],
     queryFn: async () => exigir(await api.GET('/api/v1/estadisticas/oposiciones')),
   })
-  const repaso = useQuery({
-    queryKey: ['repaso', 'hoy'],
-    queryFn: async () => exigir(await api.GET('/api/v1/repaso/hoy', { params: { query: { zona: zonaUsuario() } } })),
-  })
   const cifras = resumen.data?.cifras
   const grupos = (porOposicion.data ?? []).filter((g) => (g.cifras?.respuestas ?? 0) > 0)
-  const pendientes = repaso.data?.pendientesHoy ?? 0
   const progreso = useProgreso()
   const invitaciones = useMisInvitaciones()
+  const pasos = usePrimerosPasos()
+  const mias = useMisOposiciones()
+  const planes = usePlanesEstudio()
+  // Primeros pasos: hasta que los termina o los salta, cuando ya se sabe qué ha hecho
+  const mostrarPasos = !pasos.hecho && mias.isSuccess && planes.isSuccess && resumen.isSuccess
+  const sinOposiciones = (mias.data ?? []).length === 0
   const nInvitaciones = invitaciones.data?.length ?? 0
 
   return (
@@ -195,21 +198,24 @@ function Panel() {
           </Boton>
         </Tarjeta>
       )}
-      <TarjetaPlan />
-      {progreso.data && <TarjetaRacha progreso={progreso.data} enlace />}
-      {(repaso.data?.total ?? 0) > 0 && (
-        <Tarjeta className="flex flex-wrap items-center gap-4">
-          <Repeat aria-hidden className="size-8 shrink-0 text-marca" />
-          <div className="min-w-0 flex-1">
-            <p className="font-bold">{pendientes > 0 ? t('inicio.repasoPendiente', { count: pendientes }) : t('inicio.repasoAlDia')}</p>
-            <p className="text-sm text-texto-suave">{t('inicio.repasoFalladas', { count: repaso.data?.falladas ?? 0 })}</p>
-          </div>
-          <Boton variante={pendientes > 0 ? 'acento' : 'secundario'} comoHijo>
-            <Link to="/repaso">{pendientes > 0 ? t('inicio.repasarAhora') : t('inicio.verRepaso')}</Link>
-          </Boton>
-        </Tarjeta>
+      {mostrarPasos && (
+        <PrimerosPasos
+          datos={{ oposiciones: mias.data!.length, planes: planes.data!.length, respuestas: cifras?.respuestas ?? 0 }}
+          sinPlan={pasos.sinPlan}
+          saltarPlan={pasos.saltarPlan}
+          terminar={pasos.terminar}
+        />
       )}
-      <div className="grid gap-6 lg:grid-cols-2">
+      {!(mostrarPasos && sinOposiciones) && (
+        <>
+          <TarjetaHoy />
+          <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+            <TarjetaPlan />
+            {progreso.data && <TarjetaRacha progreso={progreso.data} enlace />}
+          </div>
+        </>
+      )}
+      <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <section aria-labelledby="titulo-examenes-usuario" className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h2 id="titulo-examenes-usuario" className="text-2xl font-bold">{t('inicio.tusExamenes')}</h2>

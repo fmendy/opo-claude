@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, CheckCircle2, NotebookPen, Shuffle } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { api, exigir } from '@/api/cliente'
 import { Boton } from '@/componentes/ui/boton'
 import { ErrorOperacion } from '@/componentes/ui/formulario'
@@ -19,7 +19,9 @@ type Filtro = MotivoFallo | 'SIN' | null
 export function CuadernoErrores() {
   const { t } = useTranslation()
   const cliente = useQueryClient()
-  const [filtro, setFiltro] = useState<Filtro>(null)
+  const [parametros] = useSearchParams()
+  const deUrl = parametros.get('motivo')
+  const [filtro, setFiltro] = useState<Filtro>(deUrl === 'SIN' || MOTIVOS_FALLO.includes(deUrl as MotivoFallo) ? (deUrl as Filtro) : null)
   const cuaderno = useQuery({
     queryKey: ['cuaderno-errores', filtro],
     queryFn: async () => exigir(await api.GET('/api/v1/cuaderno-errores', { params: { query: { motivo: filtro ?? undefined } } })),

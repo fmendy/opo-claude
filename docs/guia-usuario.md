@@ -1,6 +1,6 @@
 # Guía de usuario
 
-Versión 0.14.0 · 2 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
+Versión 0.15.0 · 2 de diciembre de 2026. Generada con `npm run guia` (`frontend/e2e/guia-usuario.gen.ts`): no la edites a mano. También se descarga en PDF desde el pie de la web.
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Sin cuenta](#sin-cuenta)
@@ -86,7 +86,11 @@ En **Contacta con nosotros** puedes enviar dudas, sugerencias o errores. Sin cue
 
 ### Tu panel
 
-Con cuenta, el inicio es tu panel: la **racha** de días seguidos, el **objetivo diario** de preguntas, tus últimos exámenes y tu progreso por oposición.
+Con cuenta, el inicio es tu panel. La tarjeta **Hoy** te dice qué toca ahora, por orden: terminar un examen a medias, el repaso del día (hasta tu tope), los temas de esta semana de tu plan, tu objetivo diario, clasificar tus fallos y estudiar con el temporizador; cada cosa con su botón, y lo hecho pasa al final. Debajo están tu plan, tu **racha** y tu **objetivo diario**, tus últimos exámenes y tu progreso por oposición.
+
+La primera vez verás unos **primeros pasos**: elegir tu oposición, poner la fecha del examen para crear tu plan (o dejarlo para más tarde), responder tus primeras 10 preguntas y una visita rápida por la aplicación. Se pueden saltar con «Ya conozco la aplicación».
+
+Arriba, **Estudiar** reúne el repaso, el plan, el tiempo de estudio, el cuaderno de errores y tus guardadas, y **Mi progreso** las estadísticas y tus medallas. En el móvil, la barra de abajo tiene Inicio, Practicar, Estudiar, Exámenes y Más.
 
 En la ficha de cada oposición y en el inicio verás si el **plazo de solicitud** de su convocatoria está abierto y cuántos días quedan.
 
@@ -101,7 +105,7 @@ Al practicar con cuenta, bajo cada pregunta puedes **marcarla**, escribir una **
 
 El **repaso** usa repetición espaciada: cada pregunta que respondes entra en una caja; si la aciertas, vuelve a salir cada vez más tarde (1, 3, 7, 14 y 30 días) y, si la fallas, vuelve a la primera. Cada día te esperan las que tocan; también puedes repasar solo las falladas, las marcadas o **las que más te cuestan** (en las que tardas al menos una vez y media tu tiempo medio). Las estadísticas por tema dan también tu tiempo medio por pregunta. En **Guardadas** están tus marcadas y tus notas.
 
-Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**. En los filtros también puedes practicar **por norma y artículo** (por ejemplo, la Ley 39/2015 del artículo 1 al 30): se ve cuántas preguntas tiene cada artículo.
+Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**. Puedes **guardar tus filtros** con un nombre (por ejemplo, «Ley 39/2015 arts. 1-30») y volver a ellos con un clic desde cualquier dispositivo; la práctica recuerda además los últimos que usaste. En los filtros también puedes practicar **por norma y artículo** (por ejemplo, la Ley 39/2015 del artículo 1 al 30): se ve cuántas preguntas tiene cada artículo.
 
 Cuando fallas una pregunta (practicando, en el repaso o al revisar un examen) puedes anotar **por qué**: no lo sabía, despiste, confundí conceptos o leí mal. En el **Cuaderno de errores** (desde el repaso) ves cuántos fallos hay de cada tipo, con un consejo según el que más pesa, y la lista de preguntas falladas. Desde allí, o en **Crear examen → Mis falladas, Mis dudosas o Mis temas más flojos**, generas un examen con tus propias preguntas y la puntuación que quieras.
 
