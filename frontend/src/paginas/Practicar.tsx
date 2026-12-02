@@ -11,29 +11,16 @@ import { ElegirMotivo } from '@/componentes/ElegirMotivo'
 import { FormularioReporte } from '@/componentes/FormularioReporte'
 import { TarjetaPregunta, type Correccion } from '@/componentes/TarjetaPregunta'
 import { Boton } from '@/componentes/ui/boton'
+import { ErrorOperacion } from '@/componentes/ui/formulario'
 import { ListaSeleccion } from '@/componentes/ListaSeleccion'
 import { Tarjeta } from '@/componentes/ui/tarjeta'
 import { anotar, bloqueTerminado, duracion, nuevoBloque, TAMANOS_BLOQUE, type Bloque } from '@/lib/bloque'
 import { useMisOposiciones } from '@/lib/misOposiciones'
 import { cn } from '@/lib/utils'
 import { aCorreccion } from '@/lib/repaso'
+import { aPeticion, dePeticion, guardarUltimos, leerUltimos, SIN_FILTROS, sinFiltros, type Filtros } from '@/lib/filtrosPractica'
 
 type PreguntaPractica = components['schemas']['PreguntaPractica']
-
-interface Filtros {
-  oposicionId: number | null
-  temaIds: number[]
-  categoriaIds: number[]
-  incluirDesarrollo: boolean
-  /** Practicar las categorías favoritas de este grupo (el servidor las lee en cada sorteo). */
-  grupoId: number | null
-  /** Solo preguntas que el usuario no ha respondido nunca (con sesión). */
-  soloNuevas: boolean
-  /** Solo las que citan esta norma y, si se indica, un artículo entre «desde» y «hasta». */
-  normaId: number | null
-  articuloDesde: number | null
-  articuloHasta: number | null
-}
 
 /** Cuántas preguntas recientes se evitan al pedir la siguiente (los anónimos no guardan nada en el servidor). */
 const RECIENTES = 30
@@ -73,9 +60,9 @@ export function Practicar() {
     return <div aria-busy="true" aria-label={t('comun.cargando')} className="mx-auto h-80 max-w-2xl animate-pulse rounded-tarjeta bg-superficie-2" />
   }
   const deUrl = filtrosDeUrl(parametros)
-  const sinFiltros =
-    deUrl.oposicionId === null && deUrl.temaIds.length === 0 && deUrl.categoriaIds.length === 0 && deUrl.grupoId === null && deUrl.normaId === null
-  const inicial = sinFiltros && mias.data?.length ? { ...deUrl, oposicionId: mias.data[0]!.id! } : deUrl
+  // Sin filtros en la dirección: los últimos usados en este navegador o la primera de mis oposiciones
+  const ultimos = usuario ? leerUltimos() : null
+  const inicial = !sinFiltros(deUrl) ? deUrl : ultimos ?? (mias.data?.length ? { ...deUrl, oposicionId: mias.data[0]!.id! } : deUrl)
   return <PracticarCon inicial={inicial} mias={mias.data ?? []} />
 }
 
@@ -92,26 +79,18 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   const recientes = useRef<number[]>([])
   const mostradaEn = useRef(0)
   const cliente = useQueryClient()
-  // Bloque de práctica: null = práctica libre
-  const [bloque, setBloque] = useState<Bloque | null>(null)
+  // Bloque de práctica: null = práctica libre (?bloque=N lo empieza, p. ej. desde «Hoy» o los primeros pasos)
+  const [bloqueUrl] = useState(() => Number(new URLSearchParams(window.location.search).get('bloque')))
+  const [bloque, setBloque] = useState<Bloque | null>(() =>
+    Number.isInteger(bloqueUrl) && bloqueUrl > 0 && bloqueUrl <= 100 ? nuevoBloque(bloqueUrl) : null,
+  )
   const terminado = bloqueTerminado(bloque)
 
   const pedir = useMutation({
     mutationFn: async (f: Filtros) =>
       exigir(
         await api.POST('/api/v1/preguntas/aleatoria', {
-          body: {
-            oposicionId: f.oposicionId ?? undefined,
-            temaIds: f.temaIds,
-            categoriaIds: f.categoriaIds,
-            incluirDesarrollo: f.incluirDesarrollo,
-            excluirIds: recientes.current,
-            grupoId: f.grupoId ?? undefined,
-            soloNuevas: f.soloNuevas || undefined,
-            normaId: f.normaId ?? undefined,
-            articuloDesde: f.articuloDesde ?? undefined,
-            articuloHasta: f.articuloHasta ?? undefined,
-          },
+          body: { ...aPeticion(f), excluirIds: recientes.current },
         }),
       ),
     onSuccess: (p) => {
@@ -181,6 +160,7 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
           filtros={filtros}
           aplicar={(f) => {
             setFiltros(f)
+            if (usuario) guardarUltimos(f)
             setVerFiltros(false)
           }}
           cerrar={() => setVerFiltros(false)}
@@ -197,7 +177,11 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
               tamano="sm"
               variante={filtros.oposicionId === o.id && filtros.temaIds.length === 0 ? 'principal' : 'secundario'}
               aria-pressed={filtros.oposicionId === o.id && filtros.temaIds.length === 0}
-              onClick={() => setFiltros({ ...SIN_FILTROS, oposicionId: o.id! })}
+              onClick={() => {
+                const f = { ...SIN_FILTROS, oposicionId: o.id! }
+                setFiltros(f)
+                guardarUltimos(f)
+              }}
             >
               {o.titulo}
             </Boton>
@@ -205,6 +189,14 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
         </div>
       )}
 
+      {usuario && !verFiltros && (
+        <FiltrosGuardados
+          aplicar={(f) => {
+            setFiltros(f)
+            guardarUltimos(f)
+          }}
+        />
+      )}
       {usuario && !verFiltros && <LineaCobertura filtros={filtros} />}
       {usuario && !verFiltros && (
         <SelectorBloque
@@ -283,17 +275,6 @@ function PracticarCon({ inicial, mias }: { inicial: Filtros; mias: { id?: number
   )
 }
 
-const SIN_FILTROS: Filtros = {
-  oposicionId: null,
-  temaIds: [],
-  categoriaIds: [],
-  incluirDesarrollo: false,
-  grupoId: null,
-  soloNuevas: false,
-  normaId: null,
-  articuloDesde: null,
-  articuloHasta: null,
-}
 
 /** «Has visto X de Y» con los filtros actuales (solo con sesión). */
 function LineaCobertura({ filtros }: { filtros: Filtros }) {
@@ -313,16 +294,7 @@ function LineaCobertura({ filtros }: { filtros: Filtros }) {
     queryFn: async () =>
       exigir(
         await api.POST('/api/v1/preguntas/cobertura', {
-          body: {
-            oposicionId: filtros.oposicionId ?? undefined,
-            temaIds: filtros.temaIds,
-            categoriaIds: filtros.categoriaIds,
-            incluirDesarrollo: filtros.incluirDesarrollo,
-            grupoId: filtros.grupoId ?? undefined,
-            normaId: filtros.normaId ?? undefined,
-            articuloDesde: filtros.articuloDesde ?? undefined,
-            articuloHasta: filtros.articuloHasta ?? undefined,
-          },
+          body: { ...aPeticion(filtros), soloNuevas: undefined },
         }),
       ),
   })
@@ -528,6 +500,7 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
         />
       )}
 
+      {usuario && <GuardarFiltros filtros={borrador} alGuardar={() => aplicar(borrador)} />}
       <div className="flex flex-wrap gap-2 pt-1">
         <Boton tamano="sm" onClick={() => aplicar(borrador)}>
           {t('practicar.aplicar')}
@@ -543,6 +516,77 @@ function PanelFiltros({ filtros, aplicar, cerrar }: { filtros: Filtros; aplicar:
   )
 }
 
+/** Filtros guardados con un nombre: un clic los aplica; la cruz los borra. */
+function FiltrosGuardados({ aplicar }: { aplicar: (f: Filtros) => void }) {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const guardados = useQuery({ queryKey: ['filtros-practica'], queryFn: async () => exigir(await api.GET('/api/v1/filtros-practica')) })
+  const borrar = useMutation({
+    mutationFn: async (id: number) => {
+      const r = await api.DELETE('/api/v1/filtros-practica/{id}', { params: { path: { id } } })
+      if (r.error !== undefined) exigir(r)
+    },
+    onSuccess: () => void cliente.invalidateQueries({ queryKey: ['filtros-practica'] }),
+  })
+  if (!guardados.data?.length) return null
+  return (
+    <div role="group" aria-label={t('practicar.guardados.titulo')} className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="font-semibold text-texto-suave">{t('practicar.guardados.titulo')}</span>
+      {guardados.data.map((g) => (
+        <span key={g.id} className="inline-flex items-center overflow-hidden rounded-full border border-borde bg-superficie">
+          <button type="button" onClick={() => aplicar(dePeticion(g.filtros))} className="px-3 py-1 font-semibold hover:bg-marca-suave">
+            {g.nombre}
+          </button>
+          <button
+            type="button"
+            onClick={() => borrar.mutate(g.id!)}
+            disabled={borrar.isPending}
+            aria-label={t('practicar.guardados.borrar', { nombre: g.nombre })}
+            className="border-l border-borde px-2 py-1 text-texto-suave hover:text-fallo"
+          >
+            ×
+          </button>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** Guardar el borrador de filtros con un nombre (si ya existe, se sustituye). */
+function GuardarFiltros({ filtros, alGuardar }: { filtros: Filtros; alGuardar: () => void }) {
+  const { t } = useTranslation()
+  const cliente = useQueryClient()
+  const [nombre, setNombre] = useState('')
+  const guardar = useMutation({
+    mutationFn: async () => exigir(await api.PUT('/api/v1/filtros-practica', { body: { nombre: nombre.trim(), filtros: aPeticion(filtros) } })),
+    onSuccess: () => {
+      void cliente.invalidateQueries({ queryKey: ['filtros-practica'] })
+      setNombre('')
+      alGuardar()
+    },
+  })
+  return (
+    <div className="space-y-1 rounded-xl bg-superficie-2 p-3">
+      <div className="flex flex-wrap items-end gap-2">
+        <label className="min-w-0 flex-1 basis-48 text-sm font-semibold">
+          {t('practicar.guardados.nombre')}
+          <input
+            maxLength={80}
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            placeholder={t('practicar.guardados.ejemplo')}
+            className="mt-1 block h-9 w-full rounded-lg border border-borde bg-superficie px-2 font-normal"
+          />
+        </label>
+        <Boton tamano="sm" variante="secundario" disabled={!nombre.trim() || guardar.isPending} onClick={() => guardar.mutate()}>
+          {t('practicar.guardados.guardar')}
+        </Boton>
+      </div>
+      <ErrorOperacion error={guardar.error} />
+    </div>
+  )
+}
+
 /** Norma citada en el fundamento y, opcionalmente, un rango de artículos (con cuántas preguntas tiene cada uno). */
 function FiltroNorma({ borrador, cambiar }: { borrador: Filtros; cambiar: (f: Filtros) => void }) {
   const { t } = useTranslation()
@@ -554,6 +598,7 @@ function FiltroNorma({ borrador, cambiar }: { borrador: Filtros; cambiar: (f: Fi
       exigir(await api.GET('/api/v1/preguntas/normas/{normaId}/articulos', { params: { path: { normaId: borrador.normaId! } } })),
   })
   const numero = (v: string) => (v && Number(v) >= 0 ? Number(v) : null)
+  const [buscarArticulo, setBuscarArticulo] = useState('')
   return (
     <div className="space-y-2">
       <label className="block text-sm font-semibold">
@@ -598,10 +643,22 @@ function FiltroNorma({ borrador, cambiar }: { borrador: Filtros; cambiar: (f: Fi
             </label>
           </div>
           {(articulos.data?.length ?? 0) > 0 && (
-            <div className="space-y-1">
+            <details className="space-y-2 rounded-xl border border-borde px-3 py-2">
+              <summary className="cursor-pointer text-sm font-semibold">
+                {t('practicar.norma.articulosConPreguntas', { count: articulos.data!.length })}
+              </summary>
               <p className="text-xs text-texto-suave">{t('practicar.norma.articulosAyuda')}</p>
-              <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
-                {articulos.data!.map((a) => {
+              <input
+                type="search"
+                inputMode="numeric"
+                value={buscarArticulo}
+                onChange={(e) => setBuscarArticulo(e.target.value.replace(/\D/g, ''))}
+                placeholder={t('practicar.norma.buscarArticulo')}
+                aria-label={t('practicar.norma.buscarArticulo')}
+                className="h-9 w-40 rounded-lg border border-borde bg-superficie px-2 text-sm"
+              />
+              <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">
+                {articulos.data!.filter((a) => !buscarArticulo || String(a.articulo).startsWith(buscarArticulo)).map((a) => {
                   const elegido = borrador.articuloDesde === a.articulo && borrador.articuloHasta === a.articulo
                   return (
                     <button
@@ -619,7 +676,7 @@ function FiltroNorma({ borrador, cambiar }: { borrador: Filtros; cambiar: (f: Fi
                   )
                 })}
               </div>
-            </div>
+            </details>
           )}
         </>
       )}

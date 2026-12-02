@@ -256,6 +256,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/filtros-practica": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Filtros de práctica guardados por el usuario */
+        get: operations["misFiltrosPractica"];
+        /** Guarda unos filtros de práctica con un nombre */
+        put: operations["guardarFiltroPractica"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/empresas/{id}": {
         parameters: {
             query?: never;
@@ -2944,6 +2962,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/filtros-practica/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Borra un filtro de práctica guardado */
+        delete: operations["borrarFiltroPractica"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/empresas/{id}/miembros/{usuarioId}": {
         parameters: {
             query?: never;
@@ -3309,6 +3344,35 @@ export interface components {
         };
         PeticionFavoritas: {
             categoriaIds: number[];
+        };
+        PeticionAleatoria: {
+            categoriaIds?: number[];
+            temaIds?: number[];
+            /** Format: int64 */
+            oposicionId?: number;
+            incluirDesarrollo?: boolean;
+            excluirIds?: number[];
+            /** Format: int64 */
+            grupoId?: number;
+            soloNuevas?: boolean;
+            /** Format: int64 */
+            normaId?: number;
+            /** Format: int32 */
+            articuloDesde?: number;
+            /** Format: int32 */
+            articuloHasta?: number;
+        };
+        PeticionFiltro: {
+            nombre: string;
+            filtros: components["schemas"]["PeticionAleatoria"];
+        };
+        FiltroPractica: {
+            /** Format: int64 */
+            id?: number;
+            nombre?: string;
+            filtros?: components["schemas"]["PeticionAleatoria"];
+            /** Format: date-time */
+            fecha?: string;
         };
         PeticionEmpresa: {
             nombre: string;
@@ -3843,23 +3907,6 @@ export interface components {
             identica?: boolean;
             /** Format: int32 */
             parecido?: number;
-        };
-        PeticionAleatoria: {
-            categoriaIds?: number[];
-            temaIds?: number[];
-            /** Format: int64 */
-            oposicionId?: number;
-            incluirDesarrollo?: boolean;
-            excluirIds?: number[];
-            /** Format: int64 */
-            grupoId?: number;
-            soloNuevas?: boolean;
-            /** Format: int64 */
-            normaId?: number;
-            /** Format: int32 */
-            articuloDesde?: number;
-            /** Format: int32 */
-            articuloHasta?: number;
         };
         Cobertura: {
             /** Format: int64 */
@@ -5678,6 +5725,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["GrupoDto"];
+                };
+            };
+        };
+    };
+    misFiltrosPractica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FiltroPractica"][];
+                };
+            };
+        };
+    };
+    guardarFiltroPractica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PeticionFiltro"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FiltroPractica"];
                 };
             };
         };
@@ -10183,6 +10274,26 @@ export interface operations {
             path: {
                 id: number;
                 invitacionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    borrarFiltroPractica: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
             };
             cookie?: never;
         };

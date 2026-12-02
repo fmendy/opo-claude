@@ -139,7 +139,15 @@ const GUIA: Seccion[] = [
         bloques: [
           {
             texto:
-              'Con cuenta, el inicio es tu panel: la **racha** de días seguidos, el **objetivo diario** de preguntas, tus últimos exámenes y tu progreso por oposición.',
+              'Con cuenta, el inicio es tu panel. La tarjeta **Hoy** te dice qué toca ahora, por orden: terminar un examen a medias, el repaso del día (hasta tu tope), los temas de esta semana de tu plan, tu objetivo diario, clasificar tus fallos y estudiar con el temporizador; cada cosa con su botón, y lo hecho pasa al final. Debajo están tu plan, tu **racha** y tu **objetivo diario**, tus últimos exámenes y tu progreso por oposición.',
+          },
+          {
+            texto:
+              'La primera vez verás unos **primeros pasos**: elegir tu oposición, poner la fecha del examen para crear tu plan (o dejarlo para más tarde), responder tus primeras 10 preguntas y una visita rápida por la aplicación. Se pueden saltar con «Ya conozco la aplicación».',
+          },
+          {
+            texto:
+              'Arriba, **Estudiar** reúne el repaso, el plan, el tiempo de estudio, el cuaderno de errores y tus guardadas, y **Mi progreso** las estadísticas y tus medallas. En el móvil, la barra de abajo tiene Inicio, Practicar, Estudiar, Exámenes y Más.',
           },
           {
             texto:
@@ -165,7 +173,7 @@ const GUIA: Seccion[] = [
           },
           {
             texto:
-              'Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**. En los filtros también puedes practicar **por norma y artículo** (por ejemplo, la Ley 39/2015 del artículo 1 al 30): se ve cuántas preguntas tiene cada artículo.',
+              'Si estudias muchas horas, en **Ajustes del repaso** puedes poner un **tope diario** (el repaso de hoy acaba al llegar a él, empezando por las cajas bajas y las más atrasadas, y te dice en cuántos días te pondrás al día) y elegir que **solo entren tus fallos y tus dudas**: lo que aciertes seguro practicando no llenará el repaso. En **Practicar** puedes estudiar en **bloques** de 10, 20, 30 o 50 preguntas con un resumen al final (acierto, tiempo y las falladas con su respuesta correcta), ver cuántas preguntas has visto con los filtros que tienes y practicar **solo las que no has visto nunca**. Puedes **guardar tus filtros** con un nombre (por ejemplo, «Ley 39/2015 arts. 1-30») y volver a ellos con un clic desde cualquier dispositivo; la práctica recuerda además los últimos que usaste. En los filtros también puedes practicar **por norma y artículo** (por ejemplo, la Ley 39/2015 del artículo 1 al 30): se ve cuántas preguntas tiene cada artículo.',
           },
           {
             texto:

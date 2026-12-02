@@ -18,7 +18,102 @@
     "admin": "Administración",
     "repaso": "Repaso",
     "empresa": "Mi empresa",
-    "oposiciones": "Oposiciones"
+    "oposiciones": "Oposiciones",
+    "estudiar": "Estudiar",
+    "miProgreso": "Mi progreso",
+    "mas": "Más",
+    "guardadas": "Guardadas",
+    "rachaMedallas": "Racha y medallas",
+    "misGrupos": "Mis grupos"
+  },
+  "primerosPasos": {
+    "titulo": "Primeros pasos",
+    "subtitulo": "Tres pasos para dejarlo todo listo y una visita rápida. Te lleva un par de minutos.",
+    "saltar": "Ya conozco la aplicación",
+    "pasos": {
+      "oposicion": "Tu oposición",
+      "plan": "Tu plan",
+      "preguntas": "Primeras preguntas",
+      "visita": "Visita rápida"
+    },
+    "planAyuda": "Pon la fecha (prevista) del examen y repartimos el temario por semanas hasta ese día, dejando las últimas para repasar. La puedes cambiar cuando quieras.",
+    "planDespues": "Aún no sé la fecha: lo haré más tarde",
+    "preguntasAyuda_one": "Responde tu primera pregunta: así empiezan tus estadísticas y tu repaso. Llevas {{hechas}}.",
+    "preguntasAyuda_other": "Responde tus primeras {{count}} preguntas: así empiezan tus estadísticas y tu repaso. Llevas {{hechas}}.",
+    "empezarPreguntas_one": "Empezar {{count}} pregunta",
+    "empezarPreguntas_other": "Empezar {{count}} preguntas",
+    "visita": "{{n}} de {{total}}",
+    "irAhi": "Ir ahora",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "terminar": "Terminar",
+    "diapositivas": {
+      "practicar": {
+        "titulo": "Practicar",
+        "texto": "Preguntas al azar de tu oposición, por temas, por norma y artículo o solo las que no has visto. Estudia en bloques con un resumen al final y guarda tus filtros favoritos."
+      },
+      "repaso": {
+        "titulo": "Repaso",
+        "texto": "Cada pregunta vuelve justo cuando empiezas a olvidarla. Pon un tope diario si estudias mucho y anota por qué fallas en tu cuaderno de errores."
+      },
+      "examenes": {
+        "titulo": "Exámenes",
+        "texto": "Exámenes oficiales, simulacros como el oficial y exámenes con tus falladas o tus temas flojos, con la puntuación real y la nota mínima."
+      },
+      "plan": {
+        "titulo": "Plan de estudio",
+        "texto": "Tu temario repartido por semanas hasta el examen. Marca lo que estudias, añádelo al calendario y recibe un recordatorio por Telegram."
+      },
+      "estudio": {
+        "titulo": "Tiempo de estudio",
+        "texto": "Un temporizador por bloques con descanso que anota tus horas, también las de leer el temario."
+      },
+      "estadisticas": {
+        "titulo": "Estadísticas y progreso",
+        "texto": "Tu acierto por tema y su evolución, si te compensa arriesgar cuando dudas, tu racha y tus medallas. Y desde Telegram puedes practicar con /repaso."
+      }
+    }
+  },
+  "hoy": {
+    "titulo": "Hoy",
+    "hechas": "{{hechas}} de {{total}} hechas",
+    "hecho": "Hecho",
+    "examen": {
+      "pendiente": "Termina el examen «{{titulo}}»",
+      "boton": "Seguir"
+    },
+    "repaso": {
+      "pendiente_one": "Repasa {{count}} pregunta",
+      "pendiente_other": "Repasa {{count}} preguntas",
+      "hecha": "Repaso de hoy hecho",
+      "boton": "Repasar",
+      "botonHecha": "Ver repaso"
+    },
+    "plan": {
+      "pendiente_one": "Estudia {{count}} tema de esta semana de tu plan",
+      "pendiente_other": "Estudia {{count}} temas de esta semana de tu plan",
+      "hecha": "Temas de esta semana estudiados",
+      "boton": "Practicar",
+      "botonHecha": "Ver plan"
+    },
+    "objetivo": {
+      "pendiente_one": "Responde {{count}} pregunta más para tu objetivo",
+      "pendiente_other": "Responde {{count}} preguntas más para tu objetivo",
+      "hecha": "Objetivo diario cumplido",
+      "boton": "Practicar",
+      "botonHecha": "Practicar más"
+    },
+    "errores": {
+      "pendiente_one": "Clasifica {{count}} fallo en tu cuaderno de errores",
+      "pendiente_other": "Clasifica {{count}} fallos en tu cuaderno de errores",
+      "boton": "Clasificar"
+    },
+    "estudio": {
+      "pendiente": "Empieza un bloque de estudio con el temporizador",
+      "hecha": "Llevas {{tiempo}} de estudio hoy",
+      "boton": "Empezar",
+      "botonHecha": "Seguir"
+    }
   },
   "inicio": {
     "titulo": "¿Qué toca estudiar hoy?",
@@ -120,12 +215,22 @@
     "quitarFavoritas": "Practicar otra cosa",
     "soloNuevas": "Solo preguntas que no he visto",
     "soloNuevasCorto": "Solo nuevas",
+    "guardados": {
+      "titulo": "Mis filtros:",
+      "nombre": "Guardar estos filtros como",
+      "ejemplo": "Ley 39/2015 arts. 1-30",
+      "guardar": "Guardar y aplicar",
+      "borrar": "Borrar el filtro «{{nombre}}»"
+    },
     "norma": {
       "titulo": "Norma citada",
       "todas": "Cualquiera",
       "desde": "Desde el artículo",
       "hasta": "Hasta el artículo",
-      "articulosAyuda": "Artículos con preguntas (pulsa uno para practicar solo ese):",
+      "articulosAyuda": "Pulsa un artículo para practicar solo ese:",
+      "articulosConPreguntas_one": "{{count}} artículo con preguntas",
+      "articulosConPreguntas_other": "{{count}} artículos con preguntas",
+      "buscarArticulo": "Buscar artículo",
       "articulo_one": "art. {{n}} ({{count}})",
       "articulo_other": "art. {{n}} ({{count}})",
       "resumen": "Por norma",

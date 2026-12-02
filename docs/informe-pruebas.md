@@ -1,15 +1,15 @@
 # Informe de pruebas
 
-Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.14.0
-(2 de diciembre de 2026, rama `mejoras-estudio`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
+Qué se ha probado, cómo, con qué resultado y qué queda sin cubrir. Datos de la versión 0.15.0
+(2 de diciembre de 2026, rama `mejoras-uso`). Cómo ejecutar cada tipo de prueba: [guía de desarrollo](guia-desarrollo.md#5-pruebas).
 
 ## 1. Resumen
 
 | Tipo | Alcance | Resultado |
 |---|---|---|
-| Integración del backend | 155 pruebas en 51 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,4 % de líneas (94,2 % en servicios) y 76,7 % de ramas |
+| Integración del backend | 156 pruebas en 52 clases, por HTTP con sesiones reales y MySQL 8.4 real | Todas correctas. Cobertura: 92,5 % de líneas (94,2 % en servicios) y 76,8 % de ramas |
 | Contrato de la API | El contrato OpenAPI y el cliente tipado del frontend coinciden | Comprobado en cada CI |
-| Unitarias del frontend | 80 pruebas en 35 ficheros (Vitest y Testing Library) | Todas correctas |
+| Unitarias del frontend | 85 pruebas en 37 ficheros (Vitest y Testing Library) | Todas correctas |
 | Extremo a extremo | 10 recorridos con Playwright en navegador real (escritorio y móvil) | Todos correctos en local (Edge) y en la CI. Encontraron 2 fallos, ya corregidos |
 | Accesibilidad | axe-core (WCAG 2.1 A y AA) en 7 pantallas públicas, con tema claro y oscuro (14 comprobaciones) | Sin infracciones graves ni críticas |
 | Seguridad | Revisión según ASVS nivel 2, pruebas automáticas de permisos, aislamiento y límites, y auditoría de dependencias | 3 problemas corregidos; dependencias de producción sin vulnerabilidades conocidas |
@@ -31,7 +31,7 @@ falso.
 |---|---|---|
 | Acceso y seguridad | `AccesoTest` (3), `UsuariosAdminTest` (2), `FaseCeroExtremoAExtremoTest` (7), `SoloAdministradoresTest` (1), `LimitesTest` (2), `TelegramTest` (5), `PracticaBotTest` (5), `PreguntaDiariaYResumenTest` (3), `AvisosProgramadosTest` (1) | Enlaces de un solo uso, rotación y reutilización de tokens de refresco, auditoría completa de punta a punta, **todos** los endpoints `/admin/**` con 401 sin sesión y 403 para opositor y empresa, límites de peticiones con 429 y `Retry-After`, webhook con secreto y confirmación «Sí, soy yo»; plazos de solicitud con fechas y avisos programados (solo a quien los activa, con Telegram y la oposición elegida, sin repetirse); suspensión de cuentas (sin sesión ni acceso nuevo, auditada con su motivo; no a uno mismo ni a otro administrador); práctica desde el bot (solo con cuenta de la web activa y la política aceptada, «Dudo», respuesta única por botón, caducidad a las 24 h, botones de otro chat, canal TELEGRAM en estadísticas y exportación), pregunta del día a la hora local una vez al día y no sin la política aceptada, resumen semanal (acierto, días, tema más flojo y dudas) sin repetirse, y preferencias con hora y zona |
 | Contenido | `ContenidoOficialTest` (4), `PreguntasTest` (5), `VigenciaYDuplicadosTest` (2), `NormalizadorPreguntaTest` (4), `BarajadorOpcionesTest` (3) | Oposiciones, temario, convocatorias, permisos sobre preguntas, versiones, una sola opción correcta, vigencia tras cambiar una norma, duplicados, barajado |
-| Estudio | `PracticaTest` (6), `PlanEstudioTest` (2), `CalendarioYCoberturaTest` (2), `DudasTest` (3), `RepasoYPracticaIntensivaTest` (3), `EstudioDirigidoTest` (3), `SesionesEstudioTest` (1), `RepasoTest` (4), `LeitnerTest` (5), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, las que más le cuestan por tiempo de respuesta, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática, «mis oposiciones» y plan de estudio (reparto por semanas, marcar temas, nuevo reparto al cambiar la fecha, aislamiento entre usuarios y exportación), cobertura de cada tema del plan, calendarios .ics del plazo y del plan (escapado, plegado, avisos, 422 sin fechas, plan ajeno 404), marca «Dudo» (un acierto dudoso no sube de caja, guardado y comprobación en exámenes, nota dejando en blanco las dudosas, calibración y recomendación con la puntuación del último ejercicio), tope diario y «solo fallos» del repaso, solo preguntas nuevas y cobertura, práctica por norma y artículo, examen con mis falladas, dudosas o temas flojos (no se guarda como plantilla), cuaderno de errores y horas de estudio (sesiones, resumen por día con el tiempo respondiendo, minutos por tema en el plan, aislamiento y exportación) |
+| Estudio | `PracticaTest` (6), `PlanEstudioTest` (2), `CalendarioYCoberturaTest` (2), `DudasTest` (3), `RepasoYPracticaIntensivaTest` (3), `EstudioDirigidoTest` (3), `SesionesEstudioTest` (1), `FiltrosPracticaTest` (1), `RepasoTest` (4), `LeitnerTest` (5), `PersonalTest` (3), `EstadisticasTest` (4), `ProgresoTest` (3), `RachaTest` (2), `DificultadTest` (2) | Sorteo y corrección sin revelar la solución, cajas de Leitner, las que más le cuestan por tiempo de respuesta, marcadores y notas, estadísticas por dimensión y zona horaria, rachas, medallas, dificultad automática, «mis oposiciones» y plan de estudio (reparto por semanas, marcar temas, nuevo reparto al cambiar la fecha, aislamiento entre usuarios y exportación), cobertura de cada tema del plan, calendarios .ics del plazo y del plan (escapado, plegado, avisos, 422 sin fechas, plan ajeno 404), marca «Dudo» (un acierto dudoso no sube de caja, guardado y comprobación en exámenes, nota dejando en blanco las dudosas, calibración y recomendación con la puntuación del último ejercicio), tope diario y «solo fallos» del repaso, solo preguntas nuevas y cobertura, práctica por norma y artículo, examen con mis falladas, dudosas o temas flojos (no se guarda como plantilla), cuaderno de errores y horas de estudio (sesiones, resumen por día con el tiempo respondiendo, minutos por tema en el plan, aislamiento y exportación), y filtros de práctica guardados (nombre único que sustituye, sin las preguntas excluidas, máximo, aislamiento y exportación) |
 | Exámenes | `ExamenOficialTest` (3), `SimulacroYNotaMinimaTest` (2), `IntentoTest` (5), `PlantillaTest` (2), `PdfExamenTest` (4) | Secciones y supuestos, simulacro con tiempo, corrección idempotente, nota con puntuación propia por sección, plantillas fijas y aleatorias, simulacro con la estructura por temas de un ejercicio oficial, nota mínima del ejercicio y de cada parte, PDF leído de vuelta (numeración, orden de opciones, fundamento legal, aviso de normativa no vigente) |
 | Importación | `ImportacionTest` (3), `FormatosTest` (4), `FormatosImportacionTest` (7) | CSV de 1 000 filas con errores por fila, cierre al arrancar de una importación interrumpida por un reinicio, Excel, Aiken y GIFT, exportación de ida y vuelta |
 | Moderación | `ModeracionTest` (5), `SolicitudRetiradaTest` (1) | Reportes, cola de revisión con bloqueo de fila, retirada por derechos de autor |
@@ -46,9 +46,9 @@ falso.
 
 | Medida | Valor |
 |---|---|
-| Líneas, total | 92,4 % (8 271 de 8 947) |
+| Líneas, total | 92,5 % (8 313 de 8 991) |
 | Líneas, clases `Servicio*` (mínimo exigido: 80 %) | 94,2 % |
-| Ramas | 76,7 % |
+| Ramas | 76,8 % |
 | Servicios con menos cobertura | `ServicioEnlaces` 82 %, `ServicioRetencion` 83 %, `ServicioBot` 87 %, `ServicioExamenOficial` 87 %, `ServicioImagenes` 88 % |
 | Paquete con menos cobertura | `telegram` 60 %: el cliente HTTP real de Telegram no se ejecuta en las pruebas, que usan uno falso |
 
@@ -72,7 +72,7 @@ nombre accesible, lo que de paso comprueba la accesibilidad básica.
 
 | Zona | Ficheros (pruebas) |
 |---|---|
-| Práctica y preguntas | `TarjetaPregunta` (7): incluida la marca «Dudo», `ElegirMotivo` (1), `bloque` (2): bloques de práctica, `temporizador` (3), `MetadatosPregunta` (3), `AccionesPersonales` (1), `FormularioReporte` (2), `ListaSeleccion` (1), `repaso` (2) |
+| Práctica y preguntas | `TarjetaPregunta` (7): incluida la marca «Dudo», `ElegirMotivo` (1), `bloque` (2): bloques de práctica, `temporizador` (3), `hoy` (2): tareas del día por prioridad, `primerosPasos` (3): pasos y filtros guardados o recordados, `MetadatosPregunta` (3), `AccionesPersonales` (1), `FormularioReporte` (2), `ListaSeleccion` (1), `repaso` (2) |
 | Exámenes | `HojaExamen` (7): incluida la marca «Dudo» en la hoja y el índice, `BuscadorPreguntas` (1), `ResultadoExamen` (3): nota mínima del ejercicio y por partes |
 | Plan, plazos y mis oposiciones | `plazos` (2): plazo por abrir, abierto, último día, cerrado y sin fecha de fin; `Plan` (1): semanas, atrasados, cobertura de cada tema (sin preguntas o con pocas) y marcar un tema; `MisOposiciones` (1): «La preparo» |
 | Editor e importación | `EditorPregunta` (5), `Importar` (2) |
