@@ -23,7 +23,7 @@
 		<jacoco.version>0.8.16</jacoco.version>
 		<bucket4j.version>8.23.0</bucket4j.version>
 		<commons-csv.version>1.14.1</commons-csv.version>
-		<openpdf.version>3.0.6</openpdf.version>
+		<openpdf.version>4.0.0</openpdf.version>
 		<fastexcel.version>0.20.3</fastexcel.version>
 	</properties>
 
